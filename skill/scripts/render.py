@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import re
 import sys
@@ -161,6 +162,16 @@ def add_table(caption, rows, number):
     table.autofit = False
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     widths = column_widths(rows)
+    # Estimate height from the measured cell text, not just the row count.
+    # Long prose tables can flow to the next page under their repeated header.
+    height = sum(9 + 15 * max(
+        sum(max(1, math.ceil(cell_font(i == 0).getlength(line) * 25.4 /
+                             (288 * max(1, width - 5)))) for line in str(val).split("\n"))
+        for width,val in zip(widths,values)) for i,values in enumerate(rows))
+    # Moderately tall tables often fit together if extra cell padding is
+    # reduced. Body paragraphs retain their fixed 3/6 pt spacing throughout.
+    tight_cells = 315 < height <= 420
+    compact = height <= 420
     for column, width in zip(table.columns, widths):
         column.width = Mm(width)
     for row_index, values in enumerate(rows):
@@ -175,10 +186,9 @@ def add_table(caption, rows, number):
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
             marked = (row_index, index) in highlights
             color = "FFFFFF" if not row_index else ("B42318" if marked else ink)
-            # Ten-row evidence tables fit on an A4 body page at 11 pt and should
-            # stay intact with their caption. Longer tables may split by row.
             p = style(cell.paragraphs[0], str(value), 11, not row_index or marked,
-                      color, 3, 6, 15, len(rows) <= 10 or row_index == 0 or row_index >= len(rows)-2)
+                      color, 2 if tight_cells else 3, 2 if tight_cells else 6, 15,
+                      compact or row_index < 2 or row_index >= len(rows)-2)
             if not row_index:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             elif re.fullmatch(r"[-+−0-9.,% /]+(?:to [-+−0-9.]+)?", str(value)):
@@ -281,7 +291,7 @@ def flush_table():
         pending_table = None
 
 
-for parts in lines:
+for position,parts in enumerate(lines):
     kind = parts[0]
     text = parts[-1]
     if kind == "ROW":
@@ -302,7 +312,14 @@ for parts in lines:
         footer.add_run("\t")
         xml(footer._p, "fldSimple", instr="PAGE")
     elif kind == "P":
-        para(text, color=accent if section_count == 0 else ink)
+        # Avoid a heading stranded with only a short opening line at page end.
+        lead = (position > 0 and lines[position-1][0] == "H" and len(text)<180
+                and position+1 < len(lines) and lines[position+1][0] == "P")
+        p = para(text, color=accent if section_count == 0 else ink, keep=lead)
+        # Long body paragraphs may flow with widow/orphan protection. Keep
+        # the start of the interpretation attached to the preceding caption.
+        if len(text)>225:
+            p.paragraph_format.keep_together = False
     elif kind == "H":
         section_count += 1
         if text.strip().lower() == "references":

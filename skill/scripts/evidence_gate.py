@@ -8,6 +8,8 @@ import science08
 SOURCES = [
     (r"\b(?:AID\s*2283374|48 AIDs|57 AIDs|31 genes.{0,12}14 terms)\b",28),
     (r"\b501\.2\s*nM\b",28),
+    (r"\b(?:the (?:row|assay|record)|ChEMBL|potency)\b.{0,65}\b(?:inhibition versus substrate activity|inhibitor or substrate)\b|"
+     r"\baltered prallethrin (?:internal )?exposure\b.{0,32}\bmetabolic hypothesis\b",28),
     (r"\b17 neural (?:readouts|assays)\b|\b2 (?:were )?active for both.{0,55}\b10 (?:were )?inactive for both.{0,55}\b5 (?:were )?discordant\b",29),
     (r"\b(?:CD69|NR4A2|45/46|428 gene.contrast)\b",32),
     (r"\b(?:R-HSA-211981|0\.0636|0\.0597)\b",31),
@@ -98,7 +100,8 @@ In the closing section, give each decision in its own short declarative sentence
 
 Before returning JSON, perform a sentence-level citation preflight. Every quantitative result, database result and study observation must carry its own bracketed source before that sentence's final punctuation. A citation in the next sentence, at the end of a later clause, in a table caption or in an adjacent paragraph does not support an earlier sentence. Check every caption by the same rule. Keep these mandatory evidence statements somewhere outside the conclusion: NR3C1 omission reduces common-gene mental terms from 9 to 3 [27]; GSE53987 uses a 20,848-gene BH family [32]; NHANES Product uses N=1,640 and Detected uses N=1,448 [33]."""
 GUIDE = """AUTHORING_AND_CITATION_PREFLIGHT_V2
-Write declarative sentences and short paragraphs, with one scientific question per paragraph. Build the report around the registered figures and tables, then give a brief adjacent interpretation instead of repeating their values. Use the required figures priority_ranks, priority_network and priority_human and the required tables db_questions and analysis_corrections exactly once.
+Prefer short paragraphs where the sentences build a single argument together. Preserve enough detail to explain why the counterexample matters.
+Write concise declarative sentences in connected paragraphs. Give each paragraph a scientific question and develop it through related sentences in the same P block. A source change can require a new sentence without a new paragraph. Use the required figures priority_ranks, priority_network and priority_human and the required tables db_questions and analysis_corrections exactly once. Include priority_assays near the single-agent comparisons, priority_sensitivity near STRING and pathway results, and priority_geo near the brain and blood contrasts by default. Place priority_human near NHANES modifiers. Let figures carry the detailed values. Explain the decisive contrast immediately after each caption and avoid repeating rows or limitations.
 
 Machine validation applies to prose and captions. Place bracketed citations before the final punctuation in the same sentence as each protected result. Never borrow a citation from the next sentence, a later sentence, an adjacent table, or another claim in the paragraph. Split sentences that combine different studies or sources. Use [20] for South India, [16] for bed nets, [17] for RID visits, [2] for 34/94, [10] for 31/407, [23] for inventory, [27] for NR3C1 omission, [28] for assay filtering, PBO potency and AID 2283374, [29] for AOP and neural readouts, [30] for STRING, [31] for every KEGG or Reactome result, [32] for every GEO result and denominator, [33] for every survey sample size and estimate, [34] for ClinPGx results and [42] for tacrolimus. Cite [24] for the database-question and correction-process displays, but add the scientific source in the same sentence when that process description repeats a protected scientific value.
 

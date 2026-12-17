@@ -1,5 +1,7 @@
 from pathlib import Path
 import win32com.client as win, tempfile, json, hashlib, re
+import pythoncom
+import pywintypes
 import pymupdf
 from PIL import Image
 from docx import Document
@@ -28,6 +30,7 @@ doc=Path(sys.argv[1]).resolve()
 if not doc.is_file() or doc.suffix.lower()!='.docx':
  raise FileNotFoundError('DOCX for page inspection was not found: '+str(doc))
 output_dir=doc.parent
+status_path=output_dir/'page-inspection.json'
 source=Document(doc)
 if re.search(r'[\uac00-\ud7a3]', '\n'.join(paragraph_text(p) for p in source.paragraphs)
              + '\n'.join(cell.text for table in source.tables for row in table.rows for cell in row.cells)):
@@ -84,16 +87,52 @@ for paragraph in source.paragraphs:
   raise ValueError('Figure and table captions must be centered')
  if paragraph._p.pPr is None or paragraph._p.pPr.find(qn('w:keepNext')) is None:
   raise ValueError('A caption must stay with the following interpretation paragraph')
-app=win.DispatchEx('Word.Application')
-app.Visible=False
-app.DisplayAlerts=0
+
+digest=hashlib.sha256(doc.read_bytes()).hexdigest()
+status_path.write_text(json.dumps(dict(
+ sha256=digest,structural_checks='passed',word_layout='pending',
+ retry=['python','-B','-X','utf8','skill/scripts/inspect_pages.py',str(doc)]
+),indent=2),encoding='utf8')
+
+def connect_word():
+ try:
+  return win.DispatchEx('Word.Application'),True
+ except pywintypes.com_error as exc:
+  # ERROR_NO_SUCH_LOGON_SESSION occurs in a detached CLI even when the same
+  # interactive Windows session already has a healthy Word instance.
+  if not exc.args or exc.args[0]!=-2147023584:
+   raise
+  try:
+   return win.Dispatch(pythoncom.GetActiveObject('Word.Application')),False
+  except (pywintypes.com_error,OSError):
+   status_path.write_text(json.dumps(dict(
+    sha256=digest,structural_checks='passed',word_layout='unavailable',
+    reason='Word automation logon session unavailable',
+    retry=['python','-B','-X','utf8','skill/scripts/pipeline.py','replay',str(output_dir.parent)]
+   ),indent=2),encoding='utf8')
+   raise RuntimeError(
+    'Word automation logon session unavailable. Preserve this DOCX and rerun '
+    'the saved work directory from an interactive Windows session.') from None
+
+app,owns_word=connect_word()
+if owns_word:
+ app.Visible=False
+ app.DisplayAlerts=0
 word_version=str(app.Version)
 word_build=str(app.Build)
 with tempfile.TemporaryDirectory() as td:
  pdf=Path(td)/'check.pdf'
  w=None
  try:
-  w=app.Documents.Open(str(doc),ReadOnly=True,AddToRecentFiles=False)
+  # Reuse the application only. Work on a byte-identical temporary copy in
+  # that case so we cannot close a document already open in a user's window.
+  target=doc
+  if not owns_word:
+   target=Path(td)/'inspection.docx'
+   target.write_bytes(doc.read_bytes())
+   if hashlib.sha256(target.read_bytes()).hexdigest()!=digest:
+    raise ValueError('DOCX changed before Word inspection')
+  w=app.Documents.Open(str(target),ReadOnly=True,AddToRecentFiles=False,Visible=False)
   w.Repaginate()
   # Word resolves actual layout. Compare the object end and both caption ends.
   def page_at(pos):
@@ -114,10 +153,13 @@ with tempfile.TemporaryDirectory() as td:
    if w is not None:
     w.Close(False)
   finally:
-   app.Quit(0)
+   if owns_word:
+    app.Quit(0)
+ if hashlib.sha256(doc.read_bytes()).hexdigest()!=digest:
+  raise ValueError('DOCX changed during Word inspection')
  with pymupdf.open(pdf) as f:
   if len(f)>20:
-   (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=hashlib.sha256(doc.read_bytes()).hexdigest(),
+   (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=digest,
        pages=list(range(1,len(f)+1)),overflow=True)),encoding='utf8')
    raise ValueError(f'Report exceeds the 20-page maximum: {len(f)} pages')
   im=Image.new('RGB',(4*244,346*((len(f)+3)//4)),'#d2d7db')
@@ -134,5 +176,9 @@ with tempfile.TemporaryDirectory() as td:
    review.append([i+1,len(page.get_image_info()),len(page.get_text()),texts[1:3],round(max([b[3] for b in blocks] or [0]))])
   print(review)
   im.save(output_dir/'pages.png')
-  (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=hashlib.sha256(doc.read_bytes()).hexdigest(),
+  (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=digest,
       word_version=word_version,word_build=word_build,pages=review),indent=2),encoding='utf8')
+  status_path.write_text(json.dumps(dict(
+   sha256=digest,structural_checks='passed',word_layout='passed',
+   word_version=word_version,word_build=word_build,page_count=len(review)
+  ),indent=2),encoding='utf8')

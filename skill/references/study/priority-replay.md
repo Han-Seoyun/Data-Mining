@@ -11,7 +11,17 @@
 
 ## 차트별 입력과 표현
 
-[차트·표 연결 목록](../../../experiment/display_sources.csv)의 키가 파일의 확장자를 제외한 이름과 같다. 세 그림은 모두 Python Matplotlib, DejaVu Sans 기본 11pt, 흰 배경, 300 DPI PNG로 고정한다. 그림 맨 위에 굵은 suptitle을 둔다. 제목과 문서의 하단 캡션은 별도다.
+[차트·표 연결 목록](../../../experiment/display_sources.csv)의 키가 파일의 확장자를 제외한 이름과 같다. 순위·네트워크·사람 요약은 Python Matplotlib, DejaVu Sans 기본 11pt, 흰 배경, 300 DPI PNG로 고정한다. 그림 맨 위에 굵은 suptitle을 둔다. 제목과 문서의 하단 캡션은 별도다.
+
+마지막에 [priority_panels.py](../../scripts/analysis/priority_panels.py)가 아래 세 그림을 출력한다. Matplotlib Agg, 흰 배경, DejaVu Sans 기본 12pt, 상단 제목 17pt, PNG 300 DPI, 너비 10인치다. 남색 #15334E, 청록 #10776F, 주황 #A54B23을 사용한다. 원자료에서 다시 계산한 표를 입력으로 사용한다. 그림은 독립 임시 경로에서 재생성해 등록된 PNG 해시와 대조한다.
+
+| 그림과 생성 함수 | 입력 파일과 열 | 변환·순서·단위 |
+|---|---|---|
+| [priority_assays](../../../experiment/figures/priority_assays.png) · assays · 높이 4.55인치 | [시험 선별](../../../experiment/tables/priority_assay_sensitivity.csv)의 a, b, matched_aids, retained_aids와 [사건 대조](../../../experiment/tables/priority_event_audit.csv)의 aid, event_id, species, mixture, excluded, status | 위는 분자 후보와 동시 제외 선두 순으로 일치 AID 위에 선별 후 수를 겹친 공통 척도다. 아래는 KE 1983 랫드 단독 시험에서 제외 사유가 없는 고유 AID를 양쪽 활성·불일치·양쪽 비활성 순으로 나눈다. 한 칸은 시험 하나다. |
+| [priority_sensitivity](../../../experiment/figures/priority_sensitivity.png) · sensitivity · 높이 4.96인치 | [STRING](../../../experiment/tables/priority_string.csv)의 screen, network, channel_filter, edges, mapped, query_genes와 [경로](../../../experiment/tables/priority_pathway_summary.csv)의 background, screen, pathway_id, selected, n, q | 왼쪽은 full의 기능 연결 네 기준과 별도 물리 연결을 표시한다. 오른쪽은 pair, project 순서에 각각 full, strict 순이다. KEGG hsa00980과 Reactome R-HSA-211981의 BH q를 표시한다. 굵은 행이 주분석이고 연녹색 셀은 q < 0.05다. |
+| [priority_geo](../../../experiment/figures/priority_geo.png) · geo · 높이 6.08인치 | [사람 질환 대조](../../../experiment/tables/priority_human_geo.csv)의 study_id, contrast, chemical_a, chemical_b, gene_symbol, p_value, contrast_wide_fdr_bh | 후보·대조별 유전자 중복과 결측을 점검한다. 전전두피질·선조체·해마는 각각 양극성장애·주요우울장애·조현병 순이며 마지막 행은 혈액 주요우울장애다. 후보 열마다 원시 p < 0.05 개수, 대조 전체 BH q < 0.05 개수, 검정한 유전자 수다. 후보 안에서 다시 보정하지 않는다. |
+
+### 핵심 도표
 
 | 그림과 크기 | 입력 파일과 열 | 순서·표현 |
 |---|---|---|

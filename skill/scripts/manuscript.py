@@ -12,6 +12,37 @@ def display_caption(caption,key):
         "",caption,flags=re.I).rstrip()
     return caption+f"  (experiment/display_sources.csv · {key})"
 
+
+def connected_events(events):
+    """Only collapse whitespace between demonstrably related single-sentence blocks.
+
+    Leave author's paragraphs and block addresses intact for validation and repair.
+    The same layout events drive both DOCX rendering and character verification.
+    """
+    from science08 import sentences
+    result=[]
+    previous=None
+    for event in events:
+        if (event[0]!="P" or not re.search(r"[.!?]\s*$",event[1])
+                or len(sentences(event[1]))!=1):
+            result.append(event)
+            previous=None
+            continue
+        text=event[1]
+        # Analysis-specific citations, excluding the generic DB inventory [24].
+        ids=set(re.findall(r"\[(23|2[6-9]|3[0-4])\]",text))
+        related=previous is not None and bool(ids & previous)
+        # Keep a direct follow-up about the same assay with the observation.
+        if previous and "28" in previous and re.match(r"The (?:row|assay) ",text) and not ids:
+            related=True
+        # Avoid constructing tall unbreakable paragraphs. Never split or trim a block.
+        if related and len(result[-1][1])+len(text)<590:
+            result[-1]=("P",result[-1][1]+" "+text)
+        else:
+            result.append(event)
+        previous=ids
+    return result
+
 def blocks(plan,sections,*,preview=False):
     lines=[('TITLE',plan['title']),('SHORT',plan['short'])]
     lines.extend(('P',text) for text in plan['overview'])
@@ -58,7 +89,7 @@ def blocks(plan,sections,*,preview=False):
         if preview and number not in sources:continue
         source=sources[number]
         lines.append(('REF',f"[{number}]  {source['id']}   ·   {source['label']}"))
-    return lines
+    return connected_events(lines)
 
 def assemble(job):
     if not (job/'plan').is_dir():

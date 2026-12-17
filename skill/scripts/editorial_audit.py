@@ -57,12 +57,16 @@ def review_text(text):
 
 def audit(path):
     from evidence_gate import block_errors, advice
+    from science08 import sentences as split_sentences
+    from compose import COMPANION_CAPTIONS
     doc=Document(path)
     body=[]
     issues=[]
     captions={}
     headings={}
     section='opening'
+    display_keys=[]
+    short_runs=[]
     for i,p in enumerate(doc.paragraphs):
         text=p.text.strip()
         if not text:continue
@@ -73,10 +77,15 @@ def audit(path):
             headings[section]=text
         if p.style.name=='Caption':
             captions[str(i)]=len(text.split())
+            display_keys.extend(re.findall(r"display_sources\.csv\s*·\s*([\w-]+)",text))
         hits=flags(text)+block_errors(text)
         if hits:issues.append([i,hits])
         if p.style.name=='Normal' and p.runs and p.runs[0].font.size and p.runs[0].font.size.pt==11:
             body.append((i,section,text))
+            if len(split_sentences(text))==1:
+                if not short_runs or short_runs[-1][-1]!=i-1:
+                    short_runs.append([])
+                short_runs[-1].append(i)
     for n,table in enumerate(doc.tables,1):
         for row in table.rows:
             for cell in row.cells:
@@ -90,7 +99,7 @@ def audit(path):
     style=[]
     for i,section,t in body:
         words[section]+=len(t.split())
-        sentences=re.split(r'(?<=[.!?])\s+(?=[A-Z])',t)
+        sentences=split_sentences(t)
         if NEG.search(sentences[-1]):ends.append(i)
         if sum(bool(NEG.search(s)) for s in sentences)>1:repeated.append(i)
         review=review_text(t)
@@ -99,11 +108,19 @@ def audit(path):
             style.append([i,review])
     text=' '.join(t for _,_,t in body)
     counts=lambda expr:dict(Counter(x.lower() for x in expr.findall(text)))
+    product=[t for _,_,t in body if re.search(r"0\.0273\b",t)]
+    interpretation=any(re.search(
+        r"(?:includ|cross|span|cover)\w*\s+(?:zero|0\b)|uncertain (?:direction|sign)|(?:direction|sign) (?:remains|is) uncertain",
+        t,re.I) for t in product)
+    flow=dict(single_sentence_paragraphs=sum(map(len,short_runs)),
+              consecutive_single_sentence_runs=[r for r in short_runs if len(r)>=3],
+              displayed=display_keys,companion_figures_absent=sorted(set(COMPANION_CAPTIONS)-set(display_keys)),
+              check_product_interval_interpretation=bool(product) and not interpretation)
     return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),body_words=sum(words.values()),
         paragraphs=len(body),words_by_heading_index=dict(words),headings=headings,caption_words=captions,
         negative_markers=counts(NEG),forms=counts(FORMS),terms_to_clarify=counts(VAGUE),
         possible_negative_endings=ends,multiple_negative_sentences=repeated,review_locations=issues,
-        style_locations=style,release_blockers=issues,
+        style_locations=style,paragraph_and_display_advice=flow,release_blockers=issues,
         note='Zero-based paragraph indices. Markers are review prompts, not errors or automatic deletion rules.')
 
 if __name__=='__main__':

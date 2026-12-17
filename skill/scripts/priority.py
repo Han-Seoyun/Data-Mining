@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT/'experiment'
 LOCK = EXP/'provenance/priority.json'
-SCRIPTS = ['recheck_nodes','priority_assays','priority_string','priority_network','priority_ranks','human_priority']
+SCRIPTS = ['recheck_nodes','priority_assays','priority_string','priority_network','priority_ranks','human_priority','priority_panels']
 FIGURES = {
     'priority_ranks': ('priority_ranks','Candidate ranks depend on the screening sources',
                        '20 available pairs versus the same 12 in each scenario. Parentheses show rank.',
@@ -20,6 +20,15 @@ FIGURES = {
     'priority_network': ('priority_network','PBO and prallethrin share a dopamine transporter assay',
                          'Solid lines for records and calculated overlaps. Dashed lines for hypotheses.',
                          'priority_network_edges priority_network_summary priority_event_audit data/pubchem_aop442_neuro_assays.csv priority_matched_assays expanded_edges expanded_paths chemical_target_evidence_edges data/aop442_key_event_chain.csv data/chembl_human_target_activities.csv data/pubextra_active_targets.csv'),
+    'priority_assays': ('priority_panels','Shared assay IDs and rat neuronal responses',
+                        'Human-target AIDs and rat neuronal readouts have separate denominators. No mixture measurement.',
+                        'priority_assay_sensitivity priority_event_audit'),
+    'priority_sensitivity': ('priority_panels','How evidence filters and gene pools change the results',
+                             'Separate STRING functional and physical queries. Use the primary 46/133 row for inference.',
+                             'priority_string priority_pathway_summary'),
+    'priority_geo': ('priority_panels','Psychiatric case–control contrasts in brain and blood',
+                     'Raw and contrast-wide BH discovery counts by tissue. Diagnosis contrasts without exposure data.',
+                     'priority_human_geo'),
     'priority_human': ('human_priority','Psychiatric gene associations and variation in symptom scores',
                        'GEO diagnosis contrasts, CTD filters and NHANES population modifiers have distinct units.',
                        'priority_human priority_human_geo priority_pgx audit_pair_diseases h5_nhanes_modifiers data/pair_human_review.csv data/priority_pgx/sources.csv'),
@@ -121,6 +130,14 @@ def facts():
         raise ValueError('Check STRING mapping or evidence filters')
     human=rows('priority_human')
     detail=rows('priority_human_geo')
+    geo_panel={}
+    for entry in detail:
+        contrast=entry['study_id']+' '+entry['contrast']
+        key=entry['chemical_a']+' + '+entry['chemical_b']
+        metrics=geo_panel.setdefault(contrast,{}).setdefault(key,[0,0,0])
+        metrics[0]+=int(float(entry['p_value'])<.05)
+        metrics[1]+=int(float(entry['contrast_wide_fdr_bh'])<.05)
+        metrics[2]+=1
     for r in human:
         subset=[x for x in detail if all(x[k]==r[k] for k in ('chemical_a','chemical_b'))]
         if (len(subset)!=int(r['geo_contrast_gene_tests']) or
@@ -129,11 +146,14 @@ def facts():
             raise ValueError('Check GEO denominator')
     return {
         'selection [26]':rows('recheck_decision'),
+        'assay figure [28]':[{k:r[k] for k in ('a','b','matched_aids','retained_aids','nodes','nodes_rank')}
+                             for r in rows('priority_assay_sensitivity') if r['nodes_rank'] in ('1/9','2/9')],
         'lead assay [28]':'57 same human-target PubChem AIDs, 48 AIDs after filters, 31 genes + 14 terms = 45 nodes, rank 1/9. Separate single-agent records.',
         'lead example [28] [27]':'AID 2283374, CIDs 5794 and 9839306, SLC6A3 Entrez 6531. Separate CTD disease edge to schizophrenia D012559, PMID 16762269.',
         'lead AOP [29]':dict(scope='KE 1983 keyword matches in rat cells only. Separate assay calls, direction unknown. 19 paired AIDs before removing 2 cytotoxicity readouts.',retained=counts),
         'lead STRING [30]':[{k:r[k] for k in ('network','channel_filter','mapped','edges')} for r in string],
         'lead pathway [31]':rows('priority_pathway_summary'),
+        'priority_geo [32] counts by contrast and pair [nominal p < .05, contrast-wide BH q < .05, tested]':geo_panel,
         'human [27] [32] [34]':[{k:r[k] for k in ('chemical_a','chemical_b','broad_shared_disorders','strict_shared_disorders','geo_shared_genes_tested_any','geo_shared_genes_with_any_fdr_lt_0_05','geo_contrast_gene_tests','trial_direct_pair_neuro_or_psychiatric')} for r in human],
         'PGx [34] and drug study [42]':rows('priority_pgx')
     }

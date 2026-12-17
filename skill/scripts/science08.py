@@ -143,6 +143,12 @@ FACT_RULES = (
 def block_errors(text: str) -> list[str]:
     errors = citation_errors(text)
     for sentence in _sentences(text.replace("−", "-")):
+        if re.search(r"\b(?:503|140) headache (?:events|reports|cases)\b",sentence,re.I) and (
+                "[16]" in sentence or re.search(r"bed[- ]?net|deltamethrin|Ilombe",sentence,re.I)):
+            errors.append("Use [16] for 3 headache entries among 503 adverse-event entries and 0 among 140. Both totals include all event types.")
+        if (re.search(r"\bclinical (?:records|studies|reports|cohorts) (?:lacked|did not (?:record|measure|assess)) (?:joint|combined) exposure\b",sentence,re.I)
+                and not re.search(r"\[(?:2|10|16|17|20|21)\]",sentence)):
+            errors.append("Specify the named pair and clinical endpoint. Cite the relevant clinical study in this sentence or omit the generalization.")
         for pattern, message in FACT_RULES:
             match = re.search(pattern, sentence, re.I)
             if not match:
@@ -165,6 +171,18 @@ def advice(text: str) -> list[str]:
     vague = sorted(set(re.findall(r"\b(?:signal|evidence space|visibility|bridge|footprint)\b", text, re.I)))
     if vague:
         result.append("Replace ambiguous terms with a named measurement or analysis: " + ", ".join(vague))
+    if re.search(r"\b(?:positive set|positive (?:contrast-wide )?(?:BH )?discoveries|permethrin was not confirmed)\b",text,re.I):
+        result.append("Name the measured endpoint, retained nodes or genes passing contrast-wide BH.")
+    if re.search(r"navy.{0,30}(?:and|,)\s*(?:calculated|computed) (?:intersections|overlaps)",text,re.I) and not re.search("teal",text,re.I):
+        result.append("The network uses navy for records, teal for computed overlaps and orange dashes for hypotheses.")
+    for sentence in sentences:
+        if "[26]" not in sentence and re.search(
+                r"\b(?:28 (?:pairs )?(?:are |were )?unevaluable|20 of 48 eligible|same 12 (?:evaluable )?pairs)\b",sentence,re.I):
+            result.append("Check [26] for the mapping denominator or fixed cohort. Inventory [23] and assay IDs [28] answer different questions.")
+        if "[16]" in sentence and re.search(r"clinical records do not identify a named mixture",sentence,re.I):
+            result.append("Specify the candidate pair. Study [16] identifies a different combination of deltamethrin and PBO.")
+        if re.search(r"\bCTD denotes a chemical.gene annotation",sentence,re.I):
+            result.append("Expand CTD as Comparative Toxicogenomics Database and name its record type separately.")
     return result
 
 

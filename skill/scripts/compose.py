@@ -9,6 +9,9 @@ REQUIRED_CAPTIONS = {
     "priority_ranks": (26,27), "priority_network": (26,27,28,29),
     "priority_human": (27,32,33,34),
 }
+COMPANION_CAPTIONS = {
+    "priority_assays": (28,29), "priority_sensitivity": (30,31), "priority_geo": (32,),
+}
 here = Path(__file__).resolve().parent
 ROOT = here.parents[1]
 labels = here.parent/'references/study/chart-labels.json'
@@ -45,7 +48,7 @@ def source_registry():
         if sorted(result)!=list(range(1,max(result)+1)):
             raise ValueError('Source numbers must be contiguous from 1')
         for number,extra in ((24,'EPA assay mappings. DB conditions in data/source_register.csv. D and E codes in experiment/display_sources.csv.'),
-                             (26,'week14_nodes.csv and week14_edges.csv. Distinct Entrez and same-gene MeSH nodes, rank with ties.'),
+                             (26,'recheck_coverage.csv, week14_nodes.csv and week14_edges.csv. Distinct Entrez and same-gene MeSH nodes, rank with ties.'),
                              (27,'week14_edges.csv and expanded_paths.csv.'),
                              (29,'priority_event_audit.csv and aop442_key_event_chain.csv.'),
                              (30,'priority_string.csv and priority_string_mapping.csv.'),(32,'h5_geo_set_summary.csv and h5_geo_set_results.csv.'),(33,'joint_markers.csv.')):
@@ -212,7 +215,14 @@ def caption_contract():
         if (kind,key) not in registered or not set(ids)<=refs.keys():
             raise ValueError("Unlinked display or source: "+key)
         phrases.append(kind+" "+key+" "+" ".join(f"[{n}]" for n in ids))
-    return "Mandatory caption sources by display: "+", ".join(phrases)+"."
+    extra=[]
+    for key,ids in COMPANION_CAPTIONS.items():
+        if ("FIG",key) not in registered or not set(ids)<=refs.keys():
+            raise ValueError("Unlinked companion figure or source: "+key)
+        extra.append("FIG "+key+" "+" ".join(f"[{n}]" for n in ids))
+    return ("Mandatory caption sources by display: "+", ".join(phrases)+". "
+            "Include these companion figures by default in the corresponding results, citing all panels: "
+            +", ".join(extra)+". If space is tight, trim repeated prose before dropping a companion.")
 
 
 def current_records():
@@ -310,11 +320,11 @@ def packet(section,plan=None):
     from grounding import build_facts
     from evidence_gate import GUIDE, FINAL, ANCHORS
     texts.extend([GUIDE, 'Locked checks from CSV: '+json.dumps(build_facts(),ensure_ascii=False)])
-    texts.append("Distribute these checks across the complete manuscript, each in its relevant section only. Cite each in its own sentence. Do not repeat them in the conclusion: "+json.dumps(list(dict.fromkeys(entry[3] for entry in ANCHORS.values()))))
+    texts.append("Integrate the checks into the relevant arguments. Cite each claim in its own sentence within a connected paragraph. These checks are neither paragraph breaks nor standalone lines. Do not repeat them in the conclusion: "+json.dumps(list(dict.fromkeys(entry[3] for entry in ANCHORS.values()))))
     if section in ('complete','patch') or (section!='plan' and index==len(plan['sections'])-1):
         texts.append(FINAL)
     if section=="complete":
-        texts.append('Return JSON directly as text. No tools. The short field is a running title, not a summary. Set "references" to the literal string "References" only. Never include a bibliography, source list or reference section. The renderer supplies cited records once. Keep citations in prose or captions. Include a paragraph explaining each comparison beside its display.')
+        texts.append('Return JSON directly as text. No tools. The short field is a running title, not a summary. Set "references" to the literal string "References" only. Never include a bibliography, source list or reference section. The renderer supplies cited records once. Keep citations in prose or captions. Use each overview element and each ["P", text] for a connected paragraph of related sentences. Keep the comparison, counterevidence and consequence together. Break between ideas, never automatically after a period or citation. Put the interpretation directly after its figure or table, before changing topics.')
     texts.append(read(here.parent/'references/science_contract.md'))
     if section in ("complete","patch"):
         texts.append("For the finished document, check each required display against its FIG or TABLE type, "

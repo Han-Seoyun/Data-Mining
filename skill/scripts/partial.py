@@ -58,13 +58,15 @@ def display_errors(sections):
             key,caption=item[1:]
             ids=compose.cited_numbers(caption)
             messages=[]
-            expected=set(compose.REQUIRED_CAPTIONS.get(key,()))
+            expected=set(compose.REQUIRED_CAPTIONS.get(key,compose.COMPANION_CAPTIONS.get(key,())))
             if not ids:
                 suffix=" "+" ".join(f"[{number}]" for number in sorted(expected)) if expected else ""
                 messages.append("Supply registered caption sources for "+key+suffix+".")
             elif expected and not ids & expected:
                 messages.append("Use a pertinent registered caption source for "+key+": "+
                                 " ".join(f"[{number}]" for number in sorted(expected))+".")
+            elif key in compose.COMPANION_CAPTIONS and not expected<=ids:
+                messages.append("Cite all panels for "+key+" "+" ".join(f"[{n}]" for n in sorted(expected))+".")
             if key=="net5_channel_pathway_sensitivity" and not {30,31}<=ids:
                 messages.append("Cite both STRING [30] and pathway [31] panels.")
             if key=="candidates" and re.search(r"(?:plus|and|additional|fifth).{0,40}(?:PBO|piperonyl butoxide)\s*\+\s*prallethrin",caption,re.I):

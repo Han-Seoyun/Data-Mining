@@ -3,7 +3,7 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import complete_run
 import compose
@@ -71,6 +71,19 @@ class DeliveryReproductionTests(unittest.TestCase):
         self.assertNotIn("Path('pagination.json')", source)
         self.assertNotIn("pic.save('page'", source)
         self.assertNotIn("im.save('pages.png')", source)
+
+    def test_word_logon_recovery_preserves_the_same_docx(self):
+        source = (Path(__file__).parent / "inspect_pages.py").read_text(encoding="utf8")
+        self.assertIn("pythoncom.GetActiveObject('Word.Application')", source)
+        self.assertIn("word_layout='unavailable'", source)
+        self.assertIn("pipeline.py','replay',str(output_dir.parent)", source)
+        self.assertNotIn("Document()", source)
+
+    def test_logon_session_failure_is_not_retried_immediately(self):
+        operation = Mock(side_effect=RuntimeError("Word automation logon session unavailable"))
+        with self.assertRaisesRegex(RuntimeError, "logon session"):
+            complete_run.retry_local(operation, "inspection", [])
+        operation.assert_called_once()
 
 
 if __name__ == "__main__":

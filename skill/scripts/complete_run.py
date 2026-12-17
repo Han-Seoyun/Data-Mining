@@ -237,7 +237,8 @@ def retry_local(operation,stage,recoveries):
     except (ValueError,RuntimeError,OSError,subprocess.SubprocessError) as exc:
         message=str(exc).lower()
         if stage=="inspection" and any(marker in message for marker in (
-                "word unavailable", "word and calibri required", "calibri required")):
+                "word unavailable", "word and calibri required", "calibri required",
+                "word automation logon session unavailable")):
             raise
         recoveries.append(dict(stage=stage,reason=str(exc)[:1500],action="one local retry"))
         return operation()

@@ -62,6 +62,7 @@
     "skill/scripts/analysis/priority_network.py": "b31641e5b1c7b7b99eda6577f87ec41a83f22494041a388695f7029632037c7d",
     "skill/scripts/analysis/priority_ranks.py": "43678f94b826c89a466c25f3a97bb38e042c0b2c5d2f5831c7f3ad68b56665ce",
     "skill/scripts/analysis/human_priority.py": "04f63762fdbbf68eeb94f1684cd47f8f97cd95440c986f9727f882b7a946f4d3",
+    "skill/scripts/analysis/priority_panels.py": "ca9085b44bfc88b796c044878a017a6b517842fc4e57af9ae247089dc23bba45",
     "skill/scripts/analysis/net5_analyze.py": "1d9ce536048868298eb80141b6d6d204dc4eae9dacfff8dd4cdf7b7cccd376c0",
     "skill/scripts/analysis/h5_analyze.py": "067dd62b9b9c44263246e607ba835bb967bb4dda62ef748dc8da8b309b29087b",
     "skill/scripts/analysis/collect_priority_pgx.py": "371315d878bebc210c023aa99ac62574c2802a326fa8089047c91449f75be9e9",
@@ -87,6 +88,9 @@
     "experiment/tables/priority_string_mapping.csv": "a82fe647ebaee1a9601b66096b38dc3713eb8302cc0439bc2bdce335d455ccee",
     "experiment/figures/priority_ranks.png": "89d91d2a87e7272932d64ba475a4571309fb85dbee3eb3275ad5e07847dfa51d",
     "experiment/figures/priority_network.png": "a4e608773459441c306677031b50d74ae5538e06d98cb46aff961daad3981f64",
+    "experiment/figures/priority_assays.png": "b5e388f6bbfa43963865fb184d90d817345470ab9638f8b2e21c39a8b5b19c37",
+    "experiment/figures/priority_sensitivity.png": "819a1331f17b00881d99a7e18a0092b09876cb298545cbb34d4cac9a6ad42f09",
+    "experiment/figures/priority_geo.png": "a20198a1e6b87af65cac30a160d185b6a546915a4def63da0f688f88c69e28be",
     "experiment/figures/priority_human.png": "64e1db1581222871ed9c6e589f664f8b4451fee396f6bffa243323b6e5c09001"
   }
 }

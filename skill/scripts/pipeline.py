@@ -267,7 +267,13 @@ def inspect_and_publish(job,historical=False):
     inspected=subprocess.run([sys.executable,'-B','-X','utf8',str(here/'inspect_pages.py'),pending.name],
                              cwd=job,capture_output=True,text=True,encoding='utf8',timeout=120)
     if inspected.returncode:
-        raise RuntimeError(inspected.stderr[-1200:])
+        status=job/'page-inspection.json'
+        detail=inspected.stderr[-1000:]
+        if status.is_file():
+            page_state=json.loads(read(status))
+            if page_state.get('sha256')==sha(pending) and page_state.get('word_layout')=='unavailable':
+                detail=read(status)
+        raise RuntimeError('Word page inspection failed: '+detail[-1200:])
     if historical:
         print('Historical replay only. No release permitted.')
         return

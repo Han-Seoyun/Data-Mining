@@ -1,5 +1,9 @@
 # Course evidence and reporting order
 
+Use the inventory [23] for co-listing. Cite the re-evaluation [26] for the 20 evaluable pairs, 28 missing mappings and 12-pair comparison across source conditions. Two of the 20 have a measured overlap of zero. Keep these distinct from the 28. Cite [28] for matched assay IDs. Cite [30] for STRING identifier resolution. CTD stands for Comparative Toxicogenomics Database. Expand PBO before its first use.
+
+Do not apply a claim about missing exposure information to every study. Distinguish unmeasured pesticide exposure in GEO [32], nonspecific urinary biomarkers in NHANES [33], and the named deltamethrin plus PBO net in [16]. Specify the candidate pair and the missing comparator before drawing a conclusion about a joint effect. The net study did not measure the effect of PBO plus prallethrin.
+
 Use this priority analysis for the final interaction decision. The original surveillance comparison and its seven-gene analyses are a separate question. Define piperonyl butoxide (PBO) at first use. Keep pyrethrins (a group) distinct from prallethrin and permethrin. Spell out the ingredient names when changing pairs. Write English, keep the entire document within 20 pages, and give each display an adjacent interpretation. Apply `../science_contract.md` as the claim-level source of truth. Include FIG `priority_ranks`, FIG `priority_network` and FIG `priority_human` exactly once each. Use the following once each across the whole manuscript.
 
 1. TABLE db_questions [24] gives questions and extracted records. Explain one ID join. TABLE analysis_corrections [24] [28] records attempts, errors, lessons and the change after correction. D/E codes resolve in experiment/display_sources.csv. Distinguish searched, unavailable, negative and positive measurements. Treat duplicate records and mirrored EPA/PubChem assays as overlapping sources.

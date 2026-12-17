@@ -376,8 +376,9 @@ def main() -> None:
         ax.text(x + node_w / 2, .55, f"{r['event_type']} {r['event_id']}\n{title}", ha="center", va="center", color=color, fontsize=7.4)
         if idx < len(ordered) - 1:
             ax.annotate("", xy=(x + node_w + node_gap, .55), xytext=(x + node_w + .025, .55), arrowprops={"arrowstyle": "->", "color": "#405060", "lw": 1.1})
-        if r["aop_relationship_record_id"]:
-            ax.text(x + node_w + node_gap / 2, .20, f"KER {r['aop_relationship_record_id']}", ha="center", va="center", fontsize=6.6, color="#555555")
+        # AOP-Wiki page identifiers differ from internal relationship record IDs.
+        if r["ker_page_id"]:
+            ax.text(x + node_w + node_gap / 2, .20, f"KER {r['ker_page_id']}", ha="center", va="center", fontsize=9, color="#405060")
     ax.set_title("AOP 442: developmental VGSC perturbation to cognitive impairment", pad=14)
     fig.savefig(FIGURES / "aop442_key_event_chain.png", dpi=300, facecolor="white")
     plt.close(fig)
