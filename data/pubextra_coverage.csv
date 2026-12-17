@@ -1,0 +1,22 @@
+chemical_name,cas,pubchem_cid,identity_status,cas_in_pubchem_synonyms,eligible_exact_structure,active_target_rows_before_human_filter,retrieved_at,assay_summary_url,active_human_target_rows
+(Z)-9-octadecenoic acid,112-80-1,445639,source_record_not_revalidated_for_uniqueness,True,True,70,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/445639/assaysummary/JSON,64
+Bifenthrin,82657-04-3,6442842,source_record_not_revalidated_for_uniqueness,True,True,116,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/6442842/assaysummary/JSON,103
+Bis(2-ethylhexyl) maleate,142-16-5,5365125,source_record_not_revalidated_for_uniqueness,True,True,69,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5365125/assaysummary/JSON,69
+Calcium dodecylbenzenesulfonate,26264-06-2,156614057,named_salt_concept,True,False,0,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/156614057/assaysummary/JSON,0
+Cyphenothrin,39515-40-7,38283,source_record_not_revalidated_for_uniqueness,True,True,17,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/38283/assaysummary/JSON,17
+Deltamethrin,52918-63-5,40585,source_record_not_revalidated_for_uniqueness,True,True,83,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/40585/assaysummary/JSON,80
+Etofenprox,80844-07-1,71245,source_record_not_revalidated_for_uniqueness,True,True,43,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/71245/assaysummary/JSON,43
+Imiprothrin,72963-72-5,123622,source_record_not_revalidated_for_uniqueness,True,True,2,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/123622/assaysummary/JSON,2
+Lambda-cyhalothrin,91465-08-6,6440557,source_record_not_revalidated_for_uniqueness,True,True,0,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/6440557/assaysummary/JSON,0
+Metofluthrin,240494-70-6,5282227,source_record_not_revalidated_for_uniqueness,True,True,0,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5282227/assaysummary/JSON,0
+Permethrin,52645-53-1,40326,source_record_not_revalidated_for_uniqueness,True,True,87,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/40326/assaysummary/JSON,75
+Piperonyl butoxide,51-03-6,5794,source_record_not_revalidated_for_uniqueness,True,True,158,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/5794/assaysummary/JSON,150
+Polyethylene glycol monostearate,9004-99-3,24762,source_record_not_revalidated_for_uniqueness,True,True,2,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/24762/assaysummary/JSON,2
+Prallethrin,23031-36-9,9839306,source_record_not_revalidated_for_uniqueness,True,True,207,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/9839306/assaysummary/JSON,195
+Pyrethrins,8003-34-7,60202781,named_mixture_concept,True,False,0,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/60202781/assaysummary/JSON,0
+Sodium dodecyl sulfate,151-21-3,3423265,source_record_not_revalidated_for_uniqueness,True,True,168,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/3423265/assaysummary/JSON,160
+Sorbitan monooleate,1338-43-8,9920342,source_record_not_revalidated_for_uniqueness,True,True,18,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/9920342/assaysummary/JSON,17
+Transfluthrin,118712-89-3,656612,source_record_not_revalidated_for_uniqueness,True,True,0,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/656612/assaysummary/JSON,0
+Zeta-Cypermethrin,52315-07-8,12617362,exact_stereochemical_structure,False,False,0,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/12617362/assaysummary/JSON,0
+d-Phenothrin,26002-80-2,4767,source_record_not_revalidated_for_uniqueness,True,True,62,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/4767/assaysummary/JSON,62
+α-Cypermethrin,67375-30-8,93357,exact_stereochemical_structure,True,True,0,2026-12-15,https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/93357/assaysummary/JSON,0

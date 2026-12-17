@@ -1,0 +1,10 @@
+id,reviewed,source,scope,result,limit,url
+L1,2026-12-15,NPIC PBO Fact Sheet,곤충과 제품,피레트린류와 함께 사용되는 PBO의 분해효소 억제 기전,인체 신경독성 판정 불가,https://npic.orst.edu/factsheets/pbogen.html
+L2,2026-12-15,Osimitz et al 2009 PMID 19306908,미국 TESS 2001–2003 PY/PBO 제품,저자들은 피부와 호흡기 중심의 신고 분석에서 전반적 이상반응 위험을 낮게 해석,노출 분모 및 단독 대조 부족. 신경발달 연구가 아님,https://pubmed.ncbi.nlm.nih.gov/19306908/
+L3,2026-12-15,Wester et al 1994 PMID 8132164,사람 피부 흡수,피레트린과 PBO의 피부 흡수량 및 분산 보고,제형과 부위 의존. 부작용이나 상승작용 측정 아님,https://pubmed.ncbi.nlm.nih.gov/8132164/
+L4,2026-12-15,Horton et al 2011 PMID 21300677,태아기 노출 관찰 코호트,높은 PBO 노출군의 36개월 정신발달지수 평균이 보정 후 3.9점 낮음. 퍼메트린 연관은 확인되지 않음,피레트린류와의 상호작용 미검증. 발달 점수는 진단과 다름,https://pubmed.ncbi.nlm.nih.gov/21300677/
+L5,2026-12-15,Pacific Northwest five-year review PMC2602940,오리건 워싱턴 407건 2001–2005,기존 건강 상태 기록과 중증도 연관 p=0.035,다양한 제품 포함. 건강 상태 누락과 신고 편향. 조합별 위험비 아님,https://pmc.ncbi.nlm.nih.gov/articles/PMC2602940/
+L6,2026-12-15,PMID 20019907,쥐 운동활동과 피레스로이드 11종,용량 상가모형에서 유의한 이탈이 관찰되지 않음,후보 두 물질만의 시험이 아님,https://pubmed.ncbi.nlm.nih.gov/20019907/
+L7,2026-12-15,PMID 12235445,페퍼민트오일과 CYP3A4,시험관 및 사람에서 펠로디핀을 이용한 대사 상호작용 연구,피레트린류 또는 신경독성 종말점 아님,https://pubmed.ncbi.nlm.nih.gov/12235445/
+L8,2026-12-15,EFSA 2017 4788,소르비탄 에스터 식품첨가물 재평가,E494를 포함한 식품첨가물 자료,프랄레트린 병용을 평가하지 않음,https://doi.org/10.2903/j.efsa.2017.4788
+L9,2026-12-15,PMID 35663546,ASD 관련 유전변이 및 환경 연구,외인성 물질 조절 유전자 변이와 상호작용 탐색,특정 제품 부작용이나 원인 입증 아님,https://pubmed.ncbi.nlm.nih.gov/35663546/

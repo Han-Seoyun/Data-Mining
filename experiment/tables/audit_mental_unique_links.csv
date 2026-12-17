@@ -1,0 +1,623 @@
+chemical,chemical_cas,disease_id,disease_name,gene_symbol,entrez_gene_id,mental_only_scope,standalone,pmids
+(Z)-9-octadecenoic acid,112-80-1,MESH:C536595,Alzheimer disease type 2,APOE,348,False,False,
+(Z)-9-octadecenoic acid,112-80-1,MESH:C536596,Alzheimer disease type 4,APOE,348,False,False,
+(Z)-9-octadecenoic acid,112-80-1,MESH:C536681,Warburg Sjo Fledelius syndrome,RAB18,22931,False,False,
+(Z)-9-octadecenoic acid,112-80-1,MESH:C563840,"Cryohydrocytosis, Stomatin-Deficient, with Mental Retardation, Seizures, Cataracts, and Massive Hepatosplenomegaly",SLC2A1,6513,False,False,
+(Z)-9-octadecenoic acid,112-80-1,MESH:C564330,"Alzheimer Disease, Familial, 3, with Spastic Paraparesis and Apraxia",APOE,348,False,False,
+(Z)-9-octadecenoic acid,112-80-1,MESH:C567529,Major Affective Disorder 7,XBP1,7494,True,False,
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,ABCG2,9429,True,True,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,AHR,196,True,False,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,ALDH1A1,216,True,True,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,CYP1A1,1543,True,True,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,CYP1A2,1544,True,True,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,CYP24A1,1591,True,False,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,CYP26B1,56603,True,False,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,CYP2B6,1555,True,True,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,CYP4A11,1579,True,False,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,CYP7A1,1581,True,False,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,INSR,3643,True,True,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,MTTP,4547,True,True,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,NOS3,4846,True,True,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,NQO1,1728,True,False,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,SLC25A20,788,True,False,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000067877,Autism Spectrum Disorder,TFRC,7037,True,False,35663546
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000080146,Avoidant Restrictive Food Intake Disorder,APOE,348,True,False,32057829
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000437,Alcoholism,CYP2E1,1571,True,True,20843640
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000437,Alcoholism,GGT1,2678,True,False,12747453
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,APOE,348,False,False,19734902|20819998|24162737|24473795|27023435|29107063|30319691|30320580|8346443
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,BAX,581,False,False,18077176
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,BCL2,596,False,False,18077176
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,CASP3,836,False,True,18077176
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,GSK3B,2932,False,True,17409235|22944069
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,HMOX1,3162,False,False,11144356
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,IL1B,3553,False,False,18675847
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,INS,3630,False,False,15750215|9443474
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,INSR,3643,False,True,24055495
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,NOS3,4846,False,True,10514107|16813604
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,PPARG,5468,False,True,15993441|16407166|30328325
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,SOD2,6648,False,False,19374891
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,TNF,7124,False,True,17192785
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000544,Alzheimer Disease,VEGFA,7422,False,False,15732116
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000647,Amnesia,IL1A,3552,False,False,8003924
+(Z)-9-octadecenoic acid,112-80-1,MESH:D000647,Amnesia,IL6,3569,False,True,9189931
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001008,Anxiety Disorders,APOE,348,True,False,32057829
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001008,Anxiety Disorders,CRP,1401,True,False,20194079
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001008,Anxiety Disorders,TNF,7124,True,True,20194079
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,BCL2,596,True,False,11814262|20375269
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,CAT,847,True,True,15205966
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,IL10,3586,True,True,16360218
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,IL6,3569,True,True,8964908
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,LAMB1,3912,True,False,15523497
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,MAPK3,5595,True,False,30559488
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,PASK,23178,True,True,19365831
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,PON1,5444,True,True,16027737|16297937|22490277
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,PRKN,5071,True,True,19404257
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,PTGS2,5743,True,True,18579107
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001321,Autistic Disorder,SERPINE1,5054,True,False,19360663
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001714,Bipolar Disorder,GSK3B,2932,True,True,20357757
+(Z)-9-octadecenoic acid,112-80-1,MESH:D001714,Bipolar Disorder,INS,3630,True,False,5506046
+(Z)-9-octadecenoic acid,112-80-1,MESH:D002189,Marijuana Abuse,AKT1,207,True,True,21041608
+(Z)-9-octadecenoic acid,112-80-1,MESH:D002189,Marijuana Abuse,FDFT1,2222,True,False,17205118
+(Z)-9-octadecenoic acid,112-80-1,MESH:D002189,Marijuana Abuse,SCARB1,949,True,False,17205118
+(Z)-9-octadecenoic acid,112-80-1,MESH:D002658,Developmental Disabilities,MAPK3,5595,True,False,30559488
+(Z)-9-octadecenoic acid,112-80-1,MESH:D002658,Developmental Disabilities,SLC2A1,6513,True,False,10980529|11603379|9462754
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003072,Cognition Disorders,APOE,348,True,False,18239197
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003072,Cognition Disorders,GSK3B,2932,True,True,24634145
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003072,Cognition Disorders,NR0B2,8431,True,True,29382564
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003072,Cognition Disorders,PINK1,65018,True,True,36804394
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003072,Cognition Disorders,PTGS2,5743,True,True,12410334
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003865,Major Depressive Disorder,CAT,847,True,True,20471444
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003865,Major Depressive Disorder,EDN1,1906,True,True,29175309
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003865,Major Depressive Disorder,SOD2,6648,True,False,20471444
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003866,Depressive Disorder,ACSL4,2182,True,False,15108178
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003866,Depressive Disorder,ALB,213,True,True,9029664
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003866,Depressive Disorder,FTH1,2495,True,False,17063146
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003866,Depressive Disorder,GSK3B,2932,True,True,20357757|20534517
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003866,Depressive Disorder,IL6,3569,True,True,18458677
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003866,Depressive Disorder,PON1,5444,True,True,19272368
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003866,Depressive Disorder,PTGS2,5743,True,True,19356723
+(Z)-9-octadecenoic acid,112-80-1,MESH:D003866,Depressive Disorder,SOD1,6647,True,True,19605942
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007172,Erectile Dysfunction,BCL2,596,True,False,12394778
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007172,Erectile Dysfunction,EDN1,1906,True,True,12002441
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007172,Erectile Dysfunction,NOS3,4846,True,True,12002441|17071732
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007172,Erectile Dysfunction,VEGFA,7422,True,False,12002441
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007562,Creutzfeldt-Jakob Syndrome,ALDH1A1,216,False,True,23349890
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007562,Creutzfeldt-Jakob Syndrome,ATF6,22926,False,False,23349890
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007562,Creutzfeldt-Jakob Syndrome,TUBB2A,7280,False,False,23349890
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007859,Learning Disabilities,BCL2,596,False,False,17967740
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007859,Learning Disabilities,HMOX1,3162,False,False,11718997
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007859,Learning Disabilities,IL1B,3553,False,False,21290410
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007859,Learning Disabilities,PRKN,5071,False,True,12915482
+(Z)-9-octadecenoic acid,112-80-1,MESH:D007859,Learning Disabilities,VEGFA,7422,False,False,20801723
+(Z)-9-octadecenoic acid,112-80-1,MESH:D008607,Intellectual Disability,DYNC1H1,1778,False,False,21076407
+(Z)-9-octadecenoic acid,112-80-1,MESH:D008607,Intellectual Disability,FASN,2194,False,True,21937992
+(Z)-9-octadecenoic acid,112-80-1,MESH:D008607,Intellectual Disability,PARP1,142,False,True,21937992
+(Z)-9-octadecenoic acid,112-80-1,MESH:D008607,Intellectual Disability,PECR,55825,False,True,21937992
+(Z)-9-octadecenoic acid,112-80-1,MESH:D008607,Intellectual Disability,SLC2A1,6513,False,False,21937992
+(Z)-9-octadecenoic acid,112-80-1,MESH:D009021,Morphine Dependence,MMP9,4318,True,False,20519536
+(Z)-9-octadecenoic acid,112-80-1,MESH:D009290,Narcolepsy,SOCS2,8835,False,False,17521418
+(Z)-9-octadecenoic acid,112-80-1,MESH:D010623,Phencyclidine Abuse,FDFT1,2222,True,False,17205118
+(Z)-9-octadecenoic acid,112-80-1,MESH:D010623,Phencyclidine Abuse,SCARB1,949,True,False,17205118
+(Z)-9-octadecenoic acid,112-80-1,MESH:D010698,Phobic Disorders,CAT,847,True,True,15309392
+(Z)-9-octadecenoic acid,112-80-1,MESH:D011605,"Psychoses, Substance-Induced",AKT1,207,True,True,21041608
+(Z)-9-octadecenoic acid,112-80-1,MESH:D011605,"Psychoses, Substance-Induced",SOD2,6648,True,False,16807759
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,ACOT6,641372,True,False,21822266
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,AKT1,207,True,True,14745448|15982448|17915974|21187413
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,APOA4,337,True,True,25821032
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,APOE,348,True,False,18583979
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,CCL2,6347,True,True,18486454
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,GSK3B,2932,True,True,14745448|31563592
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,IL1B,3553,True,False,18583979|39490508
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,IL6,3569,True,True,8067274
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,MTOR,2475,True,False,21822266
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,TNF,7124,True,True,16478754|39490508
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012559,Schizophrenia,TP53,7157,True,False,18583979|39490508
+(Z)-9-octadecenoic acid,112-80-1,MESH:D012893,Sleep Wake Disorders,IL1B,3553,False,False,17520785
+(Z)-9-octadecenoic acid,112-80-1,MESH:D013375,Substance Withdrawal Syndrome,CRP,1401,True,False,12858318
+(Z)-9-octadecenoic acid,112-80-1,MESH:D013375,Substance Withdrawal Syndrome,MAPK1,5594,True,False,17549049
+(Z)-9-octadecenoic acid,112-80-1,MESH:D013375,Substance Withdrawal Syndrome,MAPK3,5595,True,False,17549049
+(Z)-9-octadecenoic acid,112-80-1,MESH:D013375,Substance Withdrawal Syndrome,MMP9,4318,True,False,20519536
+(Z)-9-octadecenoic acid,112-80-1,MESH:D014029,Tobacco Use Disorder,AHR,196,True,False,25482063
+(Z)-9-octadecenoic acid,112-80-1,MESH:D014029,Tobacco Use Disorder,CXCL8,3576,True,True,28864214
+(Z)-9-octadecenoic acid,112-80-1,MESH:D014029,Tobacco Use Disorder,CYP2A6,1548,True,True,11259349|15564629|16720336|20418888|22569203|26644138|28472521
+(Z)-9-octadecenoic acid,112-80-1,MESH:D014029,Tobacco Use Disorder,CYP2B6,1555,True,True,20418888
+(Z)-9-octadecenoic acid,112-80-1,MESH:D014029,Tobacco Use Disorder,IL6,3569,True,True,28864214
+(Z)-9-octadecenoic acid,112-80-1,MESH:D016584,Panic Disorder,INS,3630,True,False,12073167
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019957,Motor Skills Disorders,SOD1,6647,True,True,29434186
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019957,Motor Skills Disorders,SQSTM1,8878,True,True,32773031
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019965,Neurocognitive Disorders,INS,3630,True,False,21911655
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019966,Substance-Related Disorders,EHHADH,1962,True,False,20098672
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019966,Substance-Related Disorders,INSR,3643,True,True,20098672
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019969,Amphetamine-Related Disorders,AKT1,207,True,True,15982448
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019969,Amphetamine-Related Disorders,RELA,5970,True,False,19689456
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019970,Cocaine-Related Disorders,FDFT1,2222,True,False,17205118
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019970,Cocaine-Related Disorders,MAPK1,5594,True,False,16407894|20692647
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019970,Cocaine-Related Disorders,MAPK3,5595,True,False,20692647
+(Z)-9-octadecenoic acid,112-80-1,MESH:D019970,Cocaine-Related Disorders,SCARB1,949,True,False,17205118
+(Z)-9-octadecenoic acid,112-80-1,MESH:D020961,Lewy Body Disease,EDN1,1906,False,True,19276553
+(Z)-9-octadecenoic acid,112-80-1,MESH:D020961,Lewy Body Disease,GBA1,2629,False,False,22803570|33589841
+(Z)-9-octadecenoic acid,112-80-1,MESH:D020961,Lewy Body Disease,INS,3630,False,False,19276553
+(Z)-9-octadecenoic acid,112-80-1,MESH:D020961,Lewy Body Disease,INSR,3643,False,True,19276553
+(Z)-9-octadecenoic acid,112-80-1,MESH:D020961,Lewy Body Disease,SOD2,6648,False,False,16141792
+(Z)-9-octadecenoic acid,112-80-1,OMIM:120433,"COLOBOMA, OCULAR, WITH OR WITHOUT HEARING IMPAIRMENT, CLEFT LIP/PALATE, AND/OR IMPAIRED INTELLECTUAL DEVELOPMENT",YAP1,10413,False,True,
+(Z)-9-octadecenoic acid,112-80-1,OMIM:614020,"INTELLECTUAL DEVELOPMENTAL DISORDER, AUTOSOMAL RECESSIVE 14",TECR,9524,False,False,
+(Z)-9-octadecenoic acid,112-80-1,OMIM:614563,"CORTICAL DYSPLASIA, COMPLEX, WITH OTHER BRAIN MALFORMATIONS 13",DYNC1H1,1778,False,False,
+(Z)-9-octadecenoic acid,112-80-1,OMIM:616437,FRONTOTEMPORAL DEMENTIA AND/OR AMYOTROPHIC LATERAL SCLEROSIS 3,SQSTM1,8878,False,True,
+(Z)-9-octadecenoic acid,112-80-1,OMIM:617145,"NEURODEGENERATION WITH ATAXIA, DYSTONIA, AND GAZE PALSY, CHILDHOOD-ONSET",SQSTM1,8878,False,True,
+Bifenthrin,82657-04-3,MESH:C566511,"Scaphocephaly, Maxillary Retrusion, And Mental Retardation",FGFR2,2263,False,True,
+Bifenthrin,82657-04-3,MESH:D000067877,Autism Spectrum Disorder,CES2,8824,True,True,35663546
+Bifenthrin,82657-04-3,MESH:D000067877,Autism Spectrum Disorder,CYP11A1,1583,True,True,35663546
+Bifenthrin,82657-04-3,MESH:D000067877,Autism Spectrum Disorder,CYP11B2,1585,True,True,35663546
+Bifenthrin,82657-04-3,MESH:D000067877,Autism Spectrum Disorder,CYP19A1,1588,True,True,35663546
+Bifenthrin,82657-04-3,MESH:D000067877,Autism Spectrum Disorder,CYP21A2,1589,True,True,35663546
+Bifenthrin,82657-04-3,MESH:D000067877,Autism Spectrum Disorder,HSD17B1,3292,True,True,35663546
+Bifenthrin,82657-04-3,MESH:D000067877,Autism Spectrum Disorder,NQO1,1728,True,True,35663546
+Bifenthrin,82657-04-3,MESH:D000067877,Autism Spectrum Disorder,PTGES,9536,True,True,35663546
+Bifenthrin,82657-04-3,MESH:D000437,Alcoholism,SHBG,6462,True,True,8590623
+Bifenthrin,82657-04-3,MESH:D000544,Alzheimer Disease,ESR1,2099,False,True,17192785
+Bifenthrin,82657-04-3,MESH:D000544,Alzheimer Disease,PPARG,5468,False,True,15993441|16407166|30328325
+Bifenthrin,82657-04-3,MESH:D000544,Alzheimer Disease,TNF,7124,False,True,17192785
+Bifenthrin,82657-04-3,MESH:D000647,Amnesia,IL6,3569,False,True,9189931
+Bifenthrin,82657-04-3,MESH:D001008,Anxiety Disorders,TNF,7124,True,True,20194079
+Bifenthrin,82657-04-3,MESH:D001321,Autistic Disorder,CAT,847,True,True,15205966
+Bifenthrin,82657-04-3,MESH:D001321,Autistic Disorder,CYP19A1,1588,True,True,21359227
+Bifenthrin,82657-04-3,MESH:D001321,Autistic Disorder,IL6,3569,True,True,8964908
+Bifenthrin,82657-04-3,MESH:D001321,Autistic Disorder,MAPK3,5595,True,False,30559488
+Bifenthrin,82657-04-3,MESH:D001321,Autistic Disorder,PTGS2,5743,True,True,18579107
+Bifenthrin,82657-04-3,MESH:D001321,Autistic Disorder,RORA,6095,True,True,20375269|21359227
+Bifenthrin,82657-04-3,MESH:D001714,Bipolar Disorder,NR3C1,2908,True,False,14708030
+Bifenthrin,82657-04-3,MESH:D002658,Developmental Disabilities,MAPK3,5595,True,False,30559488
+Bifenthrin,82657-04-3,MESH:D003072,Cognition Disorders,PTGS2,5743,True,True,12410334
+Bifenthrin,82657-04-3,MESH:D003865,Major Depressive Disorder,CAT,847,True,True,20471444
+Bifenthrin,82657-04-3,MESH:D003866,Depressive Disorder,IL6,3569,True,True,18458677
+Bifenthrin,82657-04-3,MESH:D003866,Depressive Disorder,NR3C1,2908,True,False,14708030
+Bifenthrin,82657-04-3,MESH:D003866,Depressive Disorder,PTGS2,5743,True,True,19356723
+Bifenthrin,82657-04-3,MESH:D007172,Erectile Dysfunction,SHBG,6462,True,True,17961146
+Bifenthrin,82657-04-3,MESH:D008607,Intellectual Disability,FASN,2194,False,True,21937992
+Bifenthrin,82657-04-3,MESH:D008607,Intellectual Disability,FGFR2,2263,False,True,16465081
+Bifenthrin,82657-04-3,MESH:D010259,Paranoid Disorders,HSD3B2,3284,True,True,22356824
+Bifenthrin,82657-04-3,MESH:D010698,Phobic Disorders,CAT,847,True,True,15309392
+Bifenthrin,82657-04-3,MESH:D011605,"Psychoses, Substance-Induced",ESR1,2099,True,True,19386276
+Bifenthrin,82657-04-3,MESH:D011618,Psychotic Disorders,NR3C1,2908,True,False,14708030
+Bifenthrin,82657-04-3,MESH:D012559,Schizophrenia,IL6,3569,True,True,8067274
+Bifenthrin,82657-04-3,MESH:D012559,Schizophrenia,NR3C1,2908,True,False,14708030|21647420
+Bifenthrin,82657-04-3,MESH:D012559,Schizophrenia,TNF,7124,True,True,16478754|39490508
+Bifenthrin,82657-04-3,MESH:D013375,Substance Withdrawal Syndrome,MAPK1,5594,True,False,17549049
+Bifenthrin,82657-04-3,MESH:D013375,Substance Withdrawal Syndrome,MAPK3,5595,True,False,17549049
+Bifenthrin,82657-04-3,MESH:D014029,Tobacco Use Disorder,IL6,3569,True,True,28864214
+Bifenthrin,82657-04-3,MESH:D019957,Motor Skills Disorders,FGFR2,2263,True,True,16465081
+Bifenthrin,82657-04-3,MESH:D019964,Mood Disorders,NR3C1,2908,True,False,29921868
+Bifenthrin,82657-04-3,MESH:D019969,Amphetamine-Related Disorders,RELA,5970,True,True,19689456
+Bifenthrin,82657-04-3,MESH:D019970,Cocaine-Related Disorders,CES2,8824,True,True,19710369
+Bifenthrin,82657-04-3,MESH:D019970,Cocaine-Related Disorders,ESR2,2100,True,True,17133264
+Bifenthrin,82657-04-3,MESH:D019970,Cocaine-Related Disorders,MAPK1,5594,True,False,16407894|20692647
+Bifenthrin,82657-04-3,MESH:D019970,Cocaine-Related Disorders,MAPK3,5595,True,False,20692647
+Bifenthrin,82657-04-3,MESH:D019970,Cocaine-Related Disorders,NR3C1,2908,True,False,12805318|19234455
+Bifenthrin,82657-04-3,MESH:D020018,"Sexual Dysfunctions, Psychological",CYP17A1,1586,True,True,15890676
+Bifenthrin,82657-04-3,MESH:D020178,"Sleep Disorders, Circadian Rhythm",RORC,6097,False,True,25395965
+Etofenprox,80844-07-1,MESH:D001321,Autistic Disorder,AR,367,True,False,19167832
+Permethrin,52645-53-1,MESH:C565789,"Advanced Sleep-Phase Syndrome, Familial",PER3,8863,False,True,
+Permethrin,52645-53-1,MESH:C566511,"Scaphocephaly, Maxillary Retrusion, And Mental Retardation",FGFR2,2263,False,True,
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,ABCG2,9429,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,ALDH1A1,216,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,AOX1,316,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,ARSK,153642,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,BDNF,627,True,True,24781735
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,CES2,8824,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,CP,1356,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,CYP1A1,1543,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,CYP1A2,1544,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,CYP2B6,1555,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,CYP2C19,1557,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,CYP3A5,1577,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,CYP4A11,1579,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,JAM2,58494,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,PARD3,56288,True,True,35663546
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,PCDH9,5101,True,True,18252227
+Permethrin,52645-53-1,MESH:D000067877,Autism Spectrum Disorder,SULT1C2,6819,True,True,35663546
+Permethrin,52645-53-1,MESH:D000430,Alcohol Withdrawal Delirium,SLC6A3,6531,False,True,27219321
+Permethrin,52645-53-1,MESH:D000437,Alcoholism,GATA4,2626,True,True,20585342
+Permethrin,52645-53-1,MESH:D000437,Alcoholism,SLC6A3,6531,True,True,27219321
+Permethrin,52645-53-1,MESH:D000544,Alzheimer Disease,BCL2,596,False,True,18077176
+Permethrin,52645-53-1,MESH:D000544,Alzheimer Disease,BDNF,627,False,True,17344400
+Permethrin,52645-53-1,MESH:D000544,Alzheimer Disease,ESR1,2099,False,True,17192785
+Permethrin,52645-53-1,MESH:D000544,Alzheimer Disease,INS,3630,False,False,15750215|9443474
+Permethrin,52645-53-1,MESH:D000544,Alzheimer Disease,PPARG,5468,False,True,15993441|16407166|30328325
+Permethrin,52645-53-1,MESH:D000647,Amnesia,IL1A,3552,False,True,8003924
+Permethrin,52645-53-1,MESH:D001008,Anxiety Disorders,DISC1,27185,True,True,29643356
+Permethrin,52645-53-1,MESH:D001008,Anxiety Disorders,SLC6A3,6531,True,True,19120712
+Permethrin,52645-53-1,MESH:D001289,Attention Deficit Disorder with Hyperactivity,SLC6A3,6531,True,True,12699766|15059031|19120712|22034972
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,AR,367,True,True,19167832
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,BCL2,596,True,True,11814262|20375269
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,BDNF,627,True,True,17349978|20662941
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,CAT,847,True,True,15205966
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,CP,1356,True,True,15363659
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,DISC1,27185,True,True,17579608|20002455
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,GRIA1,2890,True,True,11706102
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,MAPK3,5595,True,True,30559488
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,ROBO1,6091,True,True,18270976
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,UPB1,51733,True,True,18853477
+Permethrin,52645-53-1,MESH:D001321,Autistic Disorder,XDH,7498,True,True,15205966
+Permethrin,52645-53-1,MESH:D001714,Bipolar Disorder,BDNF,627,True,True,14708030|19018715
+Permethrin,52645-53-1,MESH:D001714,Bipolar Disorder,INS,3630,True,False,5506046
+Permethrin,52645-53-1,MESH:D002658,Developmental Disabilities,MAPK3,5595,True,True,30559488
+Permethrin,52645-53-1,MESH:D003704,Dementia,CP,1356,False,True,12572680
+Permethrin,52645-53-1,MESH:D003704,Dementia,SLC6A3,6531,False,True,18579413
+Permethrin,52645-53-1,MESH:D003865,Major Depressive Disorder,CAT,847,True,True,20471444
+Permethrin,52645-53-1,MESH:D003865,Major Depressive Disorder,XDH,7498,True,True,20471444
+Permethrin,52645-53-1,MESH:D003866,Depressive Disorder,BDNF,627,True,True,16330021|21945287
+Permethrin,52645-53-1,MESH:D003866,Depressive Disorder,DISC1,27185,True,True,29643356
+Permethrin,52645-53-1,MESH:D004410,Dyslexia,SLC6A3,6531,False,True,35940320
+Permethrin,52645-53-1,MESH:D006556,Heroin Dependence,BDNF,627,True,True,17715210
+Permethrin,52645-53-1,MESH:D007172,Erectile Dysfunction,BCL2,596,True,True,12394778
+Permethrin,52645-53-1,MESH:D007562,Creutzfeldt-Jakob Syndrome,ALDH1A1,216,False,True,23349890
+Permethrin,52645-53-1,MESH:D007859,Learning Disabilities,BCL2,596,False,True,17967740
+Permethrin,52645-53-1,MESH:D007859,Learning Disabilities,GRIA1,2890,False,True,16495937
+Permethrin,52645-53-1,MESH:D008607,Intellectual Disability,BDNF,627,False,True,11357950
+Permethrin,52645-53-1,MESH:D008607,Intellectual Disability,DISC1,27185,False,True,20002455
+Permethrin,52645-53-1,MESH:D008607,Intellectual Disability,FGFR2,2263,False,True,16465081
+Permethrin,52645-53-1,MESH:D008607,Intellectual Disability,KDM5A,5927,False,True,21937992
+Permethrin,52645-53-1,MESH:D008607,Intellectual Disability,L2HGDH,79944,False,True,21937992
+Permethrin,52645-53-1,MESH:D008607,Intellectual Disability,STRA6,64220,False,True,17273977
+Permethrin,52645-53-1,MESH:D009021,Morphine Dependence,GRIA1,2890,True,True,11404432
+Permethrin,52645-53-1,MESH:D009293,Opioid-Related Disorders,CES1,1066,True,True,12679808
+Permethrin,52645-53-1,MESH:D010259,Paranoid Disorders,SLC6A3,6531,True,True,8825631
+Permethrin,52645-53-1,MESH:D010698,Phobic Disorders,CAT,847,True,True,15309392
+Permethrin,52645-53-1,MESH:D011605,"Psychoses, Substance-Induced",ESR1,2099,True,True,19386276
+Permethrin,52645-53-1,MESH:D011605,"Psychoses, Substance-Induced",GRM2,2912,True,True,20211215
+Permethrin,52645-53-1,MESH:D011605,"Psychoses, Substance-Induced",SLC6A3,6531,True,True,12931138
+Permethrin,52645-53-1,MESH:D011618,Psychotic Disorders,BDNF,627,True,True,14708030
+Permethrin,52645-53-1,MESH:D012559,Schizophrenia,BDNF,627,True,True,12951204|14708030|17442489|18408624
+Permethrin,52645-53-1,MESH:D012559,Schizophrenia,CP,1356,True,True,16842975
+Permethrin,52645-53-1,MESH:D012559,Schizophrenia,DISC1,27185,True,True,20531374|20561508
+Permethrin,52645-53-1,MESH:D012559,Schizophrenia,GRM2,2912,True,True,18923069
+Permethrin,52645-53-1,MESH:D012559,Schizophrenia,SLC6A3,6531,True,True,16762269
+Permethrin,52645-53-1,MESH:D012559,Schizophrenia,SYN2,6854,True,True,
+Permethrin,52645-53-1,MESH:D012893,Sleep Wake Disorders,SLC6A3,6531,False,True,24403155
+Permethrin,52645-53-1,MESH:D013375,Substance Withdrawal Syndrome,BDNF,627,True,True,12574402
+Permethrin,52645-53-1,MESH:D013375,Substance Withdrawal Syndrome,GRIA1,2890,True,True,11404432|12511956
+Permethrin,52645-53-1,MESH:D013375,Substance Withdrawal Syndrome,MAPK1,5594,True,True,17549049
+Permethrin,52645-53-1,MESH:D013375,Substance Withdrawal Syndrome,MAPK3,5595,True,True,17549049
+Permethrin,52645-53-1,MESH:D013375,Substance Withdrawal Syndrome,PER3,8863,True,True,20738730
+Permethrin,52645-53-1,MESH:D013981,Tic Disorders,SLC6A3,6531,False,True,19120712
+Permethrin,52645-53-1,MESH:D014029,Tobacco Use Disorder,BDNF,627,True,True,17186223|20418890
+Permethrin,52645-53-1,MESH:D014029,Tobacco Use Disorder,CYP2A6,1548,True,True,11259349|15564629|16720336|20418888|22569203|26644138|28472521
+Permethrin,52645-53-1,MESH:D014029,Tobacco Use Disorder,CYP2B6,1555,True,True,20418888
+Permethrin,52645-53-1,MESH:D014029,Tobacco Use Disorder,SLC6A3,6531,True,True,
+Permethrin,52645-53-1,MESH:D016584,Panic Disorder,INS,3630,True,False,12073167
+Permethrin,52645-53-1,MESH:D019957,Motor Skills Disorders,DISC1,27185,True,True,26754951
+Permethrin,52645-53-1,MESH:D019957,Motor Skills Disorders,FGFR2,2263,True,True,16465081
+Permethrin,52645-53-1,MESH:D019965,Neurocognitive Disorders,INS,3630,True,False,21911655
+Permethrin,52645-53-1,MESH:D019966,Substance-Related Disorders,ETV6,2120,True,True,20098672
+Permethrin,52645-53-1,MESH:D019966,Substance-Related Disorders,GBA3,57733,True,True,20098672
+Permethrin,52645-53-1,MESH:D019966,Substance-Related Disorders,PCDH15,65217,True,True,20098672
+Permethrin,52645-53-1,MESH:D019966,Substance-Related Disorders,THSD4,79875,True,True,20098672
+Permethrin,52645-53-1,MESH:D019966,Substance-Related Disorders,XKR4,114786,True,True,20098672
+Permethrin,52645-53-1,MESH:D019966,Substance-Related Disorders,ZNF385D,79750,True,True,20098672
+Permethrin,52645-53-1,MESH:D019969,Amphetamine-Related Disorders,BDNF,627,True,True,20736000
+Permethrin,52645-53-1,MESH:D019969,Amphetamine-Related Disorders,GRM2,2912,True,True,20211215
+Permethrin,52645-53-1,MESH:D019969,Amphetamine-Related Disorders,RAPGEF5,9771,True,True,18316681
+Permethrin,52645-53-1,MESH:D019969,Amphetamine-Related Disorders,SLC6A3,6531,True,True,12931138
+Permethrin,52645-53-1,MESH:D019969,Amphetamine-Related Disorders,ZNF385D,79750,True,True,18316681
+Permethrin,52645-53-1,MESH:D019970,Cocaine-Related Disorders,BDNF,627,True,True,14973246|17618281|17651427|18311559|19321768|20711185|20810894
+Permethrin,52645-53-1,MESH:D019970,Cocaine-Related Disorders,CES1,1066,True,True,12679808|12773168
+Permethrin,52645-53-1,MESH:D019970,Cocaine-Related Disorders,CES2,8824,True,True,19710369
+Permethrin,52645-53-1,MESH:D019970,Cocaine-Related Disorders,ESR2,2100,True,True,17133264
+Permethrin,52645-53-1,MESH:D019970,Cocaine-Related Disorders,GRIA1,2890,True,True,14684464|15764012|16495937|18430032|18486119
+Permethrin,52645-53-1,MESH:D019970,Cocaine-Related Disorders,MAPK1,5594,True,True,16407894|20692647
+Permethrin,52645-53-1,MESH:D019970,Cocaine-Related Disorders,MAPK3,5595,True,True,20692647
+Permethrin,52645-53-1,MESH:D019970,Cocaine-Related Disorders,SLC6A3,6531,True,True,11320258|11746736|16537431|19602552
+Permethrin,52645-53-1,MESH:D020018,"Sexual Dysfunctions, Psychological",GRIA1,2890,True,True,19295509
+Permethrin,52645-53-1,MESH:D020817,Asperger Syndrome,DISC1,27185,True,True,17579608
+Permethrin,52645-53-1,MESH:D020961,Lewy Body Disease,INS,3630,False,False,19276553
+Permethrin,52645-53-1,MESH:D065886,Neurodevelopmental Disorders,KMT2A,4297,True,True,28191889
+Permethrin,52645-53-1,OMIM:605130,WIEDEMANN-STEINER SYNDROME,KMT2A,4297,False,True,
+Piperonyl butoxide,51-03-6,MESH:D000067877,Autism Spectrum Disorder,CYP1A1,1543,True,True,35663546
+Piperonyl butoxide,51-03-6,MESH:D000067877,Autism Spectrum Disorder,CYP1A2,1544,True,True,35663546
+Piperonyl butoxide,51-03-6,MESH:D000544,Alzheimer Disease,IL1B,3553,False,True,18675847
+Piperonyl butoxide,51-03-6,MESH:D001321,Autistic Disorder,IFNG,3458,True,False,16360218
+Piperonyl butoxide,51-03-6,MESH:D001321,Autistic Disorder,IL4,3565,True,False,16360218
+Piperonyl butoxide,51-03-6,MESH:D007859,Learning Disabilities,IL1B,3553,False,True,21290410
+Piperonyl butoxide,51-03-6,MESH:D012559,Schizophrenia,IL1B,3553,True,True,18583979|39490508
+Piperonyl butoxide,51-03-6,MESH:D012893,Sleep Wake Disorders,IL1B,3553,False,True,17520785
+Polyoxyethylene octylphenylether,9002-93-1,MESH:D000647,Amnesia,IL1A,3552,False,True,8003924
+Polyoxyethylene octylphenylether,9002-93-1,MESH:D019970,Cocaine-Related Disorders,EGR1,1958,True,True,16157275|16738229|18311559
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:C563840,"Cryohydrocytosis, Stomatin-Deficient, with Mental Retardation, Seizures, Cataracts, and Massive Hepatosplenomegaly",SLC2A1,6513,False,True,
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D000067877,Autism Spectrum Disorder,NQO1,1728,True,True,35663546
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D000067877,Autism Spectrum Disorder,TXNRD1,7296,True,True,35663546
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D000544,Alzheimer Disease,HMOX1,3162,False,True,11144356
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D000544,Alzheimer Disease,VEGFA,7422,False,True,15732116
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D000647,Amnesia,IL1A,3552,False,True,8003924
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D000647,Amnesia,IL6,3569,False,True,9189931
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D001008,Anxiety Disorders,CRP,1401,True,True,20194079
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D001321,Autistic Disorder,IFNG,3458,True,True,16360218
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D001321,Autistic Disorder,IL6,3569,True,True,8964908
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D001321,Autistic Disorder,SERPINE1,5054,True,True,19360663
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D001321,Autistic Disorder,XPC,7508,True,True,9804340
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D002658,Developmental Disabilities,SLC2A1,6513,True,True,10980529|11603379|9462754
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D003072,Cognition Disorders,EPO,2056,True,True,20833152
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D003866,Depressive Disorder,IL6,3569,True,True,18458677
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D007172,Erectile Dysfunction,VEGFA,7422,True,True,12002441
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D007562,Creutzfeldt-Jakob Syndrome,ATF6,22926,False,True,23349890
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D007859,Learning Disabilities,HMOX1,3162,False,True,11718997
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D007859,Learning Disabilities,TLR4,7099,False,True,29107071
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D007859,Learning Disabilities,VEGFA,7422,False,True,20801723
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D008607,Intellectual Disability,PARP1,142,False,True,21937992
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D008607,Intellectual Disability,SLC2A1,6513,False,True,21937992
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D009021,Morphine Dependence,MMP9,4318,True,True,20519536
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D012559,Schizophrenia,CCL2,6347,True,True,18486454
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D012559,Schizophrenia,IL6,3569,True,True,8067274
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D012559,Schizophrenia,TP53,7157,True,True,18583979|39490508
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D013375,Substance Withdrawal Syndrome,CRP,1401,True,True,12858318
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D013375,Substance Withdrawal Syndrome,MMP9,4318,True,True,20519536
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D014029,Tobacco Use Disorder,CXCL8,3576,True,True,28864214
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D014029,Tobacco Use Disorder,IL6,3569,True,True,28864214
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D019957,Motor Skills Disorders,SQSTM1,8878,True,True,32773031
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,MESH:D020961,Lewy Body Disease,BECN1,8678,False,True,19628769
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,OMIM:616437,FRONTOTEMPORAL DEMENTIA AND/OR AMYOTROPHIC LATERAL SCLEROSIS 3,SQSTM1,8878,False,True,
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,OMIM:617145,"NEURODEGENERATION WITH ATAXIA, DYSTONIA, AND GAZE PALSY, CHILDHOOD-ONSET",SQSTM1,8878,False,True,
+Prallethrin,23031-36-9,MESH:C567529,Major Affective Disorder 7,XBP1,7494,True,True,
+Prallethrin,23031-36-9,MESH:D000544,Alzheimer Disease,ESR1,2099,False,True,17192785
+Prallethrin,23031-36-9,MESH:D000544,Alzheimer Disease,PPARG,5468,False,True,15993441|16407166|30328325
+Prallethrin,23031-36-9,MESH:D001321,Autistic Disorder,AR,367,True,False,19167832
+Prallethrin,23031-36-9,MESH:D011605,"Psychoses, Substance-Induced",ESR1,2099,True,True,19386276
+Prallethrin,23031-36-9,MESH:D019970,Cocaine-Related Disorders,ESR2,2100,True,True,17133264
+Pyrethrins,8003-34-7,MESH:D000067877,Autism Spectrum Disorder,CYP2B6,1555,True,True,35663546
+Pyrethrins,8003-34-7,MESH:D000544,Alzheimer Disease,BAX,581,False,True,18077176
+Pyrethrins,8003-34-7,MESH:D000544,Alzheimer Disease,BCL2,596,False,True,18077176
+Pyrethrins,8003-34-7,MESH:D000544,Alzheimer Disease,CASP3,836,False,True,18077176
+Pyrethrins,8003-34-7,MESH:D001321,Autistic Disorder,BCL2,596,True,True,11814262|20375269
+Pyrethrins,8003-34-7,MESH:D001321,Autistic Disorder,IL10,3586,True,True,16360218
+Pyrethrins,8003-34-7,MESH:D002189,Marijuana Abuse,AKT1,207,True,True,21041608
+Pyrethrins,8003-34-7,MESH:D006816,Huntington Disease,AIFM1,9131,False,True,12930891
+Pyrethrins,8003-34-7,MESH:D007172,Erectile Dysfunction,BCL2,596,True,True,12394778
+Pyrethrins,8003-34-7,MESH:D007172,Erectile Dysfunction,BCL2L1,598,True,True,12394778
+Pyrethrins,8003-34-7,MESH:D007859,Learning Disabilities,BCL2,596,False,True,17967740
+Pyrethrins,8003-34-7,MESH:D008607,Intellectual Disability,CASP2,835,False,True,21937992
+Pyrethrins,8003-34-7,MESH:D008607,Intellectual Disability,PARP1,142,False,True,21937992
+Pyrethrins,8003-34-7,MESH:D011605,"Psychoses, Substance-Induced",AKT1,207,True,True,21041608
+Pyrethrins,8003-34-7,MESH:D012559,Schizophrenia,AKT1,207,True,True,14745448|15982448|17915974|21187413
+Pyrethrins,8003-34-7,MESH:D012559,Schizophrenia,CASP4,837,True,True,21743468
+Pyrethrins,8003-34-7,MESH:D014029,Tobacco Use Disorder,CYP2B6,1555,True,True,20418888
+Pyrethrins,8003-34-7,MESH:D019969,Amphetamine-Related Disorders,AKT1,207,True,True,15982448
+Sodium dodecyl sulfate,151-21-3,MESH:C536068,Hoyeraal Hreidarsson syndrome,TERT,7015,False,True,17785587
+Sodium dodecyl sulfate,151-21-3,MESH:C536370,Aniridia cerebellar ataxia mental deficiency,ITPR1,3708,False,True,
+Sodium dodecyl sulfate,151-21-3,MESH:C536554,Oliver-McFarlane syndrome,PNPLA6,10908,False,True,
+Sodium dodecyl sulfate,151-21-3,MESH:C537419,Bohring syndrome,ASXL1,171023,False,True,21706002
+Sodium dodecyl sulfate,151-21-3,MESH:C563938,"Obesity, Hyperphagia, and Developmental Delay",NTRK2,4915,True,True,
+Sodium dodecyl sulfate,151-21-3,MESH:C565789,"Advanced Sleep-Phase Syndrome, Familial",PER2,8864,False,True,
+Sodium dodecyl sulfate,151-21-3,MESH:C567350,Chromosome 2q32-Q33 Deletion Syndrome,SATB2,23314,False,True,
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,ABCC3,8714,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,ADRB2,154,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,AHR,196,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,AKR1B10,57016,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,AKR1C2,1646,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,AKR1C3,8644,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,ALDH3B2,222,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,B3GAT2,135152,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,BCHE,590,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,CA2,760,True,True,31209396
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,CHST11,50515,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,CYP1A1,1543,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,CYP4F12,66002,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,HEY1,23462,True,True,20868653
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,IL33R,9173,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,NQO1,1728,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,PTGR1,22949,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,SULT2B1,6820,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000067877,Autism Spectrum Disorder,TXNRD1,7296,True,True,35663546
+Sodium dodecyl sulfate,151-21-3,MESH:D000435,Alcoholic Intoxication,PER2,8864,True,True,15608650
+Sodium dodecyl sulfate,151-21-3,MESH:D000544,Alzheimer Disease,BCHE,590,False,True,23022600
+Sodium dodecyl sulfate,151-21-3,MESH:D000544,Alzheimer Disease,DPYSL2,1808,False,True,19374891
+Sodium dodecyl sulfate,151-21-3,MESH:D000544,Alzheimer Disease,HMOX1,3162,False,True,11144356
+Sodium dodecyl sulfate,151-21-3,MESH:D000544,Alzheimer Disease,IGF2R,3482,False,True,15750215
+Sodium dodecyl sulfate,151-21-3,MESH:D000544,Alzheimer Disease,IL1B,3553,False,True,18675847
+Sodium dodecyl sulfate,151-21-3,MESH:D000544,Alzheimer Disease,TNF,7124,False,True,17192785
+Sodium dodecyl sulfate,151-21-3,MESH:D000544,Alzheimer Disease,VEGFA,7422,False,True,15732116
+Sodium dodecyl sulfate,151-21-3,MESH:D000647,Amnesia,CSF2,1437,False,True,8877002
+Sodium dodecyl sulfate,151-21-3,MESH:D000647,Amnesia,IL1A,3552,False,True,8003924
+Sodium dodecyl sulfate,151-21-3,MESH:D000647,Amnesia,IL6,3569,False,True,9189931
+Sodium dodecyl sulfate,151-21-3,MESH:D000647,Amnesia,TAC1,6863,False,True,20600432|7562510|9521815
+Sodium dodecyl sulfate,151-21-3,MESH:D001008,Anxiety Disorders,FOS,2353,True,True,16488545
+Sodium dodecyl sulfate,151-21-3,MESH:D001008,Anxiety Disorders,TNF,7124,True,True,20194079
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,ADRB2,154,True,True,17199132
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,CUL7,9820,True,True,25961944
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,GJA1,2697,True,True,18435417
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,IL6,3569,True,True,8964908
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,LAMB1,3912,True,True,15523497
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,MAPK3,5595,True,True,30559488
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,NTRK2,4915,True,True,20662941
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,PLA2G4A,5321,True,True,15301788
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,PLAUR,5329,True,True,19360663|21328570
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,PTGS2,5743,True,True,18579107
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,SERPINE1,5054,True,True,19360663
+Sodium dodecyl sulfate,151-21-3,MESH:D001321,Autistic Disorder,SLC9A9,285195,True,True,18621663
+Sodium dodecyl sulfate,151-21-3,MESH:D001714,Bipolar Disorder,NTRK2,4915,True,True,19018715
+Sodium dodecyl sulfate,151-21-3,MESH:D001714,Bipolar Disorder,S100B,6285,True,True,15581912|16476148
+Sodium dodecyl sulfate,151-21-3,MESH:D001714,Bipolar Disorder,TAC1,6863,True,True,15845098
+Sodium dodecyl sulfate,151-21-3,MESH:D002658,Developmental Disabilities,MAPK3,5595,True,True,30559488
+Sodium dodecyl sulfate,151-21-3,MESH:D002658,Developmental Disabilities,NTRK2,4915,True,True,15494731
+Sodium dodecyl sulfate,151-21-3,MESH:D003072,Cognition Disorders,BCHE,590,True,True,12003252|20513442
+Sodium dodecyl sulfate,151-21-3,MESH:D003072,Cognition Disorders,PTGS2,5743,True,True,12410334
+Sodium dodecyl sulfate,151-21-3,MESH:D003865,Major Depressive Disorder,EDN1,1906,True,True,29175309
+Sodium dodecyl sulfate,151-21-3,MESH:D003865,Major Depressive Disorder,GAL,51083,True,True,27940914
+Sodium dodecyl sulfate,151-21-3,MESH:D003865,Major Depressive Disorder,TAC1,6863,True,True,15845098
+Sodium dodecyl sulfate,151-21-3,MESH:D003866,Depressive Disorder,FTL,2512,True,True,17063146
+Sodium dodecyl sulfate,151-21-3,MESH:D003866,Depressive Disorder,IL6,3569,True,True,18458677
+Sodium dodecyl sulfate,151-21-3,MESH:D003866,Depressive Disorder,PTGS2,5743,True,True,19356723
+Sodium dodecyl sulfate,151-21-3,MESH:D003866,Depressive Disorder,SOD1,6647,True,True,19605942
+Sodium dodecyl sulfate,151-21-3,MESH:D007172,Erectile Dysfunction,EDN1,1906,True,True,12002441
+Sodium dodecyl sulfate,151-21-3,MESH:D007172,Erectile Dysfunction,VEGFA,7422,True,True,12002441
+Sodium dodecyl sulfate,151-21-3,MESH:D007859,Learning Disabilities,HMOX1,3162,False,True,11718997
+Sodium dodecyl sulfate,151-21-3,MESH:D007859,Learning Disabilities,IL1B,3553,False,True,21290410
+Sodium dodecyl sulfate,151-21-3,MESH:D007859,Learning Disabilities,VEGFA,7422,False,True,20801723
+Sodium dodecyl sulfate,151-21-3,MESH:D008607,Intellectual Disability,TSEN54,283989,False,True,18711368
+Sodium dodecyl sulfate,151-21-3,MESH:D009021,Morphine Dependence,CREB1,1385,True,True,11717377
+Sodium dodecyl sulfate,151-21-3,MESH:D009290,Narcolepsy,TAC1,6863,False,True,17521418
+Sodium dodecyl sulfate,151-21-3,MESH:D012559,Schizophrenia,ADAMTS3,9508,True,True,21822266
+Sodium dodecyl sulfate,151-21-3,MESH:D012559,Schizophrenia,CCL2,6347,True,True,18486454
+Sodium dodecyl sulfate,151-21-3,MESH:D012559,Schizophrenia,IL1B,3553,True,True,18583979|39490508
+Sodium dodecyl sulfate,151-21-3,MESH:D012559,Schizophrenia,IL6,3569,True,True,8067274
+Sodium dodecyl sulfate,151-21-3,MESH:D012559,Schizophrenia,TAC1,6863,True,True,15845098
+Sodium dodecyl sulfate,151-21-3,MESH:D012559,Schizophrenia,TNF,7124,True,True,16478754|39490508
+Sodium dodecyl sulfate,151-21-3,MESH:D012563,"Schizophrenia, Paranoid",DPYSL2,1808,True,True,17105906
+Sodium dodecyl sulfate,151-21-3,MESH:D012893,Sleep Wake Disorders,IL1B,3553,False,True,17520785
+Sodium dodecyl sulfate,151-21-3,MESH:D013375,Substance Withdrawal Syndrome,CREB1,1385,True,True,18596687
+Sodium dodecyl sulfate,151-21-3,MESH:D013375,Substance Withdrawal Syndrome,FOS,2353,True,True,15196791|15196794|18485423
+Sodium dodecyl sulfate,151-21-3,MESH:D013375,Substance Withdrawal Syndrome,MAPK1,5594,True,True,17549049
+Sodium dodecyl sulfate,151-21-3,MESH:D013375,Substance Withdrawal Syndrome,MAPK3,5595,True,True,17549049
+Sodium dodecyl sulfate,151-21-3,MESH:D013375,Substance Withdrawal Syndrome,PER2,8864,True,True,20434889|20738730
+Sodium dodecyl sulfate,151-21-3,MESH:D014029,Tobacco Use Disorder,AHR,196,True,True,25482063
+Sodium dodecyl sulfate,151-21-3,MESH:D014029,Tobacco Use Disorder,CXCL8,3576,True,True,28864214
+Sodium dodecyl sulfate,151-21-3,MESH:D014029,Tobacco Use Disorder,IL6,3569,True,True,28864214
+Sodium dodecyl sulfate,151-21-3,MESH:D014029,Tobacco Use Disorder,PLEKHG1,57480,True,True,18438686
+Sodium dodecyl sulfate,151-21-3,MESH:D015526,AIDS Dementia Complex,ADRB2,154,False,True,27400929
+Sodium dodecyl sulfate,151-21-3,MESH:D019957,Motor Skills Disorders,SOD1,6647,True,True,29434186
+Sodium dodecyl sulfate,151-21-3,MESH:D019958,Attention Deficit and Disruptive Behavior Disorders,S100B,6285,True,True,25451971
+Sodium dodecyl sulfate,151-21-3,MESH:D019966,Substance-Related Disorders,CXCL14,9547,True,True,20098672
+Sodium dodecyl sulfate,151-21-3,MESH:D019966,Substance-Related Disorders,LDLRAD3,143458,True,True,20098672
+Sodium dodecyl sulfate,151-21-3,MESH:D019966,Substance-Related Disorders,SAMD4A,23034,True,True,20098672
+Sodium dodecyl sulfate,151-21-3,MESH:D019966,Substance-Related Disorders,SLC22A3,6581,True,True,17010131
+Sodium dodecyl sulfate,151-21-3,MESH:D019969,Amphetamine-Related Disorders,FOS,2353,True,True,19689456
+Sodium dodecyl sulfate,151-21-3,MESH:D019970,Cocaine-Related Disorders,BCHE,590,True,True,18292872|18514640|20060817|20971807|22935511|22960160|23000451|25814464
+Sodium dodecyl sulfate,151-21-3,MESH:D019970,Cocaine-Related Disorders,CREB1,1385,True,True,11717377|16359811|18596687
+Sodium dodecyl sulfate,151-21-3,MESH:D019970,Cocaine-Related Disorders,EGR1,1958,True,True,16157275|16738229|18311559
+Sodium dodecyl sulfate,151-21-3,MESH:D019970,Cocaine-Related Disorders,FOS,2353,True,True,17276011|18311559|19533625
+Sodium dodecyl sulfate,151-21-3,MESH:D019970,Cocaine-Related Disorders,MAPK1,5594,True,True,16407894|20692647
+Sodium dodecyl sulfate,151-21-3,MESH:D019970,Cocaine-Related Disorders,MAPK3,5595,True,True,20692647
+Sodium dodecyl sulfate,151-21-3,MESH:D019970,Cocaine-Related Disorders,NTRK2,4915,True,True,20826313|20947769
+Sodium dodecyl sulfate,151-21-3,MESH:D020961,Lewy Body Disease,AIF1,199,False,True,19276553
+Sodium dodecyl sulfate,151-21-3,MESH:D020961,Lewy Body Disease,EDN1,1906,False,True,19276553
+Sodium dodecyl sulfate,151-21-3,MESH:D020961,Lewy Body Disease,IGF2R,3482,False,True,19276553
+Sodium dodecyl sulfate,151-21-3,MESH:D020961,Lewy Body Disease,NTRK2,4915,False,True,19276553
+Sodium dodecyl sulfate,151-21-3,MESH:D065886,Neurodevelopmental Disorders,ITPR1,3708,True,True,28191889
+Sodium dodecyl sulfate,151-21-3,MESH:D065886,Neurodevelopmental Disorders,TCF7L2,6934,True,True,28191889
+Sodium dodecyl sulfate,151-21-3,OMIM:615604,L-FERRITIN DEFICIENCY,FTL,2512,False,True,
+Sodium dodecyl sulfate,151-21-3,OMIM:616418,"HYPOMAGNESEMIA, SEIZURES, AND IMPAIRED INTELLECTUAL DEVELOPMENT 1",CNNM2,54805,False,True,
+Sorbitan monooleate,1338-43-8,MESH:D000544,Alzheimer Disease,PPARG,5468,False,True,15993441|16407166|30328325
+Zeta-Cypermethrin,52315-07-8,MESH:C535731,Dysequilibrium syndrome,VLDLR,7436,False,True,
+Zeta-Cypermethrin,52315-07-8,MESH:C536370,Aniridia cerebellar ataxia mental deficiency,ITPR1,3708,False,True,
+Zeta-Cypermethrin,52315-07-8,MESH:C564505,"Epilepsy, X-Linked, with Variable Learning Disabilities and Behavior Disorders",SYN1,6853,False,True,
+Zeta-Cypermethrin,52315-07-8,MESH:C564708,Huntington Disease-Like 2,JPH3,57338,False,True,
+Zeta-Cypermethrin,52315-07-8,MESH:C565324,"Parkinson Disease 4, Autosomal Dominant Lewy Body",SNCA,6622,False,True,
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,AHR,196,True,False,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,AKR1C3,8644,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,CES2,8824,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,CYP11B2,1585,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,CYP19A1,1588,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,CYP21A2,1589,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,CYP2B6,1555,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,CYP2C19,1557,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,CYP2C8,1558,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,CYP2C9,1559,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,CYP2D6,1565,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,HSD17B1,3292,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,NOS1,4842,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,NOTCH2,4853,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,SCN1A,6323,True,True,21572417
+Zeta-Cypermethrin,52315-07-8,MESH:D000067877,Autism Spectrum Disorder,SYN1,6853,True,True,35663546
+Zeta-Cypermethrin,52315-07-8,MESH:D000068079,Motor Disorders,LRRK2,120892,True,True,31174552
+Zeta-Cypermethrin,52315-07-8,MESH:D000437,Alcoholism,CYP2E1,1571,True,True,20843640
+Zeta-Cypermethrin,52315-07-8,MESH:D000437,Alcoholism,SHBG,6462,True,True,8590623
+Zeta-Cypermethrin,52315-07-8,MESH:D000437,Alcoholism,SNCA,6622,True,True,18055133
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,BAX,581,False,True,18077176
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,BCL2,596,False,True,18077176
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,CASP3,836,False,True,18077176
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,CYP2D6,1565,False,True,7574463
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,ESR1,2099,False,True,17192785
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,IGF1R,3480,False,True,15750215
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,IL1B,3553,False,True,18675847
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,PPARG,5468,False,True,15993441|16407166|30328325
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,SOD2,6648,False,True,19374891
+Zeta-Cypermethrin,52315-07-8,MESH:D000544,Alzheimer Disease,TNF,7124,False,True,17192785
+Zeta-Cypermethrin,52315-07-8,MESH:D000647,Amnesia,CSF2,1437,False,False,8877002
+Zeta-Cypermethrin,52315-07-8,MESH:D000647,Amnesia,IL6,3569,False,True,9189931
+Zeta-Cypermethrin,52315-07-8,MESH:D001008,Anxiety Disorders,TNF,7124,True,True,20194079
+Zeta-Cypermethrin,52315-07-8,MESH:D001321,Autistic Disorder,AR,367,True,True,19167832
+Zeta-Cypermethrin,52315-07-8,MESH:D001321,Autistic Disorder,BCL2,596,True,True,11814262|20375269
+Zeta-Cypermethrin,52315-07-8,MESH:D001321,Autistic Disorder,CAT,847,True,True,15205966
+Zeta-Cypermethrin,52315-07-8,MESH:D001321,Autistic Disorder,CYP19A1,1588,True,True,21359227
+Zeta-Cypermethrin,52315-07-8,MESH:D001321,Autistic Disorder,GRIN2A,2903,True,True,15830322
+Zeta-Cypermethrin,52315-07-8,MESH:D001321,Autistic Disorder,IL6,3569,True,True,8964908
+Zeta-Cypermethrin,52315-07-8,MESH:D001321,Autistic Disorder,VLDLR,7436,True,True,15820235
+Zeta-Cypermethrin,52315-07-8,MESH:D001523,Mental Disorders,NOS1,4842,True,True,17426488
+Zeta-Cypermethrin,52315-07-8,MESH:D001714,Bipolar Disorder,GRIN2A,2903,True,True,31043756
+Zeta-Cypermethrin,52315-07-8,MESH:D001714,Bipolar Disorder,NR3C1,2908,True,True,14708030
+Zeta-Cypermethrin,52315-07-8,MESH:D002189,Marijuana Abuse,AKT1,207,True,True,21041608
+Zeta-Cypermethrin,52315-07-8,MESH:D002189,Marijuana Abuse,CAMK2B,816,True,True,17205118
+Zeta-Cypermethrin,52315-07-8,MESH:D002658,Developmental Disabilities,KCNQ2,3785,True,True,20805988|27602407
+Zeta-Cypermethrin,52315-07-8,MESH:D003865,Major Depressive Disorder,CAT,847,True,True,20471444
+Zeta-Cypermethrin,52315-07-8,MESH:D003865,Major Depressive Disorder,SOD2,6648,True,True,20471444
+Zeta-Cypermethrin,52315-07-8,MESH:D003866,Depressive Disorder,IL6,3569,True,True,18458677
+Zeta-Cypermethrin,52315-07-8,MESH:D003866,Depressive Disorder,NOS1,4842,True,True,17854383
+Zeta-Cypermethrin,52315-07-8,MESH:D003866,Depressive Disorder,NR3C1,2908,True,True,14708030
+Zeta-Cypermethrin,52315-07-8,MESH:D003866,Depressive Disorder,SOD1,6647,True,True,19605942
+Zeta-Cypermethrin,52315-07-8,MESH:D006816,Huntington Disease,HTT,3064,False,True,15218539|15312898|16137562|17018277|17925440|18831068|19094060|19476553|20929960|21867705|28111121
+Zeta-Cypermethrin,52315-07-8,MESH:D007172,Erectile Dysfunction,BCL2,596,True,True,12394778
+Zeta-Cypermethrin,52315-07-8,MESH:D007172,Erectile Dysfunction,BCL2L1,598,True,True,12394778
+Zeta-Cypermethrin,52315-07-8,MESH:D007172,Erectile Dysfunction,SHBG,6462,True,True,17961146
+Zeta-Cypermethrin,52315-07-8,MESH:D007859,Learning Disabilities,BCL2,596,False,True,17967740
+Zeta-Cypermethrin,52315-07-8,MESH:D007859,Learning Disabilities,IL1B,3553,False,True,21290410
+Zeta-Cypermethrin,52315-07-8,MESH:D008607,Intellectual Disability,PARP1,142,False,True,21937992
+Zeta-Cypermethrin,52315-07-8,MESH:D008607,Intellectual Disability,SCN1A,6323,False,True,28191889
+Zeta-Cypermethrin,52315-07-8,MESH:D009021,Morphine Dependence,GRIN2A,2903,True,True,12878694
+Zeta-Cypermethrin,52315-07-8,MESH:D009021,Morphine Dependence,NOS1,4842,True,True,17989510
+Zeta-Cypermethrin,52315-07-8,MESH:D009293,Opioid-Related Disorders,CES1,1066,True,True,12679808
+Zeta-Cypermethrin,52315-07-8,MESH:D010259,Paranoid Disorders,HSD3B2,3284,True,True,22356824
+Zeta-Cypermethrin,52315-07-8,MESH:D010623,Phencyclidine Abuse,CAMK2B,816,True,True,17205118
+Zeta-Cypermethrin,52315-07-8,MESH:D010698,Phobic Disorders,CAT,847,True,True,15309392
+Zeta-Cypermethrin,52315-07-8,MESH:D011605,"Psychoses, Substance-Induced",AKT1,207,True,True,21041608
+Zeta-Cypermethrin,52315-07-8,MESH:D011605,"Psychoses, Substance-Induced",CAMK2B,816,True,True,17603807
+Zeta-Cypermethrin,52315-07-8,MESH:D011605,"Psychoses, Substance-Induced",ESR1,2099,True,True,19386276
+Zeta-Cypermethrin,52315-07-8,MESH:D011605,"Psychoses, Substance-Induced",SNCA,6622,True,True,15542733
+Zeta-Cypermethrin,52315-07-8,MESH:D011605,"Psychoses, Substance-Induced",SOD2,6648,True,True,16807759
+Zeta-Cypermethrin,52315-07-8,MESH:D011618,Psychotic Disorders,GRIN1,2902,True,True,14708030
+Zeta-Cypermethrin,52315-07-8,MESH:D011618,Psychotic Disorders,NR3C1,2908,True,True,14708030
+Zeta-Cypermethrin,52315-07-8,MESH:D012559,Schizophrenia,AKT1,207,True,True,14745448|15982448|17915974|21187413
+Zeta-Cypermethrin,52315-07-8,MESH:D012559,Schizophrenia,CAMK2B,816,True,True,11042361|20336626
+Zeta-Cypermethrin,52315-07-8,MESH:D012559,Schizophrenia,IL1B,3553,True,True,18583979|39490508
+Zeta-Cypermethrin,52315-07-8,MESH:D012559,Schizophrenia,IL6,3569,True,True,8067274
+Zeta-Cypermethrin,52315-07-8,MESH:D012559,Schizophrenia,NOS1,4842,True,True,18923069
+Zeta-Cypermethrin,52315-07-8,MESH:D012559,Schizophrenia,NR3C1,2908,True,True,14708030|21647420
+Zeta-Cypermethrin,52315-07-8,MESH:D012559,Schizophrenia,TNF,7124,True,True,16478754|39490508
+Zeta-Cypermethrin,52315-07-8,MESH:D012559,Schizophrenia,TP53,7157,True,True,18583979|39490508
+Zeta-Cypermethrin,52315-07-8,MESH:D012893,Sleep Wake Disorders,IL1B,3553,False,True,17520785
+Zeta-Cypermethrin,52315-07-8,MESH:D013375,Substance Withdrawal Syndrome,GRIN2A,2903,True,True,12878694
+Zeta-Cypermethrin,52315-07-8,MESH:D014029,Tobacco Use Disorder,AHR,196,True,False,25482063
+Zeta-Cypermethrin,52315-07-8,MESH:D014029,Tobacco Use Disorder,CYP2A6,1548,True,True,11259349|15564629|16720336|20418888|22569203|26644138|28472521
+Zeta-Cypermethrin,52315-07-8,MESH:D014029,Tobacco Use Disorder,CYP2B6,1555,True,True,20418888
+Zeta-Cypermethrin,52315-07-8,MESH:D014029,Tobacco Use Disorder,IL6,3569,True,True,28864214
+Zeta-Cypermethrin,52315-07-8,MESH:D019957,Motor Skills Disorders,SOD1,6647,True,True,29434186
+Zeta-Cypermethrin,52315-07-8,MESH:D019957,Motor Skills Disorders,SQSTM1,8878,True,True,32773031
+Zeta-Cypermethrin,52315-07-8,MESH:D019964,Mood Disorders,NR3C1,2908,True,True,29921868
+Zeta-Cypermethrin,52315-07-8,MESH:D019966,Substance-Related Disorders,CYP2D6,1565,True,True,17089107
+Zeta-Cypermethrin,52315-07-8,MESH:D019969,Amphetamine-Related Disorders,AKT1,207,True,True,15982448
+Zeta-Cypermethrin,52315-07-8,MESH:D019969,Amphetamine-Related Disorders,CYP2D6,1565,True,True,18280655
+Zeta-Cypermethrin,52315-07-8,MESH:D019969,Amphetamine-Related Disorders,NOS1,4842,True,True,15542708
+Zeta-Cypermethrin,52315-07-8,MESH:D019969,Amphetamine-Related Disorders,SNCA,6622,True,True,15542733|32278788
+Zeta-Cypermethrin,52315-07-8,MESH:D019970,Cocaine-Related Disorders,CAMK2A,815,True,True,14725635
+Zeta-Cypermethrin,52315-07-8,MESH:D019970,Cocaine-Related Disorders,CAMK2B,816,True,True,17205118
+Zeta-Cypermethrin,52315-07-8,MESH:D019970,Cocaine-Related Disorders,CES1,1066,True,True,12679808|12773168
+Zeta-Cypermethrin,52315-07-8,MESH:D019970,Cocaine-Related Disorders,CES2,8824,True,True,19710369
+Zeta-Cypermethrin,52315-07-8,MESH:D019970,Cocaine-Related Disorders,ESR2,2100,True,True,17133264
+Zeta-Cypermethrin,52315-07-8,MESH:D019970,Cocaine-Related Disorders,GRIN1,2902,True,True,16014726|20149346
+Zeta-Cypermethrin,52315-07-8,MESH:D019970,Cocaine-Related Disorders,NR3C1,2908,True,True,12805318|19234455
+Zeta-Cypermethrin,52315-07-8,MESH:D019970,Cocaine-Related Disorders,SNCA,6622,True,True,18055133
+Zeta-Cypermethrin,52315-07-8,MESH:D020018,"Sexual Dysfunctions, Psychological",CYP2D6,1565,True,True,12378847|17541852
+Zeta-Cypermethrin,52315-07-8,MESH:D020961,Lewy Body Disease,IGF1R,3480,False,True,19276553
+Zeta-Cypermethrin,52315-07-8,MESH:D020961,Lewy Body Disease,SNCA,6622,False,True,16141792|19628769
+Zeta-Cypermethrin,52315-07-8,MESH:D020961,Lewy Body Disease,SOD2,6648,False,True,16141792
+Zeta-Cypermethrin,52315-07-8,MESH:D065886,Neurodevelopmental Disorders,ITPR1,3708,True,True,28191889
+Zeta-Cypermethrin,52315-07-8,MESH:D065886,Neurodevelopmental Disorders,KCNQ2,3785,True,True,29942082
+Zeta-Cypermethrin,52315-07-8,MESH:D065886,Neurodevelopmental Disorders,KMT2E,55904,True,True,28191889
+Zeta-Cypermethrin,52315-07-8,MESH:D065886,Neurodevelopmental Disorders,SCN1A,6323,True,True,29942082
+Zeta-Cypermethrin,52315-07-8,OMIM:245570,"EPILEPSY, FOCAL, WITH SPEECH DISORDER AND WITH OR WITHOUT IMPAIRED INTELLECTUAL DEVELOPMENT",GRIN2A,2903,False,True,
+Zeta-Cypermethrin,52315-07-8,OMIM:614254,"NEURODEVELOPMENTAL DISORDER WITH OR WITHOUT HYPERKINETIC MOVEMENTS AND SEIZURES, AUTOSOMAL DOMINANT",GRIN1,2902,False,True,
+Zeta-Cypermethrin,52315-07-8,OMIM:616437,FRONTOTEMPORAL DEMENTIA AND/OR AMYOTROPHIC LATERAL SCLEROSIS 3,SQSTM1,8878,False,True,
+Zeta-Cypermethrin,52315-07-8,OMIM:617145,"NEURODEGENERATION WITH ATAXIA, DYSTONIA, AND GAZE PALSY, CHILDHOOD-ONSET",SQSTM1,8878,False,True,
+Zeta-Cypermethrin,52315-07-8,OMIM:617360,"CONGENITAL HEART DEFECTS, DYSMORPHIC FACIAL FEATURES, AND INTELLECTUAL DEVELOPMENTAL DISORDER",CDK13,8621,False,True,
+페퍼민트오일,8006-90-4,MESH:D000067877,Autism Spectrum Disorder,ABCB1,5243,True,True,35663546
+페퍼민트오일,8006-90-4,MESH:D000067877,Autism Spectrum Disorder,CYP2B6,1555,True,True,35663546
+페퍼민트오일,8006-90-4,MESH:D001523,Mental Disorders,ABCB1,5243,True,True,17015054
+페퍼민트오일,8006-90-4,MESH:D002189,Marijuana Abuse,ABCB1,5243,True,True,19625010
+페퍼민트오일,8006-90-4,MESH:D014029,Tobacco Use Disorder,CYP2B6,1555,True,True,20418888

@@ -1,0 +1,10 @@
+database,file,rows,scope,critical_caveat
+AOP-Wiki,aop442_key_event_chain.csv,7,Official AOP442 MIE→KE→AO chain,"Specific SCN symbols are family mappings, not formal AOP gene links"
+ChEMBL,chemical_inventory.csv,36,Validated/candidate molecule identity and drug-development status,ChEMBL approval fields do not represent pesticide registration
+ChEMBL,chembl_human_target_activities.csv,344,Human-organism assay targets and activities,Only exact-identity active records contribute target score
+PubChem,pubchem_aop442_neuro_assays.csv,547,AID×SID neuro/AOP keyword candidates with human target/system split,DIRECT_KE and keyword/related evidence are kept separate
+CTD,ctd_human_chemical_gene_interactions.csv,2582,Curated Homo sapiens chemical–gene interactions,PMIDs are absent from the saved source export; nested/cotreatment are flagged
+CTD,ctd_neuro_mental_gene_disease.csv,7040,"Curated neurotoxicity, nervous-system and mental-disorder gene associations",Association is not proof of chemical causality
+GEO + Expression Atlas,human_neuro_expression_evidence.csv,80551,Significant human expression evidence with model class,"Brain tissue, organoid, neural cell and peripheral samples are separated"
+Integrated,human_neurotox_gene_priority.csv,20479,Human gene evidence bands and score,"Priority score supports triage, not causal probability"
+g:Profiler,human_neurotox_pathway_enrichment.csv,3491,GO/Reactome/KEGG/WikiPathways enrichment,Input is top 200 candidates with score≥5; background is g:Profiler annotated domain

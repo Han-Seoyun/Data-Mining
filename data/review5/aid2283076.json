@@ -1,0 +1,111 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 2283076,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "30476",
+              "source_id": {
+                "str": "278"
+              },
+              "date": {
+                "std": {
+                  "year": 2026,
+                  "month": 9,
+                  "day": 15
+                }
+              }
+            }
+          },
+          "name": "BSK_LPS_CD40: BioMAP Diversity Plus: LPS Assay for CD40 Biomarker Activity",
+          "description": [
+            "BSK_LPS is a cell-based, multiplexed-readout assay that uses umbilical vein endothelium and peripheral blood mononuclear cells, a human vascular primary cell co-culture, with measurements taken at 24 hours after chemical dosing in a 96-well plate.BSK_LPS_CD40 is an assay component measured in the BSK_LPS assay. It measures CD40 antibody related to regulation of gene expression using ELISA technology.Data from the assay component BSK_LPS_CD40 was analyzed into 1 assay endpoint. This assay endpoint, BSK_LPS_CD40, was analyzed with bidirectional fitting relative to DMSO as the negative control and baseline of activity. Using a type of binding reporter, gain or loss-of-signal activity can be used to understand changes in the signaling as they relate to the gene CD40. Furthermore, this assay endpoint can be referred to as a primary readout, because this assay has produced multiple assay endpoints where this one serves a signaling function. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the cytokine intended target family, where the subfamily is inflammatory factor."
+          ],
+          "protocol": [
+            "The levels of cell surface (or secreted, indicated by the prefix \"s\") biomarker endpoints were measured by ELISA. Overt cytotoxicity to cells in confluent adherent cultures (all systems other than the BT system) was assessed by measuring total protein levels using sulforhodamine B (SRB) staining in parallel cultures at the time of biomarker measurements, indicated as SRB endpoints. For proliferation assays for adherent cell types, individual cell types are cultured at sub-confluence and relative cell numbers quantified by SRB staining at time points optimized for each system (48 h: 3C and CASM3C systems; 72 h: BT and HDF3CGF systems; 96 h: SAg system). SRB was performed by staining cells with 0.1% SRB after fixation with 10% TCA and reading wells at 560 nm.Viability and proliferation of PBMC (T cells) was quantified by Alamar Blue reduction for the SAg and BT systems. For PBMC viability (referred to as PBMC Cytotoxicity within the assay endpoint names), cells were plated (75,000/well in a 96-well plate) and then chemical samples added for 1 h before addition of activators, SEB and TSST-1 (20 ng/mL final concentration each). Cells were incubated for 90 h. Then, Alamar Blue (20 uL/well) (Invitrogen, Cat DAL1100) was added for 6 h, and the plates were read with a fluorescence microplate reader at 546/580 nm (excitation/emission). For PBMC proliferation, cells were plated and activated as above but incubated for only 16 h prior to addition of Alamar Blue. Plates were read after 6 h."
+          ],
+          "comment": [
+            "The US Environmental Protection Agency (US EPA)'s Toxicity Forecaster (ToxCast) program makes in vitro medium- and high-throughput screening assay data publicly available for prioritization and hazard characterization of thousands of chemicals. Please review the vignette for the ToxCast Data Analysis Pipeline (tcpl) R package https://cran.r-project.org/web/packages/tcpl/index.html for comprehensive documentation describing ToxCast data processing, retrieval, and interpretation. This information is sourced from ToxCast's invitrodb v4.3. The continuous hit call value (hitc), fit category (fitc), and cautionary flags can be used to understand the goodness-of-fit, enabling the user to decide the stringency with which to filter and interpret results. Hitc may be further binarized into active or inactive, depending on the level of stringency required by the user; herein, hitc greater than or equal to 0.90 is active, hitc between 0 and 0.90 is inactive, and hitc less than 0 is not applicable (i.e. response is biologically irrelevant), but different thresholds may be used. Fitc summarize curve behavior by examining relative activity, efficacy, and potency comparisons between the AC50 and the concentration range screened. Cautionary flags, stored in mc6, are programmatically generated and indicate characteristics of a curve that may need extra attention or potential anomalies in the data. Users may review filtered groupings to understand high-confidence curves. Each assay may utilize different acceptance criteria and quality assurance methods as it pertains to the individual assay platform and implementation. ToxCast data can provide initial screening information about the capacity for a chemical to elicit a biological response; caution is advised with extrapolation of these results to organism-level responses. The potential for a chemical to result in adverse health outcomes in living systems is a function of multiple factors, and this assay is not intended to provide predictive details regarding long term or indirect adverse effects in complex biological systems but can aid in the prioritization of compound selection for more resource intensive toxicity studies.",
+            "Disclaimer: This is a work of the U.S. Government and is not subject to copyright protection in the U.S. Any mention of trade names, manufacturers or products does not imply an endorsement by the US Government or the United States Environmental Protection Agency. EPA and its employees do not endorse any commercial products, services, or enterprises."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "https://clowder.edap-cluster.com/files/68a37c15e4b02565fc7b158e"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://www.epa.gov/comptox-tools/toxicity-forecasting-toxcast"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://comptox.epa.gov/dashboard/assay-endpoints/278"
+              }
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "AC50",
+              "description": [
+                "Concentration at which compound exhibits 50% of its maximal predicted change in response"
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 2,
+              "name": "HITC",
+              "description": [
+                "Continuous activity hit call value, ranging from -1 to 1. Continuous hitc are defined as the product of three proportional weights representing the confidence that: 1) the AIC of the winning model is better than the constant model (i.e., winning model is not fit to background noise); 2) at least one concentration has a median response that exceeds cutoff; and, 3) the top from the winning model exceeds the cutoff. The continuous hitc are further binarized into active or inactive designations, depending on the level of stringency required by the user; herein, hitc < 0.90 are considered inactive. Negative hitc suggest activity occur in an unintended response direction."
+              ],
+              "type": 1
+            },
+            {
+              "tid": 3,
+              "name": "BMD",
+              "description": [
+                "Benchmark dose. Concentration at which compound exhibits the benchmark response (BMR) level of change in response."
+              ],
+              "type": 1,
+              "unit": 5
+            }
+          ],
+          "revision": 1,
+          "target": [
+            {
+              "name": "inflammatory factor",
+              "mol_id": {
+                "other": "cytokine"
+              },
+              "descr": "CD40 antibody is used to tag and quantify the level of CD40 molecule, TNF receptor superfamily member 5 protein. Changes in the signals are indicative of protein expression changes when conditioned to simulate proinflammation from Toll-like receptor (TLR4) activator [GeneSymbol:CD40 | GeneID:958 | Uniprot_SwissProt_Accession:P25942].",
+              "comment": [
+                "The Monocyte Activation (LPS) system models chronic monocyte activation and vascular inflammation. This system is relevant to inflammatory conditions where monocytes play a key role including atherosclerosis, restenosis, rheumatoid arthritis, other chronic inflammatory conditions and metabolic diseases."
+              ]
+            },
+            {
+              "name": "CD40",
+              "mol_id": {
+                "gene_id": 958
+              },
+              "descr": "CD40 molecule",
+              "comment": [
+                "CD40 molecule"
+              ]
+            }
+          ],
+          "activity_outcome_method": 0,
+          "substance_type": 255
+        }
+      }
+    }
+  ]
+}

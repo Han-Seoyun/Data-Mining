@@ -1,0 +1,7 @@
+﻿join_id,from,to,key,cardinality,left_unique_ids,matched_left_ids,joined_rows,caveat
+J01,chemical_inventory,CTD chemical-gene,CAS RN,one chemical to many records,36,13,2582,"A missing CAS match is no record in this extract, not evidence of no effect."
+J02,chemical_inventory,ChEMBL activities,chemical_name and molecule_chembl_id; identity status retained,one chemical to many assay records,36,12,344,Candidate/stereoisomer/fragment identities are not equivalent to exact structures.
+J03,chemical_inventory,PubChem assay,CID / chemical name,one chemical to many SID-AID rows,36,12,547,Separate single-chemical assays; most target/system contexts are nonhuman.
+J04,CTD chemical-gene,CTD disease-gene,Entrez Gene ID,many-to-many evidence bridge,1313,400,7880,Two curated associations do not prove chemical-induced disease.
+J05,gene priority,GEO/Expression Atlas,HGNC gene symbol; Entrez retained where available,gene to many study-contrast rows,20479,19898,80551,Studies/models/contrasts are heterogeneous; DEG rows are contextual.
+J06,gene symbols,g:Profiler pathway intersections,gene symbol; pathway native ID,many genes per pathway,20479,138,287,Enrichment used the globally selected input list and is not pair-specific.

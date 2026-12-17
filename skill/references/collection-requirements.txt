@@ -1,0 +1,6 @@
+# Optional dependencies for replaying upstream collection scripts.
+# They are not required for the frozen-data report reproduction workflow.
+-r requirements.txt
+openpyxl==3.1.5
+pyarrow==26.0.0
+urllib3==2.8.1

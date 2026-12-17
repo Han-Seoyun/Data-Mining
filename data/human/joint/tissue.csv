@@ -1,0 +1,13 @@
+ensembl,gene,evidence,specificity,distribution,brain_specificity,brain_distribution,url
+ENSG00000142208,AKT1,Evidence at protein level,Low tissue specificity,Detected in all,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000142208.json
+ENSG00000196954,CASP4,Evidence at protein level,Low tissue specificity,Detected in all,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000196954.json
+ENSG00000101017,CD40,Evidence at protein level,Low tissue specificity,Detected in many,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000101017.json
+ENSG00000140465,CYP1A1,Evidence at protein level,Tissue enhanced,Detected in many,Low region specificity,Detected in single,https://www.proteinatlas.org/ENSG00000140465.json
+ENSG00000140505,CYP1A2,Evidence at protein level,Tissue enriched,Detected in some,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000140505.json
+ENSG00000197408,CYP2B6,Evidence at protein level,Tissue enriched,Detected in some,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000197408.json
+ENSG00000160868,CYP3A4,Evidence at protein level,Tissue enriched,Detected in some,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000160868.json
+ENSG00000091831,ESR1,Evidence at protein level,Low tissue specificity,Detected in many,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000091831.json
+ENSG00000125538,IL1B,Evidence at protein level,Tissue enhanced,Detected in many,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000125538.json
+ENSG00000144852,NR1I2,Evidence at protein level,Group enriched,Detected in some,Not detected,Not detected,https://www.proteinatlas.org/ENSG00000144852.json
+ENSG00000113580,NR3C1,Evidence at protein level,Low tissue specificity,Detected in all,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000113580.json
+ENSG00000009413,REV3L,Evidence at protein level,Low tissue specificity,Detected in all,Low region specificity,Detected in all,https://www.proteinatlas.org/ENSG00000009413.json

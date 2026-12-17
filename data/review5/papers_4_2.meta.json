@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-16T13:30:59.287148+00:00",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22piperonyl+butoxide%22%29+AND+%28TITLE_ABS%3A%22pyrethrin%22+OR+TITLE_ABS%3A%22pyrethrins%22+OR+TITLE_ABS%3A%22pyrethrum%22%29&resultType=core&format=json&pageSize=100&cursorMark=AoIIPx1CeigxMzY0OTM3Ng%3D%3D",
+  "status": 200,
+  "sha256": "a2ccb230edfad793d76c0ffc7b5d63e81f92cc0da8c152df1a5750b42ef2151a",
+  "version": "not supplied"
+}

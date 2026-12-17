@@ -1,0 +1,49 @@
+pair_index,chemical_a,chemical_b,query_status,total_hits,returned_records,keyword_human_neuro_candidates,pmids,interpretation
+1,Permethrin,Prallethrin,success,27,27,5,10966511|11137321|15018801|15538961|15739399|18654821|18790476|19457492|19875265|21410986|23141333|25281107|28424101|29659911|29872983|30561686|33503251|35457694|37640657|37921904,manual review required
+2,Pyrethrins,페퍼민트오일,success,0,0,0,,no co-mention in title/abstract search
+3,Prallethrin,Sorbitan monooleate,success,1,1,0,,co-mention found; screen did not identify a human neuro/mental exposure study
+4,Piperonyl butoxide,Pyrethrins,success,159,100,17,10665420|11411850|11455636|11458586|11843643|12349857|12659206|12695024|14971688|15022738|15279288|15473632|15575556|15884839|16180930|16833143|16968048|17005187|17014948|17598545|17598550|17847856|17939516|17941738|18232395|18366067|18419202|19089715|19306908|19496443|19904714|20069862|20201054|20402352|20727129|21264998|21770012|22017089|22532355|23110983|23768029|24267700|24382265|24659519|24659580|25026694|25145248|25512683|26762236|26930058|27377377|28266704|28714128|29168137|29273980|30000694|30620249|31366061|31618422|32566948|33582339|34107943|34446187|34887992|35241083|35296421|35371269|35926829|35931401|35973763|36635720|36734019|37055853|37368701|37526055|37921904|38276826|38555593|40914233|41899013|43140128|7540875|8132164|8148991|9269080,manual review required
+5,Prallethrin,d-Phenothrin,success,39,39,3,10966511|11137321|15739399|18654821|18790476|19457492|19875265|21175059|21410986|22041743|23141333|23293776|24180111|24199509|28424101|29494661|30280488|31442153|31922942|31998626|33503251|33647147|37062403|42084685|42285910,manual review required
+6,Cyphenothrin,Imiprothrin,success,21,21,1,18564709|19457492|19875265|23185919|25281107|27029149|40795420,manual review required
+7,Piperonyl butoxide,Prallethrin,success,12,12,1,21175059|21410986|25281107|29494661|29659911|31442153|31586442|31922942|35296421|37921904|9249658,manual review required
+8,Deltamethrin,Piperonyl butoxide,success,329,100,15,31411181|34390293|35447808|35715061|35917692|37364569|37368701|37507423|37666603|37697732|38276826|38486288|38770715|38786914|38813466|39025308|39051420|39260219|39282938|39330608|39415225|39427181|39478447|39536003|39567974|39568084|39656701|39709444|39849377|40082890|40087723|40262879|40429207|40484966|40514700|40559739|40591841|40675592|40708050|40730828|41026751|41029449|41075310|41088389|41163057|41217239|41257844|41310754|41326128|41350898|41422260|41428707|41462318|41507296|41572323|41808153|41877226|42050518|42141496|42144821|42258077|42463059|42464169|42491741|42652418|42700118|42747590|42773478|42810485|43105757,manual review required
+9,Imiprothrin,Zeta-Cypermethrin,success,18,18,3,10966511|11137321|11480825|15018801|18564709|19457492|19875265|21410986|25217998|26259713|31861481|40795420,manual review required
+10,Lambda-cyhalothrin,Piperonyl butoxide,success,68,68,2,10384908|10759312|11230922|11276069|11580033|11603736|15119598|16119553|16937654|18076786|18333696|19133474|19496443|21306631|21370390|21419823|22387602|22520274|23173470|23460558|23961063|24314005|24609299|24759049|25752434|27113956|28835269|28888045|29949596|30135479|31142024|31443737|31889821|32711763|33876233|34216515|34693975|35727843|35834563|36884104|37615509|37732907|38813466|39025308|39208076|39411682|40824550|41088389|41217239|41326128|41769774|42275563|42491741|42700118|42773478|42810485|43105757|8294621|8551300|9553309|9685989,manual review required
+11,Polyethylene glycol monostearate,Prallethrin,success,0,0,0,,no co-mention in title/abstract search
+12,(Z)-9-octadecenoic acid,Transfluthrin,success,0,0,0,,no co-mention in title/abstract search
+13,"(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)",Zeta-Cypermethrin,success,0,0,0,,no co-mention in title/abstract search
+14,"Alcohols, C12-14, ethoxylated",Zeta-Cypermethrin,success,0,0,0,,no co-mention in title/abstract search
+15,"Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts",Metofluthrin,success,0,0,0,,no co-mention in title/abstract search
+16,Bifenthrin,Ethoxylated castor oil,success,0,0,0,,no co-mention in title/abstract search
+17,Bifenthrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",success,0,0,0,,no co-mention in title/abstract search
+18,Bifenthrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",success,0,0,0,,no co-mention in title/abstract search
+19,Bis(2-ethylhexyl) maleate,d-Phenothrin,success,0,0,0,,no co-mention in title/abstract search
+20,Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,success,0,0,0,,no co-mention in title/abstract search
+21,Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,success,0,0,0,,no co-mention in title/abstract search
+22,Calcium dodecylbenzenesulfonate,d-Phenothrin,success,0,0,0,,no co-mention in title/abstract search
+23,Deltamethrin,Ethoxylated castor oil,success,0,0,0,,no co-mention in title/abstract search
+24,Deltamethrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",success,0,0,0,,no co-mention in title/abstract search
+25,Deltamethrin,Polyoxyethylene octylphenylether,success,0,0,0,,no co-mention in title/abstract search
+26,Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",success,0,0,0,,no co-mention in title/abstract search
+27,Deltamethrin,Sodium dodecyl sulfate,success,15,15,0,17171635|18496715|24057299|2547381|25983007|30511429|31422160|34760859,co-mention found; screen did not identify a human neuro/mental exposure study
+28,Deltamethrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",success,0,0,0,,no co-mention in title/abstract search
+29,Ethoxylated castor oil,Lambda-cyhalothrin,success,0,0,0,,no co-mention in title/abstract search
+30,Ethoxylated castor oil,Permethrin,success,0,0,0,,no co-mention in title/abstract search
+31,Ethoxylated castor oil,Zeta-Cypermethrin,success,0,0,0,,no co-mention in title/abstract search
+32,Ethoxylated castor oil,d-Phenothrin,success,0,0,0,,no co-mention in title/abstract search
+33,Ethoxylated propoxylated alcohols (C=8-18),Metofluthrin,success,0,0,0,,no co-mention in title/abstract search
+34,Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer),Permethrin,success,0,0,0,,no co-mention in title/abstract search
+35,Lambda-cyhalothrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",success,0,0,0,,no co-mention in title/abstract search
+36,Lambda-cyhalothrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",success,0,0,0,,no co-mention in title/abstract search
+37,Permethrin,Polyoxyethylene Sorbitan Trioleate,success,0,0,0,,no co-mention in title/abstract search
+38,Permethrin,Polyoxyethylene sorbitan monooleate,success,0,0,0,,no co-mention in title/abstract search
+39,Piperonyl butoxide,Sorbitan monooleate,success,0,0,0,,no co-mention in title/abstract search
+40,Polyethylene glycol monostearate,d-Phenothrin,success,0,0,0,,no co-mention in title/abstract search
+41,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",Zeta-Cypermethrin,success,0,0,0,,no co-mention in title/abstract search
+42,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",d-Phenothrin,success,0,0,0,,no co-mention in title/abstract search
+43,Polyethylene glycolmono (tristyrylphenyl) ether,d-Phenothrin,success,0,0,0,,no co-mention in title/abstract search
+44,Polyoxyethylene sorbitan monooleate,Zeta-Cypermethrin,success,0,0,0,,no co-mention in title/abstract search
+45,Pyrethrins,Sorbitan monooleate,success,0,0,0,,no co-mention in title/abstract search
+46,Pyrethrins,"α-Hydro-ω-hydroxypoly(oxy-1,2-ethanediyl)",success,0,0,0,,no co-mention in title/abstract search
+47,Sorbitan monooleate,d-Phenothrin,success,0,0,0,,no co-mention in title/abstract search
+48,d-Phenothrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",success,0,0,0,,no co-mention in title/abstract search

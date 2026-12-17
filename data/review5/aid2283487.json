@@ -1,0 +1,111 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 2283487,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "30476",
+              "source_id": {
+                "str": "978"
+              },
+              "date": {
+                "std": {
+                  "year": 2026,
+                  "month": 9,
+                  "day": 15
+                }
+              }
+            }
+          },
+          "name": "LTEA_HepaRG_CYP3A4: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP3A4) using HepaRG",
+          "description": [
+            "LTEA_HepaRG is a cell based, multiplexed-readout assay that uses HepaRG, a human liver cell line, with measurements taken at 48 hours after chemical dosing on a 96-well plate.LTEA_HepaRG_CYP3A4 is one of 102 assay component(s) measured in the LTEA HepaRG cell culture assay. It is a marker of NR mediated metabolism.Data from the assay component LTEA_HepaRG_CYP3A4 was analyzed into 1 endpoint. This assay endpoint, LTEA_HepaRG_CYP3A4, was analyzed with bidirectional fitting relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, measures of mRNA induction for gain or loss-of-signal activity can be used to understand regulation of transcription factor activity. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the cyp intended target family, where the subfamily is xenobiotic metabolism."
+          ],
+          "protocol": [
+            "A total of 1060 chemcials from the ToxCast library were tested in eight-point concentration-response experiments. Cell culture and cytotoxicity assays were conducted at Thermo Fisher Scientific's Custom Services facility (Madison, WI). A single lot of human HepaRG cells (Thermo Fisher Scientific, Frederick, MD) was used for the cell culture experiments. 96-well format collagen type I coated plates of human HepaRG cells were prepared using established methods. Briefly, cryopreserved HepaRG cells were thawed, plated at a density of approximately 100,000 cells/well in HepaRG Thaw, Plate, and General Purpose media (HPRG770, Thermo Fisher Scientific), and incubated for 48 hours. 0.5% DMSO was selected as vehicle control to balance the requisite need of DMSO in HepaRG cultures to maintain differentiation (for example, baseline metabolism, proportions of hepatocytes vs. cholangiocytes), while enabling further hepatic receptor pathway activation (for example, PXR and CAR) in response to chemical exposure. 48 hours after plating, the culture medium was replaced with HepaRG Serum-Free Incudtion Media. Cells were exposed to each test chemical in duplicate and maintained in CO2 incubators for another 48 hours. Chemical plates were thawed to room temperature and 200x concentrations of treatment groups were prepared. 8-point conentration-reponse curves were made with the highest exposure at 100 uM, followed by half-log dilutions, all in 0.5% DMSO. Each test plate contained variouse controls, induction positive controls (1mM phenobarbital), cytotoxicity positive controls (100 mM aflatoxin B1), vehicle controls (0.5% DMSO), and total lysis controls (0.5% DMSO). Cell morphology images were taken using an Essen IncuCyte FLR automated microscope, with six 96-well plates imaged in about 24 minutes. Images were captured and exported and JPEG files. Spent culture media was transfered to black-well plates for the LDH assay, and remaining media was sorted at -80 C for later use. Cells were treated with RLT buffer and frozen until shipped for gene expression analysis. Total RNA was isolated from the cell suspension in 75 uL of Buffer RLT (Qiagen, Germantown, MD 20874) by Quintiles/Expression Analysis (Durham, NC) using a custom isolation procedure. Total RNA from each plate well was transferred to a preamplification plate. Fluidigm's 96.96 Dynamic ArrayTM (Fluidigm, Amsterdam, the Netherlands) technology was used for gene expression analyses by quantitative reverse transcription polymerase chain reaction (qRT-PCR, performed by Quintiles/Expression Analysis, Durham, NC)89. Standard TaqManTM Assays (Applied Biosystems/ThermoFisher Scientific, Foster City, CA) were used to assess the expression of 93 genes selected based on their selectivity and sensitivity to important hepatic receptors known to be modulated by environmental chemicals; importance in human hepatocyte functionality; and hepatotoxicity. Three \"housekeeping\" endogenous control genes were also included and used for normalization: actin beta (ACTB), Glyceraldehyde 3 phosphate dehydrogenase (GAPDH) and RNA Polymerase II Subunit A (POLR2A). qRT-PCR was conducted according to the manufacturer's protocol."
+          ],
+          "comment": [
+            "The US Environmental Protection Agency (US EPA)'s Toxicity Forecaster (ToxCast) program makes in vitro medium- and high-throughput screening assay data publicly available for prioritization and hazard characterization of thousands of chemicals. Please review the vignette for the ToxCast Data Analysis Pipeline (tcpl) R package https://cran.r-project.org/web/packages/tcpl/index.html for comprehensive documentation describing ToxCast data processing, retrieval, and interpretation. This information is sourced from ToxCast's invitrodb v4.3. The continuous hit call value (hitc), fit category (fitc), and cautionary flags can be used to understand the goodness-of-fit, enabling the user to decide the stringency with which to filter and interpret results. Hitc may be further binarized into active or inactive, depending on the level of stringency required by the user; herein, hitc greater than or equal to 0.90 is active, hitc between 0 and 0.90 is inactive, and hitc less than 0 is not applicable (i.e. response is biologically irrelevant), but different thresholds may be used. Fitc summarize curve behavior by examining relative activity, efficacy, and potency comparisons between the AC50 and the concentration range screened. Cautionary flags, stored in mc6, are programmatically generated and indicate characteristics of a curve that may need extra attention or potential anomalies in the data. Users may review filtered groupings to understand high-confidence curves. Each assay may utilize different acceptance criteria and quality assurance methods as it pertains to the individual assay platform and implementation. ToxCast data can provide initial screening information about the capacity for a chemical to elicit a biological response; caution is advised with extrapolation of these results to organism-level responses. The potential for a chemical to result in adverse health outcomes in living systems is a function of multiple factors, and this assay is not intended to provide predictive details regarding long term or indirect adverse effects in complex biological systems but can aid in the prioritization of compound selection for more resource intensive toxicity studies.",
+            "Disclaimer: This is a work of the U.S. Government and is not subject to copyright protection in the U.S. Any mention of trade names, manufacturers or products does not imply an endorsement by the US Government or the United States Environmental Protection Agency. EPA and its employees do not endorse any commercial products, services, or enterprises."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "https://clowder.edap-cluster.com/files/68a37c1ce4b02565fc7b2578"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://www.epa.gov/comptox-tools/toxicity-forecasting-toxcast"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://comptox.epa.gov/dashboard/assay-endpoints/978"
+              }
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "AC50",
+              "description": [
+                "Concentration at which compound exhibits 50% of its maximal predicted change in response"
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 2,
+              "name": "HITC",
+              "description": [
+                "Continuous activity hit call value, ranging from -1 to 1. Continuous hitc are defined as the product of three proportional weights representing the confidence that: 1) the AIC of the winning model is better than the constant model (i.e., winning model is not fit to background noise); 2) at least one concentration has a median response that exceeds cutoff; and, 3) the top from the winning model exceeds the cutoff. The continuous hitc are further binarized into active or inactive designations, depending on the level of stringency required by the user; herein, hitc < 0.90 are considered inactive. Negative hitc suggest activity occur in an unintended response direction."
+              ],
+              "type": 1
+            },
+            {
+              "tid": 3,
+              "name": "BMD",
+              "description": [
+                "Benchmark dose. Concentration at which compound exhibits the benchmark response (BMR) level of change in response."
+              ],
+              "type": 1,
+              "unit": 5
+            }
+          ],
+          "revision": 1,
+          "target": [
+            {
+              "name": "xenobiotic metabolism",
+              "mol_id": {
+                "other": "cyp"
+              },
+              "descr": "Metabolically-competent HepaRG cell cultures were exposed to a chemical for 48 hours before cytotoxicity (LDH) and alterations in transcription were assessed.",
+              "comment": [
+                "Toxicity is often accompanied by measurable changes at the transcriptional level, therefore capturing the perturbations in gene expression elicited by chemical exposure at a cellular or tissue level provides a rich data source to interrogate pathway-based effects of adversity. Receptor-mediated, chemical-induced perturbations are characterized by examining 93 transcripts, including profiles of 10 reference chemicals. By determining the transcriptional patterns for reference receptor activators, concentration response mRNA expression data for new chemical screens can be compared to the reference patterns to estimate both potency and likely target receptor(s). Chemicals vary with respect to potency for each receptor; that is, a given chemical will activate different receptors (if at all) in various patterns as concentration increases. The transcriptional concentration-response data for these signatures can be leveraged in a Bayesian analysis incorporating principles of the adverse outcome pathway (AOP) framework."
+              ]
+            },
+            {
+              "name": "CYP3A4",
+              "mol_id": {
+                "gene_id": 1576
+              },
+              "descr": "cytochrome P450 family 3 subfamily A member 4",
+              "comment": [
+                "cytochrome P450 family 3 subfamily A member 4"
+              ]
+            }
+          ],
+          "activity_outcome_method": 0,
+          "substance_type": 255
+        }
+      }
+    }
+  ]
+}

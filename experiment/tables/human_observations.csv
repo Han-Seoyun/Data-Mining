@@ -1,0 +1,7 @@
+source,measure,label,value,sd,denominator,unit
+L3,forearm,Pyrethrin,1.9,1.2,,percent applied dose
+L3,forearm,PBO,2.1,0.6,,percent applied dose
+L5,history,Allergies,71,,407,reported cases
+L5,history,Asthma,60,,407,reported cases
+L5,history,Multiple chemical sensitivity,10,,407,reported cases
+L5,history,Pregnancy,4,,407,reported cases

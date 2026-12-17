@@ -1,0 +1,8 @@
+﻿node,relation,result,scope,source
+piperonyl butoxide,chemical name lookup,no match,ClinPGx chemical ID only,piperonyl_butoxide.json
+prallethrin,chemical name lookup,no match,ClinPGx chemical ID only,prallethrin.json
+pyrethrins,chemical name lookup,no match,ClinPGx chemical ID only,pyrethrins.json
+permethrin,chemical name lookup,PA164743137,ClinPGx chemical ID only,permethrin.json
+warfarin,chemical name lookup,PA451906,ClinPGx chemical ID only,warfarin.json
+rs35599367,ClinPGx intronic SNP,PA166157487,variant identity only,rs35599367.json
+CYP3A4*22 (rs35599367),tacrolimus pharmacokinetics,185 renal transplant recipients; T carriers vs CC: 33% lower mean daily dose for same predose level,drug study only; no pesticide genotype comparison,pmid21903774.json

@@ -1,0 +1,31 @@
+study_id,contrast,gene_set,set_total,tested,missing,nominal_p_lt_0_05,contrast_wide_fdr_lt_0_05,within_set_fdr_lt_0_05,fdr_note
+GSE53987,Associative striatum: bipolar disorder vs control,ctd_standalone_66,66,66,0,1,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Associative striatum: bipolar disorder vs control,original_12,12,12,0,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Associative striatum: bipolar disorder vs control,expanded_shared_7,7,7,0,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Associative striatum: major depressive disorder vs control,ctd_standalone_66,66,66,0,3,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Associative striatum: major depressive disorder vs control,original_12,12,12,0,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Associative striatum: major depressive disorder vs control,expanded_shared_7,7,7,0,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Associative striatum: schizophrenia vs control,ctd_standalone_66,66,66,0,10,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Associative striatum: schizophrenia vs control,original_12,12,12,0,1,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Associative striatum: schizophrenia vs control,expanded_shared_7,7,7,0,1,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Pre-frontal cortex (BA46): bipolar disorder vs control,ctd_standalone_66,66,66,0,16,0,1,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Pre-frontal cortex (BA46): bipolar disorder vs control,original_12,12,12,0,3,0,2,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Pre-frontal cortex (BA46): bipolar disorder vs control,expanded_shared_7,7,7,0,2,0,1,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Pre-frontal cortex (BA46): major depressive disorder vs control,ctd_standalone_66,66,66,0,5,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Pre-frontal cortex (BA46): major depressive disorder vs control,original_12,12,12,0,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Pre-frontal cortex (BA46): major depressive disorder vs control,expanded_shared_7,7,7,0,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Pre-frontal cortex (BA46): schizophrenia vs control,ctd_standalone_66,66,66,0,13,0,2,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Pre-frontal cortex (BA46): schizophrenia vs control,original_12,12,12,0,2,0,1,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,Pre-frontal cortex (BA46): schizophrenia vs control,expanded_shared_7,7,7,0,2,0,2,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,hippocampus: bipolar disorder vs control,ctd_standalone_66,66,66,0,2,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,hippocampus: bipolar disorder vs control,original_12,12,12,0,1,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,hippocampus: bipolar disorder vs control,expanded_shared_7,7,7,0,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,hippocampus: major depressive disorder vs control,ctd_standalone_66,66,66,0,1,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,hippocampus: major depressive disorder vs control,original_12,12,12,0,1,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,hippocampus: major depressive disorder vs control,expanded_shared_7,7,7,0,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,hippocampus: schizophrenia vs control,ctd_standalone_66,66,66,0,11,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,hippocampus: schizophrenia vs control,original_12,12,12,0,3,0,1,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE53987,hippocampus: schizophrenia vs control,expanded_shared_7,7,7,0,2,0,1,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE251778,Peripheral whole blood: MDD vs control,ctd_standalone_66,66,56,10,9,3,3,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE251778,Peripheral whole blood: MDD vs control,original_12,12,7,5,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result
+GSE251778,Peripheral whole blood: MDD vs control,expanded_shared_7,7,4,3,0,0,0,contrast-wide BH is primary; within-set BH is a labeled exploratory sensitivity result

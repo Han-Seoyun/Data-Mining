@@ -1,0 +1,8 @@
+chemical_a,chemical_b,gene,form,measure,direction_a,direction_b
+Permethrin,Prallethrin,ESR1,protein,activity,increases,decreases
+Permethrin,Prallethrin,ESR2,protein,activity,increases,increases
+Permethrin,Prallethrin,PPARG,protein,activity,increases,increases
+Permethrin,Prallethrin,NR1I2,protein,activity,increases,increases
+Pyrethrins,페퍼민트오일,CYP2B6,mRNA,expression,increases,increases
+Pyrethrins,페퍼민트오일,CYP3A4,mRNA,expression,increases,increases
+Prallethrin,Sorbitan monooleate,PPARG,protein,activity,increases,increases

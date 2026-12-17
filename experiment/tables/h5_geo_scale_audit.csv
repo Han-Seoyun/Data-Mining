@@ -1,0 +1,2 @@
+study_id,submitted_min,submitted_median,submitted_p99,submitted_max,geo_processing_note,decision_rule,transformation
+GSE53987,4.39,58.83,3932.1925999999976,30750.4,RMA; brain regions normalized separately,log2 once only when submitted maximum exceeds 100,log2 submitted positive values once

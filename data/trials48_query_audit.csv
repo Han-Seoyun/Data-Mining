@@ -1,0 +1,43 @@
+retrieved_at,chemical,query_alias,nct_count,api,query_rule
+2026-12-15,(Z)-9-octadecenoic acid,oleic acid,139,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,"(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)","(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)",0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,"Alcohols, C12-14, ethoxylated","Alcohols, C12-14, ethoxylated",0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,"Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts","Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts",0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Bifenthrin,Bifenthrin,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Bis(2-ethylhexyl) maleate,Bis(2-ethylhexyl) maleate,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Calcium dodecylbenzenesulfonate,Calcium dodecylbenzenesulfonate,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Cyphenothrin,Cyphenothrin,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Deltamethrin,Deltamethrin,13,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Ethoxylated castor oil,Ethoxylated castor oil,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Ethoxylated propoxylated alcohols (C=8-18),Ethoxylated propoxylated alcohols (C=8-18),0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer),Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer),0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Imiprothrin,Imiprothrin,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Lambda-cyhalothrin,Lambda-cyhalothrin,1,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Metofluthrin,Metofluthrin,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Permethrin,Permethrin,64,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Piperonyl butoxide,piperonyl butoxide,13,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Polyethylene glycol monostearate,Polyethylene glycol monostearate,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate","Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Polyethylene glycolmono (tristyrylphenyl) ether,Polyethylene glycolmono (tristyrylphenyl) ether,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Polyoxyethylene Sorbitan Trioleate,Polyoxyethylene Sorbitan Trioleate,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Polyoxyethylene octylphenylether,polyoxyethylene octylphenyl ether,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Polyoxyethylene octylphenylether,octoxynol,1,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Polyoxyethylene sorbitan monooleate,polyoxyethylene sorbitan monooleate,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Polyoxyethylene sorbitan monooleate,polysorbate 80,149,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",nonidet p-40,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",igepal ca-630,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Prallethrin,Prallethrin,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Pyrethrins,pyrethrins,1,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Pyrethrins,pyrethrin,6,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Pyrethrins,pyrethrum,7,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Sodium dodecyl sulfate,sodium dodecyl sulfate,14,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Sodium dodecyl sulfate,sodium lauryl sulfate,73,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Sorbitan monooleate,sorbitan monooleate,1,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Sorbitan monooleate,span 80,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Transfluthrin,Transfluthrin,17,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,Zeta-Cypermethrin,zeta-cypermethrin,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,d-Phenothrin,d-phenothrin,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,d-Phenothrin,phenothrin,0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)","α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,"α-Hydro-ω-hydroxypoly(oxy-1,2-ethanediyl)","α-Hydro-ω-hydroxypoly(oxy-1,2-ethanediyl)",0,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record
+2026-12-15,페퍼민트오일,peppermint oil,99,https://clinicaltrials.gov/api/v2/studies,exact quoted phrase across full registry record

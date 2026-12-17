@@ -1,0 +1,89 @@
+a,b,gene_id,symbol,sources_a,sources_b,same_source_support,cross_source_only
+Permethrin,Prallethrin,10062,NR1H3,PubChem,PubChem,PubChem,0
+Permethrin,Prallethrin,1281,COL3A1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1435,CSF1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1543,CYP1A1,CTD|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1544,CYP1A2,CTD|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1555,CYP2B6,CTD|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1557,CYP2C19,CTD|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1559,CYP2C9,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1565,CYP2D6,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1571,CYP2E1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1576,CYP3A4,CTD|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,1579,CYP4A11,CTD,EPA|PubChem,,1
+Permethrin,Prallethrin,2099,ESR1,CTD|EPA|PubChem,CTD|EPA|PubChem,CTD|EPA|PubChem,0
+Permethrin,Prallethrin,2100,ESR2,CTD|EPA|PubChem,CTD|EPA|PubChem,CTD|EPA|PubChem,0
+Permethrin,Prallethrin,2908,NR3C1,PubChem,EPA|PubChem,PubChem,0
+Permethrin,Prallethrin,3122,HLA-DRA,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,3552,IL1A,CTD,EPA|PubChem,,1
+Permethrin,Prallethrin,3576,CXCL8,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,367,AR,CTD|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,4780,NFE2L2,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,4929,NR4A2,CTD,PubChem,,1
+Permethrin,Prallethrin,5241,PGR,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,5465,PPARA,PubChem,PubChem,PubChem,0
+Permethrin,Prallethrin,54658,UGT1A1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,5467,PPARD,PubChem,PubChem,PubChem,0
+Permethrin,Prallethrin,5468,PPARG,CTD|EPA|PubChem,CTD|EPA|PubChem,CTD|EPA|PubChem,0
+Permethrin,Prallethrin,5732,PTGER2,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,6531,SLC6A3,CTD,EPA|PubChem,,1
+Permethrin,Prallethrin,7068,THRB,CTD|EPA|PubChem,PubChem,PubChem,0
+Permethrin,Prallethrin,7376,NR1H2,PubChem,PubChem,PubChem,0
+Permethrin,Prallethrin,7421,VDR,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,8856,NR1I2,CTD|EPA|PubChem,CTD|EPA|PubChem,CTD|EPA|PubChem,0
+Permethrin,Prallethrin,9429,ABCG2,CTD,EPA|PubChem,,1
+Permethrin,Prallethrin,969,CD69,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Permethrin,Prallethrin,9970,NR1I3,CTD|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,10062,NR1H3,PubChem,PubChem,PubChem,0
+Piperonyl butoxide,Prallethrin,1244,ABCC2,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1281,COL3A1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1435,CSF1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1543,CYP1A1,CTD|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1544,CYP1A2,CTD|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1555,CYP2B6,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1557,CYP2C19,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1559,CYP2C9,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1562,CYP2C18,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1565,CYP2D6,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1571,CYP2E1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1573,CYP2J2,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,1576,CYP3A4,ChEMBL|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,174,AFP,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,196,AHR,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,2099,ESR1,EPA|PubChem,CTD|EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,2101,ESRRA,PubChem,EPA|PubChem,PubChem,0
+Piperonyl butoxide,Prallethrin,2353,FOS,PubChem,PubChem,PubChem,0
+Piperonyl butoxide,Prallethrin,2908,NR3C1,PubChem,EPA|PubChem,PubChem,0
+Piperonyl butoxide,Prallethrin,3479,IGF1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,3576,CXCL8,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,367,AR,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,3725,JUN,PubChem,PubChem,PubChem,0
+Piperonyl butoxide,Prallethrin,3757,KCNH2,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,387703,XRCC6P1,PubChem,PubChem,PubChem,0
+Piperonyl butoxide,Prallethrin,4312,MMP1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,4780,NFE2L2,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,5166,PDK4,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,5241,PGR,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,54658,UGT1A1,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,5468,PPARG,EPA|PubChem,CTD|EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,5980,REV3L,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,6531,SLC6A3,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,6714,SRC,PubChem,PubChem,PubChem,0
+Piperonyl butoxide,Prallethrin,7069,THRSP,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,7124,TNF,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,7253,TSHR,ChEMBL|EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,7376,NR1H2,PubChem,PubChem,PubChem,0
+Piperonyl butoxide,Prallethrin,7421,VDR,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,8438,RAD54L,PubChem,PubChem,PubChem,0
+Piperonyl butoxide,Prallethrin,8856,NR1I2,EPA|PubChem,CTD|EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,9429,ABCG2,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,958,CD40,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,9970,NR1I3,EPA|PubChem,EPA|PubChem,EPA|PubChem,0
+Piperonyl butoxide,Prallethrin,9971,NR1H4,PubChem,PubChem,PubChem,0
+Piperonyl butoxide,Pyrethrins,1555,CYP2B6,EPA|PubChem,CTD,,1
+Piperonyl butoxide,Pyrethrins,1576,CYP3A4,ChEMBL|EPA|PubChem,CTD,,1
+Piperonyl butoxide,Pyrethrins,2099,ESR1,EPA|PubChem,EPA,EPA,0
+Piperonyl butoxide,Pyrethrins,2908,NR3C1,PubChem,EPA,,1
+Piperonyl butoxide,Pyrethrins,5980,REV3L,EPA|PubChem,EPA,EPA,0
+Piperonyl butoxide,Pyrethrins,8856,NR1I2,EPA|PubChem,CTD,,1
+Piperonyl butoxide,Pyrethrins,958,CD40,EPA|PubChem,CTD,,1

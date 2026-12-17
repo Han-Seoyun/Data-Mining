@@ -1,0 +1,4 @@
+chemical_a,chemical_b,record,design,endpoint,observation,limit,url
+Piperonyl butoxide,Pyrethrins,CDC MMWR 49(22) 2000,acute illness surveillance,neurologic symptoms,34 of 94 reported illness cases,No exposed population denominator or single-agent comparator; other ingredients possible,https://www.cdc.gov/mmwr/preview/mmwrhtml/mm4922a3.htm
+Piperonyl butoxide,Pyrethrins,NCT03617926,product arm with label linkage,local paraesthesia,0 of 35 at each scheduled assessment,Local outcome only; historical formulation uncertain,https://clinicaltrials.gov/study/NCT03617926
+Deltamethrin,Piperonyl butoxide,PMC9893672 Table 4,net product comparison,headache,3 of 503 events for deltamethrin and 0 of 140 events for dual product,Event totals are not participant denominators; no PBO-only arm,https://pmc.ncbi.nlm.nih.gov/articles/PMC9893672/

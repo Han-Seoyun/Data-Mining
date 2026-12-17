@@ -1,0 +1,14 @@
+gene_set,unique_gene_count
+focal_shared,7
+focal_shared_no_epa,4
+focal_shared_no_pubchem,6
+focal_shared_no_pubchem_epa,1
+mental_bridge,6
+network_union,12
+pair_background,123
+pair_background_no_epa,123
+pair_background_no_pubchem,111
+pair_background_no_pubchem_epa,68
+pbo_mapped,68
+project_mapped_background,1321
+pyrethrins_mapped,62

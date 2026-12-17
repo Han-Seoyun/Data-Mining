@@ -1,0 +1,8 @@
+# Frozen extracts and script digests must survive checkout on Windows and Linux.
+/data/** -text
+/experiment/** -text
+/skill/** -text
+*.png binary
+*.gz binary
+*.docx binary
+*.pdf binary

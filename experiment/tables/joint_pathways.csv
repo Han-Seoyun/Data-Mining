@@ -1,0 +1,118 @@
+gene,accession,reactome_id,pathway
+AKT1,P31749,R-HSA-111447,Activation of BAD and translocation to mitochondria
+AKT1,P31749,R-HSA-1257604,PIP3 activates AKT signaling
+AKT1,P31749,R-HSA-1358803,Downregulation of ERBB2:ERBB3 signaling
+AKT1,P31749,R-HSA-1445148,Translocation of SLC2A4 (GLUT4) to the plasma membrane
+AKT1,P31749,R-HSA-1474151,"Tetrahydrobiopterin (BH4) synthesis, recycling, salvage and regulation"
+AKT1,P31749,R-HSA-165159,MTOR signalling
+AKT1,P31749,R-HSA-165181,Inhibition of TSC complex formation by AKT (PKB)
+AKT1,P31749,R-HSA-198323,AKT phosphorylates targets in the cytosol
+AKT1,P31749,R-HSA-198693,AKT phosphorylates targets in the nucleus
+AKT1,P31749,R-HSA-199418,Negative regulation of the PI3K/AKT network
+AKT1,P31749,R-HSA-203615,eNOS activation
+AKT1,P31749,R-HSA-211163,AKT-mediated inactivation of FOXO1A
+AKT1,P31749,R-HSA-354192,Integrin signaling
+AKT1,P31749,R-HSA-3769402,Deactivation of the beta-catenin transactivating complex
+AKT1,P31749,R-HSA-389357,CD28 dependent PI3K/Akt signaling
+AKT1,P31749,R-HSA-389513,Co-inhibition by CTLA4
+AKT1,P31749,R-HSA-392451,G beta:gamma signalling through PI3Kgamma
+AKT1,P31749,R-HSA-450385,Butyrate Response Factor 1 (BRF1) binds and destabilizes mRNA
+AKT1,P31749,R-HSA-450604,KSRP (KHSRP) binds and destabilizes mRNA
+AKT1,P31749,R-HSA-5218920,VEGFR2 mediated vascular permeability
+AKT1,P31749,R-HSA-5628897,TP53 Regulates Metabolic Genes
+AKT1,P31749,R-HSA-5674400,Constitutive Signaling by AKT1 E17K in Cancer
+AKT1,P31749,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling
+AKT1,P31749,R-HSA-6804757,Regulation of TP53 Degradation
+AKT1,P31749,R-HSA-6804758,Regulation of TP53 Activity through Acetylation
+AKT1,P31749,R-HSA-6804759,Regulation of TP53 Activity through Association with Co-factors
+AKT1,P31749,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling"
+AKT1,P31749,R-HSA-69202,Cyclin E associated events during G1/S transition
+AKT1,P31749,R-HSA-69656,Cyclin A:Cdk2-associated events at S phase entry
+AKT1,P31749,R-HSA-8849469,PTK6 Regulates RTKs and Their Effectors AKT1 and DOK1
+AKT1,P31749,R-HSA-8876198,RAB GEFs exchange GTP for GDP on RABs
+AKT1,P31749,R-HSA-8941332,RUNX2 regulates genes involved in cell migration
+AKT1,P31749,R-HSA-8948751,Regulation of PTEN stability and activity
+AKT1,P31749,R-HSA-9009391,Extra-nuclear estrogen signaling
+AKT1,P31749,R-HSA-9604323,Negative regulation of NOTCH4 signaling
+AKT1,P31749,R-HSA-9607240,FLT3 Signaling
+AKT1,P31749,R-HSA-9614399,Regulation of localization of FOXO transcription factors
+AKT1,P31749,R-HSA-9634638,Estrogen-dependent nuclear events downstream of ESR-membrane signaling
+AKT1,P31749,R-HSA-9755511,KEAP1-NFE2L2 pathway
+AKT1,P31749,R-HSA-9755779,SARS-CoV-2 targets host intracellular signalling and regulatory pathways
+AKT1,P31749,R-HSA-9841251,Mitochondrial unfolded protein response (UPRmt)
+AKT1,P31749,R-HSA-9856530,High laminar flow shear stress activates signaling by PIEZO1 and PECAM1:CDH5:KDR in endothelial cells
+AKT1,P31749,R-HSA-9856532,Mechanical load activates signaling by PIEZO1 and integrins in osteocytes
+CASP4,P49662,R-HSA-168638,NOD1/2 Signaling Pathway
+CASP4,P49662,R-HSA-5620971,Pyroptosis
+CASP4,P49662,R-HSA-9948001,CASP4 inflammasome assembly
+CASP4,P49662,R-HSA-9956593,Enterobacterial factors antagonize host defense
+CASP4,P49662,R-HSA-9960519,CASP4-mediated substrate cleavage
+CD40,P25942,R-HSA-198933,Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell
+CD40,P25942,R-HSA-5668541,TNFR2 non-canonical NF-kB pathway
+CD40,P25942,R-HSA-5676594,TNF receptor superfamily (TNFSF) members mediating non-canonical NF-kB pathway
+CD40,P25942,R-HSA-9938027,Affinity selection of immunoglobulins
+CYP1A1,P04798,R-HSA-1989781,PPARA activates gene expression
+CYP1A1,P04798,R-HSA-211981,Xenobiotics
+CYP1A1,P04798,R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET)
+CYP1A1,P04798,R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE)
+CYP1A1,P04798,R-HSA-9018681,Biosynthesis of protectins
+CYP1A2,P05177,R-HSA-156581,Methylation
+CYP1A2,P05177,R-HSA-211957,Aromatic amines can be N-hydroxylated or N-dealkylated by CYP1A2
+CYP1A2,P05177,R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET)
+CYP1A2,P05177,R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE)
+CYP1A2,P05177,R-HSA-5423646,Aflatoxin activation and detoxification
+CYP1A2,P05177,R-HSA-9018681,Biosynthesis of protectins
+CYP1A2,P05177,R-HSA-9027307,Biosynthesis of maresin-like SPMs
+CYP2B6,P20813,R-HSA-211935,Fatty acids
+CYP2B6,P20813,R-HSA-211945,Phase I - Functionalization of compounds
+CYP2B6,P20813,R-HSA-211981,Xenobiotics
+CYP2B6,P20813,R-HSA-211999,CYP2E1 reactions
+CYP3A4,P08684,R-HSA-211945,Phase I - Functionalization of compounds
+CYP3A4,P08684,R-HSA-211981,Xenobiotics
+CYP3A4,P08684,R-HSA-5423646,Aflatoxin activation and detoxification
+CYP3A4,P08684,R-HSA-9027307,Biosynthesis of maresin-like SPMs
+CYP3A4,P08684,R-HSA-9749641,Aspirin ADME
+CYP3A4,P08684,R-HSA-9754706,Atorvastatin ADME
+CYP3A4,P08684,R-HSA-9757110,Prednisone ADME
+ESR1,P03372,R-HSA-1251985,Nuclear signaling by ERBB4
+ESR1,P03372,R-HSA-1257604,PIP3 activates AKT signaling
+ESR1,P03372,R-HSA-2219530,Constitutive Signaling by Aberrant PI3K in Cancer
+ESR1,P03372,R-HSA-383280,Nuclear Receptor transcription pathway
+ESR1,P03372,R-HSA-4090294,SUMOylation of intracellular receptors
+ESR1,P03372,R-HSA-5689896,Ovarian tumor domain proteases
+ESR1,P03372,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling"
+ESR1,P03372,R-HSA-8866910,TFAP2 (AP-2) family regulates transcription of growth factors and their receptors
+ESR1,P03372,R-HSA-8931987,RUNX1 regulates estrogen receptor mediated transcription
+ESR1,P03372,R-HSA-8939211,ESR-mediated signaling
+ESR1,P03372,R-HSA-8939256,RUNX1 regulates transcription of genes involved in WNT signaling
+ESR1,P03372,R-HSA-8939902,Regulation of RUNX2 expression and activity
+ESR1,P03372,R-HSA-9009391,Extra-nuclear estrogen signaling
+ESR1,P03372,R-HSA-9018519,Estrogen-dependent gene expression
+ESR1,P03372,R-HSA-9841251,Mitochondrial unfolded protein response (UPRmt)
+ESR1,P03372,R-HSA-9927418,Developmental Lineage of Mammary Gland Luminal Epithelial Cells
+ESR1,P03372,R-HSA-9927426,Developmental Lineage of Mammary Gland Alveolar Cells
+IL1B,P01584,R-HSA-448706,Interleukin-1 processing
+IL1B,P01584,R-HSA-5620971,Pyroptosis
+IL1B,P01584,R-HSA-5660668,CLEC7A/inflammasome pathway
+IL1B,P01584,R-HSA-6783783,Interleukin-10 signaling
+IL1B,P01584,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling
+IL1B,P01584,R-HSA-9020702,Interleukin-1 signaling
+IL1B,P01584,R-HSA-9660826,Purinergic signaling in leishmaniasis infection
+IL1B,P01584,R-HSA-9960519,CASP4-mediated substrate cleavage
+IL1B,P01584,R-HSA-9960525,CASP5-mediated substrate cleavage
+IL1B,P01584,R-HSA-9968734,Differentiation of Circulating Monocytes
+NR1I2,O75469,R-HSA-383280,Nuclear Receptor transcription pathway
+NR1I2,O75469,R-HSA-4090294,SUMOylation of intracellular receptors
+NR3C1,P04150,R-HSA-3371497,HSP90 chaperone cycle for steroid hormone receptors (SHR) in the presence of ligand
+NR3C1,P04150,R-HSA-383280,Nuclear Receptor transcription pathway
+NR3C1,P04150,R-HSA-4090294,SUMOylation of intracellular receptors
+NR3C1,P04150,R-HSA-8849473,PTK6 Expression
+NR3C1,P04150,R-HSA-8939902,Regulation of RUNX2 expression and activity
+NR3C1,P04150,R-HSA-9615017,"FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes"
+NR3C1,P04150,R-HSA-9679191,Potential therapeutics for SARS
+NR3C1,P04150,R-HSA-9768777,Regulation of NPAS4 gene transcription
+REV3L,O60673,R-HSA-110312,Translesion synthesis by REV1
+REV3L,O60673,R-HSA-5655862,Translesion synthesis by POLK
+REV3L,O60673,R-HSA-5656121,Translesion synthesis by POLI
+REV3L,O60673,R-HSA-9968295,Somatic hypermutation of immunoglobulin genes by error-prone mismatch repair (MMR)
+REV3L,O60673,R-HSA-9968297,Somatic hypermutation of immunoglobulin genes by error-prone base excision repair (BER)

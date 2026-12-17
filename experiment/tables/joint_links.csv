@@ -1,0 +1,13 @@
+gene,entrez,accession,shared,pbo,pyrethrins,brain_RNA,mental_n,terms,pmids,expression_contrasts
+AKT1,207,P31749,False,,CTD,Detected in all,4,"Amphetamine-Related Disorders|Marijuana Abuse|Psychoses, Substance-Induced|Schizophrenia",14745448|15982448|17915974|21187413|15982448|21041608,
+CASP4,837,P49662,False,,CTD,Detected in all,1,Schizophrenia,21743468,
+CD40,958,P25942,True,EPA|PubChem,CTD,Detected in all,0,,,
+CYP1A1,1543,P04798,False,CTD|EPA|PubChem,,Detected in single,1,Autism Spectrum Disorder,35663546,
+CYP1A2,1544,P05177,False,CTD|EPA|PubChem,,Detected in all,1,Autism Spectrum Disorder,35663546,
+CYP2B6,1555,P20813,True,EPA|PubChem,CTD,Detected in all,2,Autism Spectrum Disorder|Tobacco Use Disorder,20418888|35663546,
+CYP3A4,1576,P08684,True,ChEMBL|EPA|PubChem,CTD,Detected in all,0,,,
+ESR1,2099,P03372,True,EPA|PubChem,EPA,Detected in all,1,"Psychoses, Substance-Induced",19386276,
+IL1B,3553,P01584,False,CTD,,Detected in all,1,Schizophrenia,18583979|39490508,
+NR1I2,8856,O75469,True,EPA|PubChem,CTD,Not detected,0,,,
+NR3C1,2908,P04150,True,PubChem,EPA,Detected in all,6,Bipolar Disorder|Cocaine-Related Disorders|Depressive Disorder|Mood Disorders|Psychotic Disorders|Schizophrenia,12805318|19234455|14708030|14708030|21647420|29921868,
+REV3L,5980,O60673,True,EPA|PubChem,EPA,Detected in all,0,,,GSE53987 / 238736_at / Hippocampus: Schizophrenia

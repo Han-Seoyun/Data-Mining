@@ -1,0 +1,210 @@
+disease_id,disease_name,db,pathway,title,ingredients,genes
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa00140,Steroid hormone biosynthesis - Homo sapiens (human),1,CYP1A1|CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa00232,Caffeine metabolism - Homo sapiens (human),1,CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa00380,Tryptophan metabolism - Homo sapiens (human),1,CYP1A1|CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa00590,Arachidonic acid metabolism - Homo sapiens (human),1,CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa00591,Linoleic acid metabolism - Homo sapiens (human),1,CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa00830,Retinol metabolism - Homo sapiens (human),2,CYP1A1|CYP1A2|CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa00980,Metabolism of xenobiotics by cytochrome P450 - Homo sapiens (human),2,CYP1A1|CYP1A2|CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa00982,Drug metabolism - cytochrome P450 - Homo sapiens (human),2,CYP1A2|CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa01100,Metabolic pathways - Homo sapiens (human),2,CYP1A1|CYP1A2|CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa04913,Ovarian steroidogenesis - Homo sapiens (human),1,CYP1A1
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa05204,Chemical carcinogenesis - DNA adducts - Homo sapiens (human),1,CYP1A1|CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),2,CYP1A1|CYP1A2|CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa05208,Chemical carcinogenesis - reactive oxygen species - Homo sapiens (human),1,CYP1A1|CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2,CYP1A1|CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-156581,Methylation,1,CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-1989781,PPARA activates gene expression,1,CYP1A1
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-211935,Fatty acids,1,CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-211945,Phase I - Functionalization of compounds,1,CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-211957,Aromatic amines can be N-hydroxylated or N-dealkylated by CYP1A2,1,CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-211981,Xenobiotics,2,CYP1A1|CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-211999,CYP2E1 reactions,1,CYP2B6
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-2142670,Synthesis of epoxy (EET) and dihydroxyeicosatrienoic acids (DHET),1,CYP1A1|CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-2142816,Synthesis of (16-20)-hydroxyeicosatetraenoic acids (HETE),1,CYP1A1|CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-5423646,Aflatoxin activation and detoxification,1,CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-9018681,Biosynthesis of protectins,1,CYP1A1|CYP1A2
+MESH:D000067877,Autism Spectrum Disorder,Reactome,R-HSA-9027307,Biosynthesis of maresin-like SPMs,1,CYP1A2
+MESH:D012559,Schizophrenia,KEGG,hsa01521,EGFR tyrosine kinase inhibitor resistance - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa01522,Endocrine resistance - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa01523,Antifolate resistance - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa01524,Platinum drug resistance - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04010,MAPK signaling pathway - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04012,ErbB signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04014,Ras signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04015,Rap1 signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04022,cGMP-PKG signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04024,cAMP signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04060,Cytokine-cytokine receptor interaction - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04062,Chemokine signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04064,NF-kappa B signaling pathway - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04066,HIF-1 signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04068,FoxO signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04071,Sphingolipid signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04072,Phospholipase D signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04140,Autophagy - animal - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04150,mTOR signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04151,PI3K-Akt signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04152,AMPK signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04210,Apoptosis - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04211,Longevity regulating pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04213,Longevity regulating pathway - multiple species - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04217,Necroptosis - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04218,Cellular senescence - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04261,Adrenergic signaling in cardiomyocytes - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04370,VEGF signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04371,Apelin signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04380,Osteoclast differentiation - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04510,Focal adhesion - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04517,IgSF CAM signaling - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04518,Integrin signaling - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04550,Signaling pathways regulating pluripotency of stem cells - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04611,Platelet activation - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04613,Neutrophil extracellular trap formation - Homo sapiens (human),1,AKT1|CASP4
+MESH:D012559,Schizophrenia,KEGG,hsa04620,Toll-like receptor signaling pathway - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04621,NOD-like receptor signaling pathway - Homo sapiens (human),2,CASP4|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04623,Cytosolic DNA-sensing pathway - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04625,C-type lectin receptor signaling pathway - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04630,JAK-STAT signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04640,Hematopoietic cell lineage - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04657,IL-17 signaling pathway - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04659,Th17 cell differentiation - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04660,T cell receptor signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04662,B cell receptor signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04664,Fc epsilon RI signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04666,Fc gamma R-mediated phagosome formation - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04668,TNF signaling pathway - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04722,Neurotrophin signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04725,Cholinergic synapse - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04728,Dopaminergic synapse - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04750,Inflammatory mediator regulation of TRP channels - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04810,Regulation of actin cytoskeleton - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04900,Neuroendocrine signaling pathway of hypothalamus-pituitary axis - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04910,Insulin signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04914,Progesterone-mediated oocyte maturation - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04915,Estrogen signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04917,Prolactin signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04919,Thyroid hormone signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04920,Adipocytokine signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04922,Glucagon signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04923,Regulation of lipolysis in adipocytes - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04926,Relaxin signaling pathway - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04929,GnRH secretion - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04931,Insulin resistance - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04932,Non-alcoholic fatty liver disease - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04933,AGE-RAGE signaling pathway in diabetic complications - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04935,"Growth hormone synthesis, secretion and action - Homo sapiens (human)",1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa04936,Alcoholic liver disease - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04940,Type I diabetes mellitus - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa04973,Carbohydrate digestion and absorption - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05010,Alzheimer disease - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05017,Spinocerebellar ataxia - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05020,Prion disease - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05022,Pathways of neurodegeneration - multiple diseases - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05130,Pathogenic Escherichia coli infection - Homo sapiens (human),2,CASP4|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05131,Shigellosis - Homo sapiens (human),2,AKT1|CASP4|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05132,Salmonella infection - Homo sapiens (human),2,AKT1|CASP4|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05133,Pertussis - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05134,Legionellosis - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05135,Yersinia infection - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05140,Leishmaniasis - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05142,Chagas disease - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05143,African trypanosomiasis - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05144,Malaria - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05145,Toxoplasmosis - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05146,Amoebiasis - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05152,Tuberculosis - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05160,Hepatitis C - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05161,Hepatitis B - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05162,Measles - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05163,Human cytomegalovirus infection - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05164,Influenza A - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05165,Human papillomavirus infection - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05166,Human T-cell leukemia virus 1 infection - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05167,Kaposi sarcoma-associated herpesvirus infection - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05168,Herpes simplex virus 1 infection - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05169,Epstein-Barr virus infection - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05170,Human immunodeficiency virus 1 infection - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05171,Coronavirus disease - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05200,Pathways in cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05205,Proteoglycans in cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05207,Chemical carcinogenesis - receptor activation - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05208,Chemical carcinogenesis - reactive oxygen species - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05210,Colorectal cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05211,Renal cell carcinoma - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05212,Pancreatic cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05213,Endometrial cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05214,Glioma - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05215,Prostate cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05218,Melanoma - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05220,Chronic myeloid leukemia - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05221,Acute myeloid leukemia - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05222,Small cell lung cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05223,Non-small cell lung cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05224,Breast cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05225,Hepatocellular carcinoma - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05226,Gastric cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05230,Central carbon metabolism in cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05231,Choline metabolism in cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05235,PD-L1 expression and PD-1 checkpoint pathway in cancer - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05321,Inflammatory bowel disease - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05323,Rheumatoid arthritis - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05332,Graft-versus-host disease - Homo sapiens (human),1,IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05415,Diabetic cardiomyopathy - Homo sapiens (human),1,AKT1
+MESH:D012559,Schizophrenia,KEGG,hsa05417,Lipid and atherosclerosis - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,KEGG,hsa05418,Fluid shear stress and atherosclerosis - Homo sapiens (human),2,AKT1|IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-111447,Activation of BAD and translocation to mitochondria ,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-1257604,PIP3 activates AKT signaling,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-1358803,Downregulation of ERBB2:ERBB3 signaling,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-1445148,Translocation of SLC2A4 (GLUT4) to the plasma membrane,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-1474151,"Tetrahydrobiopterin (BH4) synthesis, recycling, salvage and regulation",1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-165159,MTOR signalling,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-165181,Inhibition of TSC complex formation by AKT (PKB),1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-168638,NOD1/2 Signaling Pathway,1,CASP4
+MESH:D012559,Schizophrenia,Reactome,R-HSA-198323,AKT phosphorylates targets in the cytosol,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-198693,AKT phosphorylates targets in the nucleus,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-199418,Negative regulation of the PI3K/AKT network,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-203615,eNOS activation,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-211163,AKT-mediated inactivation of FOXO1A,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-354192,Integrin signaling,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-3769402,Deactivation of the beta-catenin transactivating complex,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-389357,CD28 dependent PI3K/Akt signaling,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-389513,Co-inhibition by CTLA4,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-392451,G beta:gamma signalling through PI3Kgamma,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-448706,Interleukin-1 processing,1,IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-450385,Butyrate Response Factor 1 (BRF1) binds and destabilizes mRNA,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-450604,KSRP (KHSRP) binds and destabilizes mRNA,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-5218920,VEGFR2 mediated vascular permeability,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-5620971,Pyroptosis,2,CASP4|IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-5628897,TP53 Regulates Metabolic Genes,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-5660668,CLEC7A/inflammasome pathway,1,IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-5674400,Constitutive Signaling by AKT1 E17K in Cancer,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-6783783,Interleukin-10 signaling,1,IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-6785807,Interleukin-4 and Interleukin-13 signaling,2,AKT1|IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-6804757,Regulation of TP53 Degradation,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-6804758,Regulation of TP53 Activity through Acetylation,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-6804759,Regulation of TP53 Activity through Association with Co-factors,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-6811558,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling",1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-69202,Cyclin E associated events during G1/S transition ,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-69656,Cyclin A:Cdk2-associated events at S phase entry,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-8849469,PTK6 Regulates RTKs and Their Effectors AKT1 and DOK1,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-8876198,RAB GEFs exchange GTP for GDP on RABs,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-8941332,RUNX2 regulates genes involved in cell migration,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-8948751,Regulation of PTEN stability and activity,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9009391,Extra-nuclear estrogen signaling,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9020702,Interleukin-1 signaling,1,IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9604323,Negative regulation of NOTCH4 signaling,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9607240,FLT3 Signaling,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9614399,Regulation of localization of FOXO transcription factors,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9634638,Estrogen-dependent nuclear events downstream of ESR-membrane signaling,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9660826,Purinergic signaling in leishmaniasis infection,1,IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9755511,KEAP1-NFE2L2 pathway,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9755779,SARS-CoV-2 targets host intracellular signalling and regulatory pathways,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9841251,Mitochondrial unfolded protein response (UPRmt),1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9856530,High laminar flow shear stress activates signaling by PIEZO1 and PECAM1:CDH5:KDR in endothelial cells,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9856532,Mechanical load activates signaling by PIEZO1 and integrins in osteocytes,1,AKT1
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9948001,CASP4 inflammasome assembly,1,CASP4
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9956593,Enterobacterial factors antagonize host defense ,1,CASP4
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9960519,CASP4-mediated substrate cleavage,2,CASP4|IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9960525,CASP5-mediated substrate cleavage,1,IL1B
+MESH:D012559,Schizophrenia,Reactome,R-HSA-9968734,Differentiation of Circulating Monocytes,1,IL1B

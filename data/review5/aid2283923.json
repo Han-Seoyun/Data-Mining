@@ -1,0 +1,111 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 2283923,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "30476",
+              "source_id": {
+                "str": "2131"
+              },
+              "date": {
+                "std": {
+                  "year": 2026,
+                  "month": 9,
+                  "day": 15
+                }
+              }
+            }
+          },
+          "name": "TOX21_DT40_657_LUC: Tox21 DNA Damage Assay in DT40 cells with Ku70 and Rad54 gene deletions",
+          "description": [
+            "TOX21_DT40_LUC is a cell-based, single-readout assay that uses DT40, a chicken lymphoblast cell line, with measurements taken at 40 hours after chemical dosing in a 1536-well plate. See tox21-dt40-p1.TOX21_DT40_657_LUC is an assay readout measuring cellular ATP content as a determinant of cell viability using CellTiter-Glo Luciferase-coupled ATP quantitationData from the assay component TOX21_DT40_657_LUC was analyzed into 1 assay endpoint. This assay endpoint, TOX21_DT40_657_LUC, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of viability reporter, loss-of-signal activity can be used to understand changes in the reporter gene as they relate to the gene Rev3. Furthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the DNA repair family."
+          ],
+          "protocol": [
+            "Quality Control Precautions: Cell Media Required: Growth (89% RPMI1640, 10% Heated Inactive FBS, 1% Chicken serum, 50uM 2-Mercapto ethanol, 100U/mL-100ug/mL Penn-strep), Assay Medium (89% RPMI1640, 10% Heated Inactive FBS, 1% Chicken serum, 50uM 2-Mercapto ethanol, 100U/mL-100ug/mL Penn-strep), Thaw Medium (89% RPMI1640, 10% Heated Inactive FBS, 1% Chicken serum, 50uM 2-Mercapto ethanol, 100U/mL-100ug/mL Penn-strep), Freezing Medium (100% Recovery Cell Culture Freezing Medium)Cell Thawing Method: Place 14 mL of pre-warmed thaw medium into a 15 mL of conical tube. Remove the vial of cells to be thawed from liquid nitrogen and thaw rapidly by placing at 37C in a water bath with gentle agitation for 12 minutes. Decontaminate the vial by wiping with 70% ethanol before opening in a biological safety cabinet. Transfer the vial contents dropwise into 14 mL of thaw medium in a sterile 15mL conical tub. Centrifuge cells at 900 rpm for 4 minutes and resuspend in thaw medium. Transfer contents to the T75 tissue culture flask containing Growth Medium and place flask in a humidified 37C/5% CO2 incubator.Cell Propagation method: Cells were cultured as a suspension in a humidified atmosphere with 5% CO2 at 37C. Cultures can be maintained by addition or replacement of fresh medium every day.Assay Protocol: 300 DT40 mutant cells in 5 uL/well were dispensed into white, solid-bottom 1536-well plates using a Multidrop Combi (ThermoFisher Scientific, Waltham, MA) dispenser. After the assay plates were incubated at 37 C/5% CO2 for approximately 0.5 hour, 23 nL of compounds dissolved in DMSO, positive controls or DMSO only was transferred into the assay plate by a pintool work station (Kalypsys, San Diego, CA). The assay plates were incubated at 37 C/5% CO2 for 40 hours. After 5 uL per well of CellTiter-Glo reagent was added into each well of the assay plates, the plates were incubated for 30 min at room temperature and the luminescence intensity of the plates was measured using a ViewLux (PerkinElmer, Shelton, CT) plate reader."
+          ],
+          "comment": [
+            "The US Environmental Protection Agency (US EPA)'s Toxicity Forecaster (ToxCast) program makes in vitro medium- and high-throughput screening assay data publicly available for prioritization and hazard characterization of thousands of chemicals. Please review the vignette for the ToxCast Data Analysis Pipeline (tcpl) R package https://cran.r-project.org/web/packages/tcpl/index.html for comprehensive documentation describing ToxCast data processing, retrieval, and interpretation. This information is sourced from ToxCast's invitrodb v4.3. The continuous hit call value (hitc), fit category (fitc), and cautionary flags can be used to understand the goodness-of-fit, enabling the user to decide the stringency with which to filter and interpret results. Hitc may be further binarized into active or inactive, depending on the level of stringency required by the user; herein, hitc greater than or equal to 0.90 is active, hitc between 0 and 0.90 is inactive, and hitc less than 0 is not applicable (i.e. response is biologically irrelevant), but different thresholds may be used. Fitc summarize curve behavior by examining relative activity, efficacy, and potency comparisons between the AC50 and the concentration range screened. Cautionary flags, stored in mc6, are programmatically generated and indicate characteristics of a curve that may need extra attention or potential anomalies in the data. Users may review filtered groupings to understand high-confidence curves. Each assay may utilize different acceptance criteria and quality assurance methods as it pertains to the individual assay platform and implementation. ToxCast data can provide initial screening information about the capacity for a chemical to elicit a biological response; caution is advised with extrapolation of these results to organism-level responses. The potential for a chemical to result in adverse health outcomes in living systems is a function of multiple factors, and this assay is not intended to provide predictive details regarding long term or indirect adverse effects in complex biological systems but can aid in the prioritization of compound selection for more resource intensive toxicity studies.",
+            "Disclaimer: This is a work of the U.S. Government and is not subject to copyright protection in the U.S. Any mention of trade names, manufacturers or products does not imply an endorsement by the US Government or the United States Environmental Protection Agency. EPA and its employees do not endorse any commercial products, services, or enterprises."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "https://clowder.edap-cluster.com/files/68a37c22e4b02565fc7b3417"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://www.epa.gov/comptox-tools/toxicity-forecasting-toxcast"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://comptox.epa.gov/dashboard/assay-endpoints/2131"
+              }
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "AC50",
+              "description": [
+                "Concentration at which compound exhibits 50% of its maximal predicted change in response"
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 2,
+              "name": "HITC",
+              "description": [
+                "Continuous activity hit call value, ranging from -1 to 1. Continuous hitc are defined as the product of three proportional weights representing the confidence that: 1) the AIC of the winning model is better than the constant model (i.e., winning model is not fit to background noise); 2) at least one concentration has a median response that exceeds cutoff; and, 3) the top from the winning model exceeds the cutoff. The continuous hitc are further binarized into active or inactive designations, depending on the level of stringency required by the user; herein, hitc < 0.90 are considered inactive. Negative hitc suggest activity occur in an unintended response direction."
+              ],
+              "type": 1
+            },
+            {
+              "tid": 3,
+              "name": "BMD",
+              "description": [
+                "Benchmark dose. Concentration at which compound exhibits the benchmark response (BMR) level of change in response."
+              ],
+              "type": 1,
+              "unit": 5
+            }
+          ],
+          "revision": 1,
+          "target": [
+            {
+              "name": "DNA repair",
+              "mol_id": {
+                "other": "cell cycle"
+              },
+              "descr": "TOX21_DT40_657_LUC assay was designed to target cell cycle (cytotoxicity) activity at the cellular (cellular) level, specifically mapping to Rev3 gene(s) using a positive control of tetraoctylammonium bromide. The DT40_657 cells have Rev3 gene deletions (-/-) which is involved in DNA repair. Results should be compared to the isogenic wild-type cells (DT40; aeid 1124 ) and Ku70/Rad54 (DT40_100; aeid 2130) to evaluate potential DNA-damaging agents.",
+              "comment": [
+                "Isogenic chicken DT40 cell lines deficient in different DNA repair pathways, specifically deficient in DNA repair proteins REV3 or KU70/RAD54, can be used to identify genotoxic compounds and aid in characterizing the nature of the DNA damage induced."
+              ]
+            },
+            {
+              "name": "REV3L",
+              "mol_id": {
+                "gene_id": 5980
+              },
+              "descr": "REV3 like, DNA directed polymerase zeta catalytic subunit",
+              "comment": [
+                "REV3 like, DNA directed polymerase zeta catalytic subunit"
+              ]
+            }
+          ],
+          "activity_outcome_method": 0,
+          "substance_type": 255
+        }
+      }
+    }
+  ]
+}

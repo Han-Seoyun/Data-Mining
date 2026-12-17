@@ -1,0 +1,11 @@
+﻿human_relevance_class,activity_outcome,record_count
+HUMAN_SYSTEM_ONLY,Active,27
+HUMAN_SYSTEM_ONLY,Inactive,56
+HUMAN_SYSTEM_ONLY,Inconclusive,8
+HUMAN_SYSTEM_ONLY,Unspecified,4
+HUMAN_TARGET_AND_SYSTEM,Inactive,4
+NONHUMAN,Active,284
+NONHUMAN,Inactive,146
+NONHUMAN,Inconclusive,15
+UNKNOWN,Inactive,2
+UNKNOWN,Unspecified,1

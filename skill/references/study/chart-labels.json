@@ -1,0 +1,47 @@
+{
+  "candidate_comparison": {
+    "title": "Product records and shared genes in four candidate pairs",
+    "panel_a": "Product cases",
+    "panel_b": "Shared CTD genes",
+    "sha256": "8561104a9706a1a78e19fa5b4ffd09070b2f3b917c8ea2fd41114d05fe58aac7"
+  },
+  "mental_sensitivity": {
+    "title": "Shared mental disorder annotations under two filters",
+    "panel_a": "Shared disease IDs",
+    "panel_b": "Genes linked to retained IDs",
+    "sha256": "d7e1643793c5b17799146c86079349b9a4de7e861b467b57cd8e8f6e0b5603c6"
+  },
+  "human_variability": {
+    "title": "Human observations across two exposure studies",
+    "panel_a": "Forearm absorption",
+    "panel_b": "Reported health history",
+    "sha256": "1ee881e7b549e5091fb19c39e3daabca668a36b9398b691349b4c94639a432fd"
+  },
+  "mental_overview": {
+    "title": "Newly covered pairs mapped to four psychiatric terms",
+    "panel_a": "",
+    "panel_b": "",
+    "sha256": "04131d5040262a15f55c4c3c093814f145709312d3f8e91b67ad84aacbfc6753"
+  },
+  "joint_markers": {
+    "title": "Urinary pesticide markers and depressive symptoms",
+    "panel_a": "Adjusted PHQ-9 coefficients for 3-PBA and TCPy",
+    "panel_b": "Interaction estimates",
+    "subtitle": "NHANES 2013–2014 | Adults aged 20+ | Adjusted estimates and 95% confidence intervals",
+    "labels": [
+      "3-PBA alone (n=1,640)",
+      "3-PBA with TCPy (n=1,640)",
+      "TCPy with 3-PBA (n=1,640)",
+      "All complete records (n=1,640)",
+      "Both detected (n=1,448)"
+    ],
+    "note": "These markers do not identify exposure to the selected product pair; PHQ-9 measures symptoms, not a diagnosis.",
+    "sha256": "3801bdfae18389a1e55eb5c0d176b16d0fc332ef9b5ce68430abf157bf3f5858",
+    "label_provenance": {
+      "provider": "upstage",
+      "model": "solar-pro4",
+      "session_id": "ses_d839989daffeD25gHkKrjUXFlx",
+      "recorded_at": "2026-12-16"
+    }
+  }
+}

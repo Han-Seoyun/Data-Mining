@@ -1,0 +1,7 @@
+matplotlib==3.10.8
+numpy==2.4.1
+pandas==3.0.5
+Pillow==12.1.0
+networkx==3.7
+scipy==1.18.1
+requests==2.34.2

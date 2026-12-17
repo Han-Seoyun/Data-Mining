@@ -1,0 +1,37 @@
+chemical_name,cas,pubchem_cid,dtxsid,cas_exact,identity_note,active_edges,active_genes,release,retrieved_at
+Bifenthrin,82657-04-3,6442842,DTXSID9020160,True,eligible,68,41,invitrodb v4.3,2026-12-15
+Ethoxylated castor oil,61791-12-6,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",52623-95-7,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",9002-92-0,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Cyphenothrin,39515-40-7,38283,DTXSID4032536,True,eligible,7,7,invitrodb v4.3,2026-12-15
+Imiprothrin,72963-72-5,123622,DTXSID8034669,True,eligible,0,0,invitrodb v4.3,2026-12-15
+d-Phenothrin,26002-80-2,4767,DTXSID7032688,True,eligible,37,29,invitrodb v4.3,2026-12-15
+Prallethrin,23031-36-9,9839306,DTXSID0032572,True,eligible,128,85,invitrodb v4.3,2026-12-15
+Polyethylene glycolmono (tristyrylphenyl) ether,99734-09-5,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Bis(2-ethylhexyl) maleate,142-16-5,5365125,DTXSID2027094,True,eligible,26,21,invitrodb v4.3,2026-12-15
+Calcium dodecylbenzenesulfonate,26264-06-2,156614057,DTXSID1027891,True,eligible,80,51,invitrodb v4.3,2026-12-15
+Deltamethrin,52918-63-5,40585,DTXSID8020381,True,eligible,44,37,invitrodb v4.3,2026-12-15
+"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Sodium dodecyl sulfate,151-21-3,3423265,DTXSID1026031,True,eligible,135,119,invitrodb v4.3,2026-12-15
+Piperonyl butoxide,51-03-6,5794,DTXSID1021166,True,eligible,81,49,invitrodb v4.3,2026-12-15
+Polyoxyethylene octylphenylether,9002-93-1,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Etofenprox,80844-07-1,71245,DTXSID9032610,True,eligible,35,28,invitrodb v4.3,2026-12-15
+Zeta-Cypermethrin,52315-07-8,12617362,DTXSID40274167,False,DTXSID missing or project CAS absent from PubChem synonyms,0,0,invitrodb v4.3,2026-12-15
+Lambda-cyhalothrin,91465-08-6,6440557,DTXSID7032559,True,eligible,40,33,invitrodb v4.3,2026-12-15
+Metofluthrin,240494-70-6,5282227,DTXSID4034738,True,eligible,0,0,invitrodb v4.3,2026-12-15
+"Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts",68953-91-3,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Ethoxylated propoxylated alcohols (C=8-18),69013-18-9,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Permethrin,52645-53-1,40326,DTXSID8022292,True,eligible,48,32,invitrodb v4.3,2026-12-15
+Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer),,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Polyoxyethylene sorbitan monooleate,9005-65-6,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Polyoxyethylene Sorbitan Trioleate,9005-70-3,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Polyethylene glycol monostearate,9004-99-3,24762,DTXSID5026881,True,eligible,1,1,invitrodb v4.3,2026-12-15
+Sorbitan monooleate,1338-43-8,9920342,DTXSID6027397,True,eligible,13,12,invitrodb v4.3,2026-12-15
+Pyrethrins,8003-34-7,60202781,DTXSID8034873,True,eligible,4,3,invitrodb v4.3,2026-12-15
+"α-Hydro-ω-hydroxypoly(oxy-1,2-ethanediyl)",25322-68-3,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+페퍼민트오일,8006-90-4,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+Transfluthrin,118712-89-3,656612,DTXSID4046812,True,eligible,0,0,invitrodb v4.3,2026-12-15
+(Z)-9-octadecenoic acid,112-80-1,445639,DTXSID1025809,True,eligible,18,16,invitrodb v4.3,2026-12-15
+"(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)",9004-98-2,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+"Alcohols, C12-14, ethoxylated",68439-50-9,,,False,no PubChem CID,0,0,invitrodb v4.3,2026-12-15
+α-Cypermethrin,67375-30-8,93357,DTXSID7041201,True,eligible,8,8,invitrodb v4.3,2026-12-15

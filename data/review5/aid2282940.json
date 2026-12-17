@@ -1,0 +1,111 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 2282940,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "30476",
+              "source_id": {
+                "str": "75"
+              },
+              "date": {
+                "std": {
+                  "year": 2026,
+                  "month": 9,
+                  "day": 15
+                }
+              }
+            }
+          },
+          "name": "ATG_ERE_CIS: Attagene CIS-FACTORIAL HepG2 Assay for Estrogen Response Element (ERE)",
+          "description": [
+            "ATG_CIS is a cell-based, multiplexed-readout assay that uses HepG2, a human liver cell line, with measurements taken at 24 hours after chemical dosing in a 24-well plate.ATG_ERE_CIS is one of 52 assay component(s) measured or calculated from the ATG_CIS assay. It is designed to make measurements of mRNA induction, a form of inducible reporter, as detected with fluorescence intensity signals by Reverse transcription polymerase chain reaction (RT-PCR) and Capillary electrophoresis technology.Data from the assay component ATG_ERE_CIS was analyzed into 1 assay endpoint. This assay endpoint, ATG_ERE_CIS, was analyzed with bidirectional fitting relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, measures of mRNA for gain or loss-of-signal activity can be used to understand the reporter gene at the transcription factor-level as they relate to the gene ESR1. Furthermore, this assay endpoint can be referred to as a primary readout, because this assay has produced multiple assay endpoints where this one serves a reporter gene function. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal."
+          ],
+          "protocol": [
+            "Human liver HepG2 cells are transiently transfected with multiple reporter transcription units (MRTUs) in 6-well plates using FuGene 6 reagent (Roche; 3 ml FuGene/1 mg DNA). The MRTU constructs are regulated by a cis-regulating element (promoter). Each RTU expresses a GAL4-UAS that regulates the transcription of a nearby target reporter gene sequence. A major difference between the CIS and TRANS system is that in CIS activities of endogenous TFs are measured, whereas the TRANS assay evaluates changes in activities of exogenous, chimeric NR-Gal4 proteins. Since the HepG2 cell line does not express some nuclear receptors, the CIS assay cannot be used to evaluate these targets.The transfected cells are pooled, plated onto a 96-well plates, and exposed to evaluated compound. At the end of 24 hour incubation, total RNA was isolated using TriZol reagent (Invitrogen). The isolated RNA is then reverse-transcribed using oligo(dT) primer and Mo-MLV reverse transcriptase (Invitrogen) with DNAse I (Ambion) treatment for 30 min. The one-tenth of the produced cDNA was amplified by PCR using Taq DNA polymerase (Invitrogen) and two reporter sequence-specific primers. The PCR products were fluorescently labeled by primer extension with 6-arboxyfluorescein (6-FAM) 5'-labeled reporter sequence-specific primer (2 min at 95 C, 20 s at 68 C and 10 min at 72 C) and these products were digested with 5U of HpaI (New England Biolabs) for 2h at 37 C. The fragments were purified using Qiaquick PCR columns (Qiagen), analyzed on an ABI 3130xL genetic analyzer (Applied Biosystems) with peak positions identified by using a set of X-rhodamine (ROX)-labeled MapMarker1000 molecular weight standards (BioVentures). The raw capillary electrophoresis data was processed using Attagraph software (Attagene)."
+          ],
+          "comment": [
+            "The US Environmental Protection Agency (US EPA)'s Toxicity Forecaster (ToxCast) program makes in vitro medium- and high-throughput screening assay data publicly available for prioritization and hazard characterization of thousands of chemicals. Please review the vignette for the ToxCast Data Analysis Pipeline (tcpl) R package https://cran.r-project.org/web/packages/tcpl/index.html for comprehensive documentation describing ToxCast data processing, retrieval, and interpretation. This information is sourced from ToxCast's invitrodb v4.3. The continuous hit call value (hitc), fit category (fitc), and cautionary flags can be used to understand the goodness-of-fit, enabling the user to decide the stringency with which to filter and interpret results. Hitc may be further binarized into active or inactive, depending on the level of stringency required by the user; herein, hitc greater than or equal to 0.90 is active, hitc between 0 and 0.90 is inactive, and hitc less than 0 is not applicable (i.e. response is biologically irrelevant), but different thresholds may be used. Fitc summarize curve behavior by examining relative activity, efficacy, and potency comparisons between the AC50 and the concentration range screened. Cautionary flags, stored in mc6, are programmatically generated and indicate characteristics of a curve that may need extra attention or potential anomalies in the data. Users may review filtered groupings to understand high-confidence curves. Each assay may utilize different acceptance criteria and quality assurance methods as it pertains to the individual assay platform and implementation. ToxCast data can provide initial screening information about the capacity for a chemical to elicit a biological response; caution is advised with extrapolation of these results to organism-level responses. The potential for a chemical to result in adverse health outcomes in living systems is a function of multiple factors, and this assay is not intended to provide predictive details regarding long term or indirect adverse effects in complex biological systems but can aid in the prioritization of compound selection for more resource intensive toxicity studies.",
+            "Disclaimer: This is a work of the U.S. Government and is not subject to copyright protection in the U.S. Any mention of trade names, manufacturers or products does not imply an endorsement by the US Government or the United States Environmental Protection Agency. EPA and its employees do not endorse any commercial products, services, or enterprises."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "https://clowder.edap-cluster.com/files/68a37c14e4b02565fc7b1243"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://www.epa.gov/comptox-tools/toxicity-forecasting-toxcast"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://comptox.epa.gov/dashboard/assay-endpoints/75"
+              }
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "AC50",
+              "description": [
+                "Concentration at which compound exhibits 50% of its maximal predicted change in response"
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 2,
+              "name": "HITC",
+              "description": [
+                "Continuous activity hit call value, ranging from -1 to 1. Continuous hitc are defined as the product of three proportional weights representing the confidence that: 1) the AIC of the winning model is better than the constant model (i.e., winning model is not fit to background noise); 2) at least one concentration has a median response that exceeds cutoff; and, 3) the top from the winning model exceeds the cutoff. The continuous hitc are further binarized into active or inactive designations, depending on the level of stringency required by the user; herein, hitc < 0.90 are considered inactive. Negative hitc suggest activity occur in an unintended response direction."
+              ],
+              "type": 1
+            },
+            {
+              "tid": 3,
+              "name": "BMD",
+              "description": [
+                "Benchmark dose. Concentration at which compound exhibits the benchmark response (BMR) level of change in response."
+              ],
+              "type": 1,
+              "unit": 5
+            }
+          ],
+          "revision": 1,
+          "target": [
+            {
+              "name": "steroidal",
+              "mol_id": {
+                "other": "nuclear receptor"
+              },
+              "descr": "Changes to fluorescence intensity signals are indicative of inducible changes in transcription factor activity. This is quantified by the level of mRNA reporter sequence unique to the cis-acting reporter gene response element ERE, which is responsive to the endogenous human estrogen receptor 1 [GeneSymbol:ESR1 | GeneID:2099 | Uniprot_SwissProt_Accession:P03372].",
+              "comment": [
+                "Increased transcription activity is measured by increased fluorescent intensity, specifically the increased production of mRNA transcripts production in response to active transcription following transcription factor (TF) interaction with promoter sequences as measured by reverse transcription-polymerase chain reaction (RT-PCR) and capillary electrophoretic detection of fluorescently labeled mRNA."
+              ]
+            },
+            {
+              "name": "ESR1",
+              "mol_id": {
+                "gene_id": 2099
+              },
+              "descr": "estrogen receptor 1",
+              "comment": [
+                "estrogen receptor 1"
+              ]
+            }
+          ],
+          "activity_outcome_method": 0,
+          "substance_type": 255
+        }
+      }
+    }
+  ]
+}

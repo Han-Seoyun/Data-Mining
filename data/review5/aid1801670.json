@@ -1,0 +1,123 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 1801670,
+            "version": 3
+          },
+          "aid_source": {
+            "db": {
+              "name": "BindingDB",
+              "source_id": {
+                "str": "BindingDB_7227_2"
+              }
+            }
+          },
+          "name": "In vitro CYP3A4 Inhibition Assay from US Patent US9144538-B2: \"Cosmetic compositions containing substituted azole and methods for alleviating the signs of photoaged skin\"",
+          "description": [
+            "Cytochrome P450 is a large and diverse group of enzymes that catalyze the oxidation of organic substances. Some members of the CYP family contribute to the elimination of ATRA by catalyzing its 4-hydroxylation in the mammalian liver and skin, including that of humans as well as swine. Applicant evaluated the potential RAMBA activity of several azoles using pig liver microsomes, a rich source of CYP activity, comprising many different CYP 450 isoforms. Therefore, this approach, while a reasonable way to assess CYP inhibitors with broad activities may or may not be the best way to discover RAMBAs with selectivity for the skin, which has a much more narrow complement of CYP expression. As understanding in this area has progressed, a more specific CYP inhibition assay can be used to provide better predictivity of activity in human skin. Nevertheless, this assay may still be used as a general predictor of overall CYP activity."
+          ],
+          "comment": [
+            "Compounds with any of Ki, IC50, Kd, or EC50 activity value <= 10uM are labeled as \"Active\".",
+            "If multiple measurements are available for a given compound, it is labeled as \"Active\" if any of the measurements meet the criterion. Activity values are checked in the order of Ki, IC50, Kd, and EC50. The first entry that meets the above activity threshold is used to determine \"Standard Type\", \"Standard Relation\", and \"PubChem Standard Value\". Otherwise, the first non-empty entry will be used to set those values."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "https://www.bindingdb.org"
+              }
+            },
+            {
+              "xref": {
+                "asurl": "https://www.bindingdb.org/rwd/jsp/dbsearch/assay.jsp?assayid=2&entryid=7227"
+              }
+            },
+            {
+              "xref": {
+                "patent": "US9144538-B2"
+              },
+              "comment": "Cosmetic compositions containing substituted azole and methods for alleviating the signs of photoaged skin",
+              "type": 1
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "Standard Type",
+              "description": [
+                "Standardized activity type (i.e. Ki, IC50, Kd, or EC50)"
+              ],
+              "type": 4
+            },
+            {
+              "tid": 2,
+              "name": "Standard Relation",
+              "description": [
+                "Qualifier (e.g. >, <, =) for \"PubChem Standard Value\""
+              ],
+              "type": 4,
+              "ac_qualifier": true
+            },
+            {
+              "tid": 3,
+              "name": "PubChem Standard Value",
+              "description": [
+                "PubChem standardized value transformed from the value of Ki, IC50, Kd, or EC50. The unit is always micromolar."
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 4,
+              "name": "IC50 Qualifier",
+              "description": [
+                "Qualifier (e.g. >, <, =) for \"IC50\""
+              ],
+              "type": 1
+            },
+            {
+              "tid": 5,
+              "name": "IC50",
+              "type": 1,
+              "unit": 6
+            },
+            {
+              "tid": 6,
+              "name": "Target Accession(s)",
+              "description": [
+                "Protein accession(s) of target"
+              ],
+              "type": 4,
+              "annot": 21
+            },
+            {
+              "tid": 7,
+              "name": "Ligand",
+              "description": [
+                "BindingDB Ligand"
+              ],
+              "type": 4
+            },
+            {
+              "tid": 8,
+              "name": "Target",
+              "description": [
+                "BindingDB Target"
+              ],
+              "type": 4
+            }
+          ],
+          "revision": 3,
+          "activity_outcome_method": 2,
+          "project_category": 7,
+          "assay_group": [
+            "BDB_ENTRY:7227"
+          ]
+        }
+      }
+    }
+  ]
+}

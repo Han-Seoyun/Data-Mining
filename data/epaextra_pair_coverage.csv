@@ -1,0 +1,49 @@
+chemical_a,chemical_b,epa_genes_a,epa_genes_b,epa_shared_genes,epa_pair_covered
+Permethrin,Prallethrin,32,85,24,True
+Pyrethrins,페퍼민트오일,3,0,0,False
+Prallethrin,Sorbitan monooleate,85,12,4,True
+Piperonyl butoxide,Pyrethrins,49,3,2,True
+Prallethrin,d-Phenothrin,85,29,19,True
+Cyphenothrin,Imiprothrin,7,0,0,False
+Piperonyl butoxide,Prallethrin,49,85,36,True
+Deltamethrin,Piperonyl butoxide,37,49,15,True
+Imiprothrin,Zeta-Cypermethrin,0,0,0,False
+Lambda-cyhalothrin,Piperonyl butoxide,33,49,13,True
+Polyethylene glycol monostearate,Prallethrin,1,85,1,True
+(Z)-9-octadecenoic acid,Transfluthrin,16,0,0,False
+"(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)",Zeta-Cypermethrin,0,0,0,False
+"Alcohols, C12-14, ethoxylated",Zeta-Cypermethrin,0,0,0,False
+"Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts",Metofluthrin,0,0,0,False
+Bifenthrin,Ethoxylated castor oil,41,0,0,False
+Bifenthrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",41,0,0,False
+Bifenthrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",41,0,0,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,21,29,12,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,51,33,20,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,51,0,0,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,51,29,20,True
+Deltamethrin,Ethoxylated castor oil,37,0,0,False
+Deltamethrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",37,0,0,False
+Deltamethrin,Polyoxyethylene octylphenylether,37,0,0,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",37,0,0,False
+Deltamethrin,Sodium dodecyl sulfate,37,119,16,True
+Deltamethrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",37,0,0,False
+Ethoxylated castor oil,Lambda-cyhalothrin,0,33,0,False
+Ethoxylated castor oil,Permethrin,0,32,0,False
+Ethoxylated castor oil,Zeta-Cypermethrin,0,0,0,False
+Ethoxylated castor oil,d-Phenothrin,0,29,0,False
+Ethoxylated propoxylated alcohols (C=8-18),Metofluthrin,0,0,0,False
+Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer),Permethrin,0,32,0,False
+Lambda-cyhalothrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",33,0,0,False
+Lambda-cyhalothrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",33,0,0,False
+Permethrin,Polyoxyethylene Sorbitan Trioleate,32,0,0,False
+Permethrin,Polyoxyethylene sorbitan monooleate,32,0,0,False
+Piperonyl butoxide,Sorbitan monooleate,49,12,4,True
+Polyethylene glycol monostearate,d-Phenothrin,1,29,1,True
+"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",Zeta-Cypermethrin,0,0,0,False
+"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",d-Phenothrin,0,29,0,False
+Polyethylene glycolmono (tristyrylphenyl) ether,d-Phenothrin,0,29,0,False
+Polyoxyethylene sorbitan monooleate,Zeta-Cypermethrin,0,0,0,False
+Pyrethrins,Sorbitan monooleate,3,12,0,True
+Pyrethrins,"α-Hydro-ω-hydroxypoly(oxy-1,2-ethanediyl)",3,0,0,False
+Sorbitan monooleate,d-Phenothrin,12,29,2,True
+d-Phenothrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",29,0,0,False

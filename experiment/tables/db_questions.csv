@@ -1,0 +1,14 @@
+Database / source,Question answered,Saved extract,Trace
+Product inventory,Which ingredients co-occur?,111 products; 36 ingredients,D1
+PubChem,Same assay for PBO and prallethrin?,57 matching AIDs; 48 after filters,E11
+KEGG,"PBO + prallethrin, hsa00980?","8 hits; 218 tests, pair background",E12
+ClinPGx,Exact chemical names and variant ID?,3/5 names unmatched; rs35599367 found,E13
+CTD,Which human genes and mental diseases connect?,"2,582 chemical-gene; 7,040 disease-gene rows",D2
+"EPA, PubChem, ChEMBL",PBO + pyrethrins assay mappings?,48 mappings; 30 source keys,E1
+AOP-Wiki,Which events link channel binding to cognition?,7 events in AOP 442,D3
+STRING 12.5,"PBO + prallethrin, human network?","44/46 exact matches, 120 functional edges",E14
+STRING 12.5,"PBO + pyrethrins, seven-gene network?",4 functional edges; species 9606,E2
+KEGG 2021 / Reactome 2022,Which pathways link PBO and pyrethrins?,34/206; 73/607,E3
+GEO,Do shared genes differ in human disease tissue?,10 contrasts; brain and blood,E4
+NHANES 2013-2014,Do biomarkers and modifiers track PHQ-9?,N=1640; 3 modifier tests,E5
+Europe PMC / ClinPGx,What human literature and PGx records exist?,474 unique IDs; 4/4 focal-name PGx misses,E6

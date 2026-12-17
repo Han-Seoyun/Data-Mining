@@ -1,0 +1,48 @@
+{
+  "runtime": {
+    "model": "upstage/solar-mini-4-5",
+    "reasoning_effort": "max",
+    "context": "native 512K input context",
+    "fallback_model": null
+  },
+  "scope": "These items are claim checks, not headings or paragraph slots. Cover the relevant facts with their sources. Use original English. Do not infer an effect from a missing record. Preserve the full evidence packet and apply science_contract.md.",
+  "required_displays": [
+    "priority_ranks",
+    "priority_network",
+    "priority_human"
+  ],
+  "required_tables": [
+    "db_questions",
+    "analysis_corrections"
+  ],
+  "screen": "111 product records contain 36 ingredients and 48 observed unique pairs among 630 possible pairs. Twenty pairs have mappings on both sides and 28 are unevaluable. Trace both chemicals through their identifiers and shared Entrez genes, then reach psychiatric MeSH IDs through those same shared genes. Distinguish duplicate and mirrored EPA/PubChem assay records.",
+  "choice": "Primary decision: PBO + prallethrin is the full-screen molecular follow-up leader with 46 genes + 19 psychiatric terms = 65 nodes and rank 1/20 [26]. On the same 12 evaluable pairs its all, minus-PubChem, minus-EPA and minus-both totals are 65, 50, 65 and 0, with ranks 1, 1, 1 and tied 5. After both exclusions permethrin + prallethrin leads with 6 nodes. PBO + pyrethrins is the separate surveillance priority with 8/111 product co-listings and BH q=0.125 [23]. The molecular lead has 3/111. CDC 34/94 reported illnesses with neurological signs [2] use a separate source and denominator.",
+  "biology": "Use priority_network for the molecular lead. ChEMBL activity 5066653 records active PBO-CYP3A4 potency 501.2 nM in an assay for inhibitors and substrates [28]; the row does not establish inhibition. Altered prallethrin exposure is a hypothesis. PubChem AID 2283374 contains separate single-chemical assay records. AOP 442 event-to-event links are curated and solid, while the prallethrin-to-class-AOP bridge is inferred and dashed [29]. For KE 1983, 19 shared rat-cell assay IDs include two cytotoxicity readouts; among 17 neural readouts 2 are active for both, 10 inactive for both and 5 discordant. EPA identifier 2131 is an AEID.",
+  "network": "STRING is downstream PPI evidence and is not a source for computing the 46 shared genes. STRING maps 44/46 symbols and yields 120 functional edges, 115 with non-text evidence, 68 with experimental support, 18 with experimental score at least 0.7 and 26 in a separate physical query [30]. Preserve source and channel definitions.",
+  "pathways": "The primary pair-background analysis has 133 background genes and 46 selected shared genes. KEGG hsa00980 has 9 pathway genes and 8 overlap; 218 pathways were tested, BH q=0.0636. Reactome R-HSA-211981 has 11 pathway genes and 10 overlap; 612 pathways were tested, BH q=0.0597 [31]. Never describe this as 8 of 133. Strict-set q=0.00330 and project-background q=3.32e-6 are sensitivity results.",
+  "human": "Use priority_human. Lead-pair CTD broad-to-strict disease IDs go from 2 to 0; the expanded 19 terms are a separate projection [27]. For PBO + prallethrin, 45/46 genes were tested in at least one of 10 GEO contrasts, with zero contrast-wide discoveries. GSE53987 uses a 20,848-gene BH family and GSE251778 uses 16,333 genes. Only permethrin + prallethrin has CD69 and NR4A2 discoveries in GSE251778, where sex and platform are confounded and exposure is unmeasured [32].",
+  "variability": "In Wagner-Schuman [11], a tenfold increase applies to urinary 3-PBA concentration; the hyperactivity-impulsivity symptom count ratio is 1.50 and the separate ADHD diagnosis OR is 2.42. Prenatal PBO association with a 3.9-point lower developmental score at 36 months belongs to Horton [13]. Keep pyrethrins CYP3A4 mRNA evidence [5] in the surveillance-pair analysis and never use it as prallethrin evidence.",
+  "survey": "NHANES 2013-14 adults 20+. Urinary 3-PBA and TCPy mark different pesticide classes [14] and neither identifies a named pair. Product N=1,640, Detected N=1,448. The centered log2 product coefficient is 0.0273, Taylor CI -0.077 to 0.132 and BRR CI -0.079 to 0.134 [33]. Modifier minimum q=0.286 and all reported intervals cross zero. Never infer equivalence, safety or absence of interaction.",
+  "surveillance": "PBO + pyrethrins has 7 shared genes and 9 psychiatric terms through those genes, 16 nodes and rank 11/20 [26]. Historical seven-gene and legacy 12-gene analyses belong only to this surveillance pair. CTD disease IDs fall from 5 broad to 2 restricted [27]. The bed-net 3/503 and 0/140 counts are headache events in deltamethrin-alone and deltamethrin-plus-PBO arms [16].",
+  "citations": "Use sections.json. Cite every calculated count with its individually assigned reference number. Named sources map as follows: Wolansky dose-additivity [4], pyrethrins CYP mRNA [5], Wagner-Schuman ADHD [11], Horton prenatal PBO/permethrin [13], Dresser peppermint-oil CYP3A4 [18], EFSA sorbitan [19] and Elens CYP3A4*22 tacrolimus [42]. Put the source number in the same sentence as each quantitative claim. No L-keys, citation ranges or citation by adjacency.",
+  "decision": "Choose PBO + prallethrin for molecular follow-up, retain permethrin + prallethrin as the reduced-source counterexample and PBO + pyrethrins as the separate surveillance priority. Human joint effects and psychiatric causation remain open research questions.",
+  "revision": "A deterministic mismatch in chemical identity, identifier namespace, denominator, direction, citation mapping or registered display is blocking. A patch request returns only the requested fields or blocks and preserves every valid field. Redundant caveats, optional omissions and stylistic preferences are warnings and must not block DOCX production.",
+  "terminology": {
+    "ambiguous_terms": [
+      "triage signal",
+      "curated parallelism",
+      "two ranking logics",
+      "strongest human signal",
+      "evidence bridge",
+      "human relevance"
+    ],
+    "preferred_terms": [
+      "product count",
+      "case proportion",
+      "shared gene count",
+      "psychiatric MeSH ID reached through a shared gene",
+      "adjusted slope difference",
+      "assay endpoint"
+    ]
+  }
+}

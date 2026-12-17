@@ -1,0 +1,28 @@
+{
+  "schema_version": 2,
+  "mode": "independent_reproduction",
+  "report_language": "en",
+  "report_format": "docx",
+  "max_pages": 20,
+  "author_model": "Solar Mini 4.5",
+  "research_scope": "36 insecticide/product ingredients; human neurotoxicity context; AOP 442 / AO 402",
+  "optional": [
+    "external literature",
+    "mental-disorder deep analysis",
+    "individual variability"
+  ],
+  "model_id": "solar-mini-4-5",
+  "reasoning_effort": "max",
+  "context_window": 524288,
+  "body_pt": 11,
+  "analysis_requirements": [
+    "database_explanation",
+    "identifier_joins",
+    "candidate_combination_rationale"
+  ],
+  "post_generation_checks": [
+    "solar_authorship",
+    "docx_layout_review",
+    "independent_conclusion_reproduction"
+  ]
+}

@@ -1,0 +1,49 @@
+retrieved_at,chemical_a,chemical_b,query_trials_a,query_trials_b,registry_common_trials,registry_common_nct_ids,same_intervention_trials,same_intervention_nct_ids,product_follow_up_trials,product_follow_up_nct_ids,evidence_class,direct_pair_neuro_or_psychiatric_trial,interpretation
+2026-12-15,Permethrin,Prallethrin,64,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Pyrethrins,페퍼민트오일,11,99,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Prallethrin,Sorbitan monooleate,0,1,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Piperonyl butoxide,Pyrethrins,13,11,1,NCT07191457,0,,2,NCT01803581|NCT03617926,registry_text_intersection+product_label_follow_up,False,Manual outcome review required; registry co-mention alone is not joint exposure
+2026-12-15,Prallethrin,d-Phenothrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Cyphenothrin,Imiprothrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Piperonyl butoxide,Prallethrin,13,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Deltamethrin,Piperonyl butoxide,13,13,2,NCT04157894|NCT04566510,2,NCT04157894|NCT04566510,0,,registry_text_intersection,False,Manual outcome review required; registry co-mention alone is not joint exposure
+2026-12-15,Imiprothrin,Zeta-Cypermethrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Lambda-cyhalothrin,Piperonyl butoxide,1,13,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Polyethylene glycol monostearate,Prallethrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,(Z)-9-octadecenoic acid,Transfluthrin,139,17,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,"(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)",Zeta-Cypermethrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,"Alcohols, C12-14, ethoxylated",Zeta-Cypermethrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,"Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts",Metofluthrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Bifenthrin,Ethoxylated castor oil,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Bifenthrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Bifenthrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Bis(2-ethylhexyl) maleate,d-Phenothrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,0,1,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Calcium dodecylbenzenesulfonate,d-Phenothrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Deltamethrin,Ethoxylated castor oil,13,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Deltamethrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",13,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Deltamethrin,Polyoxyethylene octylphenylether,13,1,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",13,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Deltamethrin,Sodium dodecyl sulfate,13,86,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Deltamethrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",13,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Ethoxylated castor oil,Lambda-cyhalothrin,0,1,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Ethoxylated castor oil,Permethrin,0,64,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Ethoxylated castor oil,Zeta-Cypermethrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Ethoxylated castor oil,d-Phenothrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Ethoxylated propoxylated alcohols (C=8-18),Metofluthrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer),Permethrin,0,64,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Lambda-cyhalothrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",1,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Lambda-cyhalothrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",1,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Permethrin,Polyoxyethylene Sorbitan Trioleate,64,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Permethrin,Polyoxyethylene sorbitan monooleate,64,149,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Piperonyl butoxide,Sorbitan monooleate,13,1,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Polyethylene glycol monostearate,d-Phenothrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",Zeta-Cypermethrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",d-Phenothrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Polyethylene glycolmono (tristyrylphenyl) ether,d-Phenothrin,0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Polyoxyethylene sorbitan monooleate,Zeta-Cypermethrin,149,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Pyrethrins,Sorbitan monooleate,11,1,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Pyrethrins,"α-Hydro-ω-hydroxypoly(oxy-1,2-ethanediyl)",11,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,Sorbitan monooleate,d-Phenothrin,1,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint
+2026-12-15,d-Phenothrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",0,0,0,,0,,0,,none,False,No trial jointly measures both named ingredients and a central neurologic or psychiatric endpoint

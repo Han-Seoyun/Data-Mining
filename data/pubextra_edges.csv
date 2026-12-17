@@ -1,0 +1,899 @@
+chemical_name,gene_id,gene_symbol,aid,source_url
+(Z)-9-octadecenoic acid,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+(Z)-9-octadecenoic acid,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+(Z)-9-octadecenoic acid,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+(Z)-9-octadecenoic acid,1565,CYP2D6,2284394,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284394
+(Z)-9-octadecenoic acid,1733,DIO1,2283987,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283987
+(Z)-9-octadecenoic acid,1734,DIO2,2284050,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284050
+(Z)-9-octadecenoic acid,1735,DIO3,2284055,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284055
+(Z)-9-octadecenoic acid,1786,DNMT1,588458,https://pubchem.ncbi.nlm.nih.gov/bioassay/588458
+(Z)-9-octadecenoic acid,2099,ESR1,2283419,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283419
+(Z)-9-octadecenoic acid,2168,FABP1,407370,https://pubchem.ncbi.nlm.nih.gov/bioassay/407370
+(Z)-9-octadecenoic acid,2168,FABP1,407371,https://pubchem.ncbi.nlm.nih.gov/bioassay/407371
+(Z)-9-octadecenoic acid,2167,FABP4,1312065,https://pubchem.ncbi.nlm.nih.gov/bioassay/1312065
+(Z)-9-octadecenoic acid,2167,FABP4,307907,https://pubchem.ncbi.nlm.nih.gov/bioassay/307907
+(Z)-9-octadecenoic acid,2171,FABP5,307909,https://pubchem.ncbi.nlm.nih.gov/bioassay/307909
+(Z)-9-octadecenoic acid,2194,FASN,602261,https://pubchem.ncbi.nlm.nih.gov/bioassay/602261
+(Z)-9-octadecenoic acid,2864,FFAR1,1345809,https://pubchem.ncbi.nlm.nih.gov/bioassay/1345809
+(Z)-9-octadecenoic acid,338557,FFAR4,1345188,https://pubchem.ncbi.nlm.nih.gov/bioassay/1345188
+(Z)-9-octadecenoic acid,2353,FOS,2282931,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282931
+(Z)-9-octadecenoic acid,51053,GMNN,624296,https://pubchem.ncbi.nlm.nih.gov/bioassay/624296
+(Z)-9-octadecenoic acid,389434,IYD,2284317,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284317
+(Z)-9-octadecenoic acid,3725,JUN,2282931,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282931
+(Z)-9-octadecenoic acid,2648,KAT2A,504327,https://pubchem.ncbi.nlm.nih.gov/bioassay/504327
+(Z)-9-octadecenoic acid,3757,KCNH2,1511,https://pubchem.ncbi.nlm.nih.gov/bioassay/1511
+(Z)-9-octadecenoic acid,3757,KCNH2,1835,https://pubchem.ncbi.nlm.nih.gov/bioassay/1835
+(Z)-9-octadecenoic acid,3757,KCNH2,2121,https://pubchem.ncbi.nlm.nih.gov/bioassay/2121
+(Z)-9-octadecenoic acid,3784,KCNQ1,2283,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283
+(Z)-9-octadecenoic acid,3784,KCNQ1,493006,https://pubchem.ncbi.nlm.nih.gov/bioassay/493006
+(Z)-9-octadecenoic acid,3784,KCNQ1,493007,https://pubchem.ncbi.nlm.nih.gov/bioassay/493007
+(Z)-9-octadecenoic acid,4137,MAPT,596,https://pubchem.ncbi.nlm.nih.gov/bioassay/596
+(Z)-9-octadecenoic acid,4170,MCL1,1022,https://pubchem.ncbi.nlm.nih.gov/bioassay/1022
+(Z)-9-octadecenoic acid,4780,NFE2L2,2282992,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282992
+(Z)-9-octadecenoic acid,7376,NR1H2,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+(Z)-9-octadecenoic acid,10062,NR1H3,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+(Z)-9-octadecenoic acid,9971,NR1H4,2282946,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282946
+(Z)-9-octadecenoic acid,8204,NRIP1,2061331,https://pubchem.ncbi.nlm.nih.gov/bioassay/2061331
+(Z)-9-octadecenoic acid,5338,PLD2,1345285,https://pubchem.ncbi.nlm.nih.gov/bioassay/1345285
+(Z)-9-octadecenoic acid,5347,PLK1,720504,https://pubchem.ncbi.nlm.nih.gov/bioassay/720504
+(Z)-9-octadecenoic acid,5465,PPARA,1094404,https://pubchem.ncbi.nlm.nih.gov/bioassay/1094404
+(Z)-9-octadecenoic acid,5465,PPARA,1114584,https://pubchem.ncbi.nlm.nih.gov/bioassay/1114584
+(Z)-9-octadecenoic acid,5465,PPARA,2283001,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283001
+(Z)-9-octadecenoic acid,5465,PPARA,2283359,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283359
+(Z)-9-octadecenoic acid,5465,PPARA,651778,https://pubchem.ncbi.nlm.nih.gov/bioassay/651778
+(Z)-9-octadecenoic acid,5467,PPARD,1114582,https://pubchem.ncbi.nlm.nih.gov/bioassay/1114582
+(Z)-9-octadecenoic acid,5467,PPARD,2283002,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283002
+(Z)-9-octadecenoic acid,5468,PPARG,1114583,https://pubchem.ncbi.nlm.nih.gov/bioassay/1114583
+(Z)-9-octadecenoic acid,5468,PPARG,2283007,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283007
+(Z)-9-octadecenoic acid,5468,PPARG,2283370,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283370
+(Z)-9-octadecenoic acid,5742,PTGS1,1961826,https://pubchem.ncbi.nlm.nih.gov/bioassay/1961826
+(Z)-9-octadecenoic acid,5742,PTGS1,1961828,https://pubchem.ncbi.nlm.nih.gov/bioassay/1961828
+(Z)-9-octadecenoic acid,5770,PTPN1,1657531,https://pubchem.ncbi.nlm.nih.gov/bioassay/1657531
+(Z)-9-octadecenoic acid,8438,RAD54L,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+(Z)-9-octadecenoic acid,5914,RARA,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+(Z)-9-octadecenoic acid,5915,RARB,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+(Z)-9-octadecenoic acid,5916,RARG,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+(Z)-9-octadecenoic acid,6257,RXRB,2283013,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283013
+(Z)-9-octadecenoic acid,6906,SERPINA7,2284343,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284343
+(Z)-9-octadecenoic acid,7015,TERT,1159977,https://pubchem.ncbi.nlm.nih.gov/bioassay/1159977
+(Z)-9-octadecenoic acid,7276,TTR,2284431,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284431
+(Z)-9-octadecenoic acid,7398,USP1,504865,https://pubchem.ncbi.nlm.nih.gov/bioassay/504865
+(Z)-9-octadecenoic acid,387703,XRCC6P1,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Bifenthrin,5243,ABCB1,2283460,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283460
+Bifenthrin,5243,ABCB1,2283684,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283684
+Bifenthrin,9429,ABCG2,2283465,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283465
+Bifenthrin,174,AFP,2283472,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283472
+Bifenthrin,367,AR,1259243,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259243
+Bifenthrin,367,AR,1259247,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259247
+Bifenthrin,367,AR,2283395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283395
+Bifenthrin,367,AR,2283747,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283747
+Bifenthrin,367,AR,2283787,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283787
+Bifenthrin,958,CD40,2283088,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283088
+Bifenthrin,969,CD69,2283089,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283089
+Bifenthrin,1435,CSF1,2283060,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283060
+Bifenthrin,1435,CSF1,2283083,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283083
+Bifenthrin,3576,CXCL8,2283078,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283078
+Bifenthrin,3576,CXCL8,2283094,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283094
+Bifenthrin,1543,CYP1A1,2283454,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283454
+Bifenthrin,1543,CYP1A1,2283673,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283673
+Bifenthrin,1543,CYP1A1,2283705,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283705
+Bifenthrin,1544,CYP1A2,2283479,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283479
+Bifenthrin,1544,CYP1A2,2283683,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283683
+Bifenthrin,1544,CYP1A2,2284393,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284393
+Bifenthrin,1555,CYP2B6,2283481,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283481
+Bifenthrin,1555,CYP2B6,2283677,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283677
+Bifenthrin,1555,CYP2B6,2283686,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283686
+Bifenthrin,1555,CYP2B6,2283699,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283699
+Bifenthrin,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+Bifenthrin,1557,CYP2C19,2283113,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283113
+Bifenthrin,1557,CYP2C19,2283482,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283482
+Bifenthrin,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+Bifenthrin,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Bifenthrin,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Bifenthrin,1565,CYP2D6,2284394,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284394
+Bifenthrin,1571,CYP2E1,2283485,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283485
+Bifenthrin,1576,CYP3A4,2283487,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283487
+Bifenthrin,1576,CYP3A4,2283680,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283680
+Bifenthrin,1576,CYP3A4,2283689,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283689
+Bifenthrin,1576,CYP3A4,2283698,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283698
+Bifenthrin,1576,CYP3A4,2284096,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284096
+Bifenthrin,1551,CYP3A7,2283492,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283492
+Bifenthrin,1581,CYP7A1,2283496,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283496
+Bifenthrin,1649,DDIT3,2283488,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283488
+Bifenthrin,2099,ESR1,2282940,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282940
+Bifenthrin,2099,ESR1,2282970,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282970
+Bifenthrin,2099,ESR1,2283356,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283356
+Bifenthrin,2099,ESR1,2283429,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283429
+Bifenthrin,2099,ESR1,2283780,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283780
+Bifenthrin,2099,ESR1,2283827,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283827
+Bifenthrin,2100,ESR2,2283356,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283356
+Bifenthrin,2100,ESR2,2283788,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283788
+Bifenthrin,2101,ESRRA,2283857,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283857
+Bifenthrin,2168,FABP1,2283494,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283494
+Bifenthrin,3122,HLA-DRA,2283019,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283019
+Bifenthrin,3356,HTR2A,1963587,https://pubchem.ncbi.nlm.nih.gov/bioassay/1963587
+Bifenthrin,3479,IGF1,2283506,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283506
+Bifenthrin,4312,MMP1,2283064,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283064
+Bifenthrin,4780,NFE2L2,1919969,https://pubchem.ncbi.nlm.nih.gov/bioassay/1919969
+Bifenthrin,4780,NFE2L2,1919970,https://pubchem.ncbi.nlm.nih.gov/bioassay/1919970
+Bifenthrin,4790,NFKB1,2283521,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283521
+Bifenthrin,9971,NR1H4,2283550,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283550
+Bifenthrin,9971,NR1H4,743240,https://pubchem.ncbi.nlm.nih.gov/bioassay/743240
+Bifenthrin,8856,NR1I2,1346982,https://pubchem.ncbi.nlm.nih.gov/bioassay/1346982
+Bifenthrin,8856,NR1I2,2282957,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957
+Bifenthrin,8856,NR1I2,2283803,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283803
+Bifenthrin,8856,NR1I2,2283831,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283831
+Bifenthrin,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+Bifenthrin,9970,NR1I3,2282955,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282955
+Bifenthrin,5241,PGR,2283910,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283910
+Bifenthrin,5732,PTGER2,2283082,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283082
+Bifenthrin,8438,RAD54L,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Bifenthrin,5980,REV3L,2283923,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283923
+Bifenthrin,6401,SELE,2283091,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283091
+Bifenthrin,6403,SELP,2283026,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283026
+Bifenthrin,6530,SLC6A2,2283377,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283377
+Bifenthrin,6822,SULT2A1,2283710,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283710
+Bifenthrin,7056,THBD,2283029,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283029
+Bifenthrin,7056,THBD,2283051,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283051
+Bifenthrin,7067,THRA,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Bifenthrin,7068,THRB,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Bifenthrin,54658,UGT1A1,2283538,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283538
+Bifenthrin,54658,UGT1A1,2283696,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283696
+Bifenthrin,7412,VCAM1,2283033,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283033
+Bifenthrin,7421,VDR,2282968,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282968
+Bifenthrin,387703,XRCC6P1,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Bis(2-ethylhexyl) maleate,367,AR,2283353,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283353
+Bis(2-ethylhexyl) maleate,367,AR,2283354,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283354
+Bis(2-ethylhexyl) maleate,1051,CEBPB,2282927,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282927
+Bis(2-ethylhexyl) maleate,10488,CREB3,2282926,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282926
+Bis(2-ethylhexyl) maleate,1544,CYP1A2,1671199,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671199
+Bis(2-ethylhexyl) maleate,1544,CYP1A2,2284393,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284393
+Bis(2-ethylhexyl) maleate,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+Bis(2-ethylhexyl) maleate,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+Bis(2-ethylhexyl) maleate,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Bis(2-ethylhexyl) maleate,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Bis(2-ethylhexyl) maleate,1576,CYP3A4,1671201,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671201
+Bis(2-ethylhexyl) maleate,1576,CYP3A4,2284096,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284096
+Bis(2-ethylhexyl) maleate,1869,E2F1,2282935,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282935
+Bis(2-ethylhexyl) maleate,2099,ESR1,2282940,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282940
+Bis(2-ethylhexyl) maleate,2099,ESR1,2283419,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283419
+Bis(2-ethylhexyl) maleate,2353,FOS,2282931,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282931
+Bis(2-ethylhexyl) maleate,3091,HIF1A,2282951,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282951
+Bis(2-ethylhexyl) maleate,3500,IGHG1,2284226,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284226
+Bis(2-ethylhexyl) maleate,3558,IL2,2284245,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284245
+Bis(2-ethylhexyl) maleate,3569,IL6,2284228,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284228
+Bis(2-ethylhexyl) maleate,3725,JUN,2282931,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282931
+Bis(2-ethylhexyl) maleate,4780,NFE2L2,2282992,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282992
+Bis(2-ethylhexyl) maleate,4780,NFE2L2,2283544,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283544
+Bis(2-ethylhexyl) maleate,4780,NFE2L2,651741,https://pubchem.ncbi.nlm.nih.gov/bioassay/651741
+Bis(2-ethylhexyl) maleate,4780,NFE2L2,743219,https://pubchem.ncbi.nlm.nih.gov/bioassay/743219
+Bis(2-ethylhexyl) maleate,4790,NFKB1,2282991,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282991
+Bis(2-ethylhexyl) maleate,7376,NR1H2,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+Bis(2-ethylhexyl) maleate,10062,NR1H3,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+Bis(2-ethylhexyl) maleate,9971,NR1H4,2282946,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282946
+Bis(2-ethylhexyl) maleate,9971,NR1H4,2283383,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283383
+Bis(2-ethylhexyl) maleate,9971,NR1H4,2283384,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283384
+Bis(2-ethylhexyl) maleate,8856,NR1I2,1346982,https://pubchem.ncbi.nlm.nih.gov/bioassay/1346982
+Bis(2-ethylhexyl) maleate,8856,NR1I2,2282957,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957
+Bis(2-ethylhexyl) maleate,8856,NR1I2,2283008,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283008
+Bis(2-ethylhexyl) maleate,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+Bis(2-ethylhexyl) maleate,9970,NR1I3,2283851,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283851
+Bis(2-ethylhexyl) maleate,4929,NR4A2,2283385,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283385
+Bis(2-ethylhexyl) maleate,4929,NR4A2,2283386,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283386
+Bis(2-ethylhexyl) maleate,3175,ONECUT1,2282952,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282952
+Bis(2-ethylhexyl) maleate,5465,PPARA,2282958,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282958
+Bis(2-ethylhexyl) maleate,5467,PPARD,2282958,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282958
+Bis(2-ethylhexyl) maleate,5468,PPARG,2282958,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282958
+Bis(2-ethylhexyl) maleate,5468,PPARG,2283007,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283007
+Bis(2-ethylhexyl) maleate,5914,RARA,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+Bis(2-ethylhexyl) maleate,5915,RARB,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+Bis(2-ethylhexyl) maleate,5916,RARG,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+Bis(2-ethylhexyl) maleate,6095,RORA,2282959,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282959
+Bis(2-ethylhexyl) maleate,6096,RORB,2282959,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282959
+Bis(2-ethylhexyl) maleate,6097,RORC,2282959,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282959
+Bis(2-ethylhexyl) maleate,6256,RXRA,2283385,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283385
+Bis(2-ethylhexyl) maleate,6256,RXRA,2283386,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283386
+Bis(2-ethylhexyl) maleate,5054,SERPINE1,2283066,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283066
+Bis(2-ethylhexyl) maleate,6714,SRC,2283353,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283353
+Bis(2-ethylhexyl) maleate,6714,SRC,2283354,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283354
+Bis(2-ethylhexyl) maleate,6714,SRC,2283383,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283383
+Bis(2-ethylhexyl) maleate,6714,SRC,2283384,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283384
+Bis(2-ethylhexyl) maleate,7412,VCAM1,2283055,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283055
+Bis(2-ethylhexyl) maleate,7412,VCAM1,2283086,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283086
+Cyphenothrin,1544,CYP1A2,2284393,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284393
+Cyphenothrin,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+Cyphenothrin,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+Cyphenothrin,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Cyphenothrin,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Cyphenothrin,1565,CYP2D6,2284394,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284394
+Cyphenothrin,8856,NR1I2,1346982,https://pubchem.ncbi.nlm.nih.gov/bioassay/1346982
+Cyphenothrin,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+Cyphenothrin,9970,NR1I3,2283851,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283851
+Cyphenothrin,5241,PGR,1347031,https://pubchem.ncbi.nlm.nih.gov/bioassay/1347031
+Cyphenothrin,5241,PGR,2283910,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283910
+Cyphenothrin,8438,RAD54L,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Cyphenothrin,7067,THRA,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Cyphenothrin,7068,THRB,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Cyphenothrin,387703,XRCC6P1,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Deltamethrin,367,AR,2283787,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283787
+Deltamethrin,6347,CCL2,2283018,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283018
+Deltamethrin,10344,CCL26,2283000,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283000
+Deltamethrin,952,CD38,2283087,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283087
+Deltamethrin,969,CD69,2283089,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283089
+Deltamethrin,1281,COL3A1,2283056,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283056
+Deltamethrin,1544,CYP1A2,2284393,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284393
+Deltamethrin,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+Deltamethrin,1557,CYP2C19,2283113,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283113
+Deltamethrin,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+Deltamethrin,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Deltamethrin,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Deltamethrin,1565,CYP2D6,2283107,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283107
+Deltamethrin,1565,CYP2D6,2284394,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284394
+Deltamethrin,2101,ESRRA,1259403,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259403
+Deltamethrin,2101,ESRRA,2283857,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283857
+Deltamethrin,3122,HLA-DRA,2283043,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283043
+Deltamethrin,3297,HSF1,2283542,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283542
+Deltamethrin,3500,IGHG1,2284226,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284226
+Deltamethrin,3605,IL17A,2284229,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284229
+Deltamethrin,112744,IL17F,2284243,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284243
+Deltamethrin,3558,IL2,2284245,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284245
+Deltamethrin,3569,IL6,2284228,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284228
+Deltamethrin,9971,NR1H4,2283550,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283550
+Deltamethrin,9971,NR1H4,743217,https://pubchem.ncbi.nlm.nih.gov/bioassay/743217
+Deltamethrin,9971,NR1H4,743240,https://pubchem.ncbi.nlm.nih.gov/bioassay/743240
+Deltamethrin,8856,NR1I2,1346982,https://pubchem.ncbi.nlm.nih.gov/bioassay/1346982
+Deltamethrin,8856,NR1I2,2282957,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957
+Deltamethrin,8856,NR1I2,2283008,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283008
+Deltamethrin,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+Deltamethrin,8856,NR1I2,720659,https://pubchem.ncbi.nlm.nih.gov/bioassay/720659
+Deltamethrin,9970,NR1I3,2282955,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282955
+Deltamethrin,9970,NR1I3,2283851,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283851
+Deltamethrin,2908,NR3C1,2283431,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283431
+Deltamethrin,5241,PGR,1346795,https://pubchem.ncbi.nlm.nih.gov/bioassay/1346795
+Deltamethrin,5241,PGR,1347031,https://pubchem.ncbi.nlm.nih.gov/bioassay/1347031
+Deltamethrin,5241,PGR,2283910,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283910
+Deltamethrin,5329,PLAUR,2282998,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282998
+Deltamethrin,5329,PLAUR,2283030,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283030
+Deltamethrin,5468,PPARG,2283007,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283007
+Deltamethrin,5732,PTGER2,2283082,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283082
+Deltamethrin,8438,RAD54L,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Deltamethrin,5914,RARA,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+Deltamethrin,5915,RARB,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+Deltamethrin,5916,RARG,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+Deltamethrin,5980,REV3L,2283923,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283923
+Deltamethrin,6401,SELE,2283091,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283091
+Deltamethrin,6530,SLC6A2,2283377,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283377
+Deltamethrin,6531,SLC6A3,2283374,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283374
+Deltamethrin,7040,TGFB1,2282967,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282967
+Deltamethrin,7040,TGFB1,2283036,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283036
+Deltamethrin,7056,THBD,2283051,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283051
+Deltamethrin,7067,THRA,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Deltamethrin,7068,THRB,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Deltamethrin,7077,TIMP2,2283071,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283071
+Deltamethrin,7157,TP53,2283599,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283599
+Deltamethrin,706,TSPO,2283331,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283331
+Deltamethrin,7412,VCAM1,2283055,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283055
+Deltamethrin,7421,VDR,2282968,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282968
+Deltamethrin,387703,XRCC6P1,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Etofenprox,5243,ABCB1,2283460,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283460
+Etofenprox,1244,ABCC2,2283464,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283464
+Etofenprox,9429,ABCG2,2283465,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283465
+Etofenprox,367,AR,2283787,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283787
+Etofenprox,367,AR,2283915,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283915
+Etofenprox,367,AR,2283924,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283924
+Etofenprox,1435,CSF1,2283060,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283060
+Etofenprox,1543,CYP1A1,2283454,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283454
+Etofenprox,1544,CYP1A2,2283479,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283479
+Etofenprox,1544,CYP1A2,2284393,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284393
+Etofenprox,1555,CYP2B6,2283481,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283481
+Etofenprox,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+Etofenprox,1557,CYP2C19,2283482,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283482
+Etofenprox,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+Etofenprox,1558,CYP2C8,2283483,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283483
+Etofenprox,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Etofenprox,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Etofenprox,1565,CYP2D6,1671196,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671196
+Etofenprox,1565,CYP2D6,2284394,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284394
+Etofenprox,1571,CYP2E1,2283485,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283485
+Etofenprox,1576,CYP3A4,2283487,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283487
+Etofenprox,1551,CYP3A7,2283492,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283492
+Etofenprox,1579,CYP4A11,2283486,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283486
+Etofenprox,1581,CYP7A1,2283496,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283496
+Etofenprox,1950,EGF,2283489,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283489
+Etofenprox,3020,H3-3A,2282918,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282918
+Etofenprox,3479,IGF1,2283506,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283506
+Etofenprox,4313,MMP2,2283184,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283184
+Etofenprox,8856,NR1I2,2282957,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957
+Etofenprox,8856,NR1I2,2283008,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283008
+Etofenprox,8856,NR1I2,2283914,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283914
+Etofenprox,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+Etofenprox,9970,NR1I3,2283851,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283851
+Etofenprox,2908,NR3C1,2283911,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283911
+Etofenprox,4306,NR3C2,2283911,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283911
+Etofenprox,5327,PLAT,2283041,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283041
+Etofenprox,7056,THBD,2283051,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283051
+Etofenprox,7124,TNF,2283085,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283085
+Etofenprox,54658,UGT1A1,2283538,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283538
+Etofenprox,7421,VDR,2282968,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282968
+Imiprothrin,8438,RAD54L,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Imiprothrin,387703,XRCC6P1,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Permethrin,150,ADRA2A,1961692,https://pubchem.ncbi.nlm.nih.gov/bioassay/1961692
+Permethrin,367,AR,2283787,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283787
+Permethrin,472,ATM,485349,https://pubchem.ncbi.nlm.nih.gov/bioassay/485349
+Permethrin,23621,BACE1,2283140,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283140
+Permethrin,969,CD69,2283089,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283089
+Permethrin,1281,COL3A1,2283056,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283056
+Permethrin,1435,CSF1,2283083,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283083
+Permethrin,3576,CXCL8,2283078,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283078
+Permethrin,1543,CYP1A1,2283454,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283454
+Permethrin,1544,CYP1A2,2283479,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283479
+Permethrin,1544,CYP1A2,2283703,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283703
+Permethrin,1544,CYP1A2,2284393,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284393
+Permethrin,1555,CYP2B6,2283481,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283481
+Permethrin,1555,CYP2B6,2283677,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283677
+Permethrin,1555,CYP2B6,2283686,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283686
+Permethrin,1555,CYP2B6,2283699,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283699
+Permethrin,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+Permethrin,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+Permethrin,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Permethrin,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Permethrin,1565,CYP2D6,2284394,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284394
+Permethrin,1571,CYP2E1,2283485,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283485
+Permethrin,1576,CYP3A4,2283487,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283487
+Permethrin,1551,CYP3A7,2283492,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283492
+Permethrin,1956,EGFR,2283057,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283057
+Permethrin,2099,ESR1,2282940,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282940
+Permethrin,2099,ESR1,2282970,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282970
+Permethrin,2099,ESR1,2283827,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283827
+Permethrin,2099,ESR1,2284023,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284023
+Permethrin,2099,ESR1,2284025,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284025
+Permethrin,2100,ESR2,2283813,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283813
+Permethrin,51053,GMNN,624296,https://pubchem.ncbi.nlm.nih.gov/bioassay/624296
+Permethrin,3122,HLA-DRA,2283019,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283019
+Permethrin,3569,IL6,2283040,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283040
+Permethrin,4780,NFE2L2,2282992,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282992
+Permethrin,7376,NR1H2,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+Permethrin,10062,NR1H3,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+Permethrin,8856,NR1I2,1346982,https://pubchem.ncbi.nlm.nih.gov/bioassay/1346982
+Permethrin,8856,NR1I2,2282957,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957
+Permethrin,8856,NR1I2,2283008,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283008
+Permethrin,8856,NR1I2,2283803,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283803
+Permethrin,8856,NR1I2,2283831,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283831
+Permethrin,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+Permethrin,9970,NR1I3,2283851,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283851
+Permethrin,2908,NR3C1,2283432,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283432
+Permethrin,4306,NR3C2,2283432,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283432
+Permethrin,5241,PGR,1347031,https://pubchem.ncbi.nlm.nih.gov/bioassay/1347031
+Permethrin,5241,PGR,2283435,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283435
+Permethrin,5241,PGR,2283442,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283442
+Permethrin,5241,PGR,2283910,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283910
+Permethrin,5465,PPARA,2282958,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282958
+Permethrin,5467,PPARD,2282958,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282958
+Permethrin,5468,PPARG,2282958,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282958
+Permethrin,5468,PPARG,2283007,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283007
+Permethrin,5732,PTGER2,2283082,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283082
+Permethrin,7056,THBD,2283051,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283051
+Permethrin,7068,THRB,2283840,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283840
+Permethrin,706,TSPO,2283331,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283331
+Permethrin,7846,TUBA1A,2282919,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282919
+Permethrin,54658,UGT1A1,2283538,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283538
+Permethrin,54658,UGT1A1,2283709,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283709
+Permethrin,7421,VDR,2282968,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282968
+Piperonyl butoxide,5243,ABCB1,2283460,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283460
+Piperonyl butoxide,1244,ABCC2,2283464,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283464
+Piperonyl butoxide,9429,ABCG2,2283465,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283465
+Piperonyl butoxide,174,AFP,2283472,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283472
+Piperonyl butoxide,196,AHR,2283446,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283446
+Piperonyl butoxide,196,AHR,743085,https://pubchem.ncbi.nlm.nih.gov/bioassay/743085
+Piperonyl butoxide,196,AHR,743122,https://pubchem.ncbi.nlm.nih.gov/bioassay/743122
+Piperonyl butoxide,367,AR,2283787,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283787
+Piperonyl butoxide,958,CD40,2283076,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283076
+Piperonyl butoxide,1281,COL3A1,2283056,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283056
+Piperonyl butoxide,1435,CSF1,2283060,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283060
+Piperonyl butoxide,3576,CXCL8,2283078,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283078
+Piperonyl butoxide,1543,CYP1A1,2283100,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283100
+Piperonyl butoxide,1543,CYP1A1,2283454,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283454
+Piperonyl butoxide,1543,CYP1A1,2283661,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283661
+Piperonyl butoxide,1543,CYP1A1,2283673,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283673
+Piperonyl butoxide,1543,CYP1A1,2283705,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283705
+Piperonyl butoxide,1544,CYP1A2,1671199,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671199
+Piperonyl butoxide,1544,CYP1A2,2283102,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283102
+Piperonyl butoxide,1544,CYP1A2,2283479,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283479
+Piperonyl butoxide,1544,CYP1A2,2283663,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283663
+Piperonyl butoxide,1544,CYP1A2,2283683,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283683
+Piperonyl butoxide,1544,CYP1A2,2283703,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283703
+Piperonyl butoxide,1544,CYP1A2,2284393,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284393
+Piperonyl butoxide,1555,CYP2B6,2283101,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283101
+Piperonyl butoxide,1555,CYP2B6,2283481,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283481
+Piperonyl butoxide,1555,CYP2B6,2283677,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283677
+Piperonyl butoxide,1555,CYP2B6,2283686,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283686
+Piperonyl butoxide,1555,CYP2B6,2283699,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283699
+Piperonyl butoxide,1562,CYP2C18,2283103,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283103
+Piperonyl butoxide,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+Piperonyl butoxide,1557,CYP2C19,2283113,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283113
+Piperonyl butoxide,1557,CYP2C19,2283482,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283482
+Piperonyl butoxide,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+Piperonyl butoxide,1558,CYP2C8,2283483,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283483
+Piperonyl butoxide,1559,CYP2C9,1645842,https://pubchem.ncbi.nlm.nih.gov/bioassay/1645842
+Piperonyl butoxide,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Piperonyl butoxide,1559,CYP2C9,2283108,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283108
+Piperonyl butoxide,1559,CYP2C9,2283484,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283484
+Piperonyl butoxide,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Piperonyl butoxide,1565,CYP2D6,1645840,https://pubchem.ncbi.nlm.nih.gov/bioassay/1645840
+Piperonyl butoxide,1565,CYP2D6,1671196,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671196
+Piperonyl butoxide,1565,CYP2D6,2283107,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283107
+Piperonyl butoxide,1565,CYP2D6,2284394,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284394
+Piperonyl butoxide,1571,CYP2E1,2283485,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283485
+Piperonyl butoxide,1573,CYP2J2,2283106,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283106
+Piperonyl butoxide,1576,CYP3A4,1671201,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671201
+Piperonyl butoxide,1576,CYP3A4,1801654,https://pubchem.ncbi.nlm.nih.gov/bioassay/1801654
+Piperonyl butoxide,1576,CYP3A4,1801670,https://pubchem.ncbi.nlm.nih.gov/bioassay/1801670
+Piperonyl butoxide,1576,CYP3A4,2283110,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283110
+Piperonyl butoxide,1576,CYP3A4,2283487,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283487
+Piperonyl butoxide,1576,CYP3A4,2283680,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283680
+Piperonyl butoxide,1576,CYP3A4,2283689,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283689
+Piperonyl butoxide,1576,CYP3A4,2283698,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283698
+Piperonyl butoxide,1576,CYP3A4,2284096,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284096
+Piperonyl butoxide,1576,CYP3A4,884,https://pubchem.ncbi.nlm.nih.gov/bioassay/884
+Piperonyl butoxide,1551,CYP3A7,1963596,https://pubchem.ncbi.nlm.nih.gov/bioassay/1963596
+Piperonyl butoxide,1551,CYP3A7,2283492,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283492
+Piperonyl butoxide,1869,E2F1,2282935,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282935
+Piperonyl butoxide,2099,ESR1,2282940,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282940
+Piperonyl butoxide,2099,ESR1,2282970,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282970
+Piperonyl butoxide,2101,ESRRA,1224841,https://pubchem.ncbi.nlm.nih.gov/bioassay/1224841
+Piperonyl butoxide,2353,FOS,2282931,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282931
+Piperonyl butoxide,10912,GADD45G,2283499,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283499
+Piperonyl butoxide,2737,GLI3,1259369,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259369
+Piperonyl butoxide,2737,GLI3,1259392,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259392
+Piperonyl butoxide,3303,HSPA1A,2283502,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283502
+Piperonyl butoxide,3479,IGF1,2283506,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283506
+Piperonyl butoxide,3725,JUN,2282931,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282931
+Piperonyl butoxide,3757,KCNH2,2284432,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284432
+Piperonyl butoxide,4312,MMP1,2283064,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283064
+Piperonyl butoxide,4780,NFE2L2,1919969,https://pubchem.ncbi.nlm.nih.gov/bioassay/1919969
+Piperonyl butoxide,4780,NFE2L2,2282992,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282992
+Piperonyl butoxide,4780,NFE2L2,2283527,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283527
+Piperonyl butoxide,7376,NR1H2,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+Piperonyl butoxide,10062,NR1H3,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+Piperonyl butoxide,9971,NR1H4,2283383,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283383
+Piperonyl butoxide,8856,NR1I2,1346982,https://pubchem.ncbi.nlm.nih.gov/bioassay/1346982
+Piperonyl butoxide,8856,NR1I2,2282957,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957
+Piperonyl butoxide,8856,NR1I2,2283008,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283008
+Piperonyl butoxide,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+Piperonyl butoxide,8856,NR1I2,720659,https://pubchem.ncbi.nlm.nih.gov/bioassay/720659
+Piperonyl butoxide,9970,NR1I3,2282955,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282955
+Piperonyl butoxide,9970,NR1I3,2283851,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283851
+Piperonyl butoxide,2908,NR3C1,2283439,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283439
+Piperonyl butoxide,4306,NR3C2,2283439,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283439
+Piperonyl butoxide,5166,PDK4,2283525,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283525
+Piperonyl butoxide,5241,PGR,1347031,https://pubchem.ncbi.nlm.nih.gov/bioassay/1347031
+Piperonyl butoxide,5241,PGR,2283434,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283434
+Piperonyl butoxide,5241,PGR,2283910,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283910
+Piperonyl butoxide,5329,PLAUR,2283054,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283054
+Piperonyl butoxide,5468,PPARG,2283007,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283007
+Piperonyl butoxide,8438,RAD54L,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Piperonyl butoxide,11069,RAPGEF4,1645886,https://pubchem.ncbi.nlm.nih.gov/bioassay/1645886
+Piperonyl butoxide,5980,REV3L,2283923,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283923
+Piperonyl butoxide,6469,SHH,2283896,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283896
+Piperonyl butoxide,6554,SLC10A1,2283657,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283657
+Piperonyl butoxide,6531,SLC6A3,2283374,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283374
+Piperonyl butoxide,10599,SLCO1B1,2283530,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283530
+Piperonyl butoxide,6714,SRC,2283383,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283383
+Piperonyl butoxide,6822,SULT2A1,2283531,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283531
+Piperonyl butoxide,6822,SULT2A1,2283710,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283710
+Piperonyl butoxide,7069,THRSP,2283536,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283536
+Piperonyl butoxide,7124,TNF,2283085,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283085
+Piperonyl butoxide,7253,TSHR,1259385,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259385
+Piperonyl butoxide,7253,TSHR,1259395,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259395
+Piperonyl butoxide,7253,TSHR,2283848,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283848
+Piperonyl butoxide,706,TSPO,2283331,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283331
+Piperonyl butoxide,7846,TUBA1A,2282909,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282909
+Piperonyl butoxide,7846,TUBA1A,2282919,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282919
+Piperonyl butoxide,54658,UGT1A1,2283538,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283538
+Piperonyl butoxide,54658,UGT1A1,2283709,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283709
+Piperonyl butoxide,7421,VDR,2282968,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282968
+Piperonyl butoxide,387703,XRCC6P1,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Polyethylene glycol monostearate,2099,ESR1,2283424,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283424
+Polyethylene glycol monostearate,2099,ESR1,743079,https://pubchem.ncbi.nlm.nih.gov/bioassay/743079
+Prallethrin,1244,ABCC2,2283464,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283464
+Prallethrin,9429,ABCG2,2283465,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283465
+Prallethrin,174,AFP,2283472,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283472
+Prallethrin,196,AHR,2282930,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282930
+Prallethrin,367,AR,1259247,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259247
+Prallethrin,367,AR,2283332,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283332
+Prallethrin,367,AR,2283353,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283353
+Prallethrin,367,AR,2283354,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283354
+Prallethrin,367,AR,2283391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283391
+Prallethrin,367,AR,2283395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283395
+Prallethrin,367,AR,2283747,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283747
+Prallethrin,367,AR,2283787,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283787
+Prallethrin,367,AR,2283997,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283997
+Prallethrin,367,AR,2283999,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283999
+Prallethrin,367,AR,743063,https://pubchem.ncbi.nlm.nih.gov/bioassay/743063
+Prallethrin,6347,CCL2,2283017,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283017
+Prallethrin,6347,CCL2,2283018,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283018
+Prallethrin,6347,CCL2,2283081,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283081
+Prallethrin,6347,CCL2,2283090,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283090
+Prallethrin,952,CD38,2283087,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283087
+Prallethrin,958,CD40,2283076,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283076
+Prallethrin,958,CD40,2283088,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283088
+Prallethrin,969,CD69,2283089,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283089
+Prallethrin,1051,CEBPB,2282927,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282927
+Prallethrin,1128,CHRM1,1963588,https://pubchem.ncbi.nlm.nih.gov/bioassay/1963588
+Prallethrin,1128,CHRM1,2061103,https://pubchem.ncbi.nlm.nih.gov/bioassay/2061103
+Prallethrin,1128,CHRM1,2283270,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283270
+Prallethrin,1131,CHRM3,2283272,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283272
+Prallethrin,1281,COL3A1,2283056,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283056
+Prallethrin,10488,CREB3,2282926,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282926
+Prallethrin,1435,CSF1,2283060,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283060
+Prallethrin,1435,CSF1,2283083,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283083
+Prallethrin,3627,CXCL10,2283034,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283034
+Prallethrin,3627,CXCL10,2283053,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283053
+Prallethrin,3576,CXCL8,2283020,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283020
+Prallethrin,3576,CXCL8,2283058,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283058
+Prallethrin,3576,CXCL8,2283078,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283078
+Prallethrin,3576,CXCL8,2283094,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283094
+Prallethrin,4283,CXCL9,2283063,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283063
+Prallethrin,4283,CXCL9,2283092,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283092
+Prallethrin,1543,CYP1A1,2283454,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283454
+Prallethrin,1543,CYP1A1,2283673,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283673
+Prallethrin,1543,CYP1A1,2283705,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283705
+Prallethrin,1544,CYP1A2,1671199,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671199
+Prallethrin,1544,CYP1A2,2283683,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283683
+Prallethrin,1544,CYP1A2,2283703,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283703
+Prallethrin,1544,CYP1A2,2284393,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284393
+Prallethrin,1555,CYP2B6,2283481,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283481
+Prallethrin,1555,CYP2B6,2283677,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283677
+Prallethrin,1555,CYP2B6,2283686,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283686
+Prallethrin,1555,CYP2B6,2283699,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283699
+Prallethrin,1562,CYP2C18,2283103,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283103
+Prallethrin,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+Prallethrin,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+Prallethrin,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Prallethrin,1559,CYP2C9,2283108,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283108
+Prallethrin,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Prallethrin,1565,CYP2D6,1671196,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671196
+Prallethrin,1565,CYP2D6,2284394,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284394
+Prallethrin,1571,CYP2E1,2283485,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283485
+Prallethrin,1573,CYP2J2,2283106,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283106
+Prallethrin,1576,CYP3A4,1671201,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671201
+Prallethrin,1576,CYP3A4,2283680,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283680
+Prallethrin,1576,CYP3A4,2283689,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283689
+Prallethrin,1576,CYP3A4,2283698,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283698
+Prallethrin,1576,CYP3A4,2284096,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284096
+Prallethrin,1579,CYP4A11,2283486,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283486
+Prallethrin,284541,CYP4A22,2283495,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283495
+Prallethrin,1734,DIO2,2284050,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284050
+Prallethrin,1735,DIO3,2284055,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284055
+Prallethrin,1950,EGF,2283489,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283489
+Prallethrin,1958,EGR1,2282938,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282938
+Prallethrin,1958,EGR1,2283490,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283490
+Prallethrin,2099,ESR1,1259244,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259244
+Prallethrin,2099,ESR1,2283419,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283419
+Prallethrin,2099,ESR1,2283429,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283429
+Prallethrin,2099,ESR1,2283855,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283855
+Prallethrin,2099,ESR1,743080,https://pubchem.ncbi.nlm.nih.gov/bioassay/743080
+Prallethrin,2099,ESR1,743091,https://pubchem.ncbi.nlm.nih.gov/bioassay/743091
+Prallethrin,2100,ESR2,1259378,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259378
+Prallethrin,2100,ESR2,1259396,https://pubchem.ncbi.nlm.nih.gov/bioassay/1259396
+Prallethrin,2100,ESR2,2283906,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283906
+Prallethrin,2101,ESRRA,1224848,https://pubchem.ncbi.nlm.nih.gov/bioassay/1224848
+Prallethrin,2101,ESRRA,2283857,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283857
+Prallethrin,2168,FABP1,2283494,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283494
+Prallethrin,2353,FOS,2282931,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282931
+Prallethrin,2353,FOS,2283796,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283796
+Prallethrin,2308,FOXO1,2282943,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282943
+Prallethrin,2309,FOXO3,2282943,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282943
+Prallethrin,2623,GATA1,2282944,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282944
+Prallethrin,2735,GLI1,2282945,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282945
+Prallethrin,3091,HIF1A,2282951,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282951
+Prallethrin,3122,HLA-DRA,2283019,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283019
+Prallethrin,3297,HSF1,2282953,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282953
+Prallethrin,3479,IGF1,2283506,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283506
+Prallethrin,3552,IL1A,2283080,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283080
+Prallethrin,3659,IRF1,2282948,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282948
+Prallethrin,3725,JUN,1159528,https://pubchem.ncbi.nlm.nih.gov/bioassay/1159528
+Prallethrin,3725,JUN,2282931,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282931
+Prallethrin,3725,JUN,2283796,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283796
+Prallethrin,3757,KCNH2,1671200,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671200
+Prallethrin,3757,KCNH2,2284432,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284432
+Prallethrin,51176,LEF1,2282965,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282965
+Prallethrin,4312,MMP1,2283064,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283064
+Prallethrin,4314,MMP3,2283519,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283519
+Prallethrin,4520,MTF1,2282954,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282954
+Prallethrin,4602,MYB,2282986,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282986
+Prallethrin,4609,MYC,2282990,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282990
+Prallethrin,4780,NFE2L2,2282992,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282992
+Prallethrin,4780,NFE2L2,2283544,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283544
+Prallethrin,4774,NFIA,2282989,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282989
+Prallethrin,7376,NR1H2,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+Prallethrin,10062,NR1H3,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+Prallethrin,9971,NR1H4,2283383,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283383
+Prallethrin,9971,NR1H4,2283384,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283384
+Prallethrin,8856,NR1I2,1346982,https://pubchem.ncbi.nlm.nih.gov/bioassay/1346982
+Prallethrin,8856,NR1I2,2282957,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957
+Prallethrin,8856,NR1I2,2283008,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283008
+Prallethrin,8856,NR1I2,2283803,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283803
+Prallethrin,8856,NR1I2,2283831,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283831
+Prallethrin,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+Prallethrin,9970,NR1I3,2282955,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282955
+Prallethrin,9970,NR1I3,2283851,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283851
+Prallethrin,2908,NR3C1,2283427,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283427
+Prallethrin,2908,NR3C1,720692,https://pubchem.ncbi.nlm.nih.gov/bioassay/720692
+Prallethrin,4929,NR4A2,2283385,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283385
+Prallethrin,4929,NR4A2,2283386,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283386
+Prallethrin,3175,ONECUT1,2282952,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282952
+Prallethrin,5080,PAX6,2282956,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282956
+Prallethrin,5166,PDK4,2283525,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283525
+Prallethrin,5241,PGR,2283910,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283910
+Prallethrin,5451,POU2F1,2282993,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282993
+Prallethrin,5465,PPARA,2282958,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282958
+Prallethrin,5467,PPARD,2282958,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282958
+Prallethrin,5468,PPARG,2282958,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282958
+Prallethrin,5468,PPARG,2283007,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283007
+Prallethrin,5468,PPARG,2283800,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283800
+Prallethrin,5468,PPARG,2283829,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283829
+Prallethrin,5732,PTGER2,2283082,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283082
+Prallethrin,8438,RAD54L,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Prallethrin,5914,RARA,1159555,https://pubchem.ncbi.nlm.nih.gov/bioassay/1159555
+Prallethrin,5914,RARA,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+Prallethrin,5915,RARB,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+Prallethrin,5916,RARG,2282934,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282934
+Prallethrin,5980,REV3L,2283923,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283923
+Prallethrin,6256,RXRA,2283385,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283385
+Prallethrin,6256,RXRA,2283386,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283386
+Prallethrin,6390,SDHB,2283528,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283528
+Prallethrin,6401,SELE,2283015,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283015
+Prallethrin,6401,SELE,2283077,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283077
+Prallethrin,6401,SELE,2283091,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283091
+Prallethrin,6403,SELP,2283026,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283026
+Prallethrin,5054,SERPINE1,2283066,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283066
+Prallethrin,6580,SLC22A1,2283524,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283524
+Prallethrin,6528,SLC5A5,2283841,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283841
+Prallethrin,6531,SLC6A3,2283374,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283374
+Prallethrin,4086,SMAD1,2282933,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282933
+Prallethrin,4086,SMAD1,2284034,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284034
+Prallethrin,6656,SOX1,2282960,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282960
+Prallethrin,6667,SP1,2282961,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282961
+Prallethrin,6714,SRC,2283353,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283353
+Prallethrin,6714,SRC,2283354,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283354
+Prallethrin,6714,SRC,2283383,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283383
+Prallethrin,6714,SRC,2283384,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283384
+Prallethrin,6720,SREBF1,2282962,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282962
+Prallethrin,6932,TCF7,2282965,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282965
+Prallethrin,83439,TCF7L1,2282965,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282965
+Prallethrin,6934,TCF7L2,2282965,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282965
+Prallethrin,7020,TFAP2A,2282932,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282932
+Prallethrin,7021,TFAP2B,2282932,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282932
+Prallethrin,83741,TFAP2D,2282932,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282932
+Prallethrin,7067,THRA,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Prallethrin,7068,THRB,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Prallethrin,7069,THRSP,2283536,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283536
+Prallethrin,7124,TNF,2283085,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283085
+Prallethrin,7157,TP53,2282994,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282994
+Prallethrin,7157,TP53,2283592,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283592
+Prallethrin,7253,TSHR,1224843,https://pubchem.ncbi.nlm.nih.gov/bioassay/1224843
+Prallethrin,7253,TSHR,1224895,https://pubchem.ncbi.nlm.nih.gov/bioassay/1224895
+Prallethrin,7253,TSHR,2283843,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283843
+Prallethrin,54658,UGT1A1,2283709,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283709
+Prallethrin,7391,USF1,2282936,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282936
+Prallethrin,7412,VCAM1,2283065,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283065
+Prallethrin,7412,VCAM1,2283086,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283086
+Prallethrin,7421,VDR,2282968,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282968
+Prallethrin,7494,XBP1,2282972,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282972
+Prallethrin,387703,XRCC6P1,2283922,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283922
+Sodium dodecyl sulfate,5243,ABCB1,2283460,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283460
+Sodium dodecyl sulfate,8647,ABCB11,2283463,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283463
+Sodium dodecyl sulfate,1244,ABCC2,2283464,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283464
+Sodium dodecyl sulfate,152,ADRA2C,2283259,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283259
+Sodium dodecyl sulfate,153,ADRB1,2283258,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283258
+Sodium dodecyl sulfate,174,AFP,2283472,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283472
+Sodium dodecyl sulfate,208,AKT2,2283141,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283141
+Sodium dodecyl sulfate,367,AR,2283787,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283787
+Sodium dodecyl sulfate,6790,AURKA,2283142,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283142
+Sodium dodecyl sulfate,23621,BACE1,2283140,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283140
+Sodium dodecyl sulfate,581,BAX,2283470,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283470
+Sodium dodecyl sulfate,596,BCL2,2283475,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283475
+Sodium dodecyl sulfate,838,CASP5,2283137,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283137
+Sodium dodecyl sulfate,847,CAT,2283452,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283452
+Sodium dodecyl sulfate,6347,CCL2,2283073,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283073
+Sodium dodecyl sulfate,1435,CSF1,2283060,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283060
+Sodium dodecyl sulfate,1436,CSF1R,2283150,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283150
+Sodium dodecyl sulfate,3627,CXCL10,2283034,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283034
+Sodium dodecyl sulfate,3627,CXCL10,2283053,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283053
+Sodium dodecyl sulfate,3627,CXCL10,2283068,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283068
+Sodium dodecyl sulfate,4283,CXCL9,2283035,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283035
+Sodium dodecyl sulfate,4283,CXCL9,2283063,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283063
+Sodium dodecyl sulfate,1543,CYP1A1,2283454,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283454
+Sodium dodecyl sulfate,1544,CYP1A2,2283479,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283479
+Sodium dodecyl sulfate,1555,CYP2B6,2283481,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283481
+Sodium dodecyl sulfate,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+Sodium dodecyl sulfate,1557,CYP2C19,2283482,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283482
+Sodium dodecyl sulfate,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+Sodium dodecyl sulfate,1558,CYP2C8,2283483,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283483
+Sodium dodecyl sulfate,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Sodium dodecyl sulfate,1559,CYP2C9,2283484,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283484
+Sodium dodecyl sulfate,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Sodium dodecyl sulfate,1571,CYP2E1,2283485,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283485
+Sodium dodecyl sulfate,1576,CYP3A4,2283487,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283487
+Sodium dodecyl sulfate,1551,CYP3A7,2283492,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283492
+Sodium dodecyl sulfate,1579,CYP4A11,2283486,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283486
+Sodium dodecyl sulfate,284541,CYP4A22,2283495,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283495
+Sodium dodecyl sulfate,1581,CYP7A1,2283496,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283496
+Sodium dodecyl sulfate,1649,DDIT3,2283488,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283488
+Sodium dodecyl sulfate,1734,DIO2,2284050,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284050
+Sodium dodecyl sulfate,1735,DIO3,2284055,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284055
+Sodium dodecyl sulfate,1812,DRD1,2283269,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283269
+Sodium dodecyl sulfate,1815,DRD4,2283264,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283264
+Sodium dodecyl sulfate,1956,EGFR,2283057,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283057
+Sodium dodecyl sulfate,1956,EGFR,2283151,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283151
+Sodium dodecyl sulfate,1969,EPHA2,2283155,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283155
+Sodium dodecyl sulfate,2053,EPHX2,1615722,https://pubchem.ncbi.nlm.nih.gov/bioassay/1615722
+Sodium dodecyl sulfate,2100,ESR2,2283906,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283906
+Sodium dodecyl sulfate,2168,FABP1,2283494,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283494
+Sodium dodecyl sulfate,2194,FASN,2283448,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283448
+Sodium dodecyl sulfate,2260,FGFR1,2283159,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283159
+Sodium dodecyl sulfate,2324,FLT4,2283229,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283229
+Sodium dodecyl sulfate,2328,FMO3,2283453,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283453
+Sodium dodecyl sulfate,2353,FOS,2283796,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283796
+Sodium dodecyl sulfate,2932,GSK3B,2283165,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283165
+Sodium dodecyl sulfate,2939,GSTA2,2283497,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283497
+Sodium dodecyl sulfate,3091,HIF1A,2282951,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282951
+Sodium dodecyl sulfate,3122,HLA-DRA,2283032,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283032
+Sodium dodecyl sulfate,3158,HMGCS2,2283504,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283504
+Sodium dodecyl sulfate,3303,HSPA1A,2283502,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283502
+Sodium dodecyl sulfate,3356,HTR2A,1963587,https://pubchem.ncbi.nlm.nih.gov/bioassay/1963587
+Sodium dodecyl sulfate,3361,HTR5A,2283251,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283251
+Sodium dodecyl sulfate,3363,HTR7,2283255,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283255
+Sodium dodecyl sulfate,3484,IGFBP1,2283508,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283508
+Sodium dodecyl sulfate,3552,IL1A,2283070,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283070
+Sodium dodecyl sulfate,3570,IL6R,2283510,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283510
+Sodium dodecyl sulfate,389434,IYD,2284317,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284317
+Sodium dodecyl sulfate,3725,JUN,2283513,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283513
+Sodium dodecyl sulfate,3725,JUN,2283796,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283796
+Sodium dodecyl sulfate,3791,KDR,2283230,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283230
+Sodium dodecyl sulfate,3880,KRT19,2283512,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283512
+Sodium dodecyl sulfate,3990,LIPC,2283514,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283514
+Sodium dodecyl sulfate,5594,MAPK1,2283175,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283175
+Sodium dodecyl sulfate,5595,MAPK3,2283177,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283177
+Sodium dodecyl sulfate,5601,MAPK9,2283171,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283171
+Sodium dodecyl sulfate,4233,MET,2283180,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283180
+Sodium dodecyl sulfate,406906,MIR122,2283516,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283516
+Sodium dodecyl sulfate,4312,MMP1,2283064,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283064
+Sodium dodecyl sulfate,4312,MMP1,2283181,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283181
+Sodium dodecyl sulfate,4319,MMP10,2283517,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283517
+Sodium dodecyl sulfate,4314,MMP3,2283185,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283185
+Sodium dodecyl sulfate,4318,MMP9,2283074,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283074
+Sodium dodecyl sulfate,4520,MTF1,2282954,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282954
+Sodium dodecyl sulfate,4780,NFE2L2,2283544,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283544
+Sodium dodecyl sulfate,9971,NR1H4,2282979,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282979
+Sodium dodecyl sulfate,9971,NR1H4,743239,https://pubchem.ncbi.nlm.nih.gov/bioassay/743239
+Sodium dodecyl sulfate,8856,NR1I2,2283365,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283365
+Sodium dodecyl sulfate,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+Sodium dodecyl sulfate,9970,NR1I3,2283344,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283344
+Sodium dodecyl sulfate,2908,NR3C1,2283363,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283363
+Sodium dodecyl sulfate,4914,NTRK1,2283224,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283224
+Sodium dodecyl sulfate,4985,OPRD1,2283280,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283280
+Sodium dodecyl sulfate,4988,OPRM1,2283290,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283290
+Sodium dodecyl sulfate,10846,PDE10A,2283195,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283195
+Sodium dodecyl sulfate,5141,PDE4A,2283191,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283191
+Sodium dodecyl sulfate,5166,PDK4,2283525,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283525
+Sodium dodecyl sulfate,5327,PLAT,2283041,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283041
+Sodium dodecyl sulfate,5328,PLAU,2283038,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283038
+Sodium dodecyl sulfate,5328,PLAU,2283075,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283075
+Sodium dodecyl sulfate,5329,PLAUR,2283039,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283039
+Sodium dodecyl sulfate,5465,PPARA,2283001,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283001
+Sodium dodecyl sulfate,5465,PPARA,2283359,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283359
+Sodium dodecyl sulfate,5467,PPARD,743227,https://pubchem.ncbi.nlm.nih.gov/bioassay/743227
+Sodium dodecyl sulfate,5468,PPARG,2283007,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283007
+Sodium dodecyl sulfate,5468,PPARG,2283370,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283370
+Sodium dodecyl sulfate,5468,PPARG,2283559,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283559
+Sodium dodecyl sulfate,5468,PPARG,743199,https://pubchem.ncbi.nlm.nih.gov/bioassay/743199
+Sodium dodecyl sulfate,5566,PRKACA,2283192,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283192
+Sodium dodecyl sulfate,5728,PTEN,2283203,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283203
+Sodium dodecyl sulfate,5770,PTPN1,2283201,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283201
+Sodium dodecyl sulfate,5781,PTPN11,2283202,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283202
+Sodium dodecyl sulfate,5782,PTPN12,2283204,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283204
+Sodium dodecyl sulfate,5783,PTPN13,2283205,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283205
+Sodium dodecyl sulfate,5775,PTPN4,2283208,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283208
+Sodium dodecyl sulfate,5777,PTPN6,2283210,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283210
+Sodium dodecyl sulfate,5780,PTPN9,2283209,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283209
+Sodium dodecyl sulfate,5787,PTPRB,2283211,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283211
+Sodium dodecyl sulfate,5797,PTPRM,2283215,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283215
+Sodium dodecyl sulfate,5894,RAF1,2283216,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283216
+Sodium dodecyl sulfate,9252,RPS6KA5,2283187,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283187
+Sodium dodecyl sulfate,6257,RXRB,2283013,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283013
+Sodium dodecyl sulfate,6906,SERPINA7,2284343,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284343
+Sodium dodecyl sulfate,5054,SERPINE1,2283037,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283037
+Sodium dodecyl sulfate,5054,SERPINE1,2283066,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283066
+Sodium dodecyl sulfate,22933,SIRT2,2283217,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283217
+Sodium dodecyl sulfate,6580,SLC22A1,2283524,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283524
+Sodium dodecyl sulfate,10599,SLCO1B1,2283530,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283530
+Sodium dodecyl sulfate,6716,SRD5A2,2284322,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284322
+Sodium dodecyl sulfate,6774,STAT3,2282963,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282963
+Sodium dodecyl sulfate,6822,SULT2A1,2283531,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283531
+Sodium dodecyl sulfate,6915,TBXA2R,2283282,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283282
+Sodium dodecyl sulfate,7010,TEK,2283225,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283225
+Sodium dodecyl sulfate,7040,TGFB1,2283036,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283036
+Sodium dodecyl sulfate,7040,TGFB1,2283072,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283072
+Sodium dodecyl sulfate,7040,TGFB1,2283533,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283533
+Sodium dodecyl sulfate,7067,THRA,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Sodium dodecyl sulfate,7068,THRB,2283403,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283403
+Sodium dodecyl sulfate,7069,THRSP,2283536,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283536
+Sodium dodecyl sulfate,7076,TIMP1,2283062,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283062
+Sodium dodecyl sulfate,7077,TIMP2,2283071,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283071
+Sodium dodecyl sulfate,7157,TP53,2283537,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283537
+Sodium dodecyl sulfate,7157,TP53,2283601,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283601
+Sodium dodecyl sulfate,7276,TTR,2284431,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284431
+Sodium dodecyl sulfate,54658,UGT1A1,2283538,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283538
+Sodium dodecyl sulfate,54578,UGT1A6,2283539,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283539
+Sodium dodecyl sulfate,7398,USP1,504865,https://pubchem.ncbi.nlm.nih.gov/bioassay/504865
+Sodium dodecyl sulfate,7412,VCAM1,2283065,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283065
+Sodium dodecyl sulfate,7421,VDR,504847,https://pubchem.ncbi.nlm.nih.gov/bioassay/504847
+Sodium dodecyl sulfate,7421,VDR,743241,https://pubchem.ncbi.nlm.nih.gov/bioassay/743241
+Sorbitan monooleate,153,ADRB1,2283258,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283258
+Sorbitan monooleate,196,AHR,2282930,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282930
+Sorbitan monooleate,208,AKT2,2283141,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283141
+Sorbitan monooleate,23621,BACE1,2283140,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283140
+Sorbitan monooleate,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+Sorbitan monooleate,1559,CYP2C9,2283108,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283108
+Sorbitan monooleate,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+Sorbitan monooleate,1576,CYP3A4,2284096,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284096
+Sorbitan monooleate,1812,DRD1,2283269,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283269
+Sorbitan monooleate,2048,EPHB2,2283156,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283156
+Sorbitan monooleate,2099,ESR1,588514,https://pubchem.ncbi.nlm.nih.gov/bioassay/588514
+Sorbitan monooleate,3791,KDR,2283230,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283230
+Sorbitan monooleate,8856,NR1I2,2282957,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957
+Sorbitan monooleate,5465,PPARA,2283359,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283359
+Sorbitan monooleate,5465,PPARA,651778,https://pubchem.ncbi.nlm.nih.gov/bioassay/651778
+Sorbitan monooleate,6915,TBXA2R,2283282,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283282
+d-Phenothrin,367,AR,2283353,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283353
+d-Phenothrin,367,AR,2283783,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283783
+d-Phenothrin,6347,CCL2,2283018,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283018
+d-Phenothrin,1281,COL3A1,2283056,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283056
+d-Phenothrin,1435,CSF1,2283060,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283060
+d-Phenothrin,1544,CYP1A2,2284393,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284393
+d-Phenothrin,1557,CYP2C19,1671197,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671197
+d-Phenothrin,1557,CYP2C19,2284395,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284395
+d-Phenothrin,1559,CYP2C9,1645842,https://pubchem.ncbi.nlm.nih.gov/bioassay/1645842
+d-Phenothrin,1559,CYP2C9,1671198,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671198
+d-Phenothrin,1559,CYP2C9,2284391,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284391
+d-Phenothrin,1565,CYP2D6,1671196,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671196
+d-Phenothrin,1565,CYP2D6,2284394,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284394
+d-Phenothrin,2099,ESR1,2282940,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282940
+d-Phenothrin,2099,ESR1,2282970,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282970
+d-Phenothrin,2152,F3,2283052,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283052
+d-Phenothrin,3122,HLA-DRA,2283019,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283019
+d-Phenothrin,3122,HLA-DRA,2283043,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283043
+d-Phenothrin,3500,IGHG1,2284226,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284226
+d-Phenothrin,112744,IL17F,2284243,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284243
+d-Phenothrin,3558,IL2,2284245,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284245
+d-Phenothrin,3569,IL6,2284228,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284228
+d-Phenothrin,4318,MMP9,2283190,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283190
+d-Phenothrin,7376,NR1H2,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+d-Phenothrin,10062,NR1H3,2282929,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282929
+d-Phenothrin,9971,NR1H4,2283384,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283384
+d-Phenothrin,8856,NR1I2,1346982,https://pubchem.ncbi.nlm.nih.gov/bioassay/1346982
+d-Phenothrin,8856,NR1I2,2282957,https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957
+d-Phenothrin,8856,NR1I2,2283008,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283008
+d-Phenothrin,8856,NR1I2,2283988,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988
+d-Phenothrin,9970,NR1I3,2283851,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283851
+d-Phenothrin,2908,NR3C1,2283432,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283432
+d-Phenothrin,4306,NR3C2,2283432,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283432
+d-Phenothrin,5241,PGR,2283434,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283434
+d-Phenothrin,5241,PGR,2283435,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283435
+d-Phenothrin,5241,PGR,2283442,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283442
+d-Phenothrin,5241,PGR,2283910,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283910
+d-Phenothrin,5327,PLAT,2283041,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283041
+d-Phenothrin,5468,PPARG,2283007,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283007
+d-Phenothrin,6401,SELE,2283015,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283015
+d-Phenothrin,6401,SELE,2283091,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283091
+d-Phenothrin,5054,SERPINE1,2283066,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283066
+d-Phenothrin,6531,SLC6A3,2283374,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283374
+d-Phenothrin,6714,SRC,2283353,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283353
+d-Phenothrin,6714,SRC,2283384,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283384
+d-Phenothrin,7056,THBD,2283051,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283051
+d-Phenothrin,7076,TIMP1,2283062,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283062
+d-Phenothrin,7077,TIMP2,2283071,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283071
+d-Phenothrin,7124,TNF,2284230,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284230
+d-Phenothrin,7412,VCAM1,2283065,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283065

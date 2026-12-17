@@ -1,0 +1,8 @@
+file,source,retrieved_kst,version,url,http,sha256
+piperonyl_butoxide.json,ClinPGx,2026-12-17T21:11:53+09:00,API v1; release unspecified,https://api.clinpgx.org/v1/data/chemical?name=piperonyl%20butoxide,404,878e24d7dd84cc34dd57dda71d253e689f0b2f1b30cc46152d4fb64106641068
+prallethrin.json,ClinPGx,2026-12-17T21:11:53+09:00,API v1; release unspecified,https://api.clinpgx.org/v1/data/chemical?name=prallethrin,404,878e24d7dd84cc34dd57dda71d253e689f0b2f1b30cc46152d4fb64106641068
+pyrethrins.json,ClinPGx,2026-12-17T21:11:54+09:00,API v1; release unspecified,https://api.clinpgx.org/v1/data/chemical?name=pyrethrins,404,878e24d7dd84cc34dd57dda71d253e689f0b2f1b30cc46152d4fb64106641068
+permethrin.json,ClinPGx,2026-12-17T21:11:55+09:00,API v1; release unspecified,https://api.clinpgx.org/v1/data/chemical?name=permethrin,200,0bf2445b4bb1c9c137ccbd6b539b29d432b46add98b6f5acd030249f67ee28b0
+warfarin.json,ClinPGx,2026-12-17T21:11:56+09:00,API v1; release unspecified,https://api.clinpgx.org/v1/data/chemical?name=warfarin,200,8da1d65a8b47d400134edd136814a679ac60a0780843a6b2da64b7ffd7c72d85
+rs35599367.json,ClinPGx,2026-12-17T21:11:56+09:00,API v1; release unspecified,https://api.clinpgx.org/v1/data/variant?symbol=rs35599367,200,743a6f448bca09c9ec4c4fe79483c450592447c9bb3f4550bb6060b91324e4b0
+pmid21903774.json,Europe PMC,2026-12-17T21:12:26+09:00,6.9,https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID:21903774%20AND%20SRC:MED&format=json&resultType=core,200,15b8bd23075de0c03b4652619c0154eebf4ba61eaf9bce662e93fb4ae31d77cb

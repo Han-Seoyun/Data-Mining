@@ -1,0 +1,7 @@
+retrieved,name,status,result,url
+2026-12-15,piperonyl butoxide,404,no matching chemical,https://api.clinpgx.org/v1/data/chemical?name=piperonyl%20butoxide
+2026-12-15,pyrethrins,404,no matching chemical,https://api.clinpgx.org/v1/data/chemical?name=pyrethrins
+2026-12-15,pyrethrin,404,no matching chemical,https://api.clinpgx.org/v1/data/chemical?name=pyrethrin
+2026-12-15,Pyrethrum,404,no matching chemical,https://api.clinpgx.org/v1/data/chemical?name=Pyrethrum
+2026-12-15,permethrin,200,PA164743137,https://api.clinpgx.org/v1/data/chemical?name=permethrin
+2026-12-15,warfarin,200,PA451906,https://api.clinpgx.org/v1/data/chemical?name=warfarin

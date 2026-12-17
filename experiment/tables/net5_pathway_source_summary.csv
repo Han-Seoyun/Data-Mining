@@ -1,0 +1,3 @@
+library,tested_pathways,pathways_with_both_ingredients,pathways_with_jaccard_1,median_jaccard,maximum_jaccard,maximum_common_gene_count
+KEGG_2021_Human,206,34,1,0,1,3
+Reactome_2022,607,73,12,0,1,3

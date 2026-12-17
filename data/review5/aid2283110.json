@@ -1,0 +1,111 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 2283110,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "30476",
+              "source_id": {
+                "str": "345"
+              },
+              "date": {
+                "std": {
+                  "year": 2026,
+                  "month": 9,
+                  "day": 15
+                }
+              }
+            }
+          },
+          "name": "NVS_ADME_hCYP3A4: NovaScreen (NVS) CYP450-related Enzyme Activity (ADME) Assay for human CYP3A4",
+          "description": [
+            "NVS_ADME_hCYP3A4 is a biochemical, single-readout assay that uses extracted gene-proteins from insect cells in a cell-free assay. Measurements were taken 0.33 hour after chemical dosing in a 96-well plate.NVS_ADME_hCYP3A4 is one of one assay component(s) measured or calculated from the NVS_ADME_hCYP3A4 assay. It is designed to make measurements of enzyme activity, a form of enzyme reporter, as detected with fluorescence intensity signals by Fluorescence technology.Data from the assay component NVS_ADME_hCYP3A4 was analyzed into 1 assay endpoint. This assay endpoint, NVS_ADME_hCYP3A4, was analyzed in the positive analysis fitting direction relative to Acetonitrile as the negative control and baseline of activity. Using a type of enzyme reporter, loss-of-signal activity can be used to understand changes in the enzymatic activity as they relate to the gene CYP3A4. Furthermore, this assay endpoint can be referred to as a primary readout, because this assay has produced multiple assay endpoints where this one serves a enzymatic activity function. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the cyp intended target family, where the subfamily is xenobiotic metabolism."
+          ],
+          "protocol": [
+            "Binding assays used specific radioligands (tritiated, iodinated) with non-radioactive competitive displacement ligands in agonist or antagonist protocols (as indicated) and various reference compounds and inhibitors to titrate specific binding to receptors and transporters. Most enzyme assays (CYPs, kinases, phosphatases, proteases, HDACs) used recombinant protein and specific substrates (fluorescence mostly, some colorimetric and radioactive) and inhibitors, followed by a biochemical separation of substrate and product. All assays for the biochemical HTS were initially run in duplicate at a single concentration (10 uM for CYP450 assays and 25 uM for all others). Assay-chemical combinations meeting a pre-defined threshold (e.g., 30% inhibition and other criteria defined below) were then run in singleton concentration-response format with maximum concentration of 20 uM for CYPs and 50 uM for all others. Each assay was run with positive and negative controls, and concurrent controls on every plate. The follow-up (secondary) screen tested active chemical-pairs in concentration series, as well as a few additional assays not tested in the primary screen, some selected negative inactives, and several cases re-run in the concentration series for confirmatory purposes. Negative chemical-assay combinations were selected to include, for instance, all chemicals within a particular class, chemicals previously reported to target particular pathways, and some that showed negative inhibition."
+          ],
+          "comment": [
+            "The US Environmental Protection Agency (US EPA)'s Toxicity Forecaster (ToxCast) program makes in vitro medium- and high-throughput screening assay data publicly available for prioritization and hazard characterization of thousands of chemicals. Please review the vignette for the ToxCast Data Analysis Pipeline (tcpl) R package https://cran.r-project.org/web/packages/tcpl/index.html for comprehensive documentation describing ToxCast data processing, retrieval, and interpretation. This information is sourced from ToxCast's invitrodb v4.3. The continuous hit call value (hitc), fit category (fitc), and cautionary flags can be used to understand the goodness-of-fit, enabling the user to decide the stringency with which to filter and interpret results. Hitc may be further binarized into active or inactive, depending on the level of stringency required by the user; herein, hitc greater than or equal to 0.90 is active, hitc between 0 and 0.90 is inactive, and hitc less than 0 is not applicable (i.e. response is biologically irrelevant), but different thresholds may be used. Fitc summarize curve behavior by examining relative activity, efficacy, and potency comparisons between the AC50 and the concentration range screened. Cautionary flags, stored in mc6, are programmatically generated and indicate characteristics of a curve that may need extra attention or potential anomalies in the data. Users may review filtered groupings to understand high-confidence curves. Each assay may utilize different acceptance criteria and quality assurance methods as it pertains to the individual assay platform and implementation. ToxCast data can provide initial screening information about the capacity for a chemical to elicit a biological response; caution is advised with extrapolation of these results to organism-level responses. The potential for a chemical to result in adverse health outcomes in living systems is a function of multiple factors, and this assay is not intended to provide predictive details regarding long term or indirect adverse effects in complex biological systems but can aid in the prioritization of compound selection for more resource intensive toxicity studies.",
+            "Disclaimer: This is a work of the U.S. Government and is not subject to copyright protection in the U.S. Any mention of trade names, manufacturers or products does not imply an endorsement by the US Government or the United States Environmental Protection Agency. EPA and its employees do not endorse any commercial products, services, or enterprises."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "https://clowder.edap-cluster.com/files/68a37c15e4b02565fc7b166e"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://www.epa.gov/comptox-tools/toxicity-forecasting-toxcast"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://comptox.epa.gov/dashboard/assay-endpoints/345"
+              }
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "AC50",
+              "description": [
+                "Concentration at which compound exhibits 50% of its maximal predicted change in response"
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 2,
+              "name": "HITC",
+              "description": [
+                "Continuous activity hit call value, ranging from -1 to 1. Continuous hitc are defined as the product of three proportional weights representing the confidence that: 1) the AIC of the winning model is better than the constant model (i.e., winning model is not fit to background noise); 2) at least one concentration has a median response that exceeds cutoff; and, 3) the top from the winning model exceeds the cutoff. The continuous hitc are further binarized into active or inactive designations, depending on the level of stringency required by the user; herein, hitc < 0.90 are considered inactive. Negative hitc suggest activity occur in an unintended response direction."
+              ],
+              "type": 1
+            },
+            {
+              "tid": 3,
+              "name": "BMD",
+              "description": [
+                "Benchmark dose. Concentration at which compound exhibits the benchmark response (BMR) level of change in response."
+              ],
+              "type": 1,
+              "unit": 5
+            }
+          ],
+          "revision": 1,
+          "target": [
+            {
+              "name": "xenobiotic metabolism",
+              "mol_id": {
+                "other": "cyp"
+              },
+              "descr": "Changes to fluorescence intensity signals produced from an enzymatic reaction [Reaction:DBF + NADPH --> fluorescein + NADP+] involving the key substrate [Dibenzyl fluorescein (DBF)] are indicative of changes in enzyme function and kinetics for the human cytochrome P450, family 3, subfamily A, polypeptide 4 [GeneSymbol:CYP3A4 | GeneID:1576 | Uniprot_SwissProt_Accession:P08684].",
+              "comment": [
+                "NVS is a biochemical HTS (high-throughput screening) that employs profiled cell and tissue extracts using semi-automated biochemical and pharmacological methodologies to evaluate a subset of G-protein coupled receptors (GPCRs), CYP450 enzymes (CYPs), kinases, phosphatases, proteases, HDACs, nuclear receptors, ion channels, and transporters. The observed effects of the chemicals on the cell-free assays are mostly inhibition, but in some cases activation. The half-maximal activity concentration (AC50) revealed both known and novel targets in signaling and metabolic pathways."
+              ]
+            },
+            {
+              "name": "CYP3A4",
+              "mol_id": {
+                "gene_id": 1576
+              },
+              "descr": "cytochrome P450 family 3 subfamily A member 4",
+              "comment": [
+                "cytochrome P450 family 3 subfamily A member 4"
+              ]
+            }
+          ],
+          "activity_outcome_method": 0,
+          "substance_type": 255
+        }
+      }
+    }
+  ]
+}

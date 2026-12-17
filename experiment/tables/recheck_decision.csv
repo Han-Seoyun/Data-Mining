@@ -1,0 +1,4 @@
+criterion,selected_pair,result,interpretation
+all_source_common_nodes,Piperonyl butoxide + Prallethrin,65 nodes; 1/20 available and 1/12 fixed-cohort,primary molecular interaction candidate under the course common-node rule
+strict_source_exclusion_common_nodes,Permethrin + Prallethrin,6 nodes; 1/12 after excluding EPA and PubChem,countercandidate under joint source exclusion
+human_symptom_surveillance,Piperonyl butoxide + Pyrethrins,8 of 111 listings; BH q=0.125,product and symptom surveillance priority

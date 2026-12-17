@@ -1,0 +1,49 @@
+chemical,entrez,db,assay_id,endpoint,url,same_id_both,gene
+Piperonyl butoxide,1555,EPA,1617,CLD_CYP2B6_6hr,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP2B6
+Piperonyl butoxide,1555,EPA,1633,CLD_CYP2B6_24hr,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP2B6
+Piperonyl butoxide,1555,EPA,1649,CLD_CYP2B6_48hr,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP2B6
+Piperonyl butoxide,1555,EPA,329,NVS_ADME_hCYP2B6,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP2B6
+Piperonyl butoxide,1555,EPA,968,LTEA_HepaRG_CYP2B6,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP2B6
+Piperonyl butoxide,1555,PubChem,2283101,NVS_ADME_hCYP2B6: NovaScreen (NVS) CYP450-related Enzyme Activity (ADME) Assay for human CYP2B6,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283101,False,CYP2B6
+Piperonyl butoxide,1555,PubChem,2283481,LTEA_HepaRG_CYP2B6: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P450 (CYP2B6) using HepaRG,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283481,False,CYP2B6
+Piperonyl butoxide,1555,PubChem,2283677,CLD_CYP2B6_6hr: CellzDirect (CLD) Gene Expression Assay for xenobiotic metabolism (CYP1A2) at 6 hours,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283677,False,CYP2B6
+Piperonyl butoxide,1555,PubChem,2283686,CLD_CYP2B6_24hr: CellzDirect (CLD) Gene Expression Assay for xenobiotic metabolism (CYP1A2) at 24 hours,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283686,False,CYP2B6
+Piperonyl butoxide,1555,PubChem,2283699,CLD_CYP2B6_48hr: CellzDirect (CLD) Gene Expression Assay for xenobiotic metabolism (CYP1A2) at 48 hours,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283699,False,CYP2B6
+Piperonyl butoxide,1576,ChEMBL,CHEMBL1613886,PUBCHEM_BIOASSAY: qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4. (Class of assay: confirmatory) [Related pubchem assays: 410 ],https://www.ebi.ac.uk/chembl/explore/activity/5066653,False,CYP3A4
+Piperonyl butoxide,1576,EPA,1620,CLD_CYP3A4_6hr,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP3A4
+Piperonyl butoxide,1576,EPA,1636,CLD_CYP3A4_24hr,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP3A4
+Piperonyl butoxide,1576,EPA,1652,CLD_CYP3A4_48hr,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP3A4
+Piperonyl butoxide,1576,EPA,2544,TOX21_p450_CYP3A4_Antagonist,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP3A4
+Piperonyl butoxide,1576,EPA,345,NVS_ADME_hCYP3A4,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP3A4
+Piperonyl butoxide,1576,EPA,978,LTEA_HepaRG_CYP3A4,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,1671201,Cytochrome P450 Family 3 Subfamily A Member 4 (CYP3A4) small molecule antagonists: luciferase reporter qHTS assay,https://pubchem.ncbi.nlm.nih.gov/bioassay/1671201,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,1801654,"null from US Patent US9138393-B2: ""Cosmetic compositions containing substituted azole and methods for improving the appearance of aging skin""",https://pubchem.ncbi.nlm.nih.gov/bioassay/1801654,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,1801670,"In vitro CYP3A4 Inhibition Assay from US Patent US9144538-B2: ""Cosmetic compositions containing substituted azole and methods for alleviating the signs of photoaged skin""",https://pubchem.ncbi.nlm.nih.gov/bioassay/1801670,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,2283110,NVS_ADME_hCYP3A4: NovaScreen (NVS) CYP450-related Enzyme Activity (ADME) Assay for human CYP3A4,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283110,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,2283487,LTEA_HepaRG_CYP3A4: Life Technologies and Expression Analysis (LTEA) Assay for Cytochrome P540 (CYP3A4) using HepaRG,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283487,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,2283680,CLD_CYP3A4_6hr: CellzDirect (CLD) Gene Expression Assay for xenobiotic metabolism (CYP3A4) at 6 hours,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283680,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,2283689,CLD_CYP3A4_24hr: CellzDirect (CLD) Gene Expression Assay for xenobiotic metabolism (CYP3A4) at 24 hours,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283689,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,2283698,CLD_CYP3A4_48hr: CellzDirect (CLD) Gene Expression Assay for xenobiotic metabolism (CYP3A4) at 48 hours,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283698,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,2284096,TOX21_p450_CYP3A4_Antagonist: Tox21 Cytochrome P450-Glo Antagonism CYP3A4 Assay,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284096,False,CYP3A4
+Piperonyl butoxide,1576,PubChem,884,qHTS Assay for Inhibitors and Substrates of Cytochrome P450 3A4,https://pubchem.ncbi.nlm.nih.gov/bioassay/884,False,CYP3A4
+Piperonyl butoxide,2099,EPA,117,ATG_ERa_TRANS,https://comptox.epa.gov/dashboard/assay-endpoints/,False,ESR1
+Piperonyl butoxide,2099,EPA,75,ATG_ERE_CIS,https://comptox.epa.gov/dashboard/assay-endpoints/,False,ESR1
+Piperonyl butoxide,2099,PubChem,2282940,ATG_ERE_CIS: Attagene CIS-FACTORIAL HepG2 Assay for Estrogen Response Element (ERE),https://pubchem.ncbi.nlm.nih.gov/bioassay/2282940,False,ESR1
+Piperonyl butoxide,2099,PubChem,2282970,ATG_ERa_TRANS: Attagene TRANS-FACTORIAL HepG2 Assay for human Estrogen Receptor alpha (ERa),https://pubchem.ncbi.nlm.nih.gov/bioassay/2282970,False,ESR1
+Piperonyl butoxide,2908,PubChem,2283439,CEETOX_H295R_DOC: CeeTox H295R High-throughput Steroidogenesis Assay for DOC,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283439,False,NR3C1
+Piperonyl butoxide,5980,EPA,2131,TOX21_DT40_657_LUC,https://comptox.epa.gov/dashboard/assay-endpoints/,True,REV3L
+Piperonyl butoxide,5980,PubChem,2283923,TOX21_DT40_657_LUC: Tox21 DNA Damage Assay in DT40 cells with Ku70 and Rad54 gene deletions,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283923,False,REV3L
+Piperonyl butoxide,8856,EPA,103,ATG_PXRE_CIS,https://comptox.epa.gov/dashboard/assay-endpoints/,False,NR1I2
+Piperonyl butoxide,8856,EPA,135,ATG_PXR_TRANS,https://comptox.epa.gov/dashboard/assay-endpoints/,False,NR1I2
+Piperonyl butoxide,8856,EPA,2363,TOX21_PXR_LUC_Agonist,https://comptox.epa.gov/dashboard/assay-endpoints/,False,NR1I2
+Piperonyl butoxide,8856,PubChem,1346982,"Human pregnane X receptor (PXR) small molecule agonists, qHTS assay",https://pubchem.ncbi.nlm.nih.gov/bioassay/1346982,False,NR1I2
+Piperonyl butoxide,8856,PubChem,2282957,ATG_PXRE_CIS: Attagene CIS-FACTORIAL HepG2 Assay for human Pregnane X Receptor Element (PXRE),https://pubchem.ncbi.nlm.nih.gov/bioassay/2282957,False,NR1I2
+Piperonyl butoxide,8856,PubChem,2283008,ATG_PXR_TRANS: Attagene TRANS-FACTORIAL HepG2 Assay for human Pregnane X Receptor (PXR),https://pubchem.ncbi.nlm.nih.gov/bioassay/2283008,False,NR1I2
+Piperonyl butoxide,8856,PubChem,2283988,TOX21_PXR_LUC_Agonist: Tox21 HepG2 Pregnane X Receptor (hPXR) Agonism Luciferase Assay,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283988,False,NR1I2
+Piperonyl butoxide,8856,PubChem,720659,qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway,https://pubchem.ncbi.nlm.nih.gov/bioassay/720659,False,NR1I2
+Piperonyl butoxide,958,EPA,278,BSK_LPS_CD40,https://comptox.epa.gov/dashboard/assay-endpoints/,False,CD40
+Piperonyl butoxide,958,PubChem,2283076,BSK_LPS_CD40: BioMAP Diversity Plus: LPS Assay for CD40 Biomarker Activity,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283076,False,CD40
+Pyrethrins,2099,EPA,786,TOX21_ERa_BLA_Antagonist_ratio,https://comptox.epa.gov/dashboard/assay-endpoints/,False,ESR1
+Pyrethrins,2099,EPA,789,TOX21_ERa_LUC_VM7_Antagonist_0.5nM_E2,https://comptox.epa.gov/dashboard/assay-endpoints/,False,ESR1
+Pyrethrins,2908,EPA,794,TOX21_GR_BLA_Antagonist_ratio,https://comptox.epa.gov/dashboard/assay-endpoints/,False,NR3C1
+Pyrethrins,5980,EPA,2131,TOX21_DT40_657_LUC,https://comptox.epa.gov/dashboard/assay-endpoints/,True,REV3L

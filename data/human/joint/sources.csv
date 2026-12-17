@@ -1,0 +1,15 @@
+date,url,release,sha256
+2026-12-15,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/UPHOPM_H.xpt,not given,db590e8fff2e74e07334d1c4d78b522d7b71e00fdae2a7904556e8ff258b778c
+2026-12-15,https://rest.uniprot.org/uniprotkb/search?query=organism_id%3A9606+AND+reviewed%3Atrue+AND+%28gene_exact%3ACYP2B6+OR+gene_exact%3ACYP3A4+OR+gene_exact%3AESR1+OR+gene_exact%3ANR3C1+OR+gene_exact%3AREV3L+OR+gene_exact%3ANR1I2+OR+gene_exact%3ACD40+OR+gene_exact%3ACYP1A1+OR+gene_exact%3ACYP1A2+OR+gene_exact%3AIL1B+OR+gene_exact%3AAKT1+OR+gene_exact%3ACASP4%29&size=100&format=json&fields=accession%2Cgene_primary%2Corganism_id%2Cxref_geneid%2Cxref_reactome%2Cxref_hpa%2Cprotein_name,2026_04,70725ffbd5a448e79c1f175162ffec341a5a7c414c8a744eaf334f273c652e6c
+2026-12-15,https://www.proteinatlas.org/ENSG00000142208.json,not given,f2e322a30906c1a259f7aad2ee888660564259607ec1d2306b668cddbe53a83c
+2026-12-15,https://www.proteinatlas.org/ENSG00000196954.json,not given,a193cb7bbc6016a61c8955121f2a44bfe426aa3e81f041bb68dd15e57c4cc5ac
+2026-12-15,https://www.proteinatlas.org/ENSG00000101017.json,not given,10572486cdd8abbb21d6f8a56ff338b447f9b7e56f33d965977c9a9b3c88f08a
+2026-12-15,https://www.proteinatlas.org/ENSG00000140465.json,not given,a07e0fd3d850e5f74224b29f9b5f996472ca1d383fae87b18ddaa5bfd6a7a613
+2026-12-15,https://www.proteinatlas.org/ENSG00000140505.json,not given,074fc6073e7880f18a6c50c66ab1bcfdce78477e574cc2c1dd2ecf43a5615846
+2026-12-15,https://www.proteinatlas.org/ENSG00000197408.json,not given,2832e46ee04d8f1ef4afefa878a1a27dc2b5b249701dd977fa7036720f58f8a1
+2026-12-15,https://www.proteinatlas.org/ENSG00000160868.json,not given,8d3d285686ebfc1dd21084e6ecfbcf6402a9caba1914d544d08cffb3194364a6
+2026-12-15,https://www.proteinatlas.org/ENSG00000091831.json,not given,0fb7182db98459402054e7fef24143fc870971f1c90d86caf7de5c55e51a82f6
+2026-12-15,https://www.proteinatlas.org/ENSG00000125538.json,not given,68cc8b597c021be3f7c58fb7283344f50ec7f9fb2c644593ca2481aa9c279f62
+2026-12-15,https://www.proteinatlas.org/ENSG00000144852.json,not given,ab51564828603c66351b371be957ac336a27ec3be313ac1a560e4742eb11c68c
+2026-12-15,https://www.proteinatlas.org/ENSG00000113580.json,not given,db60199d35f8057502f4d748277f8796eb9611dcb944ace62f616dc2a35a1c58
+2026-12-15,https://www.proteinatlas.org/ENSG00000009413.json,not given,d2241be55a4ffbbe9400ce6aeefb58018b1bc37e1211beff09762a99c8983a34

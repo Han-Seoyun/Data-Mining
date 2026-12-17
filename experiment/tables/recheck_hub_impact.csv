@@ -1,0 +1,68 @@
+a,b,scenario,fixed12,removed_gene,removed_symbol,genes_before,mental_before,combined_before,mental_nodes_lost,combined_after,combined_rank_after_available
+Permethrin,Prallethrin,all,1,2908,NR3C1,35,17,52,4,47,2/20
+Pyrethrins,페퍼민트오일,all,1,1555,CYP2B6,3,2,5,2,2,16/20
+Prallethrin,Sorbitan monooleate,all,1,196,AHR,8,3,11,1,9,11/20
+Piperonyl butoxide,Pyrethrins,all,1,2908,NR3C1,7,9,16,6,9,11/20
+Prallethrin,d-Phenothrin,all,0,2908,NR3C1,24,16,40,4,35,3/20
+Cyphenothrin,Imiprothrin,all,0,387703,XRCC6P1,2,0,2,0,1,18/20
+Piperonyl butoxide,Prallethrin,all,1,2908,NR3C1,46,19,65,4,60,1/20
+Deltamethrin,Piperonyl butoxide,all,1,6531,SLC6A3,20,16,36,5,30,4/20
+Imiprothrin,Zeta-Cypermethrin,all,0,,,0,0,0,0,0,19/20
+Lambda-cyhalothrin,Piperonyl butoxide,all,1,1565,CYP2D6,15,6,21,3,17,9/20
+Bis(2-ethylhexyl) maleate,d-Phenothrin,all,0,3569,IL6,17,7,24,3,20,8/20
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,all,0,4318,MMP9,20,6,26,2,23,7/20
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,all,0,2908,NR3C1,10,10,20,4,15,10/20
+Calcium dodecylbenzenesulfonate,d-Phenothrin,all,0,2908,NR3C1,21,12,33,5,27,5/20
+Deltamethrin,Polyoxyethylene octylphenylether,all,1,,,0,0,0,0,0,19/20
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",all,1,3569,IL6,3,4,7,3,3,15/20
+Deltamethrin,Sodium dodecyl sulfate,all,1,2908,NR3C1,20,9,29,4,24,6/20
+Piperonyl butoxide,Sorbitan monooleate,all,1,196,AHR,6,3,9,1,7,13/20
+Pyrethrins,Sorbitan monooleate,all,1,2099,ESR1,3,1,4,1,2,16/20
+Sorbitan monooleate,d-Phenothrin,all,0,1559,CYP2C9,4,2,6,1,4,14/20
+Permethrin,Prallethrin,without_PubChem,1,6531,SLC6A3,28,13,41,3,37,2/18
+Pyrethrins,페퍼민트오일,without_PubChem,1,1555,CYP2B6,3,2,5,2,2,16/18
+Prallethrin,Sorbitan monooleate,without_PubChem,1,196,AHR,6,3,9,1,7,11/18
+Piperonyl butoxide,Pyrethrins,without_PubChem,1,1555,CYP2B6,6,3,9,2,6,13/18
+Prallethrin,d-Phenothrin,without_PubChem,0,6531,SLC6A3,19,12,31,4,26,3/18
+Piperonyl butoxide,Prallethrin,without_PubChem,1,6531,SLC6A3,36,14,50,3,46,1/18
+Deltamethrin,Piperonyl butoxide,without_PubChem,1,6531,SLC6A3,15,12,27,6,20,7/18
+Lambda-cyhalothrin,Piperonyl butoxide,without_PubChem,1,1565,CYP2D6,13,6,19,3,15,8/18
+Bis(2-ethylhexyl) maleate,d-Phenothrin,without_PubChem,0,3569,IL6,12,7,19,3,15,8/18
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,without_PubChem,0,4318,MMP9,20,6,26,2,23,5/18
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,without_PubChem,0,2908,NR3C1,10,10,20,4,15,8/18
+Calcium dodecylbenzenesulfonate,d-Phenothrin,without_PubChem,0,4318,MMP9,20,7,27,2,24,4/18
+Deltamethrin,Polyoxyethylene octylphenylether,without_PubChem,1,,,0,0,0,0,0,18/18
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",without_PubChem,1,3569,IL6,3,4,7,3,3,15/18
+Deltamethrin,Sodium dodecyl sulfate,without_PubChem,1,2908,NR3C1,18,9,27,4,22,6/18
+Piperonyl butoxide,Sorbitan monooleate,without_PubChem,1,196,AHR,6,3,9,1,7,11/18
+Pyrethrins,Sorbitan monooleate,without_PubChem,1,2099,ESR1,3,1,4,1,2,16/18
+Sorbitan monooleate,d-Phenothrin,without_PubChem,0,1559,CYP2C9,4,2,6,1,4,14/18
+Permethrin,Prallethrin,without_EPA,1,2908,NR3C1,35,17,52,4,47,2/17
+Pyrethrins,페퍼민트오일,without_EPA,1,1555,CYP2B6,3,2,5,2,2,12/17
+Prallethrin,Sorbitan monooleate,without_EPA,1,196,AHR,8,3,11,1,9,7/17
+Piperonyl butoxide,Pyrethrins,without_EPA,1,1555,CYP2B6,4,2,6,2,3,10/17
+Prallethrin,d-Phenothrin,without_EPA,0,2908,NR3C1,24,16,40,4,35,3/17
+Cyphenothrin,Imiprothrin,without_EPA,0,387703,XRCC6P1,2,0,2,0,1,13/17
+Piperonyl butoxide,Prallethrin,without_EPA,1,2908,NR3C1,46,19,65,4,60,1/17
+Deltamethrin,Piperonyl butoxide,without_EPA,1,6531,SLC6A3,20,16,36,5,30,4/17
+Imiprothrin,Zeta-Cypermethrin,without_EPA,0,,,0,0,0,0,0,15/17
+Lambda-cyhalothrin,Piperonyl butoxide,without_EPA,1,,,0,0,0,0,0,15/17
+Bis(2-ethylhexyl) maleate,d-Phenothrin,without_EPA,0,3569,IL6,17,7,24,3,20,6/17
+Deltamethrin,Polyoxyethylene octylphenylether,without_EPA,1,,,0,0,0,0,0,15/17
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",without_EPA,1,3569,IL6,3,4,7,3,3,10/17
+Deltamethrin,Sodium dodecyl sulfate,without_EPA,1,2908,NR3C1,20,9,29,4,24,5/17
+Piperonyl butoxide,Sorbitan monooleate,without_EPA,1,196,AHR,6,3,9,1,7,8/17
+Pyrethrins,Sorbitan monooleate,without_EPA,1,1576,CYP3A4,2,0,2,0,1,13/17
+Sorbitan monooleate,d-Phenothrin,without_EPA,0,1559,CYP2C9,4,2,6,1,4,9/17
+Permethrin,Prallethrin,without_EPA_PubChem,1,2099,ESR1,4,2,6,1,4,1/12
+Pyrethrins,페퍼민트오일,without_EPA_PubChem,1,1555,CYP2B6,3,2,5,2,2,2/12
+Prallethrin,Sorbitan monooleate,without_EPA_PubChem,1,2099,ESR1,2,1,3,1,1,3/12
+Piperonyl butoxide,Pyrethrins,without_EPA_PubChem,1,1576,CYP3A4,1,0,1,0,0,4/12
+Piperonyl butoxide,Prallethrin,without_EPA_PubChem,1,,,0,0,0,0,0,4/12
+Deltamethrin,Piperonyl butoxide,without_EPA_PubChem,1,,,0,0,0,0,0,4/12
+Lambda-cyhalothrin,Piperonyl butoxide,without_EPA_PubChem,1,,,0,0,0,0,0,4/12
+Deltamethrin,Polyoxyethylene octylphenylether,without_EPA_PubChem,1,,,0,0,0,0,0,4/12
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",without_EPA_PubChem,1,,,0,0,0,0,0,4/12
+Deltamethrin,Sodium dodecyl sulfate,without_EPA_PubChem,1,,,0,0,0,0,0,4/12
+Piperonyl butoxide,Sorbitan monooleate,without_EPA_PubChem,1,,,0,0,0,0,0,4/12
+Pyrethrins,Sorbitan monooleate,without_EPA_PubChem,1,,,0,0,0,0,0,4/12

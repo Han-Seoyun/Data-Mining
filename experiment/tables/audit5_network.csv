@@ -1,0 +1,125 @@
+start,end,relation,source,scope
+KE1353,KE1977,AOP 442 KER,2605,general event sequence
+KE1977,KE1983,AOP 442 KER,2625,general event sequence
+KE1983,KE2005,AOP 442 KER,3242,general event sequence
+KE2005,KE757,AOP 442 KER,3243,general event sequence
+KE757,KE758,AOP 442 KER,749,general event sequence
+KE758,KE402,AOP 442 KER,748,general event sequence
+Piperonyl butoxide,AID2284031,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284031,Rattus norvegicus
+Piperonyl butoxide,AID2284032,Active,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284032,Rattus norvegicus
+Piperonyl butoxide,AID2284040,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284040,Rattus norvegicus
+Piperonyl butoxide,AID2284042,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284042,Rattus norvegicus
+Piperonyl butoxide,AID2284043,Active,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284043,Rattus norvegicus
+Piperonyl butoxide,AID2284044,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284044,Rattus norvegicus
+Piperonyl butoxide,AID2284045,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284045,Rattus norvegicus
+Piperonyl butoxide,AID2284046,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284046,Rattus norvegicus
+Piperonyl butoxide,AID2284047,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284047,Rattus norvegicus
+Piperonyl butoxide,AID2284048,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284048,Rattus norvegicus
+Piperonyl butoxide,AID2284049,Active,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284049,Rattus norvegicus
+Piperonyl butoxide,AID2284051,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284051,Rattus norvegicus
+Piperonyl butoxide,AID2284052,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284052,Rattus norvegicus
+Piperonyl butoxide,AID2284053,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284053,Rattus norvegicus
+Piperonyl butoxide,AID2284054,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284054,Rattus norvegicus
+Piperonyl butoxide,AID2284068,Active,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284068,Rattus norvegicus
+Piperonyl butoxide,AID2284083,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284083,Rattus norvegicus
+Piperonyl butoxide,AID2284091,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284091,Rattus norvegicus
+Piperonyl butoxide,AID2284093,Inactive,https://pubchem.ncbi.nlm.nih.gov/bioassay/2284093,Rattus norvegicus
+Piperonyl butoxide,CD40,gene annotation,EPA|PubChem,expanded
+Piperonyl butoxide,CYP2B6,gene annotation,EPA|PubChem,expanded
+Piperonyl butoxide,CYP3A4,gene annotation,ChEMBL|EPA|PubChem,expanded
+Piperonyl butoxide,ESR1,gene annotation,EPA|PubChem,expanded
+Piperonyl butoxide,NR1I2,gene annotation,EPA|PubChem,expanded
+Piperonyl butoxide,NR3C1,gene annotation,PubChem,expanded
+Piperonyl butoxide,REV3L,gene annotation,EPA|PubChem,expanded
+Piperonyl butoxide,CYP1A1,CTD standalone,1543,CTD
+Piperonyl butoxide,CYP1A2,CTD standalone,1544,CTD
+Piperonyl butoxide,IL1B,CTD standalone,3553,CTD
+AID2284031,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284032,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284040,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284042,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284043,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284044,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284045,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284046,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284047,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284048,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284049,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284051,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284052,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284053,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284054,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284068,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284083,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284091,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+AID2284093,KE1983,context map,keyword mapping to assay title/activity/target; not direct AOP-Wiki evidence,KE_SUPPORTIVE
+CD40,P25942,protein,958,human
+Pyrethrins,CD40,gene annotation,CTD,expanded
+Pyrethrins,CYP2B6,gene annotation,CTD,expanded
+Pyrethrins,CYP2B6,CTD standalone,1555,CTD
+Pyrethrins,CYP3A4,gene annotation,CTD,expanded
+Pyrethrins,ESR1,gene annotation,EPA,expanded
+Pyrethrins,NR1I2,gene annotation,CTD,expanded
+Pyrethrins,NR3C1,gene annotation,EPA,expanded
+Pyrethrins,REV3L,gene annotation,EPA,expanded
+Pyrethrins,AKT1,CTD standalone,207,CTD
+Pyrethrins,CASP4,CTD standalone,837,CTD
+P25942,R-HSA-198933,membership,Reactome,Immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell
+P25942,R-HSA-5668541,membership,Reactome,TNFR2 non-canonical NF-kB pathway
+P25942,R-HSA-5676594,membership,Reactome,TNF receptor superfamily (TNFSF) members mediating non-canonical NF-kB pathway
+P25942,R-HSA-9938027,membership,Reactome,Affinity selection of immunoglobulins
+CYP2B6,P20813,protein,1555,human
+CYP2B6,MESH:D000067877,disease annotation,35663546,Autism Spectrum Disorder
+P20813,R-HSA-211935,membership,Reactome,Fatty acids
+P20813,R-HSA-211945,membership,Reactome,Phase I - Functionalization of compounds
+P20813,R-HSA-211981,membership,Reactome,Xenobiotics
+P20813,R-HSA-211999,membership,Reactome,CYP2E1 reactions
+CYP3A4,P08684,protein,1576,human
+P08684,R-HSA-211945,membership,Reactome,Phase I - Functionalization of compounds
+P08684,R-HSA-211981,membership,Reactome,Xenobiotics
+P08684,R-HSA-5423646,membership,Reactome,Aflatoxin activation and detoxification
+P08684,R-HSA-9027307,membership,Reactome,Biosynthesis of maresin-like SPMs
+P08684,R-HSA-9749641,membership,Reactome,Aspirin ADME
+P08684,R-HSA-9754706,membership,Reactome,Atorvastatin ADME
+P08684,R-HSA-9757110,membership,Reactome,Prednisone ADME
+ESR1,P03372,protein,2099,human
+P03372,R-HSA-1251985,membership,Reactome,Nuclear signaling by ERBB4
+P03372,R-HSA-1257604,membership,Reactome,PIP3 activates AKT signaling
+P03372,R-HSA-2219530,membership,Reactome,Constitutive Signaling by Aberrant PI3K in Cancer
+P03372,R-HSA-383280,membership,Reactome,Nuclear Receptor transcription pathway
+P03372,R-HSA-4090294,membership,Reactome,SUMOylation of intracellular receptors
+P03372,R-HSA-5689896,membership,Reactome,Ovarian tumor domain proteases
+P03372,R-HSA-6811558,membership,Reactome,"PI5P, PP2A and IER3 Regulate PI3K/AKT Signaling"
+P03372,R-HSA-8866910,membership,Reactome,TFAP2 (AP-2) family regulates transcription of growth factors and their receptors
+P03372,R-HSA-8931987,membership,Reactome,RUNX1 regulates estrogen receptor mediated transcription
+P03372,R-HSA-8939211,membership,Reactome,ESR-mediated signaling
+P03372,R-HSA-8939256,membership,Reactome,RUNX1 regulates transcription of genes involved in WNT signaling
+P03372,R-HSA-8939902,membership,Reactome,Regulation of RUNX2 expression and activity
+P03372,R-HSA-9009391,membership,Reactome,Extra-nuclear estrogen signaling
+P03372,R-HSA-9018519,membership,Reactome,Estrogen-dependent gene expression
+P03372,R-HSA-9841251,membership,Reactome,Mitochondrial unfolded protein response (UPRmt)
+P03372,R-HSA-9927418,membership,Reactome,Developmental Lineage of Mammary Gland Luminal Epithelial Cells
+P03372,R-HSA-9927426,membership,Reactome,Developmental Lineage of Mammary Gland Alveolar Cells
+NR1I2,O75469,protein,8856,human
+O75469,R-HSA-383280,membership,Reactome,Nuclear Receptor transcription pathway
+O75469,R-HSA-4090294,membership,Reactome,SUMOylation of intracellular receptors
+NR3C1,P04150,protein,2908,human
+P04150,R-HSA-3371497,membership,Reactome,HSP90 chaperone cycle for steroid hormone receptors (SHR) in the presence of ligand
+P04150,R-HSA-383280,membership,Reactome,Nuclear Receptor transcription pathway
+P04150,R-HSA-4090294,membership,Reactome,SUMOylation of intracellular receptors
+P04150,R-HSA-8849473,membership,Reactome,PTK6 Expression
+P04150,R-HSA-8939902,membership,Reactome,Regulation of RUNX2 expression and activity
+P04150,R-HSA-9615017,membership,Reactome,"FOXO-mediated transcription of oxidative stress, metabolic and neuronal genes"
+P04150,R-HSA-9679191,membership,Reactome,Potential therapeutics for SARS
+P04150,R-HSA-9768777,membership,Reactome,Regulation of NPAS4 gene transcription
+REV3L,O60673,protein,5980,human
+O60673,R-HSA-110312,membership,Reactome,Translesion synthesis by REV1
+O60673,R-HSA-5655862,membership,Reactome,Translesion synthesis by POLK
+O60673,R-HSA-5656121,membership,Reactome,Translesion synthesis by POLI
+O60673,R-HSA-9968295,membership,Reactome,Somatic hypermutation of immunoglobulin genes by error-prone mismatch repair (MMR)
+O60673,R-HSA-9968297,membership,Reactome,Somatic hypermutation of immunoglobulin genes by error-prone base excision repair (BER)
+CYP1A1,MESH:D000067877,disease annotation,35663546,Autism Spectrum Disorder
+CYP1A2,MESH:D000067877,disease annotation,35663546,Autism Spectrum Disorder
+IL1B,MESH:D012559,disease annotation,18583979|39490508,Schizophrenia
+AKT1,MESH:D012559,disease annotation,14745448|15982448|17915974|21187413,Schizophrenia
+CASP4,MESH:D012559,disease annotation,21743468,Schizophrenia

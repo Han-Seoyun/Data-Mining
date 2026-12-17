@@ -1,0 +1,81 @@
+{
+  "audit5_comparison": {
+    "title": "Product records and shared gene sensitivity",
+    "caveat": "Four original candidates plus one additional comparator. Both means removing PubChem and EPA.",
+    "source": "experiment/figures/audit5_comparison.png",
+    "fn": "charts5.compare",
+    "tables": [
+      "experiment/tables/audit5_ranking.csv"
+    ],
+    "cols": "a, b, cases, original, ctd, shared_genes, common_without_PubChem, common_without_EPA, common_without_PubChem_EPA",
+    "rule": "Original four plus PBO/prallethrin. Sort by descending cases, original first. Fixed count fills.",
+    "sha256": "62b19e3c1ce116d2303e46b7c2eabf4cd95ed93d9a2d916315dcf72ad2ac9f3a"
+  },
+  "audit5_bridge": {
+    "title": "Identifier trail and AOP 442 event coverage",
+    "caveat": "Rat-system context at event 1983. No matched pair outcome.",
+    "source": "experiment/figures/audit5_bridge.png",
+    "fn": "charts5.bridge",
+    "tables": [
+      "experiment/tables/audit5_stable.csv",
+      "experiment/tables/audit5_events.csv",
+      "experiment/tables/joint_pathways.csv"
+    ],
+    "cols": "gene, left, right, entrez, uniprot, chemical, event, records, active, species, accession, reactome_id",
+    "rule": "Select CYP3A4 and R-HSA-211945. Retain AOP sequence order. Aggregate rows by event and ingredient.",
+    "sha256": "60a3760daa4f8a55f2fc0ce2d51d6be97f4a916ab212af7f6e0e301dd6a902eb"
+  },
+  "audit5_mental": {
+    "title": "Psychiatric annotations and leave-one-gene-out analysis",
+    "caveat": "Separate CTD standalone disease paths from expanded common-gene terms.",
+    "source": "experiment/figures/audit5_mental.png",
+    "fn": "charts5.mental",
+    "tables": [
+      "experiment/tables/audit5_network.csv",
+      "experiment/tables/audit5_influence.csv"
+    ],
+    "cols": "start, end, relation, scope, omit_gene, omit_pmid, n_remaining",
+    "rule": "Standalone links sorted by ingredient then gene per disease. Expanded source sensitivity omits one gene at a time, keeping all publications.",
+    "sha256": "617bcd6e4a554c589c24dc4e2e92babf2502310b2ffdf55e90eac08d58dc0ab9"
+  },
+  "net5_channel_pathway_sensitivity": {
+    "title": "Human STRING networks and pathway sensitivity",
+    "caveat": "Compare functional, channel-filtered and separate physical queries. Enrichment is exploratory.",
+    "source": "experiment/figures/net5_channel_pathway_sensitivity.png",
+    "fn": "net5_analyze.plot_figure",
+    "tables": [
+      "experiment/tables/net5_string_edges.csv",
+      "experiment/tables/net5_string_sensitivity.csv",
+      "experiment/tables/net5_pathway_ora.csv"
+    ],
+    "cols": "query_set, preferredName_A, preferredName_B, score, escore, filter, edge_count, library, hit_set, term, p_value, bh_fdr",
+    "rule": "Human score >=0.700, no added nodes. Count unique links and show selected shared-set terms. See net5.md.",
+    "sha256": "e55a45afb023dccf55e149a7f13e5054e13407a4c85098091c8faa4345d1cee0"
+  },
+  "h5_geo_contrasts": {
+    "title": "Human tissue expression across ten contrasts",
+    "caveat": "Primary contrast-wide FDR, separate disease tissues. Exposure unknown.",
+    "source": "experiment/figures/h5_geo_contrasts.png",
+    "fn": "h5_analyze.plot_geo",
+    "tables": [
+      "experiment/tables/h5_geo_contrasts.csv",
+      "experiment/tables/h5_geo_set_summary.csv"
+    ],
+    "cols": "study_id, tissue, condition, contrast, gene_set, tested, missing, fdr_lt_0_05, contrast_wide_fdr_lt_0_05",
+    "rule": "Count discoveries by contrast then set at BH <0.05. Keep unavailable genes out of denominator.",
+    "sha256": "ff3fee183839f374bcf26a5ca9d950ae8bcb107f41eb1f9d82e1f56d5755ff7f"
+  },
+  "h5_nhanes_validation": {
+    "title": "NHANES survey variance and personal variation",
+    "caveat": "Adult PHQ-9. Biomarkers of different classes, unrelated to the exact pair.",
+    "source": "experiment/figures/h5_nhanes_validation.png",
+    "fn": "h5_analyze.plot_nhanes",
+    "tables": [
+      "experiment/tables/h5_nhanes_validation.csv",
+      "experiment/tables/h5_nhanes_modifiers.csv"
+    ],
+    "cols": "method, term, beta, ci_low_t15, ci_high_t15, modifier, taylor_ci_low_t15, taylor_ci_high_t15, taylor_fdr_bh_3_tests",
+    "rule": "Full design, display Taylor and BRR intervals by term. Modifier tests form a separate BH family. See h5.md.",
+    "sha256": "3091b4a818ee7e555bbd9ee800a1d154a91e7aaf6d16468dac4bb0147e8e7aff"
+  }
+}

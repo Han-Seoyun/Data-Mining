@@ -1,0 +1,85 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "upstage/solar-mini-4-5",
+  "default_agent": "final-report",
+  "skills": [
+    "./skill"
+  ],
+  "instructions": [
+    "skill/SKILL.md"
+  ],
+  "agents": {
+    "final-report": {
+      "description": "Coordinate independent English report reproduction from skill, experiment and data on explicit request.",
+      "mode": "primary",
+      "model": "upstage/solar-mini-4-5#max",
+      "permissions": [
+        {
+          "action": "shell",
+          "resource": "*UPSTAGE_API_KEY*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*printenv*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*Get-ChildItem Env:*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*dir env:*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*os.environ*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*process.env*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*Get-Item Env:*",
+          "effect": "deny"
+        },
+        {
+          "action": "shell",
+          "resource": "*GetEnvironmentVariables*",
+          "effect": "deny"
+        },
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "write",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*.env*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*/report/*",
+          "effect": "deny"
+        },
+        {
+          "action": "read",
+          "resource": "*/auth.json",
+          "effect": "deny"
+        }
+      ]
+    }
+  }
+}

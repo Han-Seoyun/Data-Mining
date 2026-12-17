@@ -1,0 +1,5 @@
+chemical_a,chemical_b,cases,shared_standalone_ctd,shared_exact_chembl,shared_pubchem_events,decision,support,counterevidence_or_limit,sources
+Piperonyl butoxide,Pyrethrins,8,0,0,0,selected_case,동일 성분군 제품에 대한 인체 감시 및 곤충 대상 보조제 기전,인체 신경독성 상승 비교 없음. 피레트린류는 혼합물. 인간 CTD 발현과 곤충 효소 활성 구분,L1|L2|L3|L4|L5
+Permethrin,Prallethrin,1,4,0,1,comparison,ESR1 ESR2 PPARG NR1I2 및 사건 1983,인간 VGSC 직접 근거 부족. 다른 피레스로이드 혼합 연구에서 상가모형과 일치,L6
+Pyrethrins,페퍼민트오일,3,3,0,0,comparison,CYP2B6 CYP3A4 mRNA 증가 및 NR1I2 연결,명명된 혼합물 두 종류. 펠로디핀 연구를 피레트린류에 외삽 불가,L7
+Prallethrin,Sorbitan monooleate,2,1,0,0,comparison,PPARG 단일 공통 연결,식품첨가물 평가와 살충제 제품은 노출 맥락이 다름. 혼합 신경독성 자료 부족,L8

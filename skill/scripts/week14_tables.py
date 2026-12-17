@@ -1,0 +1,170 @@
+"""Compact Week-14 evidence tables calculated from saved project records."""
+from __future__ import annotations
+
+import csv
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def trace_map() -> dict[str, str]:
+    """Resolve compact table codes to repository-relative evidence paths."""
+    return {
+        "D1": "data/chemical_inventory.csv",
+        "D2": "data/database_collection_summary.csv",
+        "D3": "data/aop442_key_event_chain.csv",
+        "E1": "experiment/tables/audit5_assays.csv; experiment/tables/audit5_stable.csv",
+        "E2": "experiment/tables/net5_string_sensitivity.csv",
+        "E3": "experiment/tables/net5_pathway_source_summary.csv",
+        "E4": "experiment/tables/h5_geo_contrasts.csv",
+        "E5": "experiment/tables/h5_nhanes_validation.csv; experiment/tables/h5_nhanes_modifiers.csv",
+        "E6": "experiment/tables/audit5_literature_unique.csv; experiment/tables/audit5_pgx.csv",
+        "E7": "experiment/tables/audit_mental_unique_links.csv; experiment/tables/audit5_influence.csv",
+        "E8": "experiment/tables/h5_geo_set_summary.csv; experiment/tables/h5_geo_set_results.csv",
+        "E10": "experiment/tables/recheck_node_sensitivity.csv; experiment/tables/recheck_coverage.csv; experiment/tables/recheck_source_support.csv; experiment/tables/recheck_decision.csv",
+        "E11": "experiment/tables/priority_assay_sensitivity.csv; experiment/tables/priority_matched_assays.csv; data/pubextra_active_targets.csv",
+        "E12": "experiment/tables/priority_pathways.csv; experiment/tables/priority_pathway_summary.csv",
+        "E14": "experiment/tables/priority_string.csv; experiment/tables/priority_string_mapping.csv; data/priority_string/sources.csv; data/priority_string/resolved/sources.csv",
+        "E13": "experiment/tables/priority_pgx.csv; data/priority_pgx/sources.csv",
+        "E9": "experiment/tables/audit5_visits.csv",
+    }
+
+
+def _rows(relative: str):
+    path = ROOT / relative
+    return list(csv.DictReader(path.read_text(encoding="utf-8-sig").splitlines()))
+
+
+def _one(rows, **wanted):
+    found = [row for row in rows if all(row.get(key) == value for key, value in wanted.items())]
+    if len(found) != 1:
+        raise ValueError(f"Expected one row for {wanted}, found {len(found)}")
+    return found[0]
+
+
+def tables() -> dict[str, list[list[str]]]:
+    """Return report-ready facts. Every numeric cell is checked against a saved file."""
+    inventory = _rows("data/chemical_inventory.csv")
+    summary = _rows("data/database_collection_summary.csv")
+    assays = _rows("experiment/tables/audit5_assays.csv")
+    stable = _rows("experiment/tables/audit5_stable.csv")
+    string = _one(_rows("experiment/tables/net5_string_sensitivity.csv"),
+                  query_set="focal_shared", filter="full_functional")
+    pathways = {row["library"]: row for row in
+                _rows("experiment/tables/net5_pathway_source_summary.csv")}
+    geo = _rows("experiment/tables/h5_geo_contrasts.csv")
+    nhanes = _one(_rows("experiment/tables/h5_nhanes_validation.csv"),
+                  method="Taylor linearization", term="3-PBA x TCPy")
+    modifiers = _rows("experiment/tables/h5_nhanes_modifiers.csv")
+    literature = _rows("experiment/tables/audit5_literature_unique.csv")
+    pgx = _rows("experiment/tables/audit5_pgx.csv")
+
+    by_db_file = {(row["database"], row["file"]): row for row in summary}
+    products = len({case.strip() for row in inventory
+                    for case in row["source_case_ids"].split(",") if case.strip()})
+    chemicals = len(inventory)
+    assay_keys = len({(r["chemical"], r["entrez"], r["origin"]) for r in assays})
+    excluded_assays = sum(r["retained"] == "False" for r in assays)
+    strict_pgx_misses = sum(r["result"] == "no matching chemical" for r in pgx[:4])
+
+    lead=dict(a="Piperonyl butoxide",b="Prallethrin")
+    assays_new=_one(_rows("experiment/tables/priority_assay_sensitivity.csv"),**lead)
+    coverage=_rows("experiment/tables/recheck_coverage.csv")
+    full=_one(coverage,scenario="all")
+    common=full["fixed_cohort_pairs"]
+    pgx_new=_rows("experiment/tables/priority_pgx.csv")
+    no_match=sum(r["result"]=="no match" for r in pgx_new)
+    pathway=_one(_rows("experiment/tables/priority_pathway_summary.csv"),background="pair",screen="full",pathway_id="hsa00980")
+    mapped = _one(_rows("experiment/tables/priority_string.csv"), screen="full", network="functional",
+                  channel_filter="combined_700")
+    db_questions = [
+        ["Database / source", "Question answered", "Saved extract", "Trace"],
+        ["Product inventory", "Which ingredients co-occur?",
+         f"{products} products; {chemicals} ingredients", "D1"],
+        ["PubChem", "Same assay for PBO and prallethrin?",
+         f"{assays_new['matched_aids']} matching AIDs; {assays_new['retained_aids']} after filters", "E11"],
+        ["KEGG", "PBO + prallethrin, hsa00980?",
+         f"{pathway['hits']} hits; {pathway['tests']} tests, pair background", "E12"],
+        ["ClinPGx", "Exact chemical names and variant ID?",
+         f"{no_match}/5 names unmatched; rs35599367 found", "E13"],
+        ["CTD", "Which human genes and mental diseases connect?",
+         (f"{int(by_db_file[('CTD', 'ctd_human_chemical_gene_interactions.csv')]['rows']):,} "
+          f"chemical-gene; {int(by_db_file[('CTD', 'ctd_neuro_mental_gene_disease.csv')]['rows']):,} disease-gene rows"),
+         "D2"],
+        ["EPA, PubChem, ChEMBL", "PBO + pyrethrins assay mappings?",
+         f"{len(assays)} mappings; {assay_keys} source keys",
+         "E1"],
+        ["AOP-Wiki", "Which events link channel binding to cognition?",
+         f"{by_db_file[('AOP-Wiki', 'aop442_key_event_chain.csv')]['rows']} events in AOP 442",
+         "D3"],
+        ["STRING 12.5", "PBO + prallethrin, human network?",
+         f"{mapped['mapped']}/{mapped['query_genes']} exact matches, {mapped['edges']} functional edges", "E14"],
+        ["STRING 12.5", "PBO + pyrethrins, seven-gene network?",
+         f"{string['edge_count']} functional edges; species 9606",
+         "E2"],
+        ["KEGG 2021 / Reactome 2022", "Which pathways link PBO and pyrethrins?",
+         (f"{pathways['KEGG_2021_Human']['pathways_with_both_ingredients']}/"
+          f"{pathways['KEGG_2021_Human']['tested_pathways']}; "
+          f"{pathways['Reactome_2022']['pathways_with_both_ingredients']}/"
+          f"{pathways['Reactome_2022']['tested_pathways']}"),
+         "E3"],
+        ["GEO", "Do shared genes differ in human disease tissue?",
+         f"{len(geo)} contrasts; brain and blood",
+         "E4"],
+        ["NHANES 2013-2014", "Do biomarkers and modifiers track PHQ-9?",
+         f"N={nhanes['n']}; {len(modifiers)} modifier tests",
+         "E5"],
+        ["Europe PMC / ClinPGx", "What human literature and PGx records exist?",
+         f"{len(literature)} unique IDs; {strict_pgx_misses}/4 focal-name PGx misses",
+         "E6"],
+    ]
+
+    influence = _rows("experiment/tables/audit5_influence.csv")
+    baseline = _one(influence, omit_gene="", omit_pmid="")
+    omit_nr3c1 = _one(influence, omit_gene="NR3C1", omit_pmid="")
+    geo_set = _one(_rows("experiment/tables/h5_geo_set_summary.csv"),
+                   study_id="GSE53987", contrast="hippocampus: schizophrenia vs control",
+                   gene_set="expanded_shared_7")
+    visits = [r for r in _rows("experiment/tables/audit5_visits.csv")
+              if r["arm"] == "RID Shampoo"]
+
+    analysis_corrections = [
+        ["Attempt and problem", "Lesson and correction", "Verified result", "Trace"],
+        ["Source removal changed the eligible pairs",
+         f"Fix the same {common} pairs across all four screens",
+         f"{full['evaluable_pairs']} of 48 eligible in full screen; {common} in all four", "E10"],
+        ["STRING returned CYP27B1 for VDR",
+         "Exclude the alias and unmapped XRCC6P1, query exact IDs",
+         f"{mapped['mapped']} human proteins, {mapped['edges']} functional edges", "E14"],
+        ["Shared hits included ambiguous targets",
+         "Match human AIDs and remove ambiguous or DT40 records",
+         f"{assays_new['matched_aids']} to {assays_new['retained_aids']} AIDs; PBO + prallethrin ranks {assays_new['nodes_rank']}", "E11"],
+        [f"PBO + pyrethrins: {len(assays)} rows with mirrors or title conflicts",
+         "Deduplicate by chemical-gene-origin; exclude title conflicts",
+         f"{assay_keys} keys; {excluded_assays} rows excluded; {len(stable)} genes remain",
+         "E1"],
+        ["Mental terms: shared labels could imply shared genes",
+         "Keep chemical-gene sides; omit one gene at a time",
+         f"Common-gene terms {baseline['n_remaining']} to {omit_nr3c1['n_remaining']} without NR3C1",
+         "E7"],
+        ["GEO: different BH families for the surveillance pair",
+         "Apply BH across every gene in each contrast",
+         (f"{geo_set['tested']}/{geo_set['set_total']} tested; "
+          f"{geo_set['contrast_wide_fdr_lt_0_05']} contrast-wide hits"),
+         "E8"],
+        ["NHANES: simple regression can miss survey design",
+         "Use weights, 15 strata, 30 PSUs; check BRR",
+         f"N={nhanes['n']}; interaction beta={float(nhanes['beta']):.4f}",
+         "E5"],
+        ["Trial visits: six 0/35 rows could be summed as 0/210",
+         "Treat visits as repeated assessments of one arm",
+         f"{len(visits)} visits; N={visits[0]['n']} at each visit",
+         "E9"],
+    ]
+    return {"db_questions": db_questions, "analysis_corrections": analysis_corrections}
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(tables(), ensure_ascii=False, indent=2))

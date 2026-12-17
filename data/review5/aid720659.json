@@ -1,0 +1,2010 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 720659,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "NCGC",
+              "source_id": {
+                "str": "PXR192"
+              }
+            }
+          },
+          "name": "qHTS assay for small molecule activators of the human pregnane X receptor (PXR) signaling pathway",
+          "description": [
+            "Assay overview:",
+            "",
+            "The Pregnane X receptor (PXR) plays a critical role in the regulation of genes involved in drug metabolism and transporters. Activation of PXR may be involved in the unwanted adverse drug-drug interactions. The interaction of drugs and xenobiotics with PXR will induce a group of enzymes including cytochrome P450 enzymes and glutathione transferases. Therefore, identification of compounds with the potential for PXR activation can be of importance in improving the efficacy of drugs with less toxicity and avoiding drug-drug interactions.",
+            "",
+            "DPX-2 (Puracyp, Inc.) cell line, used for screening against human PXR activation, is the HepG2 cells co-transfected with a PXR response element and a luciferase construct containing CYP3A4 promoter. Increase in luciferase activity can be used to identify the compounds that activate the PXR pathway. "
+          ],
+          "protocol": [
+            "Assay Protocol Summary:",
+            "",
+            "DPX-2 cells were dispensed into white wall/solid-bottom 1536-well plates at 2,000 cells in 5uL/well with assay medium using a Multidrop Combi (ThermoFisher Scientific, Waltham, MA) dispenser. Plates were incubated at 37C and 5% CO2 for 5 hr before transferring 23 nL of compounds from the libraries and positive control via pin tool (Kalypsys, San Diego, CA). The plates were incubated for 24 hr at 37C and 5% CO2. Then 5 ul One-Glo reagent (Promega, Madison, WI) was added to each plate and following 30 min incubation at room temperature, luciferase activity was quantified on a ViewLux (PerkinElmer, Shelton, CT) plate reader."
+          ],
+          "comment": [
+            "Compound Ranking:",
+            "",
+            "1. Compounds are first classified as having full titration curves, partial modulation, partial curve (weaker actives), single point activity (at highest concentration only), or inactive. See data field \"Curve Description\". For this assay, apparent activators are ranked higher than compounds that showed apparent inhibition.",
+            "2. For all inactive compounds, PUBCHEM_ACTIVITY_SCORE is 0. For all active compounds, a score range was given for each curve class type given above.  Active compounds have PUBCHEM_ACTIVITY_SCORE between 40 and 100.  Inconclusive compounds have PUBCHEM_ACTIVITY_SCORE between 1 and 39.  Fit_LogAC50 was used for determining relative score and was scaled to each curve class' score range."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "http://www.ncgc.nih.gov"
+              }
+            },
+            {
+              "xref": {
+                "gene": 8856
+              }
+            },
+            {
+              "xref": {
+                "pmid": 20966043
+              }
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "Phenotype-Replicate_1",
+              "description": [
+                "Indicates type of activity observed: inhibitor, activator, fluorescent, cytotoxic, inactive, or inconclusive."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 2,
+              "name": "Potency-Replicate_1",
+              "description": [
+                "Concentration at which compound exhibits half-maximal efficacy, AC50. Extrapolated AC50s also include the highest efficacy observed and the concentration of compound at which it was observed."
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 3,
+              "name": "Efficacy-Replicate_1",
+              "description": [
+                "Maximal efficacy of compound, reported as a percentage of control. These values are estimated based on fits of the Hill equation to the dose-response curves."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 4,
+              "name": "Analysis Comment-Replicate_1",
+              "description": [
+                "Annotation/notes on a particular compound's data or its analysis."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 5,
+              "name": "Activity_Score-Replicate_1",
+              "description": [
+                "Activity score."
+              ],
+              "type": 2,
+              "unit": 254
+            },
+            {
+              "tid": 6,
+              "name": "Curve_Description-Replicate_1",
+              "description": [
+                "A description of dose-response curve quality. A complete curve has two observed asymptotes; a partial curve may not have attained its second asymptote at the highest concentration tested. High efficacy curves exhibit efficacy greater than 80% of control. Partial efficacies are statistically significant, but below 80% of control."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 7,
+              "name": "Fit_LogAC50-Replicate_1",
+              "description": [
+                "The logarithm of the AC50 from a fit of the data to the Hill equation (calculated based on Molar Units)."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 8,
+              "name": "Fit_HillSlope-Replicate_1",
+              "description": [
+                "The Hill slope from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 9,
+              "name": "Fit_R2-Replicate_1",
+              "description": [
+                "R^2 fit value of the curve. Closer to 1.0 equates to better Hill equation fit."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 10,
+              "name": "Fit_InfiniteActivity-Replicate_1",
+              "description": [
+                "The asymptotic efficacy from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 11,
+              "name": "Fit_ZeroActivity-Replicate_1",
+              "description": [
+                "Efficacy at zero concentration of compound from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 12,
+              "name": "Fit_CurveClass-Replicate_1",
+              "description": [
+                "Numerical encoding of curve description for the fitted Hill equation."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 13,
+              "name": "Excluded_Points-Replicate_1",
+              "description": [
+                "Which dose-response titration points were excluded from analysis based on outlier analysis. Each number represents whether a titration point was (1) or was not (0) excluded, for the titration series going from smallest to highest compound concentrations."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 14,
+              "name": "Max_Response-Replicate_1",
+              "description": [
+                "Maximum activity observed for compound (usually at highest concentration tested)."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 15,
+              "name": "Activity at 0.0005215015 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.000521501002367586,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 16,
+              "name": "Activity at 0.00156 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00155819999054074,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 17,
+              "name": "Activity at 0.00466 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00465608993545175,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 18,
+              "name": "Activity at 0.00590 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00589862000197172,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 19,
+              "name": "Activity at 0.014 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0140533000230789,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 20,
+              "name": "Activity at 0.042 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0417582988739014,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 21,
+              "name": "Activity at 0.068 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0684607028961182,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 22,
+              "name": "Activity at 0.127 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.126926004886627,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 23,
+              "name": "Activity at 0.378 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.378212988376617,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 24,
+              "name": "Activity at 0.782 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.78150600194931,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 25,
+              "name": "Activity at 1.156 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 1.15580999851227,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 26,
+              "name": "Activity at 3.420 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 3.41951990127563,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 27,
+              "name": "Activity at 5.843 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 5.84271001815796,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 28,
+              "name": "Activity at 10.21 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 10.2118997573853,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 29,
+              "name": "Activity at 30.24 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 30.2437992095947,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 30,
+              "name": "Activity at 43.68 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 43.6833000183105,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 31,
+              "name": "Activity at 92.27 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 92.2654037475586,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 32,
+              "name": "Activity at 218.9 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 218.934005737305,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 33,
+              "name": "Activity at 489.4 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 489.434997558594,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 34,
+              "name": "Activity at 1094.5 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 1094.55004882813,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 35,
+              "name": "Activity at 2447.4 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 2447.38989257813,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 36,
+              "name": "Activity at 5811.1 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 5811.06005859375,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 37,
+              "name": "Activity at 12995.4 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 12995.400390625,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 38,
+              "name": "Activity at 29059.9 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 29059.900390625,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 39,
+              "name": "Activity at 64977.0 uM-Replicate_1",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 64977,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 40,
+              "name": "Compound QC-Replicate_1",
+              "description": [
+                "NCGC designation for data stage: 'qHTS', 'qHTS Verification', 'Secondary Profiling'"
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 41,
+              "name": "Phenotype-Replicate_2",
+              "description": [
+                "Indicates type of activity observed: inhibitor, activator, fluorescent, cytotoxic, inactive, or inconclusive."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 42,
+              "name": "Potency-Replicate_2",
+              "description": [
+                "Concentration at which compound exhibits half-maximal efficacy, AC50. Extrapolated AC50s also include the highest efficacy observed and the concentration of compound at which it was observed."
+              ],
+              "type": 1,
+              "unit": 5
+            },
+            {
+              "tid": 43,
+              "name": "Efficacy-Replicate_2",
+              "description": [
+                "Maximal efficacy of compound, reported as a percentage of control. These values are estimated based on fits of the Hill equation to the dose-response curves."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 44,
+              "name": "Analysis Comment-Replicate_2",
+              "description": [
+                "Annotation/notes on a particular compound's data or its analysis."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 45,
+              "name": "Activity_Score-Replicate_2",
+              "description": [
+                "Activity score."
+              ],
+              "type": 2,
+              "unit": 254
+            },
+            {
+              "tid": 46,
+              "name": "Curve_Description-Replicate_2",
+              "description": [
+                "A description of dose-response curve quality. A complete curve has two observed asymptotes; a partial curve may not have attained its second asymptote at the highest concentration tested. High efficacy curves exhibit efficacy greater than 80% of control. Partial efficacies are statistically significant, but below 80% of control."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 47,
+              "name": "Fit_LogAC50-Replicate_2",
+              "description": [
+                "The logarithm of the AC50 from a fit of the data to the Hill equation (calculated based on Molar Units)."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 48,
+              "name": "Fit_HillSlope-Replicate_2",
+              "description": [
+                "The Hill slope from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 49,
+              "name": "Fit_R2-Replicate_2",
+              "description": [
+                "R^2 fit value of the curve. Closer to 1.0 equates to better Hill equation fit."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 50,
+              "name": "Fit_InfiniteActivity-Replicate_2",
+              "description": [
+                "The asymptotic efficacy from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 51,
+              "name": "Fit_ZeroActivity-Replicate_2",
+              "description": [
+                "Efficacy at zero concentration of compound from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 52,
+              "name": "Fit_CurveClass-Replicate_2",
+              "description": [
+                "Numerical encoding of curve description for the fitted Hill equation."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 53,
+              "name": "Excluded_Points-Replicate_2",
+              "description": [
+                "Which dose-response titration points were excluded from analysis based on outlier analysis. Each number represents whether a titration point was (1) or was not (0) excluded, for the titration series going from smallest to highest compound concentrations."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 54,
+              "name": "Max_Response-Replicate_2",
+              "description": [
+                "Maximum activity observed for compound (usually at highest concentration tested)."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 55,
+              "name": "Activity at 0.0005215015 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.000521501002367586,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 56,
+              "name": "Activity at 0.00156 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00155819999054074,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 57,
+              "name": "Activity at 0.00466 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00465608993545175,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 58,
+              "name": "Activity at 0.00590 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00589862000197172,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 59,
+              "name": "Activity at 0.014 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0140533000230789,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 60,
+              "name": "Activity at 0.042 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0417582988739014,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 61,
+              "name": "Activity at 0.068 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0684607028961182,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 62,
+              "name": "Activity at 0.127 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.126926004886627,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 63,
+              "name": "Activity at 0.378 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.378212988376617,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 64,
+              "name": "Activity at 0.782 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.78150600194931,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 65,
+              "name": "Activity at 1.156 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 1.15580999851227,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 66,
+              "name": "Activity at 3.420 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 3.41951990127563,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 67,
+              "name": "Activity at 5.843 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 5.84271001815796,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 68,
+              "name": "Activity at 10.21 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 10.2118997573853,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 69,
+              "name": "Activity at 30.24 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 30.2437992095947,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 70,
+              "name": "Activity at 43.68 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 43.6833000183105,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 71,
+              "name": "Activity at 92.27 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 92.2654037475586,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 72,
+              "name": "Activity at 218.9 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 218.934005737305,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 73,
+              "name": "Activity at 489.4 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 489.434997558594,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 74,
+              "name": "Activity at 1094.5 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 1094.55004882813,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 75,
+              "name": "Activity at 2447.4 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 2447.38989257813,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 76,
+              "name": "Activity at 5811.1 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 5811.06005859375,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 77,
+              "name": "Activity at 12995.4 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 12995.400390625,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 78,
+              "name": "Activity at 29059.9 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 29059.900390625,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 79,
+              "name": "Activity at 64977.0 uM-Replicate_2",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 64977,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 80,
+              "name": "Phenotype-Replicate_3",
+              "description": [
+                "Indicates type of activity observed: inhibitor, activator, fluorescent, cytotoxic, inactive, or inconclusive."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 81,
+              "name": "Potency-Replicate_3",
+              "description": [
+                "Concentration at which compound exhibits half-maximal efficacy, AC50. Extrapolated AC50s also include the highest efficacy observed and the concentration of compound at which it was observed."
+              ],
+              "type": 1,
+              "unit": 5
+            },
+            {
+              "tid": 82,
+              "name": "Efficacy-Replicate_3",
+              "description": [
+                "Maximal efficacy of compound, reported as a percentage of control. These values are estimated based on fits of the Hill equation to the dose-response curves."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 83,
+              "name": "Analysis Comment-Replicate_3",
+              "description": [
+                "Annotation/notes on a particular compound's data or its analysis."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 84,
+              "name": "Activity_Score-Replicate_3",
+              "description": [
+                "Activity score."
+              ],
+              "type": 2,
+              "unit": 254
+            },
+            {
+              "tid": 85,
+              "name": "Curve_Description-Replicate_3",
+              "description": [
+                "A description of dose-response curve quality. A complete curve has two observed asymptotes; a partial curve may not have attained its second asymptote at the highest concentration tested. High efficacy curves exhibit efficacy greater than 80% of control. Partial efficacies are statistically significant, but below 80% of control."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 86,
+              "name": "Fit_LogAC50-Replicate_3",
+              "description": [
+                "The logarithm of the AC50 from a fit of the data to the Hill equation (calculated based on Molar Units)."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 87,
+              "name": "Fit_HillSlope-Replicate_3",
+              "description": [
+                "The Hill slope from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 88,
+              "name": "Fit_R2-Replicate_3",
+              "description": [
+                "R^2 fit value of the curve. Closer to 1.0 equates to better Hill equation fit."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 89,
+              "name": "Fit_InfiniteActivity-Replicate_3",
+              "description": [
+                "The asymptotic efficacy from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 90,
+              "name": "Fit_ZeroActivity-Replicate_3",
+              "description": [
+                "Efficacy at zero concentration of compound from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 91,
+              "name": "Fit_CurveClass-Replicate_3",
+              "description": [
+                "Numerical encoding of curve description for the fitted Hill equation."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 92,
+              "name": "Excluded_Points-Replicate_3",
+              "description": [
+                "Which dose-response titration points were excluded from analysis based on outlier analysis. Each number represents whether a titration point was (1) or was not (0) excluded, for the titration series going from smallest to highest compound concentrations."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 93,
+              "name": "Max_Response-Replicate_3",
+              "description": [
+                "Maximum activity observed for compound (usually at highest concentration tested)."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 94,
+              "name": "Activity at 0.0005215015 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.000521501002367586,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 95,
+              "name": "Activity at 0.00156 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00155819999054074,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 96,
+              "name": "Activity at 0.00466 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00465608993545175,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 97,
+              "name": "Activity at 0.00590 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00589862000197172,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 98,
+              "name": "Activity at 0.014 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0140533000230789,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 99,
+              "name": "Activity at 0.042 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0417582988739014,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 100,
+              "name": "Activity at 0.068 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0684607028961182,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 101,
+              "name": "Activity at 0.127 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.126926004886627,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 102,
+              "name": "Activity at 0.378 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.378212988376617,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 103,
+              "name": "Activity at 0.782 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.78150600194931,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 104,
+              "name": "Activity at 1.156 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 1.15580999851227,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 105,
+              "name": "Activity at 3.420 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 3.41951990127563,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 106,
+              "name": "Activity at 5.843 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 5.84271001815796,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 107,
+              "name": "Activity at 10.21 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 10.2118997573853,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 108,
+              "name": "Activity at 30.24 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 30.2437992095947,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 109,
+              "name": "Activity at 43.68 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 43.6833000183105,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 110,
+              "name": "Activity at 92.27 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 92.2654037475586,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 111,
+              "name": "Activity at 218.9 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 218.934005737305,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 112,
+              "name": "Activity at 489.4 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 489.434997558594,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 113,
+              "name": "Activity at 1094.5 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 1094.55004882813,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 114,
+              "name": "Activity at 2447.4 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 2447.38989257813,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 115,
+              "name": "Activity at 5811.1 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 5811.06005859375,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 116,
+              "name": "Activity at 12995.4 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 12995.400390625,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 117,
+              "name": "Activity at 29059.9 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 29059.900390625,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 118,
+              "name": "Activity at 64977.0 uM-Replicate_3",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 64977,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 119,
+              "name": "Phenotype-Replicate_4",
+              "description": [
+                "Indicates type of activity observed: inhibitor, activator, fluorescent, cytotoxic, inactive, or inconclusive."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 120,
+              "name": "Potency-Replicate_4",
+              "description": [
+                "Concentration at which compound exhibits half-maximal efficacy, AC50. Extrapolated AC50s also include the highest efficacy observed and the concentration of compound at which it was observed."
+              ],
+              "type": 1,
+              "unit": 5
+            },
+            {
+              "tid": 121,
+              "name": "Efficacy-Replicate_4",
+              "description": [
+                "Maximal efficacy of compound, reported as a percentage of control. These values are estimated based on fits of the Hill equation to the dose-response curves."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 122,
+              "name": "Analysis Comment-Replicate_4",
+              "description": [
+                "Annotation/notes on a particular compound's data or its analysis."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 123,
+              "name": "Activity_Score-Replicate_4",
+              "description": [
+                "Activity score."
+              ],
+              "type": 2,
+              "unit": 254
+            },
+            {
+              "tid": 124,
+              "name": "Curve_Description-Replicate_4",
+              "description": [
+                "A description of dose-response curve quality. A complete curve has two observed asymptotes; a partial curve may not have attained its second asymptote at the highest concentration tested. High efficacy curves exhibit efficacy greater than 80% of control. Partial efficacies are statistically significant, but below 80% of control."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 125,
+              "name": "Fit_LogAC50-Replicate_4",
+              "description": [
+                "The logarithm of the AC50 from a fit of the data to the Hill equation (calculated based on Molar Units)."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 126,
+              "name": "Fit_HillSlope-Replicate_4",
+              "description": [
+                "The Hill slope from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 127,
+              "name": "Fit_R2-Replicate_4",
+              "description": [
+                "R^2 fit value of the curve. Closer to 1.0 equates to better Hill equation fit."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 128,
+              "name": "Fit_InfiniteActivity-Replicate_4",
+              "description": [
+                "The asymptotic efficacy from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 129,
+              "name": "Fit_ZeroActivity-Replicate_4",
+              "description": [
+                "Efficacy at zero concentration of compound from a fit of the data to the Hill equation."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 130,
+              "name": "Fit_CurveClass-Replicate_4",
+              "description": [
+                "Numerical encoding of curve description for the fitted Hill equation."
+              ],
+              "type": 1,
+              "unit": 254
+            },
+            {
+              "tid": 131,
+              "name": "Excluded_Points-Replicate_4",
+              "description": [
+                "Which dose-response titration points were excluded from analysis based on outlier analysis. Each number represents whether a titration point was (1) or was not (0) excluded, for the titration series going from smallest to highest compound concentrations."
+              ],
+              "type": 4,
+              "unit": 254
+            },
+            {
+              "tid": 132,
+              "name": "Max_Response-Replicate_4",
+              "description": [
+                "Maximum activity observed for compound (usually at highest concentration tested)."
+              ],
+              "type": 1,
+              "unit": 15
+            },
+            {
+              "tid": 133,
+              "name": "Activity at 0.0005215015 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.000521501002367586,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 134,
+              "name": "Activity at 0.00156 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00155819999054074,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 135,
+              "name": "Activity at 0.00466 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00465608993545175,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 136,
+              "name": "Activity at 0.00590 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.00589862000197172,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 137,
+              "name": "Activity at 0.014 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0140533000230789,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 138,
+              "name": "Activity at 0.042 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0417582988739014,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 139,
+              "name": "Activity at 0.068 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.0684607028961182,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 140,
+              "name": "Activity at 0.127 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.126926004886627,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 141,
+              "name": "Activity at 0.378 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.378212988376617,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 142,
+              "name": "Activity at 0.782 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 0.78150600194931,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 143,
+              "name": "Activity at 1.156 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 1.15580999851227,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 144,
+              "name": "Activity at 3.420 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 3.41951990127563,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 145,
+              "name": "Activity at 5.843 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 5.84271001815796,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 146,
+              "name": "Activity at 10.21 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 10.2118997573853,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 147,
+              "name": "Activity at 30.24 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 30.2437992095947,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 148,
+              "name": "Activity at 43.68 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 43.6833000183105,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 149,
+              "name": "Activity at 92.27 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 92.2654037475586,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 150,
+              "name": "Activity at 218.9 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 218.934005737305,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 151,
+              "name": "Activity at 489.4 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 489.434997558594,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 152,
+              "name": "Activity at 1094.5 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 1094.55004882813,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 153,
+              "name": "Activity at 2447.4 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 2447.38989257813,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 154,
+              "name": "Activity at 5811.1 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 5811.06005859375,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 155,
+              "name": "Activity at 12995.4 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 12995.400390625,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 156,
+              "name": "Activity at 29059.9 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 29059.900390625,
+                "unit": 5,
+                "dr_id": 1
+              }
+            },
+            {
+              "tid": 157,
+              "name": "Activity at 64977.0 uM-Replicate_4",
+              "description": [
+                "% Activity at given concentration."
+              ],
+              "type": 1,
+              "unit": 15,
+              "tc": {
+                "concentration": 64977,
+                "unit": 5,
+                "dr_id": 1
+              }
+            }
+          ],
+          "revision": 1,
+          "target": [
+            {
+              "name": "pregnane X nuclear receptor [Homo sapiens]",
+              "mol_id": {
+                "protein_accession": "ADZ17384.1"
+              },
+              "organism": {
+                "genome": 0,
+                "origin": 0,
+                "org": {
+                  "taxname": "Homo sapiens",
+                  "common": "human",
+                  "db": [
+                    {
+                      "db": "taxon",
+                      "tag": {
+                        "id": 9606
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          ],
+          "activity_outcome_method": 2,
+          "dr": [
+            {
+              "id": 1,
+              "descr": "CR Plot label 1",
+              "dn": "Concentration",
+              "rn": "Response",
+              "type": 0
+            }
+          ],
+          "project_category": 255
+        }
+      }
+    }
+  ]
+}

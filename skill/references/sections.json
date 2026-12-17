@@ -1,0 +1,237 @@
+{
+  "sources": {
+    "1": {
+      "id": "NPIC",
+      "label": "Piperonyl butoxide general fact sheet. National Pesticide Information Center.",
+      "forbidden_patterns": [
+        "21 (?:of |out of )?36",
+        "15 lacked"
+      ]
+    },
+    "2": {
+      "id": "CDC MMWR 49(22)",
+      "label": "Illnesses associated with use of automatic insecticide dispenser units. 2000.",
+      "forbidden_patterns": []
+    },
+    "3": {
+      "id": "PMID 19306908",
+      "label": "Osimitz TG et al. 2009. Human exposure to insecticide products containing pyrethrins and piperonyl butoxide (2001-2003). Food Chem Toxicol. doi:10.1016/j.fct.2009.03.015",
+      "forbidden_patterns": []
+    },
+    "4": {
+      "id": "PMID 20019907",
+      "label": "Wolansky MJ et al. 2009. Evidence for dose-additive effects of pyrethroids on motor activity in rats. Environ Health Perspect. doi:10.1289/ehp.0900667",
+      "forbidden_patterns": [
+        "Wester"
+      ]
+    },
+    "5": {
+      "id": "PMID 18022748",
+      "label": "Price RJ et al. 2008. Effect of Pyrethrins on cytochrome P450 forms in cultured rat and human hepatocytes. Toxicology. doi:10.1016/j.tox.2007.09.031",
+      "forbidden_patterns": [
+        "hospital cohort",
+        "poisoning cohort",
+        "Horton",
+        "prenatal exposure",
+        "seven shared genes"
+      ]
+    },
+    "6": {
+      "id": "GSE53987",
+      "label": "NCBI GEO. Postmortem brain expression by region and diagnosis. GPL570.",
+      "forbidden_patterns": [
+        "PubChem event",
+        "shared PubChem",
+        "four shared CTD genes"
+      ]
+    },
+    "7": {
+      "id": "GSE251778",
+      "label": "NCBI GEO. Whole blood transcriptomes in major depressive disorder and controls.",
+      "forbidden_patterns": []
+    },
+    "8": {
+      "id": "PMID 35663546",
+      "label": "Santos JX et al. 2022. A Role for Gene-Environment Interactions in Autism Spectrum Disorder Is Supported by Variants in Genes Regulating the Effects of Exposure to Xenobiotics. Front Neurosci. doi:10.3389/fnins.2022.862315",
+      "forbidden_patterns": [
+        "five (?:shared )?(?:disease|CTD)",
+        "5 to 2"
+      ]
+    },
+    "9": {
+      "id": "PMID 8132164",
+      "label": "Wester RC et al. 1994. Human in vivo percutaneous absorption of pyrethrin and piperonyl butoxide. Food Chem Toxicol. doi:10.1016/0278-6915(84)90036-x",
+      "forbidden_patterns": []
+    },
+    "10": {
+      "id": "PMC2602940",
+      "label": "Walters JK et al. 2009. Pyrethrin and pyrethroid illnesses in the Pacific northwest: a five-year review. Public Health Rep. doi:10.1177/003335490912400118",
+      "forbidden_patterns": []
+    },
+    "11": {
+      "id": "PMID 26017680",
+      "label": "Wagner-Schuman M et al. 2015. Association of pyrethroid pesticide exposure with attention-deficit/hyperactivity disorder in a nationally representative sample of U.S. children. Environ Health. doi:10.1186/s12940-015-0030-y",
+      "forbidden_patterns": [
+        "1\\.50.{0,40}doubl",
+        "doubl.{0,40}1\\.50"
+      ]
+    },
+    "12": {
+      "id": "PMID 25192380",
+      "label": "Quirós-Alcalá L et al. 2014. Pyrethroid pesticide exposure and parental report of learning disability and attention deficit/hyperactivity disorder in U.S. children: NHANES 1999-2002. Environ Health Perspect. doi:10.1289/ehp.1308031",
+      "forbidden_patterns": []
+    },
+    "13": {
+      "id": "PMID 21300677",
+      "label": "Horton MK et al. 2011. Impact of prenatal exposure to piperonyl butoxide and permethrin on 36-month neurodevelopment. Pediatrics. doi:10.1542/peds.2010-0133",
+      "forbidden_patterns": []
+    },
+    "14": {
+      "id": "UPHOPM_H",
+      "label": "CDC NHANES 2013–2014. Urinary pesticide metabolites.",
+      "forbidden_patterns": []
+    },
+    "15": {
+      "id": "DPQ_H",
+      "label": "CDC NHANES 2013–2014. Depression screener.",
+      "forbidden_patterns": []
+    },
+    "16": {
+      "id": "PMC9893672",
+      "label": "Ilombe G et al. 2023. Prevalence and predictors of adverse events following exposure to long-lasting insecticidal nets used for malaria prevention: a community based cross-sectional study in the Democratic Republic of the Congo. Malar J. doi:10.1186/s12936-023-04458-w",
+      "forbidden_patterns": []
+    },
+    "17": {
+      "id": "NCT03617926",
+      "label": "ClinicalTrials.gov. RID reference group, local paraesthesia by visit.",
+      "forbidden_patterns": []
+    },
+    "18": {
+      "id": "PMID 12235445",
+      "label": "Dresser GK et al. 2002. Evaluation of peppermint oil and ascorbyl palmitate as inhibitors of cytochrome P4503A4 activity in vitro and in vivo. Clin Pharmacol Ther. doi:10.1067/mcp.2002.126409",
+      "forbidden_patterns": []
+    },
+    "19": {
+      "id": "EFSA 2017 4788",
+      "label": "EFSA Journal 15(5). Re-evaluation of sorbitan esters as food additives.",
+      "forbidden_patterns": []
+    },
+    "20": {
+      "id": "PMC11670549",
+      "label": "Iyadurai R et al. 2024. Pyrethroid poisoning: Insecticide with mild human toxicity. Med J Armed Forces India. doi:10.1016/j.mjafi.2023.09.009",
+      "forbidden_patterns": []
+    },
+    "21": {
+      "id": "PMID 23959805",
+      "label": "Cha YS et al. 2014. Pyrethroid poisoning: features and predictors of atypical presentations. Emerg Med J. doi:10.1136/emermed-2013-202908",
+      "forbidden_patterns": [
+        "39\\.3%"
+      ]
+    },
+    "22": {
+      "id": "PMID 34672857",
+      "label": "Jacob MS et al. 2022. Clinical presentation of type 1 and type 2 pyrethroid poisoning in humans. Clin Toxicol (Phila). doi:10.1080/15563650.2021.1994145",
+      "forbidden_patterns": []
+    },
+    "23": {
+      "id": "Product inventory",
+      "label": "Course records. chemical_inventory.csv and audit5_ranking.csv. Joint occurrence, 630 comparisons.",
+      "forbidden_patterns": []
+    },
+    "24": {
+      "id": "Database coverage",
+      "label": "CTD, ChEMBL and PubChem. audit_chemical_coverage.csv and pubchem_assay_context_counts.csv.",
+      "forbidden_patterns": []
+    },
+    "25": {
+      "id": "Candidate comparison",
+      "label": "candidate_assessment.csv and network48.csv. Standalone CTD and PubChem event counts.",
+      "forbidden_patterns": []
+    },
+    "26": {
+      "id": "Human target mapping",
+      "label": "CTD, ChEMBL, EPA and PubChem. expanded_pairs.csv, joint_links.csv and audit5_stable.csv. recheck_node_sensitivity.csv, recheck_source_support.csv and recheck_decision.csv.",
+      "forbidden_patterns": []
+    },
+    "27": {
+      "id": "CTD disease terms",
+      "label": "audit_pair_diseases.csv, audit_mental_unique_links.csv and audit5_influence.csv. recheck_hub_impact.csv, priority_network_edges.csv and priority_human.csv.",
+      "forbidden_patterns": []
+    },
+    "28": {
+      "id": "Assay provenance",
+      "label": "PubChem PUG, EPA invitroDB and ChEMBL activity 5066653. audit5_assays.csv. priority_matched_assays.csv and priority_assay_sensitivity.csv.",
+      "forbidden_patterns": []
+    },
+    "29": {
+      "id": "AOP-Wiki 442",
+      "label": "Event records and assay context. audit5_network.csv and audit5_events.csv.",
+      "forbidden_patterns": []
+    },
+    "30": {
+      "id": "STRING",
+      "label": "Human functional and physical networks. net5_string_edges.csv and net5_string_sensitivity.csv.",
+      "forbidden_patterns": []
+    },
+    "31": {
+      "id": "KEGG and Reactome",
+      "label": "KEGG 2021 Human and Reactome 2022 gene sets. net5_pathway_ora.csv. priority_pathways.csv and priority_pathway_summary.csv.",
+      "forbidden_patterns": []
+    },
+    "32": {
+      "id": "GEO reanalysis",
+      "label": "h5_geo_contrasts.csv and h5_geo_target_results.csv. Within-contrast Benjamini-Hochberg adjustment. priority_human_geo.csv and priority_human.csv.",
+      "forbidden_patterns": []
+    },
+    "33": {
+      "id": "NHANES reanalysis",
+      "label": "h5_nhanes_validation.csv and h5_nhanes_modifiers.csv. Survey design sensitivity.",
+      "forbidden_patterns": []
+    },
+    "34": {
+      "id": "Registry and label checks",
+      "label": "ClinicalTrials.gov v2, DailyMed label history and ClinPGx. audit5_labels.csv and audit5_pgx.csv. priority_pgx.csv. Query dates, raw returns and controls in data/priority_pgx/sources.csv.",
+      "forbidden_patterns": []
+    },
+    "35": {
+      "id": "Europe PMC",
+      "label": "Title and abstract search. audit5_literature.csv and audit5_screen.csv.",
+      "forbidden_patterns": []
+    },
+    "36": {
+      "id": "PMID 8126750",
+      "label": "Callender TJ et al. 1994. Evaluation of chronic neurological sequelae after acute pesticide exposure using SPECT brain scans. J Toxicol Environ Health. doi:10.1080/15287399409531843",
+      "forbidden_patterns": []
+    },
+    "37": {
+      "id": "PMID 17942025",
+      "label": "Kaul N et al. 2007. North American efficacy and safety of a novel pediculicide rinse, isopropyl myristate 50% (Resultz). J Cutan Med Surg. doi:10.2310/7750.2007.00045",
+      "forbidden_patterns": []
+    },
+    "38": {
+      "id": "PMID 3381781",
+      "label": "Carson DS et al. 1988. Pyrethrins combined with piperonyl butoxide (RID) vs 1% permethrin (NIX) in the treatment of head lice. Am J Dis Child. doi:10.1001/archpedi.1988.02150070082031",
+      "forbidden_patterns": []
+    },
+    "39": {
+      "id": "PMID 9475695",
+      "label": "Bainbridge CV et al. 1998. Comparative study of the clinical effectiveness of a pyrethrin-based pediculicide with combing versus a permethrin-based pediculicide with combing. Clin Pediatr (Phila). doi:10.1177/000992289803700103",
+      "forbidden_patterns": []
+    },
+    "40": {
+      "id": "PMID 23788228",
+      "label": "Hudson NL et al. 2014. Characteristics and magnitude of acute pesticide-related illnesses and injuries associated with pyrethrin and pyrethroid exposures--11 states, 2000-2008. Am J Ind Med. doi:10.1002/ajim.22216",
+      "forbidden_patterns": []
+    },
+    "41": {
+      "id": "PMID 35870501",
+      "label": "Andersen HR et al. 2022. Pyrethroids and developmental neurotoxicity - A critical review of epidemiological studies and supporting mechanistic evidence. Environ Res. doi:10.1016/j.envres.2022.113935",
+      "forbidden_patterns": []
+    },
+    "42": {
+      "id": "PMID 21903774",
+      "label": "Elens L et al. 2011. A new functional CYP3A4 intron 6 polymorphism significantly affects tacrolimus pharmacokinetics in kidney transplant recipients. Clin Chem. doi:10.1373/clinchem.2011.165613",
+      "forbidden_patterns": []
+    }
+  }
+}

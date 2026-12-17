@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-16T13:33:58.636962+00:00",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=PMC2602940%20OR%20PMC9893672%20OR%20PMC11670549&format=json&resultType=core",
+  "status": 200,
+  "sha256": "1e613fb815cccf77a343adc8c075372f92c1243f9c6dacaa2f5493b4cc5a8b25",
+  "version": "not supplied"
+}

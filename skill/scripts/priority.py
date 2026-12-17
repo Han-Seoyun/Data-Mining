@@ -1,0 +1,139 @@
+"""Frozen inputs and offline replay for the candidate re-evaluation."""
+import csv
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+EXP = ROOT/'experiment'
+LOCK = EXP/'provenance/priority.json'
+SCRIPTS = ['recheck_nodes','priority_assays','priority_string','priority_network','priority_ranks','human_priority']
+FIGURES = {
+    'priority_ranks': ('priority_ranks','Candidate ranks depend on the screening sources',
+                       '20 available pairs versus the same 12 in each scenario. Parentheses show rank.',
+                       'recheck_node_sensitivity recheck_coverage recheck_hub_impact'),
+    'priority_network': ('priority_network','PBO and prallethrin share a dopamine transporter assay',
+                         'Solid lines for records and calculated overlaps. Dashed lines for hypotheses.',
+                         'priority_network_edges priority_network_summary priority_event_audit data/pubchem_aop442_neuro_assays.csv priority_matched_assays expanded_edges expanded_paths chemical_target_evidence_edges data/aop442_key_event_chain.csv data/chembl_human_target_activities.csv data/pubextra_active_targets.csv'),
+    'priority_human': ('human_priority','Psychiatric gene associations and variation in symptom scores',
+                       'GEO diagnosis contrasts, CTD filters and NHANES population modifiers have distinct units.',
+                       'priority_human priority_human_geo priority_pgx audit_pair_diseases h5_nhanes_modifiers data/pair_human_review.csv data/priority_pgx/sources.csv'),
+}
+OUTPUTS = ['recheck_'+k for k in 'node_sensitivity hub_impact source_support coverage decision'.split()]
+OUTPUTS += ['priority_'+k for k in 'network_edges network_summary event_audit matched_assays assay_sensitivity pathways pathway_summary human human_geo pgx string string_mapping'.split()]
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def manifest():
+    inputs = [ROOT/'data'/f for f in (
+        'expanded_uniprot ctd_neuro_mental_gene_disease chemical_inventory pubextra_active_targets '
+        'chembl_human_target_activities pubchem_aop442_neuro_assays aop442_key_event_chain pair_human_review papers48_review '
+        'trials48_pair_screen ctd_human_chemical_gene_interactions human_neurotox_gene_priority pubextra_edges'
+    ).replace('  ',' ').split()]
+    inputs = [p.with_suffix('.csv') for p in inputs]
+    for folder in ['priority_pgx','priority_string','priority_string/resolved','h5','net5']:
+        inputs.extend(p for p in sorted((ROOT/'data'/folder).glob('*')) if p.is_file() and not p.name.startswith('.'))
+    inputs += [EXP/'tables'/(k+'.csv') for k in (
+        'network48 expanded_edges expanded_paths audit5_ranking week14_nodes chemical_target_evidence_edges '
+        'audit_pair_diseases audit5_labels audit5_visits h5_nhanes_modifiers').split()]
+    inputs += [ROOT/'skill/scripts/analysis'/(k+'.py') for k in SCRIPTS+['net5_analyze','h5_analyze','collect_priority_pgx','collect_priority_string']]
+    outputs = [EXP/'tables'/(k+'.csv') for k in OUTPUTS]+[EXP/'figures'/(k+'.png') for k in FIGURES]
+    return {key:{p.relative_to(ROOT).as_posix():digest(p) for p in paths}
+            for key,paths in [('inputs',inputs),('outputs',outputs)]}
+
+
+def check(replay=False):
+    saved = json.loads(LOCK.read_bytes())
+    current = manifest()
+    for group in saved:
+        changed = [k for k in saved[group].keys()|current[group].keys() if saved[group].get(k)!=current[group].get(k)]
+        if changed:
+            raise ValueError('Priority evidence changed: '+str(changed))
+    if not replay:
+        return
+    from pandas import read_csv, testing
+    with tempfile.TemporaryDirectory(prefix='candidate-replay-') as tmp:
+        work = Path(tmp)
+        for key in saved['inputs']:
+            (work/key).parent.mkdir(exist_ok=True,parents=True)
+            shutil.copyfile(ROOT/key,work/key)
+        (work/'experiment/figures').mkdir()
+        for name in SCRIPTS:
+            subprocess.run([sys.executable,'-B','-X','utf8','skill/scripts/analysis/'+name+'.py'],
+                           check=True,cwd=work,env=dict(os.environ,MPLBACKEND='Agg'))
+        for key,expected in saved['outputs'].items():
+            if digest(work/key)!=expected:
+                if not key.endswith('.csv'):
+                    raise ValueError('Chart replay mismatch: '+key)
+                testing.assert_frame_equal(read_csv(work/key),read_csv(ROOT/key),rtol=1e-9,atol=1e-12,check_exact=False)
+    print('Verified priority tables and figures:',len(saved['outputs']))
+
+
+def facts():
+    def rows(key):
+        with (EXP/'tables'/(key+'.csv')).open(encoding='utf-8-sig',newline='') as f:
+            return list(csv.DictReader(f))
+    lead = ('Piperonyl butoxide','Prallethrin')
+    matrix = rows('recheck_node_sensitivity')
+    if len(matrix)!=192 or len({(r['a'],r['b'],r['scenario']) for r in matrix})!=192:
+        raise ValueError('Expected 48 pairs across four scenarios')
+    for scenario,expected in [('all',(20,65,'1/12')),('without_PubChem',(18,50,'1/12')),
+                              ('without_EPA',(17,65,'1/12')),('without_EPA_PubChem',(12,0,'5/12'))]:
+        pool = [r for r in matrix if r['scenario']==scenario and r['evaluable']=='1']
+        r, = [r for r in pool if (r['a'],r['b'])==lead]
+        fixed = [p for p in pool if p['fixed12']=='1']
+        if len(fixed)!=12 or (len(pool),int(r['combined_nodes']),r['combined_rank_fixed12'])!=expected:
+            raise ValueError('Review cohort and lead: '+scenario)
+        first, = [x for x in pool if x['combined_rank_available'].startswith('1/')]
+        winner = ('Permethrin','Prallethrin') if scenario=='without_EPA_PubChem' else lead
+        if (first['a'],first['b'])!=winner or (winner!=lead and first['combined_nodes']!='6'):
+            raise ValueError('Unexpected common-node leader')
+        for row in pool:
+            n=int(row['combined_nodes'])
+            if n!=int(row['shared_genes'])+int(row['mental_nodes']):
+                raise ValueError('Node count mismatch')
+            for group,key in [(pool,'combined_rank_available'),(fixed,'combined_rank_fixed12')]:
+                if row in group and row[key]!=f"{1+sum(int(x['combined_nodes'])>n for x in group)}/{len(group)}":
+                    raise ValueError('Rank mismatch')
+    assay, = [r for r in rows('priority_assay_sensitivity') if (r['a'],r['b'])==lead]
+    if [assay[k] for k in ('matched_aids','retained_aids','genes','mental','nodes','nodes_rank')]!=['57','48','31','14','45','1/9']:
+        raise ValueError('Check AID sensitivity')
+    events = rows('priority_event_audit')
+    kept = [r for r in events if not r['excluded']]
+    counts = {key:sum(r['status']==key for r in kept)
+              for key in ('both active','both inactive','discordant','inconclusive')}
+    if (len(events)!=19 or len(kept)!=17 or tuple(counts.values())!=(2,10,5,0)
+        or any(r['species']!='Rattus norvegicus' or r['event_id']!='1983' for r in events)):
+        raise ValueError('Check rat MEA comparison and non-neural controls')
+    string = [r for r in rows('priority_string') if r['screen']=='full']
+    if {(r['network'],r['channel_filter']):(r['mapped'],int(r['edges'])) for r in string} != {
+        ('functional','combined_700'):('44',120), ('functional','nontext_support'):('44',115),
+        ('functional','experimental_support'):('44',68), ('functional','experimental_700'):('44',18),
+        ('physical','combined_700'):('44',26)}:
+        raise ValueError('Check STRING mapping or evidence filters')
+    human=rows('priority_human')
+    detail=rows('priority_human_geo')
+    for r in human:
+        subset=[x for x in detail if all(x[k]==r[k] for k in ('chemical_a','chemical_b'))]
+        if (len(subset)!=int(r['geo_contrast_gene_tests']) or
+            len({x['gene_symbol'] for x in subset})!=int(r['geo_shared_genes_tested_any']) or
+            sum(float(x['contrast_wide_fdr_bh'])<.05 for x in subset)!=int(r['geo_contrast_fdr_lt_0_05'])):
+            raise ValueError('Check GEO denominator')
+    return {
+        'selection [26]':rows('recheck_decision'),
+        'lead assay [28]':'57 same human-target PubChem AIDs, 48 AIDs after filters, 31 genes + 14 terms = 45 nodes, rank 1/9. Separate single-agent records.',
+        'lead example [28] [27]':'AID 2283374, CIDs 5794 and 9839306, SLC6A3 Entrez 6531. Separate CTD disease edge to schizophrenia D012559, PMID 16762269.',
+        'lead AOP [29]':dict(scope='KE 1983 keyword matches in rat cells only. Separate assay calls, direction unknown. 19 paired AIDs before removing 2 cytotoxicity readouts.',retained=counts),
+        'lead STRING [30]':[{k:r[k] for k in ('network','channel_filter','mapped','edges')} for r in string],
+        'lead pathway [31]':rows('priority_pathway_summary'),
+        'human [27] [32] [34]':[{k:r[k] for k in ('chemical_a','chemical_b','broad_shared_disorders','strict_shared_disorders','geo_shared_genes_tested_any','geo_shared_genes_with_any_fdr_lt_0_05','geo_contrast_gene_tests','trial_direct_pair_neuro_or_psychiatric')} for r in human],
+        'PGx [34] and drug study [42]':rows('priority_pgx')
+    }

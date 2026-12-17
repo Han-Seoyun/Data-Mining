@@ -1,0 +1,9 @@
+cas,study_material,gene_symbol,gene_id,model,evidence,tier,source_url
+91465-08-6,Lambda-cyhalothrin,CCND1,595,BG-1,transcript response,named,https://pubmed.ncbi.nlm.nih.gov/26877835/
+52918-63-5,Deltamethrin,CASP3,836,SH-SY5Y,caspase activation,named,https://pubmed.ncbi.nlm.nih.gov/27553674/
+9005-65-6,Tween 80,ABCB1,5243,Caco-2,P-gp transport inhibition,grade,https://pubmed.ncbi.nlm.nih.gov/12208453/
+61791-12-6,Cremophor EL,ABCB1,5243,Caco-2,P-gp transport inhibition,grade,https://pubmed.ncbi.nlm.nih.gov/12208453/
+25322-68-3,PEG 300 and 400,ABCB1,5243,Caco-2,P-gp interaction,grade,https://pubmed.ncbi.nlm.nih.gov/21382460/
+25322-68-3,PEG 400,ABCB1,5243,Caco-2,no effect with digoxin in tested condition,negative,https://pubmed.ncbi.nlm.nih.gov/25429513/
+9002-92-0,Brij 35,CYP3A4,1576,enzyme assay,CYP3A4 inhibition - enzyme source not confirmed,grade,https://pubmed.ncbi.nlm.nih.gov/21362475/
+9004-99-3,Myrj 52,CYP3A4,1576,enzyme assay,CYP3A4 inhibition - enzyme source not confirmed,grade,https://pubmed.ncbi.nlm.nih.gov/21362475/

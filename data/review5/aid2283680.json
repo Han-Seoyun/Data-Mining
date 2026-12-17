@@ -1,0 +1,111 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 2283680,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "30476",
+              "source_id": {
+                "str": "1620"
+              },
+              "date": {
+                "std": {
+                  "year": 2026,
+                  "month": 9,
+                  "day": 15
+                }
+              }
+            }
+          },
+          "name": "CLD_CYP3A4_6hr: CellzDirect (CLD) Gene Expression Assay for xenobiotic metabolism (CYP3A4) at 6 hours",
+          "description": [
+            "CLD_6hr is a cell-based, multiplexed-readout assay that uses hepatocyte, a human liver primary cell, with measurements taken at 6 hours after chemical dosing in a 96-well plate.CLD_CYP3A4_6hr is one of 16 assay component(s) measured or calculated from the CLD_6hr assay. It is designed to make measurements of mRNA induction, a form of inducible reporter, as detected with chemiluminescence signals by Quantitative Nuclease Protection Assay (qNPA) technology.Data from the assay component CLD_CYP3A4_6hr was analyzed at the endpoint, CLD_CYP3A4_6hr, in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, gain-of-signal activity can be used to understand changes in the reporter gene as they relate to the gene CYP3A4. Furthermore, this assay endpoint can be referred to as a primary readout. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the cyp intended target family, where subfamily is xenobiotic metabolism."
+          ],
+          "protocol": [
+            "Human hepatocyte cultures were treated daily for two consecutive days with fresh dosing solutions containing appropriate concentrations of the 320 ToxCast chemicals (chemical identities were blinded to CellzDirect and other ToxCast collaborators), vehicle control (0.2% DMSO), and positive control inducers as summarized in Table 1. Due to the large number of treatment groups and chemicals examined, the ToxCast chemicals were divided into two groups (spanning two independent cultures of hepatocytes from separate donor preparations (Hu778: ToxCast plates 1 and 2; Hu776: ToxCast plates 3 and 4). Each preparation of human hepatocyte cultures was treated with respective vehicle control, medium only control, set of six positive controls/reference chemicals for the five hepatic receptor pathways, and a subset of eight of the ToxCast chemicals (indoxacarb, pyrithiobac-sodium, norflurazon, cyhalofop-butyl, methomyl, thiram, acetochlor, and propiconazole). These replicate data, coupled with internal replicates designed within the blinded ToxCast chemical library, provided additional data to evaluate interindividual differences between hepatocyte preparations and their potential impact on chemical profiles.Cell morphology and integrity were evaluated using phase-contrast microscopy as an indicator of hepatocyte cell health (Tyson & Green, 1987). Cultures for each treatment group (i.e., media, vehicle [0.2% DMSO], positive control inducers [multiple concentrations], and the ToxCast chemicals [multiple concentrations]) were observed and cell morphology was assessed relative to vehicle control cultures at each harvest time point (0, 6, 24, or 48 h). Any discernable morphological alterations such as changes in cell shape, nucleus size/shape, cytoplasmic alterations, and accumulation of vacuoles suggestive of dilated organelles and lipid droplets (Guillouzo et al., 1997) that were observed as a consequence of chemical exposure were recorded in images captured using a Zeiss Axiovertinverted research microscope equipped with phase-contrast optics, a 3 CCD camera, and a computer with image capture and analysis software. Images were evaluated at the conclusion of the study to assess changes in cell integrity and account for the effects of chemical exposure on uncharacteristic changes in concentration-dependent gene expression profiles. The results from these determinations of apparent cytotoxicity were annotated (yes/no) alongside the corresponding qNPA data for reference.At the conclusion of each treatment period, hepatocyte cultures (96-well) were washed with 1 volume of HBSS, lysed by addition of 25 ul ArrayPlate lysis buffer (HTG, Tucson, AZ), and 70 ul/well of Denaturation Oil, denatured by incubation at 95C for 10 min, and frozen at approximately -70C until analysis by nuclease protection assay (qNPA) (Roberts et al., 2007). For qNPA analysis, cell lysates were thawed at 50C for approximately 30 min, qNPA probes were added, and samples were incubated at 95C for 10 min to begin the detection process by denaturing the target RNA, dissociating the duplexes and secondary structure hybridization. At the conclusion of the hybridization period, S1 nuclease reagent was added to each sample to digest all nonprotected nucleotides at 50C for 60-90 min. At the conclusion of the S1 nuclease digestions, all reactions were stopped by transfer of all the samples to fresh plates containing stop solution and incubated at 95C for 15 min to deactivate the enzyme, dissociate the mRNA/ DNA probe heterodimers, and hydrolyze the resulting single stranded mRNA, leaving a stoichiometric amount of single-stranded DNA nuclease protection probe, unmodified in sequence, as the only intact oligonucleotide left in the sample. Neutralization solution was subsequently applied to cooled (room temperature) plates, and samples were transferred to ArrayPlates for overnight incubations at 50Cto allow probes to be captured onto programmed locations on the ArrayPlates. Half of the nucleotides comprising each nuclease protection probe are utilized for capture hybridization to the array. At the completion of the array capture of probes, plates were washed, detection linkers were hybridized to the other half of each nuclease protection probe, plates were washed again, and detection enzymes were applied. The final step in the process was the imaging of the plates with the OMIX Imaging System (HTG, Tucson AZ). The quantity of protected nuclease protection probe, and hence target mRNA in each well, was proportional to the luminescence intensity of the labeled detection oligonucleotides that bind each of the 16 spots within each well of a 96-well plate. Luminescence data were generated using the OMIX Imaging System software to generate endogenous control normalized data. These data were exported for bioinformatic analyses."
+          ],
+          "comment": [
+            "The US Environmental Protection Agency (US EPA)'s Toxicity Forecaster (ToxCast) program makes in vitro medium- and high-throughput screening assay data publicly available for prioritization and hazard characterization of thousands of chemicals. Please review the vignette for the ToxCast Data Analysis Pipeline (tcpl) R package https://cran.r-project.org/web/packages/tcpl/index.html for comprehensive documentation describing ToxCast data processing, retrieval, and interpretation. This information is sourced from ToxCast's invitrodb v4.3. The continuous hit call value (hitc), fit category (fitc), and cautionary flags can be used to understand the goodness-of-fit, enabling the user to decide the stringency with which to filter and interpret results. Hitc may be further binarized into active or inactive, depending on the level of stringency required by the user; herein, hitc greater than or equal to 0.90 is active, hitc between 0 and 0.90 is inactive, and hitc less than 0 is not applicable (i.e. response is biologically irrelevant), but different thresholds may be used. Fitc summarize curve behavior by examining relative activity, efficacy, and potency comparisons between the AC50 and the concentration range screened. Cautionary flags, stored in mc6, are programmatically generated and indicate characteristics of a curve that may need extra attention or potential anomalies in the data. Users may review filtered groupings to understand high-confidence curves. Each assay may utilize different acceptance criteria and quality assurance methods as it pertains to the individual assay platform and implementation. ToxCast data can provide initial screening information about the capacity for a chemical to elicit a biological response; caution is advised with extrapolation of these results to organism-level responses. The potential for a chemical to result in adverse health outcomes in living systems is a function of multiple factors, and this assay is not intended to provide predictive details regarding long term or indirect adverse effects in complex biological systems but can aid in the prioritization of compound selection for more resource intensive toxicity studies.",
+            "Disclaimer: This is a work of the U.S. Government and is not subject to copyright protection in the U.S. Any mention of trade names, manufacturers or products does not imply an endorsement by the US Government or the United States Environmental Protection Agency. EPA and its employees do not endorse any commercial products, services, or enterprises."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "https://clowder.edap-cluster.com/files/68a37c1fe4b02565fc7b2d45"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://www.epa.gov/comptox-tools/toxicity-forecasting-toxcast"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://comptox.epa.gov/dashboard/assay-endpoints/1620"
+              }
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "AC50",
+              "description": [
+                "Concentration at which compound exhibits 50% of its maximal predicted change in response"
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 2,
+              "name": "HITC",
+              "description": [
+                "Continuous activity hit call value, ranging from -1 to 1. Continuous hitc are defined as the product of three proportional weights representing the confidence that: 1) the AIC of the winning model is better than the constant model (i.e., winning model is not fit to background noise); 2) at least one concentration has a median response that exceeds cutoff; and, 3) the top from the winning model exceeds the cutoff. The continuous hitc are further binarized into active or inactive designations, depending on the level of stringency required by the user; herein, hitc < 0.90 are considered inactive. Negative hitc suggest activity occur in an unintended response direction."
+              ],
+              "type": 1
+            },
+            {
+              "tid": 3,
+              "name": "BMD",
+              "description": [
+                "Benchmark dose. Concentration at which compound exhibits the benchmark response (BMR) level of change in response."
+              ],
+              "type": 1,
+              "unit": 5
+            }
+          ],
+          "revision": 1,
+          "target": [
+            {
+              "name": "xenobiotic metabolism",
+              "mol_id": {
+                "other": "cyp"
+              },
+              "descr": "Changes to chemiluminescence signals are indicative of inducible changes in transcription factor activity. This is quantified by the level of mRNA reporter sequence unique to the CYP3A4 qNPA probes.",
+              "comment": [
+                "This platform used quantitative Nuclease Protection Assays (qNPA) to simultaneously monitor an array of liver-relevant gene targets, primarily those regulated by nuclear receptors which serve as sentinels for key toxicant response mediated pathways; including gene products involved in absorption, metabolism, disposition and excretion of endogenous and foreign chemicals. The mRNA levels of 14 target and 2 control genes were measured: ABCB1, ABCB11, ABCG2, SLCO1B1, CYP1A1, CYP1A2, CYP2B6, CYP2C9, CYP2C19, CYP3A4, UGT1A1, GSTA2, SULT2A1, HMGCS2, and control genes ACTB, GAPDH. These genes represent 5 nuclear receptor signaling pathways: AHR, CAR, PXR, PPARa and FXR. In addition to measuring gene expression levels, visual observation of changes to cellular morphology (relative to vehicle control) are assessed at multiple time points (0, 6, 24, and 48 h) to quantify morphological alterations such as changes in cell shape, nucleus size/shape, cytoplasmic alterations, accumulation of vacuoles etc. resulting from xenobiotic exposures."
+              ]
+            },
+            {
+              "name": "CYP3A4",
+              "mol_id": {
+                "gene_id": 1576
+              },
+              "descr": "cytochrome P450 family 3 subfamily A member 4",
+              "comment": [
+                "cytochrome P450 family 3 subfamily A member 4"
+              ]
+            }
+          ],
+          "activity_outcome_method": 0,
+          "substance_type": 255
+        }
+      }
+    }
+  ]
+}

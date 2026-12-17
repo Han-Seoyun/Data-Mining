@@ -1,0 +1,111 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 2283988,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "30476",
+              "source_id": {
+                "str": "2363"
+              },
+              "date": {
+                "std": {
+                  "year": 2026,
+                  "month": 9,
+                  "day": 15
+                }
+              }
+            }
+          },
+          "name": "TOX21_PXR_LUC_Agonist: Tox21 HepG2 Pregnane X Receptor (hPXR) Agonism Luciferase Assay",
+          "description": [
+            "TOX21_PXR_LUC_Agonist is a cell-based, single-readout assay that uses HepG2, a human liver cell line, with measurements taken at 24 hours after chemical dosing on a microplate: 1536-well plate. To screen Tox21 libraries for compounds that activate hPXR-mediated CYP3A4 gene expression, PXR-Luc HepG2 cells were used. Cytotoxicity of the compounds was tested in parallel by measuring the cell viability using CellTiter-Fluor assay system in the same wells. See tox21-pxr-p1.TOX21_PXR_LUC_Agonist is one of two assay component(s) measured or calculated from the TOX21_PXR_LUC_Agonist assay. It is designed to make measurements of luciferase induction, a form of inducible reporter, as detected with bioluminescence signals by CellTiter-Glo Luciferase-coupled ATP quantitation technology.Data from the assay component TOX21_PXR_LUC_Agonist was analyzed into 1 assay endpoint. This assay endpoint, TOX21_PXR_LUC_Agonist, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, gain-of-signal activity can be used to understand changes in the reporter gene as they relate to gene NR1I2. Furthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor target family, where the subfamily is non-steroidal."
+          ],
+          "protocol": [
+            "Quality Control Precautions: Maintain cells below 85-90% confluence in culture medium.Cell Thawing Method: Thaw a vial of cells in 9ml of pre-warmed thaw medium and then centrifuge. Re-suspend the pellet with the thaw medium and seed at 2 million cells per T-75 flask.Cell Proliferation Method: Trypsinize cells from the culturing flask and centrifuge and then re-suspend cells in culture medium. Passage cells at 2-3 million per T-225 flask.Assay Protocol: Trypsinize cells from the culturing flask and centrifuge and then re-suspend cells in assay medium at a density of 0.4 X 10^6 cells/mL. Dispense 2000 cells/5uL/well into 1536-well tissue treated white/solid bottom plates using a 8 tip dispenser (Multidrop). Incubate the plates for 5hr at 37C and 5% CO2. Transfer 23nL of compounds from the library collection (0.59nM to 92uM) and positive control through Pintool. Incubate the plates for 24hr at 37C and 5% CO2. After 23hrs of incubation at 37C, add 1ul of CellTiter-Fluor using single tip dispense (BioRAPTR). Incubate the plates for 1hr at 37C and 5% CO2. Read fluorescence (exposure time = 3sec) intensity using ViewLux plate reader. Then add 4ul of ONE-Glo(TM) Luciferase reagent using a single tip dispense (BioRAPTR). Incubate the plates at room temperature for 30min. Read fluorescence (exposure time = 45sec) intensity using ViewLux plate reader."
+          ],
+          "comment": [
+            "The US Environmental Protection Agency (US EPA)'s Toxicity Forecaster (ToxCast) program makes in vitro medium- and high-throughput screening assay data publicly available for prioritization and hazard characterization of thousands of chemicals. Please review the vignette for the ToxCast Data Analysis Pipeline (tcpl) R package https://cran.r-project.org/web/packages/tcpl/index.html for comprehensive documentation describing ToxCast data processing, retrieval, and interpretation. This information is sourced from ToxCast's invitrodb v4.3. The continuous hit call value (hitc), fit category (fitc), and cautionary flags can be used to understand the goodness-of-fit, enabling the user to decide the stringency with which to filter and interpret results. Hitc may be further binarized into active or inactive, depending on the level of stringency required by the user; herein, hitc greater than or equal to 0.90 is active, hitc between 0 and 0.90 is inactive, and hitc less than 0 is not applicable (i.e. response is biologically irrelevant), but different thresholds may be used. Fitc summarize curve behavior by examining relative activity, efficacy, and potency comparisons between the AC50 and the concentration range screened. Cautionary flags, stored in mc6, are programmatically generated and indicate characteristics of a curve that may need extra attention or potential anomalies in the data. Users may review filtered groupings to understand high-confidence curves. Each assay may utilize different acceptance criteria and quality assurance methods as it pertains to the individual assay platform and implementation. ToxCast data can provide initial screening information about the capacity for a chemical to elicit a biological response; caution is advised with extrapolation of these results to organism-level responses. The potential for a chemical to result in adverse health outcomes in living systems is a function of multiple factors, and this assay is not intended to provide predictive details regarding long term or indirect adverse effects in complex biological systems but can aid in the prioritization of compound selection for more resource intensive toxicity studies.",
+            "Disclaimer: This is a work of the U.S. Government and is not subject to copyright protection in the U.S. Any mention of trade names, manufacturers or products does not imply an endorsement by the US Government or the United States Environmental Protection Agency. EPA and its employees do not endorse any commercial products, services, or enterprises."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "https://clowder.edap-cluster.com/files/68a37c24e4b02565fc7b3956"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://www.epa.gov/comptox-tools/toxicity-forecasting-toxcast"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://comptox.epa.gov/dashboard/assay-endpoints/2363"
+              }
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "AC50",
+              "description": [
+                "Concentration at which compound exhibits 50% of its maximal predicted change in response"
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 2,
+              "name": "HITC",
+              "description": [
+                "Continuous activity hit call value, ranging from -1 to 1. Continuous hitc are defined as the product of three proportional weights representing the confidence that: 1) the AIC of the winning model is better than the constant model (i.e., winning model is not fit to background noise); 2) at least one concentration has a median response that exceeds cutoff; and, 3) the top from the winning model exceeds the cutoff. The continuous hitc are further binarized into active or inactive designations, depending on the level of stringency required by the user; herein, hitc < 0.90 are considered inactive. Negative hitc suggest activity occur in an unintended response direction."
+              ],
+              "type": 1
+            },
+            {
+              "tid": 3,
+              "name": "BMD",
+              "description": [
+                "Benchmark dose. Concentration at which compound exhibits the benchmark response (BMR) level of change in response."
+              ],
+              "type": 1,
+              "unit": 5
+            }
+          ],
+          "revision": 1,
+          "target": [
+            {
+              "name": "non-steroidal",
+              "mol_id": {
+                "other": "nuclear receptor"
+              },
+              "descr": "The human pregnane X receptor (hPXR) regulates the expression of several drug metabolizing enzymes and induction of these proteins is a major mechanism for developing drug resistance in cancer. One such key enzyme catalyzing the drug metabolism is cytochrome P450 3A4 (CYP3A4). Changes in CYP3A4 expression affect drug metabolism, thereby reducing the therapeutic efficacy and altering toxicological response to a drug and which finally causes adverse drug interaction.",
+              "comment": [
+                "Agonism of the pregnane x receptor (hPXR) signaling pathway is measured by bioluminescence activity via an pregnane-responsive firefly luciferase reporter gene. Increased luciferase activity can be used to identify the compounds that promote xenobiotic pregnane ligand-binding and hPXR agonism. The cytotoxicity of the compounds screened was tested in parallel by measuring the cell viability using CellTiter-Fluor assay in the same wells."
+              ]
+            },
+            {
+              "name": "NR1I2",
+              "mol_id": {
+                "gene_id": 8856
+              },
+              "descr": "nuclear receptor subfamily 1 group I member 2",
+              "comment": [
+                "nuclear receptor subfamily 1 group I member 2"
+              ]
+            }
+          ],
+          "activity_outcome_method": 0,
+          "substance_type": 255
+        }
+      }
+    }
+  ]
+}

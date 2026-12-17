@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-16T13:31:38.608151+00:00",
+  "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%28TITLE_ABS%3A%22Deltamethrin%22%29+AND+%28TITLE_ABS%3A%22piperonyl+butoxide%22%29&resultType=core&format=json&pageSize=100&cursorMark=AoIIPxEG2CgyMjYyOTQ4OQ%3D%3D",
+  "status": 200,
+  "sha256": "88ad6a5cdcd86c38fb2aca1785f02dca39f6423857088f05e907af64d0ff0a73",
+  "version": "not supplied"
+}

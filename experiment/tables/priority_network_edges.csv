@@ -1,0 +1,31 @@
+source,target,evidence_class,line_style,relation,source_database,record_id,source_identifier,target_identifier,species,condition,source_file,source_url,interpretation
+"PBO
+CID 5794","Common screen genes
+46 Entrez IDs",derived-record,solid,member of set intersection,EPA CompTox + PubChem,46 deduplicated IDs,CID 5794,Entrez gene set,mixed or record-specific,screen-tier rows; source-specific assay systems,experiment/tables/expanded_edges.csv,,Calculated overlap from saved screen rows; it is not a mixture effect.
+"Prallethrin
+CID 9839306","Common screen genes
+46 Entrez IDs",derived-record,solid,member of set intersection,EPA CompTox + PubChem,46 deduplicated IDs,CID 9839306,Entrez gene set,mixed or record-specific,screen-tier rows; source-specific assay systems,experiment/tables/expanded_edges.csv,,Calculated overlap from saved screen rows; it is not a mixture effect.
+"Common screen genes
+46 Entrez IDs","Mental-disease IDs
+19 MeSH IDs",derived-record,solid,same-gene disease paths,CTD-derived integration,19 unique MeSH IDs,46 shared Entrez IDs,19 MeSH IDs,Homo sapiens gene context,disease IDs reached through shared genes,experiment/tables/expanded_paths.csv,,Derived reachability; gene and disease nodes are not independent evidence.
+"PBO
+CID 5794","CYP3A4
+Entrez 1576",database-recorded,solid,potency (P08684),ChEMBL,activity 5066653; assay CHEMBL1613886,CHEMBL1201131,CHEMBL340; Entrez 1576,Homo sapiens,Potency 501.2 nM; active,experiment/tables/chemical_target_evidence_edges.csv,https://www.ebi.ac.uk/chembl/explore/activity/5066653,Observed single-chemical assay; the saved record does not measure a PBO-prallethrin mixture.
+"PBO
+CID 5794","SLC6A3
+Entrez 6531",database-recorded,solid,separate active records for the same assay,PubChem,AID 2283374,CID 5794,Entrez 6531,Homo sapiens,NVS_TR_hDAT: NovaScreen (NVS) Transporter Assay for human Dopamine Transporter (DAT),data/pubextra_active_targets.csv,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283374,No joint endpoint or disease outcome.
+"Prallethrin
+CID 9839306","SLC6A3
+Entrez 6531",database-recorded,solid,separate active records for the same assay,PubChem,AID 2283374,CID 9839306,Entrez 6531,Homo sapiens,NVS_TR_hDAT: NovaScreen (NVS) Transporter Assay for human Dopamine Transporter (DAT),data/pubextra_active_targets.csv,https://pubchem.ncbi.nlm.nih.gov/bioassay/2283374,No joint endpoint or disease outcome.
+"SLC6A3
+Entrez 6531","Schizophrenia
+MeSH D012559",database-recorded,solid,gene-disease literature association,CTD,PMID 16762269,Entrez 6531,MESH:D012559,human gene mapping; study context separate,disease annotation,experiment/tables/expanded_paths.csv,https://pubmed.ncbi.nlm.nih.gov/16762269/,Gene-disease context only. The PMID does not describe either chemical assay.
+"Prallethrin
+CID 9839306","AOP 442 MIE 1353
+VGSC binding",analyst-inferred,dashed,pyrethroid class-to-AOP hypothesis,AOP-Wiki,AOP 442; event 1353,CID 9839306,AOP event 1353,AOP human applicability: high,prototypical stressor class: pyrethrins and pyrethroids,data/aop442_key_event_chain.csv,https://aopwiki.org/events/1353,Class-level AOP applicability; no saved prallethrin-specific MIE record.
+"AOP 442 MIE 1353
+VGSC binding","AOP 442 AO 402
+Decreased cognition",database-recorded,solid,"curated AOP chain via KE 1977, 1983, 2005, 757 and 758",AOP-Wiki,"AOP 442; KER page IDs 2605, 2625, 3242, 3243, 749, 748",AOP event 1353,AOP event 402,"Human applicability by event: 1353 High, 1977 High, 1983 High, 2005 High, 757 High, 758 Moderate, 402 High",Developmental sequence. KE 758 to AO 402 via KER 748.,data/aop442_key_event_chain.csv,https://aopwiki.org/aops/442,Curated AOP sequence; it does not demonstrate this mixture's effect.
+"CYP3A4
+Entrez 1576","Prallethrin exposure
+change",analyst-inferred,dashed,metabolic interaction hypothesis,Integrated interpretation,unmeasured mixture endpoint,Entrez 1576,prallethrin internal exposure,Homo sapiens hypothesis,matched mixture pharmacokinetics absent,data/chembl_human_target_activities.csv,,Requires a matched metabolism or toxicokinetic experiment.

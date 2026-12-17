@@ -1,0 +1,40 @@
+source,retrieved_at,release_or_record,level,files,query_or_filter,locator
+수업 성분표,미상,미상,통합,chemical_inventory.csv,사례별 물질명 CAS CID 및 ChEMBL 후보 정규화 36종,upstream/inventory/Insecticide_Ingredient_Combinations_Analyzed.xlsx
+AOP-Wiki,미상,record updated 2025-07-01,원응답,aop442_raw.json,AOP 442 JSON,https://aopwiki.org/aops/442.json
+AOP-Wiki,미상,동일 원응답,파생,aop442_key_event_chain.csv,MIE부터 AO까지 7개 사건 정리,../skill/scripts/collection/original_update_neurotox_data.py
+MyGene.info,미상,API v3 릴리스 미상,파생,aop442_human_vgsc_targets.csv|human_neurotox_gene_priority.csv|pubchem_aop442_neuro_assays.csv,species human 및 symbol 또는 entrezgene 조회. SCN 계열 매핑은 직접 결합 근거가 아님,https://mygene.info/v3/query
+ChEMBL,미상,미상,정제추출,chembl_human_target_activities.csv,molecule_chembl_id와 target_organism Homo sapiens. 구조 일치 등급과 활성 분리,https://www.ebi.ac.uk/chembl/api/data/activity.json
+ChEMBL,미상,미상,파생,chembl_aop442_scn_activity_check.csv,molecule_chembl_id 및 target_chembl_id__in SCN_CHEMBL_TARGETS,../skill/scripts/collection/original_update_neurotox_data.py
+PubChem,미상,미상,정제추출,pubchem_aop442_neuro_assays.csv,CID assaysummary에서 assay명 activity명 target accession을 map_aop_events로 선별. AID description으로 종 구분. 요청 실패도 누락 가능,https://pubchem.ncbi.nlm.nih.gov/rest/pug/
+CTD chemical,미상,미상,정제추출,ctd_human_chemical_gene_interactions.csv,기존 CTD 표 organism Homo sapiens. 최초 검색식 미상. input_cas 기준. PMID 누락,upstream/ctd/ctd_chemical_gene_interactions.csv
+CTD disease,미상,미상,정제추출,ctd_neuro_mental_gene_disease.csv,CTD_diseases 및 CTD_curated_genes_diseases에서 Nervous system disease 또는 Mental disorder 또는 MESH:D020258. disease_id와 이름으로 조인,https://ctdbase.org/reports/
+Expression Atlas,미상,미상,통합,human_neuro_expression_evidence.csv,Homo sapiens neural 및 exposure 또는 disease. FDR < 0.05 유전자명 존재. 최초 실험 검색식 미상,upstream/atlas/contrasts_annotated.csv
+GEO,미상,GSE53987 및 GSE251778 릴리스 미상,통합,human_neuro_expression_evidence.csv,뇌와 혈액 별도 padj < 0.05 및 symbol 존재. 최초 연구 선택 검색식 미상,https://www.ncbi.nlm.nih.gov/geo/
+g:Profiler,미상,미상,파생,human_neurotox_pathway_enrichment.csv,hsapiens score >= 5 상위 최대 200개 GO:BP REAC KEGG WP FDR 0.05 기본 배경. 조합별 분석 아님,https://biit.cs.ut.ee/gprofiler/api/gost/profile/
+통합계산,해당없음,원 코드 SHA256은 evidence_manifest 참조,파생,human_neurotox_gene_priority.csv|human_neurotox_pathway_priority.csv|human_neurotox_pathway_axis_summary.csv,유전자 점수 및 경로 우선순위와 축 요약,../skill/scripts/collection/original_update_neurotox_data.py
+관리,해당없음,기존 스냅샷,관리,database_collection_summary.csv|evidence_manifest.csv,수집 요약과 기존 파일 해시,../skill/scripts/collection/
+INCB 수업 대조표,2026-12-15,Yellow 65판 Green 36판,범위대조,chemical_inventory.csv,로컬 열람일. 첫 두 시트 E열 CAS N열 CID 비어 있지 않은 값 정확 일치,upstream/inventory/INCB_PubChem_대조표.xlsx
+
+CDC NHANES,2026-12-15,2013–2014,통합,human/nhanes_2013_adults.csv,UPHOPM DEMO CFQ DPQ ALB_CR SEQN adult 18+,human/human_sources.csv
+UniProtKB,2026-12-15,2026_04,정제추출,human/human_proteins.csv,reviewed human 9606 GeneID, human/human_sources.csv
+KEGG,2026-12-15,2026-12-10,정제추출,human/human_pathways.csv,hsa GeneID pathway membership,human/human_sources.csv
+Reactome,2026-12-15,98,정제추출,human/human_pathways.csv,UniProt R-HSA pathways,human/human_sources.csv
+STRING,2026-12-15,12.5,정제추출,human/human_string.csv,9606 score 700 no extra nodes,human/human_string.csv
+ClinPGx,2026-12-15,API v1 release unknown,조회기록,human/clinpgx_lookup.csv,chemical name with controls,human/clinpgx_lookup.csv
+ClinicalTrials.gov + DailyMed,2026-12-15,API v2 및 라벨,통합,human_trials.csv,제품 및 성분명 대조,../experiment/clinical_trials.md
+STRING,2026-12-15,12.5,API추출,string48.csv,17 genes species 9606 required_score 700 add_nodes 0,../skill/scripts/collection/string48.py
+ClinicalTrials.gov,2026-12-15,API v2,검색선별,trials48_pair_screen.csv|trials48_query_audit.csv|trials48_shared_studies.csv,34 names and aliases with submitted text verification,../experiment/trials48.md
+Europe PMC,2026-12-15,REST live index release unknown,검색선별,papers48_screen.csv|papers48_summary.csv|papers48_review.csv,48 name pairs and aliases with keyword flags,../experiment/papers48.md
+CDC MMWR,2026-12-15,49(22) 2000,수동발췌,pair_human_review.csv,combined surveillance pyrethrin and PBO,https://www.cdc.gov/mmwr/preview/mmwrhtml/mm4922a3.htm
+PMC,2026-12-15,PMC9893672 Table 4,수동발췌,pair_human_review.csv,headache by net group event totals,https://pmc.ncbi.nlm.nih.gov/articles/PMC9893672/
+ClinicalTrials.gov,2026-12-15,NCT03617926,수동발췌,pair_human_review.csv,RID local tolerability,https://clinicaltrials.gov/study/NCT03617926
+EPA ToxCast,2026-12-15,invitrodb 4.3 archive 2026-08-19,선별 및 요약,epaextra_edges.csv|epaextra_coverage.csv|epaextra_pair_coverage.csv,CAS DTXSID human single GeneID active,../experiment/epaextra.md
+PubChem BioAssay + NCBI Gene,2026-12-15,PUG REST and ESummary live,선별 및 요약,pubextra_active_targets.csv|pubextra_edges.csv|pubextra_coverage.csv|pubextra_pair_coverage.csv,CID CAS active human target,../experiment/pubextra.md
+UniProtKB,2026-12-15,2026_04,API추출,expanded_uniprot.csv,reviewed human gene_exact,../skill/scripts/collection/expand_uniprot.py
+PubMed,2026-12-15,PMID per row,수동발췌,expanded_literature.csv,named compound or excipient grade plus gene endpoint,../experiment/expanded_review.md
+
+NHANES,2026-12-15,2013-14 UPHOPM_H,extract,human/joint/tcpyr.csv|human/joint/sources.csv,SEQN adult subset URXCPM URDCPMLC,https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/UPHOPM_H.htm
+UniProtKB and Reactome xrefs,2026-12-15,2026_04,extract,human/joint/proteins.csv,9606 reviewed gene_exact 12 genes R-HSA,../skill/scripts/collection/human_joint.py
+Human Protein Atlas,2026-12-15,live version unspecified,extract,human/joint/tissue.csv,Ensembl IDs from UniProt and matching gene symbols,human/joint/sources.csv
+PubMed,2026-12-15,PMID per row,manual extraction,human/psych_studies.csv,human observational mental and behavioral outcomes,../experiment/psych_studies.md
+PubMed PMC CDC,2026-12-15,PMID DOI or CDC per row,manual extraction,human/reaction_studies.csv,human clinical and surveillance contrasts,../experiment/reaction_studies.md

@@ -1,0 +1,7 @@
+﻿objective,status,evidence,boundary
+1. Chemical-list database collection,exploratory_complete,"36-chemical crosswalk; ChEMBL, PubChem, CTD, AOP extracts and per-chemical coverage",Coverage is bounded by frozen extracts and identity-match certainty.
+2. Neurotoxicity/neuro-disease/mental-disease evidence,exploratory_complete,"CTD chemical-gene-disease bridge; human neurotoxicity gene, expression, pathway, and AOP context",Indirect curated links and heterogeneous expression studies do not establish chemical-caused disease.
+3. Mixture toxicity and interaction,case_selected,PBO and pyrethrins selected for review. No comparable mixture-versus-single-agent response matrix in current inputs,"No synergy, additivity, antagonism, or mixture effect is estimated."
+4. Cross-database association analysis and visualization,focus_figures_prepared,"Preliminary join audit, pair-level annotation comparisons, and six exploratory figures plus three focus figures are available",These exploratory artifacts prepare later course work; they do not complete the full project objective or support causal/mix-effect claims.
+5. Additional literature evidence,targeted_review,See literature_evidence.csv and candidate_review.md,Database-derived statements remain bounded by extracted sources.
+6. Mental-disease and individual-difference bonus analyses,sensitivity_review,See coverage_review.md and audit_pair_diseases.csv; no person-level cohort,No person-level or genotype-specific effects are inferred.

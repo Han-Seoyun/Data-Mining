@@ -1,0 +1,1126 @@
+chemical_a,chemical_b,status,chemical,gene_id,symbol,sources,disease_id,disease,disease_pmids,common_gene
+Permethrin,Prallethrin,baseline,Permethrin,1356,CP,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,153642,ARSK,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,1543,CYP1A1,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Permethrin,1544,CYP1A2,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Permethrin,1551,CYP3A7,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,1555,CYP2B6,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Permethrin,1557,CYP2C19,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Permethrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Permethrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Permethrin,1577,CYP3A5,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,1579,CYP4A11,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Permethrin,216,ALDH1A1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,316,AOX1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,5101,PCDH9,CTD,MESH:D000067877,Autism Spectrum Disorder,18252227,False
+Permethrin,Prallethrin,baseline,Permethrin,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Permethrin,56288,PARD3,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,58494,JAM2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Permethrin,Prallethrin,baseline,Permethrin,6819,SULT1C2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,8824,CES2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Permethrin,9429,ABCG2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Prallethrin,1543,CYP1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Prallethrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Prallethrin,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Prallethrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Prallethrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Prallethrin,1573,CYP2J2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Prallethrin,1579,CYP4A11,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Prallethrin,1734,DIO2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Permethrin,Prallethrin,baseline,Prallethrin,1735,DIO3,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Permethrin,Prallethrin,baseline,Prallethrin,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Prallethrin,284541,CYP4A22,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Permethrin,Prallethrin,baseline,Prallethrin,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Prallethrin,5915,RARB,PubChem,MESH:D000067877,Autism Spectrum Disorder,31209396,False
+Permethrin,Prallethrin,baseline,Prallethrin,9429,ABCG2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Permethrin,Prallethrin,baseline,Permethrin,1571,CYP2E1,EPA|PubChem,MESH:D000437,Alcoholism,20843640,True
+Permethrin,Prallethrin,baseline,Permethrin,2626,GATA4,CTD,MESH:D000437,Alcoholism,20585342,False
+Permethrin,Prallethrin,baseline,Permethrin,6531,SLC6A3,CTD,MESH:D000437,Alcoholism,27219321,True
+Permethrin,Prallethrin,baseline,Prallethrin,1571,CYP2E1,EPA|PubChem,MESH:D000437,Alcoholism,20843640,True
+Permethrin,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D000437,Alcoholism,27219321,True
+Permethrin,Prallethrin,baseline,Permethrin,27185,DISC1,CTD,MESH:D001008,Anxiety Disorders,29643356,False
+Permethrin,Prallethrin,baseline,Permethrin,6531,SLC6A3,CTD,MESH:D001008,Anxiety Disorders,19120712,True
+Permethrin,Prallethrin,baseline,Prallethrin,2353,FOS,PubChem,MESH:D001008,Anxiety Disorders,16488545,False
+Permethrin,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,True
+Permethrin,Prallethrin,baseline,Prallethrin,7124,TNF,EPA|PubChem,MESH:D001008,Anxiety Disorders,20194079,False
+Permethrin,Prallethrin,baseline,Permethrin,6531,SLC6A3,CTD,MESH:D001289,Attention Deficit Disorder with Hyperactivity,12699766|15059031|19120712|22034972,True
+Permethrin,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D001289,Attention Deficit Disorder with Hyperactivity,12699766|15059031|19120712|22034972,True
+Permethrin,Prallethrin,baseline,Permethrin,1356,CP,CTD,MESH:D001321,Autistic Disorder,15363659,False
+Permethrin,Prallethrin,baseline,Permethrin,27185,DISC1,CTD,MESH:D001321,Autistic Disorder,17579608|20002455,False
+Permethrin,Prallethrin,baseline,Permethrin,2890,GRIA1,CTD,MESH:D001321,Autistic Disorder,11706102,False
+Permethrin,Prallethrin,baseline,Permethrin,3569,IL6,EPA|PubChem,MESH:D001321,Autistic Disorder,8964908,False
+Permethrin,Prallethrin,baseline,Permethrin,367,AR,CTD|EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Permethrin,Prallethrin,baseline,Permethrin,51733,UPB1,CTD,MESH:D001321,Autistic Disorder,18853477,False
+Permethrin,Prallethrin,baseline,Permethrin,5595,MAPK3,CTD,MESH:D001321,Autistic Disorder,30559488,False
+Permethrin,Prallethrin,baseline,Permethrin,596,BCL2,CTD,MESH:D001321,Autistic Disorder,11814262|20375269,False
+Permethrin,Prallethrin,baseline,Permethrin,6091,ROBO1,CTD,MESH:D001321,Autistic Disorder,18270976,False
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D001321,Autistic Disorder,17349978|20662941,False
+Permethrin,Prallethrin,baseline,Permethrin,7498,XDH,CTD,MESH:D001321,Autistic Disorder,15205966,False
+Permethrin,Prallethrin,baseline,Permethrin,847,CAT,CTD,MESH:D001321,Autistic Disorder,15205966,False
+Permethrin,Prallethrin,baseline,Prallethrin,1950,EGF,EPA|PubChem,MESH:D001321,Autistic Disorder,17626784,False
+Permethrin,Prallethrin,baseline,Prallethrin,3479,IGF1,EPA|PubChem,MESH:D001321,Autistic Disorder,17547689,False
+Permethrin,Prallethrin,baseline,Prallethrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Permethrin,Prallethrin,baseline,Prallethrin,4520,MTF1,EPA|PubChem,MESH:D001321,Autistic Disorder,15446388,False
+Permethrin,Prallethrin,baseline,Prallethrin,5054,SERPINE1,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,False
+Permethrin,Prallethrin,baseline,Prallethrin,5080,PAX6,EPA|PubChem,MESH:D001321,Autistic Disorder,18322702,False
+Permethrin,Prallethrin,baseline,Permethrin,2908,NR3C1,PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D001714,Bipolar Disorder,14708030|19018715,False
+Permethrin,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Permethrin,Prallethrin,baseline,Permethrin,27185,DISC1,CTD,MESH:D003866,Depressive Disorder,29643356,False
+Permethrin,Prallethrin,baseline,Permethrin,2908,NR3C1,PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Permethrin,Prallethrin,baseline,Permethrin,3569,IL6,EPA|PubChem,MESH:D003866,Depressive Disorder,18458677,False
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D003866,Depressive Disorder,16330021|21945287,False
+Permethrin,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Permethrin,Prallethrin,baseline,Prallethrin,6403,SELP,EPA|PubChem,MESH:D003866,Depressive Disorder,25451969,False
+Permethrin,Prallethrin,baseline,Permethrin,6531,SLC6A3,CTD,MESH:D010259,Paranoid Disorders,8825631,True
+Permethrin,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D010259,Paranoid Disorders,8825631,True
+Permethrin,Prallethrin,baseline,Permethrin,2099,ESR1,CTD|EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Permethrin,Prallethrin,baseline,Permethrin,2912,GRM2,CTD,MESH:D011605,"Psychoses, Substance-Induced",20211215,False
+Permethrin,Prallethrin,baseline,Permethrin,6531,SLC6A3,CTD,MESH:D011605,"Psychoses, Substance-Induced",12931138,True
+Permethrin,Prallethrin,baseline,Prallethrin,2099,ESR1,CTD|EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Permethrin,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,True
+Permethrin,Prallethrin,baseline,Permethrin,2908,NR3C1,PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D011618,Psychotic Disorders,14708030,False
+Permethrin,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Permethrin,Prallethrin,baseline,Permethrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,True
+Permethrin,Prallethrin,baseline,Permethrin,1356,CP,CTD,MESH:D012559,Schizophrenia,16842975,False
+Permethrin,Prallethrin,baseline,Permethrin,27185,DISC1,CTD,MESH:D012559,Schizophrenia,20531374|20561508,False
+Permethrin,Prallethrin,baseline,Permethrin,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Permethrin,Prallethrin,baseline,Permethrin,2912,GRM2,CTD,MESH:D012559,Schizophrenia,18923069,False
+Permethrin,Prallethrin,baseline,Permethrin,3569,IL6,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,False
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D012559,Schizophrenia,12951204|14708030|17442489|18408624,False
+Permethrin,Prallethrin,baseline,Permethrin,6531,SLC6A3,CTD,MESH:D012559,Schizophrenia,16762269,True
+Permethrin,Prallethrin,baseline,Prallethrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,True
+Permethrin,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Permethrin,Prallethrin,baseline,Prallethrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,False
+Permethrin,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,True
+Permethrin,Prallethrin,baseline,Prallethrin,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,False
+Permethrin,Prallethrin,baseline,Prallethrin,7157,TP53,EPA|PubChem,MESH:D012559,Schizophrenia,18583979|39490508,False
+Permethrin,Prallethrin,baseline,Permethrin,2890,GRIA1,CTD,MESH:D013375,Substance Withdrawal Syndrome,11404432|12511956,False
+Permethrin,Prallethrin,baseline,Permethrin,5594,MAPK1,CTD,MESH:D013375,Substance Withdrawal Syndrome,17549049,False
+Permethrin,Prallethrin,baseline,Permethrin,5595,MAPK3,CTD,MESH:D013375,Substance Withdrawal Syndrome,17549049,False
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D013375,Substance Withdrawal Syndrome,12574402,False
+Permethrin,Prallethrin,baseline,Permethrin,8863,PER3,CTD,MESH:D013375,Substance Withdrawal Syndrome,20738730,False
+Permethrin,Prallethrin,baseline,Prallethrin,2353,FOS,PubChem,MESH:D013375,Substance Withdrawal Syndrome,15196791|15196794|18485423,False
+Permethrin,Prallethrin,baseline,Prallethrin,4086,SMAD1,EPA|PubChem,MESH:D013375,Substance Withdrawal Syndrome,30158054,False
+Permethrin,Prallethrin,baseline,Permethrin,1548,CYP2A6,CTD,MESH:D014029,Tobacco Use Disorder,11259349|15564629|16720336|20418888|22569203|26644138|28472521,False
+Permethrin,Prallethrin,baseline,Permethrin,1555,CYP2B6,CTD|EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,True
+Permethrin,Prallethrin,baseline,Permethrin,3569,IL6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Permethrin,Prallethrin,baseline,Permethrin,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,True
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D014029,Tobacco Use Disorder,17186223|20418890,False
+Permethrin,Prallethrin,baseline,Prallethrin,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,True
+Permethrin,Prallethrin,baseline,Prallethrin,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,False
+Permethrin,Prallethrin,baseline,Prallethrin,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,True
+Permethrin,Prallethrin,baseline,Permethrin,2908,NR3C1,PubChem,MESH:D019964,Mood Disorders,29921868,True
+Permethrin,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D019964,Mood Disorders,29921868,True
+Permethrin,Prallethrin,baseline,Permethrin,114786,XKR4,CTD,MESH:D019966,Substance-Related Disorders,20098672,False
+Permethrin,Prallethrin,baseline,Permethrin,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,True
+Permethrin,Prallethrin,baseline,Permethrin,2120,ETV6,CTD,MESH:D019966,Substance-Related Disorders,20098672,False
+Permethrin,Prallethrin,baseline,Permethrin,57733,GBA3,CTD,MESH:D019966,Substance-Related Disorders,20098672,False
+Permethrin,Prallethrin,baseline,Permethrin,65217,PCDH15,CTD,MESH:D019966,Substance-Related Disorders,20098672,False
+Permethrin,Prallethrin,baseline,Permethrin,79750,ZNF385D,CTD,MESH:D019966,Substance-Related Disorders,20098672,False
+Permethrin,Prallethrin,baseline,Permethrin,79875,THSD4,CTD,MESH:D019966,Substance-Related Disorders,20098672,False
+Permethrin,Prallethrin,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,True
+Permethrin,Prallethrin,baseline,Permethrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Permethrin,Prallethrin,baseline,Permethrin,2912,GRM2,CTD,MESH:D019969,Amphetamine-Related Disorders,20211215,False
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D019969,Amphetamine-Related Disorders,20736000,False
+Permethrin,Prallethrin,baseline,Permethrin,6531,SLC6A3,CTD,MESH:D019969,Amphetamine-Related Disorders,12931138,True
+Permethrin,Prallethrin,baseline,Permethrin,79750,ZNF385D,CTD,MESH:D019969,Amphetamine-Related Disorders,18316681,False
+Permethrin,Prallethrin,baseline,Permethrin,9771,RAPGEF5,CTD,MESH:D019969,Amphetamine-Related Disorders,18316681,False
+Permethrin,Prallethrin,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Permethrin,Prallethrin,baseline,Prallethrin,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,False
+Permethrin,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,True
+Permethrin,Prallethrin,baseline,Permethrin,1066,CES1,CTD,MESH:D019970,Cocaine-Related Disorders,12679808|12773168,False
+Permethrin,Prallethrin,baseline,Permethrin,2100,ESR2,CTD|EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,17133264,True
+Permethrin,Prallethrin,baseline,Permethrin,2890,GRIA1,CTD,MESH:D019970,Cocaine-Related Disorders,14684464|15764012|16495937|18430032|18486119,False
+Permethrin,Prallethrin,baseline,Permethrin,2908,NR3C1,PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Permethrin,Prallethrin,baseline,Permethrin,5594,MAPK1,CTD,MESH:D019970,Cocaine-Related Disorders,16407894|20692647,False
+Permethrin,Prallethrin,baseline,Permethrin,5595,MAPK3,CTD,MESH:D019970,Cocaine-Related Disorders,20692647,False
+Permethrin,Prallethrin,baseline,Permethrin,627,BDNF,CTD,MESH:D019970,Cocaine-Related Disorders,14973246|17618281|17651427|18311559|19321768|20711185|20810894,False
+Permethrin,Prallethrin,baseline,Permethrin,6531,SLC6A3,CTD,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,True
+Permethrin,Prallethrin,baseline,Permethrin,8824,CES2,CTD,MESH:D019970,Cocaine-Related Disorders,19710369,False
+Permethrin,Prallethrin,baseline,Prallethrin,1958,EGR1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,16157275|16738229|18311559,False
+Permethrin,Prallethrin,baseline,Prallethrin,2100,ESR2,CTD|EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,17133264,True
+Permethrin,Prallethrin,baseline,Prallethrin,2353,FOS,PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,False
+Permethrin,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Permethrin,Prallethrin,baseline,Prallethrin,4086,SMAD1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,30158054,False
+Permethrin,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,True
+Permethrin,Prallethrin,baseline,Permethrin,1565,CYP2D6,EPA|PubChem,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Permethrin,Prallethrin,baseline,Permethrin,2890,GRIA1,CTD,MESH:D020018,"Sexual Dysfunctions, Psychological",19295509,False
+Permethrin,Prallethrin,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Permethrin,Prallethrin,baseline,Permethrin,4297,KMT2A,CTD,MESH:D065886,Neurodevelopmental Disorders,28191889,False
+Permethrin,Prallethrin,baseline,Prallethrin,3479,IGF1,EPA|PubChem,MESH:D065886,Neurodevelopmental Disorders,34632857,False
+Permethrin,Prallethrin,baseline,Prallethrin,6934,TCF7L2,PubChem,MESH:D065886,Neurodevelopmental Disorders,28191889,False
+Pyrethrins,페퍼민트오일,baseline,Pyrethrins,1555,CYP2B6,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Pyrethrins,페퍼민트오일,baseline,페퍼민트오일,1555,CYP2B6,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Pyrethrins,페퍼민트오일,baseline,페퍼민트오일,5243,ABCB1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Pyrethrins,페퍼민트오일,baseline,Pyrethrins,207,AKT1,CTD,MESH:D002189,Marijuana Abuse,21041608,False
+Pyrethrins,페퍼민트오일,baseline,페퍼민트오일,5243,ABCB1,CTD,MESH:D002189,Marijuana Abuse,19625010,False
+Pyrethrins,페퍼민트오일,baseline,Pyrethrins,1555,CYP2B6,CTD,MESH:D014029,Tobacco Use Disorder,20418888,True
+Pyrethrins,페퍼민트오일,baseline,페퍼민트오일,1555,CYP2B6,CTD,MESH:D014029,Tobacco Use Disorder,20418888,True
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1543,CYP1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1573,CYP2J2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1579,CYP4A11,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1734,DIO2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1735,DIO3,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,284541,CYP4A22,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,5915,RARB,PubChem,MESH:D000067877,Autism Spectrum Disorder,31209396,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,9429,ABCG2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1950,EGF,EPA|PubChem,MESH:D001321,Autistic Disorder,17626784,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,3479,IGF1,EPA|PubChem,MESH:D001321,Autistic Disorder,17547689,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,4520,MTF1,EPA|PubChem,MESH:D001321,Autistic Disorder,15446388,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,5054,SERPINE1,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,5080,PAX6,EPA|PubChem,MESH:D001321,Autistic Disorder,18322702,False
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D001321,Autistic Disorder,18205172,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D001714,Bipolar Disorder,14708030,False
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D001714,Bipolar Disorder,19153942,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,2099,ESR1,CTD|EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,False
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,2099,ESR1,ChEMBL|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D012559,Schizophrenia,14708030|21647420,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,7157,TP53,EPA|PubChem,MESH:D012559,Schizophrenia,18583979|39490508,False
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D012559,Schizophrenia,18583979,False
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,3791,KDR,EPA|PubChem,MESH:D012559,Schizophrenia,21647420,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,True
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,True
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,False
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18363855|19444617,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,1958,EGR1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,16157275|16738229|18311559,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,2100,ESR2,CTD|EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,17133264,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,2353,FOS,PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,4086,SMAD1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,30158054,False
+Prallethrin,Sorbitan monooleate,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,False
+Prallethrin,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,15295029|16014726|16541082|20456009,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1543,CYP1A1,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1544,CYP1A2,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1551,CYP3A7,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1558,CYP2C8,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1573,CYP2J2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,216,ALDH1A1,ChEMBL,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,5243,ABCB1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,9429,ABCG2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,1555,CYP2B6,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,3479,IGF1,EPA|PubChem,MESH:D001321,Autistic Disorder,17547689,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,5329,PLAUR,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663|21328570,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,3586,IL10,CTD,MESH:D001321,Autistic Disorder,16360218,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,596,BCL2,CTD,MESH:D001321,Autistic Disorder,11814262|20375269,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,2908,NR3C1,EPA,MESH:D001714,Bipolar Disorder,14708030,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,5243,ABCB1,EPA|PubChem,MESH:D002189,Marijuana Abuse,19625010,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,207,AKT1,CTD,MESH:D002189,Marijuana Abuse,21041608,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,2908,NR3C1,EPA,MESH:D003866,Depressive Disorder,14708030,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,2099,ESR1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,207,AKT1,CTD,MESH:D011605,"Psychoses, Substance-Induced",21041608,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,2099,ESR1,EPA,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,2908,NR3C1,EPA,MESH:D011618,Psychotic Disorders,14708030,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,3553,IL1B,CTD,MESH:D012559,Schizophrenia,18583979|39490508,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,207,AKT1,CTD,MESH:D012559,Schizophrenia,14745448|15982448|17915974|21187413,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,2908,NR3C1,EPA,MESH:D012559,Schizophrenia,14708030|21647420,True
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,837,CASP4,CTD,MESH:D012559,Schizophrenia,21743468,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,1555,CYP2B6,CTD,MESH:D014029,Tobacco Use Disorder,20418888,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D019964,Mood Disorders,29921868,True
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,2908,NR3C1,EPA,MESH:D019964,Mood Disorders,29921868,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,207,AKT1,CTD,MESH:D019969,Amphetamine-Related Disorders,15982448,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,2353,FOS,PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,False
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Piperonyl butoxide,Pyrethrins,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,False
+Piperonyl butoxide,Pyrethrins,baseline,Pyrethrins,2908,NR3C1,EPA,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1543,CYP1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,d-Phenothrin,added,Prallethrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,d-Phenothrin,added,Prallethrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1573,CYP2J2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,d-Phenothrin,added,Prallethrin,1579,CYP4A11,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,d-Phenothrin,added,Prallethrin,1734,DIO2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Prallethrin,d-Phenothrin,added,Prallethrin,1735,DIO3,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Prallethrin,d-Phenothrin,added,Prallethrin,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,d-Phenothrin,added,Prallethrin,284541,CYP4A22,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,d-Phenothrin,added,Prallethrin,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,d-Phenothrin,added,Prallethrin,5915,RARB,PubChem,MESH:D000067877,Autism Spectrum Disorder,31209396,False
+Prallethrin,d-Phenothrin,added,Prallethrin,9429,ABCG2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1571,CYP2E1,EPA|PubChem,MESH:D000437,Alcoholism,20843640,False
+Prallethrin,d-Phenothrin,added,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D000437,Alcoholism,27219321,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D000437,Alcoholism,27219321,True
+Prallethrin,d-Phenothrin,added,Prallethrin,2353,FOS,PubChem,MESH:D001008,Anxiety Disorders,16488545,False
+Prallethrin,d-Phenothrin,added,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,True
+Prallethrin,d-Phenothrin,added,Prallethrin,7124,TNF,EPA|PubChem,MESH:D001008,Anxiety Disorders,20194079,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,7124,TNF,EPA|PubChem,MESH:D001008,Anxiety Disorders,20194079,True
+Prallethrin,d-Phenothrin,added,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D001289,Attention Deficit Disorder with Hyperactivity,12699766|15059031|19120712|22034972,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D001289,Attention Deficit Disorder with Hyperactivity,12699766|15059031|19120712|22034972,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1950,EGF,EPA|PubChem,MESH:D001321,Autistic Disorder,17626784,False
+Prallethrin,d-Phenothrin,added,Prallethrin,3479,IGF1,EPA|PubChem,MESH:D001321,Autistic Disorder,17547689,False
+Prallethrin,d-Phenothrin,added,Prallethrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Prallethrin,d-Phenothrin,added,Prallethrin,4520,MTF1,EPA|PubChem,MESH:D001321,Autistic Disorder,15446388,False
+Prallethrin,d-Phenothrin,added,Prallethrin,5054,SERPINE1,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,True
+Prallethrin,d-Phenothrin,added,Prallethrin,5080,PAX6,EPA|PubChem,MESH:D001321,Autistic Disorder,18322702,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,3558,IL2,EPA|PubChem,MESH:D001321,Autistic Disorder,16360218|18929414,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D001321,Autistic Disorder,8964908,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,5054,SERPINE1,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,True
+Prallethrin,d-Phenothrin,added,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Prallethrin,d-Phenothrin,added,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Prallethrin,d-Phenothrin,added,Prallethrin,6403,SELP,EPA|PubChem,MESH:D003866,Depressive Disorder,25451969,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D003866,Depressive Disorder,18458677,False
+Prallethrin,d-Phenothrin,added,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D010259,Paranoid Disorders,8825631,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D010259,Paranoid Disorders,8825631,True
+Prallethrin,d-Phenothrin,added,Prallethrin,2099,ESR1,CTD|EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Prallethrin,d-Phenothrin,added,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,2099,ESR1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,True
+Prallethrin,d-Phenothrin,added,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,True
+Prallethrin,d-Phenothrin,added,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Prallethrin,d-Phenothrin,added,Prallethrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,True
+Prallethrin,d-Phenothrin,added,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,True
+Prallethrin,d-Phenothrin,added,Prallethrin,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,True
+Prallethrin,d-Phenothrin,added,Prallethrin,7157,TP53,EPA|PubChem,MESH:D012559,Schizophrenia,18583979|39490508,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,True
+Prallethrin,d-Phenothrin,added,Prallethrin,2353,FOS,PubChem,MESH:D013375,Substance Withdrawal Syndrome,15196791|15196794|18485423,False
+Prallethrin,d-Phenothrin,added,Prallethrin,4086,SMAD1,EPA|PubChem,MESH:D013375,Substance Withdrawal Syndrome,30158054,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,4318,MMP9,EPA|PubChem,MESH:D013375,Substance Withdrawal Syndrome,20519536,False
+Prallethrin,d-Phenothrin,added,Prallethrin,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,False
+Prallethrin,d-Phenothrin,added,Prallethrin,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,False
+Prallethrin,d-Phenothrin,added,Prallethrin,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Prallethrin,d-Phenothrin,added,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D019964,Mood Disorders,29921868,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D019964,Mood Disorders,29921868,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Prallethrin,d-Phenothrin,added,Prallethrin,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,False
+Prallethrin,d-Phenothrin,added,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,5327,PLAT,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,15659235,False
+Prallethrin,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1958,EGR1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,16157275|16738229|18311559,False
+Prallethrin,d-Phenothrin,added,Prallethrin,2100,ESR2,CTD|EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,17133264,False
+Prallethrin,d-Phenothrin,added,Prallethrin,2353,FOS,PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,False
+Prallethrin,d-Phenothrin,added,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Prallethrin,d-Phenothrin,added,Prallethrin,4086,SMAD1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,30158054,False
+Prallethrin,d-Phenothrin,added,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,True
+Prallethrin,d-Phenothrin,added,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Prallethrin,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1543,CYP1A1,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1544,CYP1A2,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1551,CYP3A7,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1558,CYP2C8,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1573,CYP2J2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,216,ALDH1A1,ChEMBL,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,5243,ABCB1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,9429,ABCG2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1543,CYP1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1573,CYP2J2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1579,CYP4A11,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1734,DIO2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1735,DIO3,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,284541,CYP4A22,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,5915,RARB,PubChem,MESH:D000067877,Autism Spectrum Disorder,31209396,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,9429,ABCG2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1571,CYP2E1,EPA|PubChem,MESH:D000437,Alcoholism,20843640,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D000437,Alcoholism,27219321,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1571,CYP2E1,EPA|PubChem,MESH:D000437,Alcoholism,20843640,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D000437,Alcoholism,27219321,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2353,FOS,PubChem,MESH:D001008,Anxiety Disorders,16488545,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,7124,TNF,EPA|PubChem,MESH:D001008,Anxiety Disorders,20194079,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2353,FOS,PubChem,MESH:D001008,Anxiety Disorders,16488545,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,7124,TNF,EPA|PubChem,MESH:D001008,Anxiety Disorders,20194079,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D001289,Attention Deficit Disorder with Hyperactivity,12699766|15059031|19120712|22034972,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D001289,Attention Deficit Disorder with Hyperactivity,12699766|15059031|19120712|22034972,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,3479,IGF1,EPA|PubChem,MESH:D001321,Autistic Disorder,17547689,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,5329,PLAUR,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663|21328570,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1950,EGF,EPA|PubChem,MESH:D001321,Autistic Disorder,17626784,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,3479,IGF1,EPA|PubChem,MESH:D001321,Autistic Disorder,17547689,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,4520,MTF1,EPA|PubChem,MESH:D001321,Autistic Disorder,15446388,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,5054,SERPINE1,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,5080,PAX6,EPA|PubChem,MESH:D001321,Autistic Disorder,18322702,False
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6403,SELP,EPA|PubChem,MESH:D003866,Depressive Disorder,25451969,False
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D010259,Paranoid Disorders,8825631,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D010259,Paranoid Disorders,8825631,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2099,ESR1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2099,ESR1,CTD|EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,3553,IL1B,CTD,MESH:D012559,Schizophrenia,18583979|39490508,False
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,7157,TP53,EPA|PubChem,MESH:D012559,Schizophrenia,18583979|39490508,False
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2353,FOS,PubChem,MESH:D013375,Substance Withdrawal Syndrome,15196791|15196794|18485423,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2353,FOS,PubChem,MESH:D013375,Substance Withdrawal Syndrome,15196791|15196794|18485423,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,4086,SMAD1,EPA|PubChem,MESH:D013375,Substance Withdrawal Syndrome,30158054,False
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D019964,Mood Disorders,29921868,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D019964,Mood Disorders,29921868,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2353,FOS,PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1958,EGR1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,16157275|16738229|18311559,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2100,ESR2,CTD|EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,17133264,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2353,FOS,PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,2908,NR3C1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,4086,SMAD1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,30158054,False
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,1565,CYP2D6,EPA|PubChem,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Piperonyl butoxide,Prallethrin,baseline,Piperonyl butoxide,3479,IGF1,EPA|PubChem,MESH:D065886,Neurodevelopmental Disorders,34632857,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,3479,IGF1,EPA|PubChem,MESH:D065886,Neurodevelopmental Disorders,34632857,True
+Piperonyl butoxide,Prallethrin,baseline,Prallethrin,6934,TCF7L2,PubChem,MESH:D065886,Neurodevelopmental Disorders,28191889,False
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,5915,RARB,PubChem,MESH:D000067877,Autism Spectrum Disorder,31209396,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1543,CYP1A1,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1544,CYP1A2,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1551,CYP3A7,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1558,CYP2C8,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1573,CYP2J2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,216,ALDH1A1,ChEMBL,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,5243,ABCB1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,9429,ABCG2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D000437,Alcoholism,27219321,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1571,CYP2E1,EPA|PubChem,MESH:D000437,Alcoholism,20843640,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D000437,Alcoholism,27219321,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2353,FOS,PubChem,MESH:D001008,Anxiety Disorders,16488545,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,7124,TNF,EPA|PubChem,MESH:D001008,Anxiety Disorders,20194079,False
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D001289,Attention Deficit Disorder with Hyperactivity,12699766|15059031|19120712|22034972,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D001289,Attention Deficit Disorder with Hyperactivity,12699766|15059031|19120712|22034972,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,3558,IL2,EPA|PubChem,MESH:D001321,Autistic Disorder,16360218|18929414,False
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D001321,Autistic Disorder,8964908,False
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,5329,PLAUR,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663|21328570,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,3479,IGF1,EPA|PubChem,MESH:D001321,Autistic Disorder,17547689,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,5329,PLAUR,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663|21328570,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D003866,Depressive Disorder,18458677,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D010259,Paranoid Disorders,8825631,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D010259,Paranoid Disorders,8825631,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2099,ESR1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,False
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,False
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,7157,TP53,EPA|PubChem,MESH:D012559,Schizophrenia,18583979|39490508,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,3553,IL1B,CTD,MESH:D012559,Schizophrenia,18583979|39490508,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,False
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D019964,Mood Disorders,29921868,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D019964,Mood Disorders,29921868,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2353,FOS,PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,False
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,True
+Deltamethrin,Piperonyl butoxide,added,Deltamethrin,1565,CYP2D6,EPA|PubChem,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Deltamethrin,Piperonyl butoxide,added,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,1544,CYP1A2,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,1557,CYP2C19,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,1559,CYP2C9,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,1565,CYP2D6,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1543,CYP1A1,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1544,CYP1A2,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1551,CYP3A7,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1558,CYP2C8,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1573,CYP2J2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,216,ALDH1A1,ChEMBL,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,5243,ABCB1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,9429,ABCG2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,3558,IL2,EPA,MESH:D001321,Autistic Disorder,16360218|18929414,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,3569,IL6,EPA,MESH:D001321,Autistic Disorder,8964908,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,367,AR,EPA,MESH:D001321,Autistic Disorder,19167832,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,5054,SERPINE1,EPA,MESH:D001321,Autistic Disorder,19360663,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,3479,IGF1,EPA|PubChem,MESH:D001321,Autistic Disorder,17547689,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,5329,PLAUR,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663|21328570,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,3569,IL6,EPA,MESH:D003866,Depressive Disorder,18458677,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D003866,Depressive Disorder,14708030,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,3569,IL6,EPA,MESH:D012559,Schizophrenia,8067274,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,6347,CCL2,EPA,MESH:D012559,Schizophrenia,18486454,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,3553,IL1B,CTD,MESH:D012559,Schizophrenia,18583979|39490508,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,4318,MMP9,EPA,MESH:D013375,Substance Withdrawal Syndrome,20519536,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,2353,FOS,PubChem,MESH:D013375,Substance Withdrawal Syndrome,15196791|15196794|18485423,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,3569,IL6,EPA,MESH:D014029,Tobacco Use Disorder,28864214,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,3576,CXCL8,EPA,MESH:D014029,Tobacco Use Disorder,28864214,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,1565,CYP2D6,EPA,MESH:D019966,Substance-Related Disorders,17089107,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,1565,CYP2D6,EPA,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,False
+Lambda-cyhalothrin,Piperonyl butoxide,added,Lambda-cyhalothrin,1565,CYP2D6,EPA,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Lambda-cyhalothrin,Piperonyl butoxide,added,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D020018,"Sexual Dysfunctions, Psychological",12378847|17541852,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,5915,RARB,PubChem,MESH:D000067877,Autism Spectrum Disorder,31209396,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,2353,FOS,PubChem,MESH:D001008,Anxiety Disorders,16488545,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,7124,TNF,EPA|PubChem,MESH:D001008,Anxiety Disorders,20194079,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,3558,IL2,EPA|PubChem,MESH:D001321,Autistic Disorder,16360218|18929414,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,3569,IL6,EPA|PubChem,MESH:D001321,Autistic Disorder,8964908,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,367,AR,PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,5054,SERPINE1,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,6095,RORA,PubChem,MESH:D001321,Autistic Disorder,20375269|21359227,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,3558,IL2,EPA|PubChem,MESH:D001321,Autistic Disorder,16360218|18929414,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D001321,Autistic Disorder,8964908,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,5054,SERPINE1,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,3558,IL2,EPA|PubChem,MESH:D003865,Major Depressive Disorder,12635532,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,3558,IL2,EPA|PubChem,MESH:D003865,Major Depressive Disorder,12635532,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,3569,IL6,EPA|PubChem,MESH:D003866,Depressive Disorder,18458677,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D003866,Depressive Disorder,14708030,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D003866,Depressive Disorder,18458677,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,2099,ESR1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,2099,ESR1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,3569,IL6,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,2353,FOS,PubChem,MESH:D013375,Substance Withdrawal Syndrome,15196791|15196794|18485423,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,4318,MMP9,EPA|PubChem,MESH:D013375,Substance Withdrawal Syndrome,20519536,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,3569,IL6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,True
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,5327,PLAT,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,15659235,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,Bis(2-ethylhexyl) maleate,2353,FOS,PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,False
+Bis(2-ethylhexyl) maleate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,1544,CYP1A2,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,1559,CYP2C9,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,1734,DIO2,EPA,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,1735,DIO3,EPA,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,43,ACHE,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,1544,CYP1A2,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,1557,CYP2C19,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,1559,CYP2C9,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,1565,CYP2D6,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,367,AR,EPA,MESH:D001321,Autistic Disorder,19167832,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,5054,SERPINE1,EPA,MESH:D001321,Autistic Disorder,19360663,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,3558,IL2,EPA,MESH:D001321,Autistic Disorder,16360218|18929414,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,3569,IL6,EPA,MESH:D001321,Autistic Disorder,8964908,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,367,AR,EPA,MESH:D001321,Autistic Disorder,19167832,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,5054,SERPINE1,EPA,MESH:D001321,Autistic Disorder,19360663,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D003866,Depressive Disorder,14708030,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,3569,IL6,EPA,MESH:D003866,Depressive Disorder,18458677,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,4318,MMP9,EPA,MESH:D009021,Morphine Dependence,20519536,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,4318,MMP9,EPA,MESH:D009021,Morphine Dependence,20519536,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,1281,COL3A1,EPA,MESH:D012559,Schizophrenia,21822266,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D012559,Schizophrenia,14708030|21647420,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,3791,KDR,EPA,MESH:D012559,Schizophrenia,21647420,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,6347,CCL2,EPA,MESH:D012559,Schizophrenia,18486454,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,7124,TNF,EPA,MESH:D012559,Schizophrenia,16478754|39490508,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,7157,TP53,EPA,MESH:D012559,Schizophrenia,18583979|39490508,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,3569,IL6,EPA,MESH:D012559,Schizophrenia,8067274,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,6347,CCL2,EPA,MESH:D012559,Schizophrenia,18486454,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,4086,SMAD1,EPA,MESH:D013375,Substance Withdrawal Syndrome,30158054,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,4318,MMP9,EPA,MESH:D013375,Substance Withdrawal Syndrome,20519536,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,4318,MMP9,EPA,MESH:D013375,Substance Withdrawal Syndrome,20519536,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,3576,CXCL8,EPA,MESH:D014029,Tobacco Use Disorder,28864214,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,3569,IL6,EPA,MESH:D014029,Tobacco Use Disorder,28864214,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,3576,CXCL8,EPA,MESH:D014029,Tobacco Use Disorder,28864214,True
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Calcium dodecylbenzenesulfonate,43,ACHE,EPA,MESH:D019969,Amphetamine-Related Disorders,16470869,False
+Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,added,Lambda-cyhalothrin,1565,CYP2D6,EPA,MESH:D019969,Amphetamine-Related Disorders,18280655,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,1544,CYP1A2,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,1559,CYP2C9,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,1734,DIO2,EPA,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,1735,DIO3,EPA,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,43,ACHE,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1555,CYP2B6,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1557,CYP2C19,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1558,CYP2C8,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1559,CYP2C9,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1565,CYP2D6,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1585,CYP11B2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1588,CYP19A1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1589,CYP21A2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,3292,HSD17B1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,4842,NOS1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,4853,NOTCH2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,6323,SCN1A,CTD,MESH:D000067877,Autism Spectrum Disorder,21572417,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,6853,SYN1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,8644,AKR1C3,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,8824,CES2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,7124,TNF,EPA,MESH:D001008,Anxiety Disorders,20194079,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,7124,TNF,CTD,MESH:D001008,Anxiety Disorders,20194079,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,367,AR,EPA,MESH:D001321,Autistic Disorder,19167832,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,5054,SERPINE1,EPA,MESH:D001321,Autistic Disorder,19360663,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1588,CYP19A1,CTD,MESH:D001321,Autistic Disorder,21359227,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2903,GRIN2A,CTD,MESH:D001321,Autistic Disorder,15830322,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,3569,IL6,CTD,MESH:D001321,Autistic Disorder,8964908,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,367,AR,CTD,MESH:D001321,Autistic Disorder,19167832,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,596,BCL2,CTD,MESH:D001321,Autistic Disorder,11814262|20375269,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,7436,VLDLR,CTD,MESH:D001321,Autistic Disorder,15820235,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,847,CAT,CTD,MESH:D001321,Autistic Disorder,15205966,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D001714,Bipolar Disorder,14708030,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2903,GRIN2A,CTD,MESH:D001714,Bipolar Disorder,31043756,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2908,NR3C1,CTD,MESH:D001714,Bipolar Disorder,14708030,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D003866,Depressive Disorder,14708030,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2908,NR3C1,CTD,MESH:D003866,Depressive Disorder,14708030,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,3569,IL6,CTD,MESH:D003866,Depressive Disorder,18458677,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,4842,NOS1,CTD,MESH:D003866,Depressive Disorder,17854383,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,6647,SOD1,CTD,MESH:D003866,Depressive Disorder,19605942,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,4318,MMP9,EPA,MESH:D009021,Morphine Dependence,20519536,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2903,GRIN2A,CTD,MESH:D009021,Morphine Dependence,12878694,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,4842,NOS1,CTD,MESH:D009021,Morphine Dependence,17989510,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,2099,ESR1,EPA,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,207,AKT1,CTD,MESH:D011605,"Psychoses, Substance-Induced",21041608,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2099,ESR1,CTD,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,6622,SNCA,CTD,MESH:D011605,"Psychoses, Substance-Induced",15542733,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,6648,SOD2,CTD,MESH:D011605,"Psychoses, Substance-Induced",16807759,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,816,CAMK2B,CTD,MESH:D011605,"Psychoses, Substance-Induced",17603807,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D011618,Psychotic Disorders,14708030,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2902,GRIN1,CTD,MESH:D011618,Psychotic Disorders,14708030,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2908,NR3C1,CTD,MESH:D011618,Psychotic Disorders,14708030,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,1281,COL3A1,EPA,MESH:D012559,Schizophrenia,21822266,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D012559,Schizophrenia,14708030|21647420,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,3791,KDR,EPA,MESH:D012559,Schizophrenia,21647420,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,6347,CCL2,EPA,MESH:D012559,Schizophrenia,18486454,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,7124,TNF,EPA,MESH:D012559,Schizophrenia,16478754|39490508,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,7157,TP53,EPA,MESH:D012559,Schizophrenia,18583979|39490508,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,207,AKT1,CTD,MESH:D012559,Schizophrenia,14745448|15982448|17915974|21187413,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2908,NR3C1,CTD,MESH:D012559,Schizophrenia,14708030|21647420,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,3553,IL1B,CTD,MESH:D012559,Schizophrenia,18583979|39490508,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,3569,IL6,CTD,MESH:D012559,Schizophrenia,8067274,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,4842,NOS1,CTD,MESH:D012559,Schizophrenia,18923069,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,7124,TNF,CTD,MESH:D012559,Schizophrenia,16478754|39490508,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,7157,TP53,CTD,MESH:D012559,Schizophrenia,18583979|39490508,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,816,CAMK2B,CTD,MESH:D012559,Schizophrenia,11042361|20336626,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,4086,SMAD1,EPA,MESH:D013375,Substance Withdrawal Syndrome,30158054,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,4318,MMP9,EPA,MESH:D013375,Substance Withdrawal Syndrome,20519536,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2903,GRIN2A,CTD,MESH:D013375,Substance Withdrawal Syndrome,12878694,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,3576,CXCL8,EPA,MESH:D014029,Tobacco Use Disorder,28864214,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1548,CYP2A6,CTD,MESH:D014029,Tobacco Use Disorder,11259349|15564629|16720336|20418888|22569203|26644138|28472521,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1555,CYP2B6,CTD,MESH:D014029,Tobacco Use Disorder,20418888,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,3569,IL6,CTD,MESH:D014029,Tobacco Use Disorder,28864214,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D019964,Mood Disorders,29921868,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2908,NR3C1,CTD,MESH:D019964,Mood Disorders,29921868,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,43,ACHE,EPA,MESH:D019969,Amphetamine-Related Disorders,16470869,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1565,CYP2D6,CTD,MESH:D019969,Amphetamine-Related Disorders,18280655,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,207,AKT1,CTD,MESH:D019969,Amphetamine-Related Disorders,15982448,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,4842,NOS1,CTD,MESH:D019969,Amphetamine-Related Disorders,15542708,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,6622,SNCA,CTD,MESH:D019969,Amphetamine-Related Disorders,15542733|32278788,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,2100,ESR2,EPA,MESH:D019970,Cocaine-Related Disorders,17133264,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Calcium dodecylbenzenesulfonate,4086,SMAD1,EPA,MESH:D019970,Cocaine-Related Disorders,30158054,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,1066,CES1,CTD,MESH:D019970,Cocaine-Related Disorders,12679808|12773168,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2100,ESR2,CTD,MESH:D019970,Cocaine-Related Disorders,17133264,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2902,GRIN1,CTD,MESH:D019970,Cocaine-Related Disorders,16014726|20149346,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,2908,NR3C1,CTD,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,6622,SNCA,CTD,MESH:D019970,Cocaine-Related Disorders,18055133,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,815,CAMK2A,CTD,MESH:D019970,Cocaine-Related Disorders,14725635,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,816,CAMK2B,CTD,MESH:D019970,Cocaine-Related Disorders,17205118,False
+Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,added,Zeta-Cypermethrin,8824,CES2,CTD,MESH:D019970,Cocaine-Related Disorders,19710369,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,1544,CYP1A2,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,1559,CYP2C9,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,1734,DIO2,EPA,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,1735,DIO3,EPA,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,43,ACHE,EPA,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,7124,TNF,EPA,MESH:D001008,Anxiety Disorders,20194079,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,7124,TNF,EPA|PubChem,MESH:D001008,Anxiety Disorders,20194079,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,367,AR,EPA,MESH:D001321,Autistic Disorder,19167832,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,5054,SERPINE1,EPA,MESH:D001321,Autistic Disorder,19360663,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,3558,IL2,EPA|PubChem,MESH:D001321,Autistic Disorder,16360218|18929414,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D001321,Autistic Disorder,8964908,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,5054,SERPINE1,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D001714,Bipolar Disorder,14708030,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D003866,Depressive Disorder,14708030,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D003866,Depressive Disorder,18458677,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,4318,MMP9,EPA,MESH:D009021,Morphine Dependence,20519536,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,4318,MMP9,EPA|PubChem,MESH:D009021,Morphine Dependence,20519536,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,2099,ESR1,EPA,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,2099,ESR1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D011618,Psychotic Disorders,14708030,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,1281,COL3A1,EPA,MESH:D012559,Schizophrenia,21822266,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D012559,Schizophrenia,14708030|21647420,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,3791,KDR,EPA,MESH:D012559,Schizophrenia,21647420,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,6347,CCL2,EPA,MESH:D012559,Schizophrenia,18486454,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,7124,TNF,EPA,MESH:D012559,Schizophrenia,16478754|39490508,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,7157,TP53,EPA,MESH:D012559,Schizophrenia,18583979|39490508,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,4086,SMAD1,EPA,MESH:D013375,Substance Withdrawal Syndrome,30158054,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,4318,MMP9,EPA,MESH:D013375,Substance Withdrawal Syndrome,20519536,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,4318,MMP9,EPA|PubChem,MESH:D013375,Substance Withdrawal Syndrome,20519536,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,3576,CXCL8,EPA,MESH:D014029,Tobacco Use Disorder,28864214,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D019964,Mood Disorders,29921868,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D019964,Mood Disorders,29921868,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,43,ACHE,EPA,MESH:D019969,Amphetamine-Related Disorders,16470869,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,5327,PLAT,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,15659235,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,2100,ESR2,EPA,MESH:D019970,Cocaine-Related Disorders,17133264,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,2908,NR3C1,EPA,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,Calcium dodecylbenzenesulfonate,4086,SMAD1,EPA,MESH:D019970,Cocaine-Related Disorders,30158054,False
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Calcium dodecylbenzenesulfonate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,False
+Deltamethrin,Polyoxyethylene octylphenylether,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,False
+Deltamethrin,Polyoxyethylene octylphenylether,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,False
+Deltamethrin,Polyoxyethylene octylphenylether,added,Polyoxyethylene octylphenylether,1958,EGR1,CTD,MESH:D019970,Cocaine-Related Disorders,16157275|16738229|18311559,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,5915,RARB,PubChem,MESH:D000067877,Autism Spectrum Disorder,31209396,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",1728,NQO1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",7296,TXNRD1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",1401,CRP,CTD,MESH:D001008,Anxiety Disorders,20194079,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,3558,IL2,EPA|PubChem,MESH:D001321,Autistic Disorder,16360218|18929414,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D001321,Autistic Disorder,8964908,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,5329,PLAUR,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663|21328570,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",3458,IFNG,CTD,MESH:D001321,Autistic Disorder,16360218,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",3569,IL6,CTD,MESH:D001321,Autistic Disorder,8964908,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",5054,SERPINE1,CTD,MESH:D001321,Autistic Disorder,19360663,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",7508,XPC,CTD,MESH:D001321,Autistic Disorder,9804340,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D003866,Depressive Disorder,14708030,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D003866,Depressive Disorder,18458677,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",3569,IL6,CTD,MESH:D003866,Depressive Disorder,18458677,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D012559,Schizophrenia,14708030|21647420,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,False
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,7157,TP53,EPA|PubChem,MESH:D012559,Schizophrenia,18583979|39490508,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",3569,IL6,CTD,MESH:D012559,Schizophrenia,8067274,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",6347,CCL2,CTD,MESH:D012559,Schizophrenia,18486454,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",7157,TP53,CTD,MESH:D012559,Schizophrenia,18583979|39490508,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",3569,IL6,CTD,MESH:D014029,Tobacco Use Disorder,28864214,True
+Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",added,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",3576,CXCL8,CTD,MESH:D014029,Tobacco Use Disorder,28864214,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,5915,RARB,PubChem,MESH:D000067877,Autism Spectrum Disorder,31209396,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,135152,B3GAT2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,154,ADRB2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1543,CYP1A1,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1551,CYP3A7,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1558,CYP2C8,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1579,CYP4A11,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1581,CYP7A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1646,AKR1C2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1728,NQO1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1734,DIO2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1735,DIO3,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,24781735,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1815,DRD4,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,196,AHR,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2053,EPHX2,PubChem,MESH:D000067877,Autism Spectrum Disorder,30890645|35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,222,ALDH3B2,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,22949,PTGR1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2328,FMO3,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,23462,HEY1,CTD,MESH:D000067877,Autism Spectrum Disorder,20868653,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,284541,CYP4A22,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2939,GSTA2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4233,MET,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,50515,CHST11,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5243,ABCB1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,54578,UGT1A6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,57016,AKR1B10,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,590,BCHE,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,66002,CYP4F12,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,6820,SULT2B1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,7296,TXNRD1,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,760,CA2,CTD,MESH:D000067877,Autism Spectrum Disorder,31209396,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,8644,AKR1C3,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,8714,ABCC3,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D000437,Alcoholism,27219321,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1571,CYP2E1,EPA|PubChem,MESH:D000437,Alcoholism,20843640,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4988,OPRM1,EPA|PubChem,MESH:D000437,Alcoholism,12815747,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D001008,Anxiety Disorders,19120712,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2353,FOS,CTD|PubChem,MESH:D001008,Anxiety Disorders,16488545,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3363,HTR7,EPA|PubChem,MESH:D001008,Anxiety Disorders,21859099,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,7124,TNF,CTD,MESH:D001008,Anxiety Disorders,20194079,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D001289,Attention Deficit Disorder with Hyperactivity,12699766|15059031|19120712|22034972,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1815,DRD4,EPA|PubChem,MESH:D001289,Attention Deficit Disorder with Hyperactivity,14699430|14699433|17671965|29054088,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,3558,IL2,EPA|PubChem,MESH:D001321,Autistic Disorder,16360218|18929414,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D001321,Autistic Disorder,8964908,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,5329,PLAUR,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663|21328570,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,154,ADRB2,CTD,MESH:D001321,Autistic Disorder,17199132,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1812,DRD1,EPA|PubChem,MESH:D001321,Autistic Disorder,18205172,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2697,GJA1,CTD,MESH:D001321,Autistic Disorder,18435417,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,285195,SLC9A9,CTD,MESH:D001321,Autistic Disorder,18621663,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3356,HTR2A,PubChem,MESH:D001321,Autistic Disorder,17280648,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3361,HTR5A,EPA|PubChem,MESH:D001321,Autistic Disorder,17203304,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3569,IL6,CTD,MESH:D001321,Autistic Disorder,8964908,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3912,LAMB1,CTD,MESH:D001321,Autistic Disorder,15523497,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4233,MET,EPA|PubChem,MESH:D001321,Autistic Disorder,17053076|21328570,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4520,MTF1,EPA|PubChem,MESH:D001321,Autistic Disorder,15446388,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4915,NTRK2,CTD,MESH:D001321,Autistic Disorder,20662941,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5054,SERPINE1,CTD|EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5141,PDE4A,EPA|PubChem,MESH:D001321,Autistic Disorder,18090323,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5321,PLA2G4A,CTD,MESH:D001321,Autistic Disorder,15301788,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5329,PLAUR,CTD|EPA|PubChem,MESH:D001321,Autistic Disorder,19360663|21328570,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5595,MAPK3,CTD|EPA|PubChem,MESH:D001321,Autistic Disorder,30559488,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5728,PTEN,EPA|PubChem,MESH:D001321,Autistic Disorder,11496368|18759867|19211884|19265751,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5743,PTGS2,CTD,MESH:D001321,Autistic Disorder,18579107,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,596,BCL2,EPA|PubChem,MESH:D001321,Autistic Disorder,11814262|20375269,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,847,CAT,EPA|PubChem,MESH:D001321,Autistic Disorder,15205966,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,9820,CUL7,CTD,MESH:D001321,Autistic Disorder,25961944,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1812,DRD1,EPA|PubChem,MESH:D001714,Bipolar Disorder,19153942,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2908,NR3C1,EPA|PubChem,MESH:D001714,Bipolar Disorder,14708030,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2932,GSK3B,EPA|PubChem,MESH:D001714,Bipolar Disorder,20357757,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3356,HTR2A,PubChem,MESH:D001714,Bipolar Disorder,14708030,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4914,NTRK1,EPA|PubChem,MESH:D001714,Bipolar Disorder,14708030,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4915,NTRK2,CTD,MESH:D001714,Bipolar Disorder,19018715,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,6285,S100B,CTD,MESH:D001714,Bipolar Disorder,15581912|16476148,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,6863,TAC1,CTD,MESH:D001714,Bipolar Disorder,15845098,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,3558,IL2,EPA|PubChem,MESH:D003865,Major Depressive Disorder,12635532,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1906,EDN1,CTD,MESH:D003865,Major Depressive Disorder,29175309,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,51083,GAL,CTD,MESH:D003865,Major Depressive Disorder,27940914,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,6863,TAC1,CTD,MESH:D003865,Major Depressive Disorder,15845098,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,847,CAT,EPA|PubChem,MESH:D003865,Major Depressive Disorder,20471444,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D003866,Depressive Disorder,18458677,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2260,FGFR1,EPA|PubChem,MESH:D003866,Depressive Disorder,16861106,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2512,FTL,CTD,MESH:D003866,Depressive Disorder,17063146,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2908,NR3C1,EPA|PubChem,MESH:D003866,Depressive Disorder,14708030,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2932,GSK3B,EPA|PubChem,MESH:D003866,Depressive Disorder,20357757|20534517,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3363,HTR7,EPA|PubChem,MESH:D003866,Depressive Disorder,21859099,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3569,IL6,CTD,MESH:D003866,Depressive Disorder,18458677,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5743,PTGS2,CTD,MESH:D003866,Depressive Disorder,19356723,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,6647,SOD1,CTD,MESH:D003866,Depressive Disorder,19605942,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4988,OPRM1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",16402083,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2908,NR3C1,EPA|PubChem,MESH:D011618,Psychotic Disorders,14708030,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3356,HTR2A,PubChem,MESH:D011618,Psychotic Disorders,14708030,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4914,NTRK1,EPA|PubChem,MESH:D011618,Psychotic Disorders,14708030,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,7157,TP53,EPA|PubChem,MESH:D012559,Schizophrenia,18583979|39490508,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1812,DRD1,EPA|PubChem,MESH:D012559,Schizophrenia,18583979,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1815,DRD4,EPA|PubChem,MESH:D012559,Schizophrenia,18583979,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2053,EPHX2,PubChem,MESH:D012559,Schizophrenia,30890645,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2260,FGFR1,EPA|PubChem,MESH:D012559,Schizophrenia,16861106,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2908,NR3C1,EPA|PubChem,MESH:D012559,Schizophrenia,14708030|21647420,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2932,GSK3B,EPA|PubChem,MESH:D012559,Schizophrenia,14745448|31563592,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3356,HTR2A,PubChem,MESH:D012559,Schizophrenia,14708030|18513383,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3363,HTR7,EPA|PubChem,MESH:D012559,Schizophrenia,12165372,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3553,IL1B,CTD,MESH:D012559,Schizophrenia,18583979|39490508,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3569,IL6,CTD,MESH:D012559,Schizophrenia,8067274,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3570,IL6R,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3791,KDR,EPA|PubChem,MESH:D012559,Schizophrenia,21647420,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4233,MET,EPA|PubChem,MESH:D012559,Schizophrenia,20080979,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4914,NTRK1,EPA|PubChem,MESH:D012559,Schizophrenia,14708030,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,6347,CCL2,CTD|EPA|PubChem,MESH:D012559,Schizophrenia,18486454,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,6863,TAC1,CTD,MESH:D012559,Schizophrenia,15845098,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,7124,TNF,CTD,MESH:D012559,Schizophrenia,16478754|39490508,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,7157,TP53,EPA|PubChem,MESH:D012559,Schizophrenia,18583979|39490508,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,9508,ADAMTS3,CTD,MESH:D012559,Schizophrenia,21822266,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,3569,IL6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,196,AHR,CTD,MESH:D014029,Tobacco Use Disorder,25482063,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3569,IL6,CTD,MESH:D014029,Tobacco Use Disorder,28864214,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3576,CXCL8,CTD,MESH:D014029,Tobacco Use Disorder,28864214,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,57480,PLEKHG1,CTD,MESH:D014029,Tobacco Use Disorder,18438686,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D019964,Mood Disorders,29921868,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2908,NR3C1,EPA|PubChem,MESH:D019964,Mood Disorders,29921868,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,1565,CYP2D6,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17089107,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,143458,LDLRAD3,CTD,MESH:D019966,Substance-Related Disorders,20098672,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,23034,SAMD4A,CTD,MESH:D019966,Substance-Related Disorders,20098672,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4985,OPRD1,EPA|PubChem,MESH:D019966,Substance-Related Disorders,17622222|20098672,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4988,OPRM1,EPA|PubChem,MESH:D019966,Substance-Related Disorders,27192616,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,6581,SLC22A3,CTD,MESH:D019966,Substance-Related Disorders,17010131,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,9547,CXCL14,CTD,MESH:D019966,Substance-Related Disorders,20098672,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1812,DRD1,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18363855|19444617,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1815,DRD4,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,15274053,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2353,FOS,CTD|PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4988,OPRM1,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,16402083,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5327,PLAT,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,15659235,False
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,2908,NR3C1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Deltamethrin,Sodium dodecyl sulfate,added,Deltamethrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1385,CREB1,CTD,MESH:D019970,Cocaine-Related Disorders,11717377|16359811|18596687,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1812,DRD1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,15295029|16014726|16541082|20456009,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,1958,EGR1,CTD,MESH:D019970,Cocaine-Related Disorders,16157275|16738229|18311559,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2100,ESR2,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,17133264,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2353,FOS,CTD|PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,2908,NR3C1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,True
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,3356,HTR2A,PubChem,MESH:D019970,Cocaine-Related Disorders,11259563|16300424|19212317,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4915,NTRK2,CTD,MESH:D019970,Cocaine-Related Disorders,20826313|20947769,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,4988,OPRM1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,12815747|16893609|18762918,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5594,MAPK1,CTD|EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,16407894|20692647,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,5595,MAPK3,CTD|EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,20692647,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,590,BCHE,CTD,MESH:D019970,Cocaine-Related Disorders,18292872|18514640|20060817|20971807|22935511|22960160|23000451|25814464,False
+Deltamethrin,Sodium dodecyl sulfate,added,Sodium dodecyl sulfate,9252,RPS6KA5,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,16339038,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1543,CYP1A1,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1544,CYP1A2,CTD|EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1551,CYP3A7,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1558,CYP2C8,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1573,CYP2J2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,216,ALDH1A1,ChEMBL,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,5243,ABCB1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,54658,UGT1A1,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,9429,ABCG2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,3479,IGF1,EPA|PubChem,MESH:D001321,Autistic Disorder,17547689,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,5329,PLAUR,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663|21328570,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D001321,Autistic Disorder,18205172,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D001714,Bipolar Disorder,14708030,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D001714,Bipolar Disorder,19153942,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,2099,ESR1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,2099,ESR1,ChEMBL|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,3553,IL1B,CTD,MESH:D012559,Schizophrenia,18583979|39490508,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D012559,Schizophrenia,18583979,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,3791,KDR,EPA|PubChem,MESH:D012559,Schizophrenia,21647420,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1555,CYP2B6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,20418888,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,True
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,3576,CXCL8,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,True
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,2353,FOS,PubChem,MESH:D019969,Amphetamine-Related Disorders,19689456,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18363855|19444617,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,2353,FOS,PubChem,MESH:D019970,Cocaine-Related Disorders,17276011|18311559|19533625,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,2908,NR3C1,PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Piperonyl butoxide,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,False
+Piperonyl butoxide,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,15295029|16014726|16541082|20456009,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,1555,CYP2B6,CTD,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,3586,IL10,CTD,MESH:D001321,Autistic Disorder,16360218,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,596,BCL2,CTD,MESH:D001321,Autistic Disorder,11814262|20375269,False
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D001321,Autistic Disorder,18205172,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,2908,NR3C1,EPA,MESH:D001714,Bipolar Disorder,14708030,False
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D001714,Bipolar Disorder,19153942,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,207,AKT1,CTD,MESH:D011605,"Psychoses, Substance-Induced",21041608,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,2099,ESR1,EPA,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,2099,ESR1,ChEMBL|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,207,AKT1,CTD,MESH:D012559,Schizophrenia,14745448|15982448|17915974|21187413,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,2908,NR3C1,EPA,MESH:D012559,Schizophrenia,14708030|21647420,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,837,CASP4,CTD,MESH:D012559,Schizophrenia,21743468,False
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D012559,Schizophrenia,18583979,False
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,3791,KDR,EPA|PubChem,MESH:D012559,Schizophrenia,21647420,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,1555,CYP2B6,CTD,MESH:D014029,Tobacco Use Disorder,20418888,False
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,207,AKT1,CTD,MESH:D019969,Amphetamine-Related Disorders,15982448,False
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18363855|19444617,False
+Pyrethrins,Sorbitan monooleate,baseline,Pyrethrins,2908,NR3C1,EPA,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,False
+Pyrethrins,Sorbitan monooleate,baseline,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,15295029|16014726|16541082|20456009,False
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,196,AHR,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,1544,CYP1A2,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,1557,CYP2C19,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,1559,CYP2C9,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,True
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D000067877,Autism Spectrum Disorder,35663546,False
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D001321,Autistic Disorder,18205172,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,3558,IL2,EPA|PubChem,MESH:D001321,Autistic Disorder,16360218|18929414,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D001321,Autistic Disorder,8964908,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,367,AR,EPA|PubChem,MESH:D001321,Autistic Disorder,19167832,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,5054,SERPINE1,EPA|PubChem,MESH:D001321,Autistic Disorder,19360663,False
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D001714,Bipolar Disorder,19153942,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D001714,Bipolar Disorder,14708030,False
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,2099,ESR1,ChEMBL|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,2099,ESR1,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",19386276,True
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D011605,"Psychoses, Substance-Induced",12931138,False
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D012559,Schizophrenia,18583979,False
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,3791,KDR,EPA|PubChem,MESH:D012559,Schizophrenia,21647420,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,1281,COL3A1,EPA|PubChem,MESH:D012559,Schizophrenia,21822266,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D012559,Schizophrenia,14708030|21647420,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D012559,Schizophrenia,8067274,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,6347,CCL2,EPA|PubChem,MESH:D012559,Schizophrenia,18486454,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D012559,Schizophrenia,16762269,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,7124,TNF,EPA|PubChem,MESH:D012559,Schizophrenia,16478754|39490508,False
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,196,AHR,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,25482063,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,3569,IL6,EPA|PubChem,MESH:D014029,Tobacco Use Disorder,28864214,False
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18363855|19444617,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,1565,CYP2D6,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,18280655,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,5327,PLAT,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,15659235,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D019969,Amphetamine-Related Disorders,12931138,False
+Sorbitan monooleate,d-Phenothrin,added,Sorbitan monooleate,1812,DRD1,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,15295029|16014726|16541082|20456009,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,2908,NR3C1,PubChem,MESH:D019970,Cocaine-Related Disorders,12805318|19234455,False
+Sorbitan monooleate,d-Phenothrin,added,d-Phenothrin,6531,SLC6A3,EPA|PubChem,MESH:D019970,Cocaine-Related Disorders,11320258|11746736|16537431|19602552,False

@@ -1,0 +1,8 @@
+chemical_a,chemical_b,disease_id,disease,genes_a,genes_b,pmids_a,pmids_b,distinct_reference_each_side,brain_both,matching_brain_contrast_available,string_links,string_experimental_channel
+Permethrin,Prallethrin,MESH:D011605,"Psychoses, Substance-Induced",ESR1|GRM2|SLC6A3,ESR1,12931138|19386276|20211215,19386276,False,False,False,,
+Permethrin,Prallethrin,MESH:D019970,Cocaine-Related Disorders,BDNF|CES1|CES2|ESR2|GRIA1|MAPK1|MAPK3|SLC6A3,ESR2,11320258|11746736|12679808|12773168|14684464|14973246|15764012|16407894|16495937|16537431|17133264|17618281|17651427|18311559|18430032|18486119|19321768|19602552|19710369|20692647|20711185|20810894,17133264,False,False,False,ESR2~MAPK1|ESR2~MAPK3,ESR2~MAPK1|ESR2~MAPK3
+Pyrethrins,페퍼민트오일,MESH:D000067877,Autism Spectrum Disorder,CYP2B6,ABCB1|CYP2B6,35663546,35663546,False,False,False,ABCB1~CYP2B6,ABCB1~CYP2B6
+Pyrethrins,페퍼민트오일,MESH:D002189,Marijuana Abuse,AKT1,ABCB1,21041608,19625010,True,False,False,,
+Pyrethrins,페퍼민트오일,MESH:D014029,Tobacco Use Disorder,CYP2B6,CYP2B6,20418888,20418888,False,False,False,,
+Piperonyl butoxide,Pyrethrins,MESH:D000067877,Autism Spectrum Disorder,CYP1A1|CYP1A2,CYP2B6,35663546,35663546,False,False,False,CYP1A1~CYP2B6|CYP1A2~CYP2B6,
+Piperonyl butoxide,Pyrethrins,MESH:D012559,Schizophrenia,IL1B,AKT1|CASP4,18583979|39490508,14745448|15982448|17915974|21187413|21743468,True,False,True,AKT1~IL1B|CASP4~IL1B,

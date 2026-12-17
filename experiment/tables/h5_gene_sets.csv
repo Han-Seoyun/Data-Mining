@@ -1,0 +1,95 @@
+gene_set,gene_symbol,definition
+ctd_standalone_66,ABL1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,AIFM1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,AKT1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,APAF1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BAD,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BAG1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BAG3,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BAK1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BAX,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BCL2,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BCL2L1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BCL2L11,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BID,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BIK,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BIRC5,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BNIP3,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,BNIP3L,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CASP1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CASP10,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CASP14,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CASP2,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CASP3,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CASP4,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CASP6,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CASP9,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CD27,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CD40,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CD40LG,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CFLAR,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CYCS,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CYP1A1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CYP1A2,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CYP2B6,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,CYP3A4,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,DAPK1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,DFFA,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,FADD,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,FAS,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,FASLG,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,GADD45A,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,HRK,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,IL10,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,IL1B,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,KISS1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,KRAS,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,LTBR,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,MCL1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,NFKB1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,NOD1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,NR1I2,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,PARP1,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,PDCD4,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,PYCARD,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,RIPK2,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TNFAIP3,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TNFRSF10A,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TNFRSF11B,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TNFRSF1A,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TNFRSF21,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TNFRSF25,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TNFSF10,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TP73,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TPD52,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TRADD,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,TRAF2,66 standalone human CTD genes for either focal ingredient
+ctd_standalone_66,XIAP,66 standalone human CTD genes for either focal ingredient
+expanded_shared_7,CD40,shared by PBO and pyrethrins after CTD/EPA/PubChem/ChEMBL expansion
+expanded_shared_7,CYP2B6,shared by PBO and pyrethrins after CTD/EPA/PubChem/ChEMBL expansion
+expanded_shared_7,CYP3A4,shared by PBO and pyrethrins after CTD/EPA/PubChem/ChEMBL expansion
+expanded_shared_7,ESR1,shared by PBO and pyrethrins after CTD/EPA/PubChem/ChEMBL expansion
+expanded_shared_7,NR1I2,shared by PBO and pyrethrins after CTD/EPA/PubChem/ChEMBL expansion
+expanded_shared_7,NR3C1,shared by PBO and pyrethrins after CTD/EPA/PubChem/ChEMBL expansion
+expanded_shared_7,REV3L,shared by PBO and pyrethrins after CTD/EPA/PubChem/ChEMBL expansion
+original_12,AKT1,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,CASP4,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,CD40,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,CYP1A1,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,CYP1A2,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,CYP2B6,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,CYP3A4,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,ESR1,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,IL1B,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,NR1I2,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,NR3C1,the 12-gene union used in the earlier focal-pair expression lookup
+original_12,REV3L,the 12-gene union used in the earlier focal-pair expression lookup
+restricted_mental_bridge,AKT1,standalone CTD chemical-gene record linked to mental-only disease term
+restricted_mental_bridge,BCL2,standalone CTD chemical-gene record linked to mental-only disease term
+restricted_mental_bridge,BCL2L1,standalone CTD chemical-gene record linked to mental-only disease term
+restricted_mental_bridge,CASP4,standalone CTD chemical-gene record linked to mental-only disease term
+restricted_mental_bridge,CYP1A1,standalone CTD chemical-gene record linked to mental-only disease term
+restricted_mental_bridge,CYP1A2,standalone CTD chemical-gene record linked to mental-only disease term
+restricted_mental_bridge,CYP2B6,standalone CTD chemical-gene record linked to mental-only disease term
+restricted_mental_bridge,IL10,standalone CTD chemical-gene record linked to mental-only disease term
+restricted_mental_bridge,IL1B,standalone CTD chemical-gene record linked to mental-only disease term

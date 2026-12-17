@@ -1,0 +1,9 @@
+Attempt and problem,Lesson and correction,Verified result,Trace
+Source removal changed the eligible pairs,Fix the same 12 pairs across all four screens,20 of 48 eligible in full screen; 12 in all four,E10
+STRING returned CYP27B1 for VDR,"Exclude the alias and unmapped XRCC6P1, query exact IDs","44 human proteins, 120 functional edges",E14
+Shared hits included ambiguous targets,Match human AIDs and remove ambiguous or DT40 records,57 to 48 AIDs; PBO + prallethrin ranks 1/9,E11
+PBO + pyrethrins: 48 rows with mirrors or title conflicts,Deduplicate by chemical-gene-origin; exclude title conflicts,30 keys; 6 rows excluded; 7 genes remain,E1
+Mental terms: shared labels could imply shared genes,Keep chemical-gene sides; omit one gene at a time,Common-gene terms 9 to 3 without NR3C1,E7
+GEO: different BH families for the surveillance pair,Apply BH across every gene in each contrast,7/7 tested; 0 contrast-wide hits,E8
+NHANES: simple regression can miss survey design,"Use weights, 15 strata, 30 PSUs; check BRR",N=1640; interaction beta=0.0273,E5
+Trial visits: six 0/35 rows could be summed as 0/210,Treat visits as repeated assessments of one arm,6 visits; N=35 at each visit,E9

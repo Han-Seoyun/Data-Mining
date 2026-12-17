@@ -1,0 +1,121 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 2283439,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "30476",
+              "source_id": {
+                "str": "905"
+              },
+              "date": {
+                "std": {
+                  "year": 2026,
+                  "month": 9,
+                  "day": 15
+                }
+              }
+            }
+          },
+          "name": "CEETOX_H295R_DOC: CeeTox H295R High-throughput Steroidogenesis Assay for DOC",
+          "description": [
+            "CEETOX_H295R is a cell-based, multiplexed-readout assay that uses H295R, a human adrenal gland cell line, with measurements taken at 48 hours after chemical dosing in a 96-well plate.CEETOX_H295R_DOC is one of 23 assay component(s) measured or calculated from the CEETOX_H295R assay. It is designed to make measurements of hormone induction, a form of inducible reporter, as detected with absorbance signals by HPLC-MS-MS technology.Data from the assay component CEETOX_H295R_DOC was analyzed into 1 assay endpoint. This assay endpoint, CEETOX_H295R_DOC, was analyzed with bidirectional fitting relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, gain or loss-of-signal activity using HPLC-MS-MS was used to understand synthesis of 11-Deoxycorticosterone in H295R cell line at 48hr of chemical exposure. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the steroid hormone intended target family, where the subfamily is glucocorticoids."
+          ],
+          "protocol": [
+            "Cell culture and media preparation procedures were conducted in accordance with OECD Test No. 456 guidelines, with minor modifications. H295R cells (ATCC CRL-2128) were expanded for 5 passages and frozen in batches in liquid nitrogen. Prior to the steroidogenesis assay, H295R cells were thawed and passed at least 4 times. The maximum passage was 10. Cells were maintained in a 1:1 mixture of DMEM/F12 supplemented with 5ml/L ITS+ Premix (BD Bioscience) and 12.5 ml/L Nu-Serum (BD Bioscience). After seeding cells into 96-well plates at 50-60% confluency, cells were allowed to adhere overnight. Prior to chemical testing, culture medium was replaced with 175 uL medium containing 10 uM forskolin to stimulate steroidogenesis for 48 hours. Following prestimulation, forskolin medium was replaced with medium containing test chemical solubilized in DMSO (ensuring a final concentration of 0.1% DMSO). Test chemicals were incubated for 48 hours, then the medium was removed and split into 2 vials containing approximately 75uL each, and stored at -80 C prior to hormone analysis. For steroid quantification, media samples were shipped to OpAns, LLC (Durham, NC) on dry ice, and samples were thawed to room temperature prior to liquid-liquid extraction. Steroid hormones were extracted from media samples using methyl tertbutyl ether (MTBE). An extra derivatization with dansyl chloride was included for estrogen (estrone and estradiol) detection only. Steroid hormones were separated by HPLC, eluted using a reverse phase C18 gradient with electrospray positive ionization, followed by quantification by tandem mass spectrometry (MS/MS). Data were acquired on a MassHunter Workstation Acquisition version B03.01 (Agilent Technologies, Inc.) and processed using MassHunter Quantitative Analysis for QQQ. Accuracy was determined for each hormone analyte from 3 standards to determine upper and lower limits of quantification (ULOQ and LLOQ, respectively) using a 7-point standard curve. Precision and accuracy of the extraction and quantification methods were calculated as the percent relative standard deviation (%RSD) of the spiked standards and percent spiked standard recovered, respectively. The goal was to achieve 100% accuracy (i.e., recover all spiked-in standard at quantification with minimal loss during run time) and good precision (i.e., have %RSD <15% to ensure reproducibility). Test medium was removed following chemical exposure, and cell viability was evaluated in the same wells by MTT. MTT procedures were as follows: after removal of test medium, 500 uL of 0.5 mg/ml of 3-[4,5-dimethylthiazol-2-y]2,5-diphenyltetrazoliumbromide solution was added to the cells. Following a 4-hour incubation at 37 C and 5% CO2 to allow formazan-crystal formation, the MTT solution was removed and blue formazan salt crystals were solubilized using 500uL anhydrous isopropanol with shaking for 20 minutes. Absorbance was read at 570 and 650nm using a Packard Fusion microplate reader. Background correction of absorbance units was used to determine percent change relative to controls. All assay plates contained multiple control wells including four 10uM forskolin replicates to control for hormone stimulation, four 3uM prochloraz replicates to control for hormone inhibition and 4 digitonin replicates to control for cell death. Cell viability, as indicated by the MTT assay, was used to establish maximum tolerated concentration (MTC) initially using a nominal concentration of 100uM (where feasible within solubility limits of the specific test chemical) and targeting cell viability >/=70%. When a test chemical reduced cell viability to 20% - 70%, the test chemical was diluted 10-fold and re-evaluated, but if cell viability was <20%, then the test chemical was diluted 100-fold and re-evaluated. Test chemical dilutions were made until cell viability was >/=70%. MTT assays were also conducted for duplicates of all concentrations of chemicals tested in concentration-response studies."
+          ],
+          "comment": [
+            "The US Environmental Protection Agency (US EPA)'s Toxicity Forecaster (ToxCast) program makes in vitro medium- and high-throughput screening assay data publicly available for prioritization and hazard characterization of thousands of chemicals. Please review the vignette for the ToxCast Data Analysis Pipeline (tcpl) R package https://cran.r-project.org/web/packages/tcpl/index.html for comprehensive documentation describing ToxCast data processing, retrieval, and interpretation. This information is sourced from ToxCast's invitrodb v4.3. The continuous hit call value (hitc), fit category (fitc), and cautionary flags can be used to understand the goodness-of-fit, enabling the user to decide the stringency with which to filter and interpret results. Hitc may be further binarized into active or inactive, depending on the level of stringency required by the user; herein, hitc greater than or equal to 0.90 is active, hitc between 0 and 0.90 is inactive, and hitc less than 0 is not applicable (i.e. response is biologically irrelevant), but different thresholds may be used. Fitc summarize curve behavior by examining relative activity, efficacy, and potency comparisons between the AC50 and the concentration range screened. Cautionary flags, stored in mc6, are programmatically generated and indicate characteristics of a curve that may need extra attention or potential anomalies in the data. Users may review filtered groupings to understand high-confidence curves. Each assay may utilize different acceptance criteria and quality assurance methods as it pertains to the individual assay platform and implementation. ToxCast data can provide initial screening information about the capacity for a chemical to elicit a biological response; caution is advised with extrapolation of these results to organism-level responses. The potential for a chemical to result in adverse health outcomes in living systems is a function of multiple factors, and this assay is not intended to provide predictive details regarding long term or indirect adverse effects in complex biological systems but can aid in the prioritization of compound selection for more resource intensive toxicity studies.",
+            "Disclaimer: This is a work of the U.S. Government and is not subject to copyright protection in the U.S. Any mention of trade names, manufacturers or products does not imply an endorsement by the US Government or the United States Environmental Protection Agency. EPA and its employees do not endorse any commercial products, services, or enterprises."
+          ],
+          "xref": [
+            {
+              "xref": {
+                "dburl": "https://clowder.edap-cluster.com/files/68a37c1be4b02565fc7b23f2"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://www.epa.gov/comptox-tools/toxicity-forecasting-toxcast"
+              }
+            },
+            {
+              "xref": {
+                "dburl": "https://comptox.epa.gov/dashboard/assay-endpoints/905"
+              }
+            }
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "AC50",
+              "description": [
+                "Concentration at which compound exhibits 50% of its maximal predicted change in response"
+              ],
+              "type": 1,
+              "unit": 5,
+              "ac": true
+            },
+            {
+              "tid": 2,
+              "name": "HITC",
+              "description": [
+                "Continuous activity hit call value, ranging from -1 to 1. Continuous hitc are defined as the product of three proportional weights representing the confidence that: 1) the AIC of the winning model is better than the constant model (i.e., winning model is not fit to background noise); 2) at least one concentration has a median response that exceeds cutoff; and, 3) the top from the winning model exceeds the cutoff. The continuous hitc are further binarized into active or inactive designations, depending on the level of stringency required by the user; herein, hitc < 0.90 are considered inactive. Negative hitc suggest activity occur in an unintended response direction."
+              ],
+              "type": 1
+            },
+            {
+              "tid": 3,
+              "name": "BMD",
+              "description": [
+                "Benchmark dose. Concentration at which compound exhibits the benchmark response (BMR) level of change in response."
+              ],
+              "type": 1,
+              "unit": 5
+            }
+          ],
+          "revision": 1,
+          "target": [
+            {
+              "name": "glucocorticoids",
+              "mol_id": {
+                "other": "steroid hormone"
+              },
+              "descr": "Changes in the peak intensity measured by spectrophotometry (HPLC-MS-MS) are indicative of induction (gain of signal) or inhibition (loss of signal) of steroid hormone biosynthesis.",
+              "comment": [
+                "Decreased or increased production of DOC following interference with steroidogenesis was quantified by HPLC-MS/MS."
+              ]
+            },
+            {
+              "name": "NR3C1",
+              "mol_id": {
+                "gene_id": 2908
+              },
+              "descr": "nuclear receptor subfamily 3 group C member 1",
+              "comment": [
+                "nuclear receptor subfamily 3 group C member 1"
+              ]
+            },
+            {
+              "name": "NR3C2",
+              "mol_id": {
+                "gene_id": 4306
+              },
+              "descr": "nuclear receptor subfamily 3 group C member 2",
+              "comment": [
+                "nuclear receptor subfamily 3 group C member 2"
+              ]
+            }
+          ],
+          "activity_outcome_method": 0,
+          "substance_type": 255
+        }
+      }
+    }
+  ]
+}
