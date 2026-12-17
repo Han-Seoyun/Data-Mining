@@ -59,16 +59,20 @@ def request(folder,prompt,*,post=None):
     if choice["message"].get("role","assistant")!="assistant":
         raise ValueError("Unexpected Solar response role")
     text=choice["message"].get("content")
-    if choice.get("finish_reason")!="stop" or not isinstance(text,str) or not text.strip() or choice["message"].get("tool_calls"):
+    finish=choice.get("finish_reason")
+    if finish not in ("stop","length") or not isinstance(text,str) or not text.strip() or choice["message"].get("tool_calls"):
         raise ValueError("Incomplete or non-text Solar response")
     # Save only the assistant's final text. Exclude thoughts, credentials and HTTP headers.
     event=dict(type="text",sessionID=sid,part=dict(text=text),model=result["model"],
-               requested_model=MODEL,reasoning_effort=EFFORT,finish_reason="stop")
+               requested_model=MODEL,reasoning_effort=EFFORT,finish_reason=finish)
     (folder/"response.jsonl").write_bytes((json.dumps(event,ensure_ascii=False)+"\n").encode())
     (folder/"answer.txt").write_bytes(text.encode())
-    audit=dict(provider="upstage",model=result["model"],variant=EFFORT,outcome="succeeded",
+    audit=dict(provider="upstage",model=result["model"],variant=EFFORT,
+               outcome="succeeded" if finish=="stop" else "truncated",
                transport="upstage-chat",session=sid,context_window=CONTEXT,
                usage=result.get("usage",{}),
                hash={f:hashlib.sha256((folder/f).read_bytes()).hexdigest()
                      for f in ("prompt.txt","response.jsonl","answer.txt")})
     (folder/"audit.json").write_text(json.dumps(audit,indent=2),encoding="utf8")
+    if finish=="length":
+        raise ValueError("Truncated Solar response saved for partial recovery")

@@ -354,7 +354,18 @@ def parse(raw,section,expected=None):
         for b in obj:
             if not isinstance(b,list) or not b or not all(map(english,b)):raise ValueError('Invalid block')
             if b[0]=='P' and len(b)==2:continue
-            if len(b)!=3 or b[1] not in available.get(b[0],{}):raise ValueError('Unexpected visual or block')
+            if len(b)!=3:raise ValueError('Unexpected visual or block')
+            kind=b[0].strip().upper()
+            key=b[1].strip()
+            if kind not in available:raise ValueError('Unexpected visual or block')
+            if key in available.get(kind,{}):
+                b[0],b[1]=kind,key
+                continue
+            registered=[candidate for candidate,items in available.items() if key in items]
+            if len(registered)!=1:raise ValueError('Unexpected visual or block')
+            # A swapped FIG/TABLE label is mechanical. Preserve the registered
+            # display and the author's caption under its source-owned kind.
+            b[0],b[1]=registered[0],key
         if not any(b[0]=='P' for b in obj):raise ValueError('Interpret the result after the visual')
     if expected is None and re.search(r'\[L\d+\]',json.dumps(obj),re.I):
         raise ValueError('Internal reference key. Use the supplied bibliography numbers.')
@@ -443,11 +454,12 @@ def valid_retry_prompt(actual,base):
         return all(key.strip() in CHECKS for key in factual[1].split(','))
     return False
 
-def verified_raw(folder,section,custom=None):
+def verified_raw(folder,section,custom=None,*,allow_truncated=False):
     meta=json.loads(read(folder/'audit.json'))
     if not isinstance(meta,dict) or not isinstance(meta.get("session"),str) or not meta["session"].strip():
         raise ValueError("Missing Solar session identifier")
-    if meta['provider']!='upstage' or not solar.accepts_model(meta['model']) or meta['outcome']!='succeeded' or meta.get('variant')!='max':
+    truncated=allow_truncated and meta.get("transport")=="upstage-chat" and meta.get("outcome")=="truncated"
+    if meta['provider']!='upstage' or not solar.accepts_model(meta['model']) or (meta['outcome']!='succeeded' and not truncated) or meta.get('variant')!='max':
         raise ValueError('Provider or outcome mismatch')
     for f in ('prompt.txt','response.jsonl','answer.txt'):
         if sha(folder/f)!=meta['hash'][f]:
@@ -465,7 +477,7 @@ def verified_raw(folder,section,custom=None):
     if meta.get("transport")=="upstage-chat":
         if meta.get("context_window")!=solar.CONTEXT or len(events)!=1 or any(
             events[0].get(k)!=v for k,v in dict(model=meta["model"],requested_model=solar.MODEL,
-                    reasoning_effort=solar.EFFORT,finish_reason="stop").items()):
+                    reasoning_effort=solar.EFFORT,finish_reason="length" if truncated else "stop").items()):
             raise ValueError("Provider response metadata mismatch")
     if not events or any(e.get('sessionID')!=meta['session'] for e in events):
         raise ValueError('Session does not match')

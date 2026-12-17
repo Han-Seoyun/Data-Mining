@@ -55,6 +55,35 @@ class EvidenceTests(unittest.TestCase):
                     CLOSE.replace("[23]","[31]"),CLOSE.replace("priority","not a priority"),
                     CLOSE.replace("unresolved","not unresolved")]:
             with self.assertRaises(ValueError):gate.validate_decision([["P",bad]])
+
+    def test_mental_anchor_accepts_a_natural_explanatory_clause(self):
+        plan=dict(PLAN,overview=[
+            "The expanded projection lists 12 disease labels, but only 9 are reached "
+            "through a shared gene; omitting NR3C1 leaves 3 common-gene terms [27]."
+        ])
+        blocks=course_blocks()+[["P",v[3]+"."] for v in gate.ANCHORS.values()
+                                if v is not gate.ANCHORS["mental terms"]]+[["P",CLOSE]]
+        self.assertNotIn("mental terms",gate.missing_anchors(plan,[blocks]))
+
+    def test_clinpgx_inventory_label_is_not_a_result_claim(self):
+        inventory=("The database question table includes ClinPGx name and variant lookup [24].")
+        result=("ClinPGx exact-name queries missed PBO and prallethrin.")
+        self.assertEqual(gate.issues(inventory),[])
+        self.assertTrue(any("[34]" in issue for issue in gate.issues(result)))
+
+    def test_one_missing_source_message_per_sentence(self):
+        text=("The Detected interaction estimate is 0.059 with CI -0.095 to 0.213 "
+              "among N=1,448 participants.")
+        messages=[issue for issue in gate.issues(text) if "[33]" in issue]
+        self.assertEqual(len(messages),1)
+
+    def test_solar_preflight_requires_short_prose_displays_and_local_citations(self):
+        self.assertIn("short paragraphs",gate.GUIDE)
+        for key in ("priority_ranks","priority_network","priority_human",
+                    "db_questions","analysis_corrections"):
+            self.assertIn(key,gate.GUIDE)
+        self.assertIn("citation preflight",gate.FINAL)
+        self.assertIn("9 to 3 [27]",gate.FINAL)
     def test_overview_caption_and_retry(self):
         with self.assertRaises(ValueError):
             compose.parse(json.dumps(dict(PLAN,overview=["South India cohort [16]."])),"plan")

@@ -69,6 +69,7 @@ class RecoveryTests(unittest.TestCase):
         from pathlib import Path
         from unittest.mock import mock_open
         job=Path("isolated")
+        parsed=flow.decode(sample())
         state=dict(status="review_only",drafts=["review-only-1.docx"],
                    draft_hashes={"review-only-1.docx":"expected"},problems=[])
         def read(path):
@@ -76,7 +77,7 @@ class RecoveryTests(unittest.TestCase):
             return json.dumps(dict(sha256="expected"))
         with patch.object(Path,"is_file",return_value=True),patch.object(Path,"mkdir"),patch.object(Path,"read_text",side_effect=lambda **kw:json.dumps(state)), \
              patch.object(Path,"open",mock_open(read_data=b"x")) as files, \
-             patch.object(flow,"load") as load,patch.object(compose,"read",side_effect=read), \
+             patch.object(flow,"load",return_value=parsed) as load,patch.object(compose,"read",side_effect=read), \
              patch.object(compose,"sha",return_value="expected") as sha:
             result=reproduce.deliver_review(job,Path("out"))
             self.assertTrue(result.name.endswith("_Review.docx"))

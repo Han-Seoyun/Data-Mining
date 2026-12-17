@@ -41,36 +41,48 @@ def deliver_review(job, destination):
         return None
     import complete_run
     import compose
-    # A draft that reached page inspection has cleared evidence and integrity.
-    # Prefer the newest such correction; otherwise retain the earliest intact
-    # draft instead of a later attempt that failed before inspection.
-    def priority(n):
-        stages={r["stage"] for r in state.get("problems",[]) if r["attempt"]==n}
-        inspected="inspection" in stages
-        return (inspected, n if inspected else -n)
-    for n in sorted((1,2),key=priority,reverse=True):
+    import evidence_gate
+    import partial
+    candidates = []
+    for n in (1, 2):
         name=f"review-only-{n}.docx"
         source=job/name
         if name not in state.get("drafts",[]) or not source.is_file():
             continue
         try:
             folder=job/f"complete-{n}"
-            complete_run.load(folder)
+            plan, sections = complete_run.load(folder)
             digest=compose.sha(source)
             if digest!=state.get("draft_hashes",{}).get(name) or digest!=json.loads(compose.read(folder/"render.json"))["sha256"]:
                 continue
             if any(p["attempt"]==n and p["stage"]=="integrity" for p in state.get("problems",[])):
                 continue
-        except (ValueError,TypeError,OSError,KeyError):
+        except (ValueError,TypeError,OSError,KeyError,RuntimeError):
             continue
-        destination.mkdir(parents=True,exist_ok=True)
-        target=destination/f"Reproduction_{datetime.now():%Y-%m-%d_%H-%M-%S_%f}_Solar_Mini_4.5_MAX_Review.docx"
-        with source.open("rb") as src,target.open("xb") as dst:
-            shutil.copyfileobj(src,dst)
-        if compose.sha(target)!=digest:
-            raise ValueError("Review copy digest mismatch")
-        return target
-    return None
+        inspected = any(p["attempt"] == n and p["stage"] == "inspection"
+                        for p in state.get("problems", []))
+        decision_ok = False
+        missing = set(partial.REQUIRED)
+        if sections:
+            missing.difference_update(b[1] for items in sections for b in items if b[0] != "P")
+            try:
+                evidence_gate.validate_decision(sections[-1])
+                decision_ok = "reduced leader" not in evidence_gate.missing_anchors(plan, sections)
+            except ValueError:
+                pass
+        score = (inspected, decision_ok, -len(missing), n)
+        candidates.append((score, source, digest))
+    if not candidates:
+        return None
+    score, source, digest = max(candidates)
+    destination.mkdir(parents=True,exist_ok=True)
+    flag = "" if score[1] else "_CheckConclusion"
+    target=destination/f"Reproduction_{datetime.now():%Y-%m-%d_%H-%M-%S_%f}_Solar_Mini_4.5_MAX{flag}_Review.docx"
+    with source.open("rb") as src,target.open("xb") as dst:
+        shutil.copyfileobj(src,dst)
+    if compose.sha(target)!=digest:
+        raise ValueError("Review copy digest mismatch")
+    return target
 
 
 def main(argv=None):
@@ -78,38 +90,56 @@ def main(argv=None):
     parser.add_argument("--generate", action="store_true",
                         help="Request a new report via authenticated Upstage Solar Mini 4.5 MAX. May incur charges.")
     args = parser.parse_args(argv)
-    for name in ("skill", "experiment", "data"):
-        if not (ROOT / name).is_dir():
-            parser.error(f"Missing input folder: {name}")
-    import scratch
-    workspace = scratch.configure()
-    if args.generate:
-        import bootstrap
-        selected = bootstrap.ensure(workspace)
-        if selected.absolute() != Path(sys.executable).absolute():
-            forwarded = list(sys.argv[1:] if argv is None else argv)
-            result = subprocess.run([str(selected), "-B", "-X", "utf8", __file__, *forwarded],
-                                    cwd=ROOT)
-            return result.returncode
-    job = Path(tempfile.mkdtemp(prefix="solar-reproduction-"))
-    print("Work directory:", job, flush=True)
-    mode = "write" if args.generate else "check"
-    result = subprocess.run([sys.executable, "-B", "-X", "utf8", str(PIPELINE), mode, str(job)],
-                            cwd=ROOT)
-    if result.returncode:
+    job = None
+    stage = "input preparation"
+    try:
+        for name in ("skill", "experiment", "data"):
+            if not (ROOT / name).is_dir():
+                raise FileNotFoundError(f"Missing input folder: {name}")
+        import scratch
+        workspace = scratch.configure()
         if args.generate:
-            draft=deliver_review(job,ROOT/"report")
+            stage = "Python environment"
+            import bootstrap
+            selected = bootstrap.ensure(workspace)
+            if selected.absolute() != Path(sys.executable).absolute():
+                forwarded = list(sys.argv[1:] if argv is None else argv)
+                result = subprocess.run([str(selected), "-B", "-X", "utf8", __file__, *forwarded],
+                                        cwd=ROOT)
+                return result.returncode
+        job = Path(tempfile.mkdtemp(prefix="solar-reproduction-"))
+        print("Work directory:", job, flush=True)
+        stage = "pipeline"
+        mode = "write" if args.generate else "check"
+        result = subprocess.run([sys.executable, "-B", "-X", "utf8", str(PIPELINE), mode, str(job)],
+                                cwd=ROOT)
+        if not args.generate:
+            if not result.returncode:
+                print("Offline check passed. No generation requested.")
+            return result.returncode
+        if not result.returncode:
+            stage = "approved document delivery"
+            print("Verified report:", deliver(job, ROOT / "report"))
+            return 0
+    except Exception as exc:
+        if not args.generate:
+            raise
+        print(stage, type(exc).__name__, file=sys.stderr)
+
+    if job:
+        try:
+            draft = deliver_review(job, ROOT / "report")
             if draft:
-                print("REVIEW ONLY. Not approved:",draft,flush=True)
-                print("See validation details:",job/"completion.json",flush=True)
+                print("REVIEW ONLY. Not approved:", draft, flush=True)
+                print("See validation details:", job / "completion.json", flush=True)
                 return 2
-        print("No approved report. Inspect work directory:", job, file=sys.stderr)
-        return result.returncode
-    if args.generate:
-        print("Verified report:", deliver(job, ROOT / "report"))
-    else:
-        print("Offline check passed. No generation requested.")
-    return 0
+            state = json.loads((job / "completion.json").read_text(encoding="utf8"))
+            if state.get("problems"):
+                stage = state["problems"][-1]["stage"]
+        except Exception as exc:
+            print("Review unavailable:", type(exc).__name__, file=sys.stderr)
+    import recovery
+    return recovery.deliver(job, ROOT / "report", stage)
 
 
 if __name__ == "__main__":

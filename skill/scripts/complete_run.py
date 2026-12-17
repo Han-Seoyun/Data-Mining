@@ -55,6 +55,10 @@ def decode(raw,*,recover=False):
             if len(b)!=3 or kind not in available:
                 raise ValueError("Invalid block type")
             key=b[1].strip()
+            if recover and key not in available[kind]:
+                other = "TABLE" if kind == "FIG" else "FIG"
+                if key in available[other]:
+                    kind = other
             if key not in available[kind] or (kind,key) in seen:
                 if not recover:
                     raise ValueError("Unknown display key or duplicate")
@@ -133,7 +137,8 @@ def load(folder):
     raw=compose.verified_raw(folder,"complete",prompt)
     if prior is None:
         return decode(raw,recover=True)
-    plan,sections=partial.merge(*prior,json_value(raw))
+    patch=partial.decode_patch(raw,*prior)
+    plan,sections=partial.merge(*prior,patch)
     merged=dict(plan,sections=[dict(heading=s["heading"],blocks=items)
                                  for s,items in zip(plan["sections"],sections,strict=True)])
     return decode(json.dumps(merged,ensure_ascii=False))

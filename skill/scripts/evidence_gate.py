@@ -15,7 +15,10 @@ SOURCES = [
     (r"\b(?:65|52) (?:shared |common )?nodes\b|\b(?:11/20|4/12|5/12)\b",26),
     (r"\b(?:KER\s*748|KE\s*(?:758|1983)|AO\s*402|AOP\s*442)\b",29),
     (r"\btacrolimus\b",42),
-    (r"\b(?:PA166157487|ClinPGx)\b",34),
+    # A database-question inventory may name ClinPGx without making a result
+    # claim.  Require a saved result, control, or identifier before enforcing
+    # the result source.
+    (r"\bPA166157487\b|\bClinPGx\b(?=[^.]{0,100}\b(?:miss(?:ed|ing)?|no match|match(?:ed|es)?|positive|rs35599367|warfarin|permethrin)\b)",34),
     (r"\b3\s*(?:of|/)\s*111\b",23),
     (r"\b(?:2\.55|2\.62)\b.{0,40}(?:admission|seizure|1\.31|1\.06)", 20),
     (r"0\.00367\b|0\.341\b|(?:GSE53987|GSE251778).{0,65}(?:contrast|tested|gene|case)",32),
@@ -91,13 +94,26 @@ RULES = [
      "Human synergy and psychiatric causation remain untested. Use surveillance priority."),
 ]
 FINAL = """FINAL_DECISION_REQUIRED_V1
-In the closing section, give each decision in its own sentence. Explicitly name PBO + prallethrin as the full common-node leader for molecular follow-up [26]. Give the separate PBO + pyrethrins symptom surveillance priority [23] [2] or [23] [10]. Explain why human synergy remains unresolved. Do not combine the two pairs in a single sentence. Name permethrin + prallethrin as the leader after excluding both EPA and PubChem together [26]."""
-GUIDE = """Machine validation applies to prose and captions. Place bracketed citations before the period in the same sentence as each protected result. Use separate sentences for distinct studies. For specific claims use [20] South India, [16] bed nets, [17] RID visits, [2] 34/94, [10] 31/407, [23] inventory, [27] NR3C1 omission, [30] STRING, [31] pathway IDs, [32] GEO, [33] survey. Use exact rounded values below. When reporting inventory significance give p=0.0001984 and BH q=0.125 in the same sentence. Keep molecular selection [26] separate from surveillance [23] [2]. Use [28] for PBO potency and AID 2283374, [34] for ClinPGx and [42] for tacrolimus. Summarize the choices in the overview and reserve the final synthesis for the closing section."""
+In the closing section, give each decision in its own short declarative sentence. Explicitly name PBO + prallethrin as the full common-node leader for molecular follow-up [26]. Give the separate PBO + pyrethrins symptom surveillance priority [23] [2] or [23] [10]. Explain why human synergy remains unresolved. Do not combine the two pairs in a single sentence. Name permethrin + prallethrin as the leader after excluding both EPA and PubChem together [26].
+
+Before returning JSON, perform a sentence-level citation preflight. Every quantitative result, database result and study observation must carry its own bracketed source before that sentence's final punctuation. A citation in the next sentence, at the end of a later clause, in a table caption or in an adjacent paragraph does not support an earlier sentence. Check every caption by the same rule. Keep these mandatory evidence statements somewhere outside the conclusion: NR3C1 omission reduces common-gene mental terms from 9 to 3 [27]; GSE53987 uses a 20,848-gene BH family [32]; NHANES Product uses N=1,640 and Detected uses N=1,448 [33]."""
+GUIDE = """AUTHORING_AND_CITATION_PREFLIGHT_V2
+Write declarative sentences and short paragraphs, with one scientific question per paragraph. Build the report around the registered figures and tables, then give a brief adjacent interpretation instead of repeating their values. Use the required figures priority_ranks, priority_network and priority_human and the required tables db_questions and analysis_corrections exactly once.
+
+Machine validation applies to prose and captions. Place bracketed citations before the final punctuation in the same sentence as each protected result. Never borrow a citation from the next sentence, a later sentence, an adjacent table, or another claim in the paragraph. Split sentences that combine different studies or sources. Use [20] for South India, [16] for bed nets, [17] for RID visits, [2] for 34/94, [10] for 31/407, [23] for inventory, [27] for NR3C1 omission, [28] for assay filtering, PBO potency and AID 2283374, [29] for AOP and neural readouts, [30] for STRING, [31] for every KEGG or Reactome result, [32] for every GEO result and denominator, [33] for every survey sample size and estimate, [34] for ClinPGx results and [42] for tacrolimus. Cite [24] for the database-question and correction-process displays, but add the scientific source in the same sentence when that process description repeats a protected scientific value.
+
+Use exact rounded values below. When reporting inventory significance give p=0.0001984 and BH q=0.125 in the same sentence. Place both counts and [27] in the sentence describing how NR3C1 omission reduces common-gene mental terms from 9 to 3. Keep molecular selection [26] separate from surveillance [23] [2]. Summarize the two choices in the overview and reserve the final synthesis for the closing section."""
 
 CHECK_MESSAGES = ['Report p=0.0001984 and BH q=0.125 together [23].',
     'Give both counts for omission of NR3C1: 9 to 3 terms [27].',
     'Check hippocampal REV3L q and BH family [32].',
     'Check product term, 0.0273 in primary, 0.059 in detected subset [33].']
+
+def mental_term_counts(sentence):
+    # Source IDs such as [9] and [3] are not term counts.
+    clean = re.sub(r"\[\d+\]", "", sentence)
+    return bool(re.search(r"\b(?:9|nine)\b.{0,100}\b(?:3|three)\b", clean, re.I))
+
 
 def issues(text, *, citation_locations=None):
     """Return actionable local feedback. Citation numbers alone do not validate a claim."""
@@ -105,6 +121,7 @@ def issues(text, *, citation_locations=None):
     sentences=science08.sentences(text.replace("−","-"))
     for i,s in enumerate(sentences):
         refs = {int(n) for n in re.findall(r"\[(\d+)\]", s)}
+        reported_sources = set()
         clean = re.sub(r"\[\d+\]", "", s)
         clean = re.sub("piperonyl butoxide", "PBO", clean, flags=re.I)
         clean = re.sub(r"\b([pq])\s*(?:of|is|was|=)\s*(?=0?\.\d)",r"\1=",clean,flags=re.I)
@@ -141,7 +158,9 @@ def issues(text, *, citation_locations=None):
                 location=dict(sentence=i+1,source=source,text=s)
                 if location not in citation_locations:
                     citation_locations.append(location)
-            result.append(f"Use [{source}] in this sentence for {hit[0][:55]}")
+            if source not in reported_sources:
+                result.append(f"Use [{source}] in this sentence for {hit[0][:55]}")
+                reported_sources.add(source)
         for pat, reason in RULES:
             hit = match(pat)
             if hit and reason.startswith("Detected subset") and re.search(
@@ -153,7 +172,7 @@ def issues(text, *, citation_locations=None):
             if not (match(r"\bp\s*=\s*0\.0001984\b") and match(r"\bq\s*=\s*0\.125\b")):
                 result.append(CHECK_MESSAGES[0])
         if match(r"NR3C1") and match(r"remov|omit|exclu|delet|without") and match(r"terms?|disease") and not match(r"prallethrin|60 nodes"):
-            if not re.search(r"\b(?:9|nine)\b.{0,65}\b(?:3|three)\b",text,re.I):
+            if not mental_term_counts(s):
                 result.append(CHECK_MESSAGES[1])
         if match(r"REV3L") and match(r"hippocamp|schizophren|20,?848"):
             for val in re.findall(r"\bq\s*=\s*([0-9.]+[0-9])",clean,re.I):
@@ -294,7 +313,7 @@ def missing_anchors(plan,sections):
         if alternatives & displays:
             continue
         if not any(f"[{source}]" in s and re.search(pattern,s,re.I)
-                   and (name!="mental terms" or re.search(r"\b(?:9|nine)\b.{0,40}\b(?:3|three)\b",s,re.I))
+                   and (name!="mental terms" or mental_term_counts(s))
                    for s in sentences):
             missing[name]=description
     if not ({"node_sensitivity","priority_ranks"} & displays):

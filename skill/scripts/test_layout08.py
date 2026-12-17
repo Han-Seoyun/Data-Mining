@@ -69,10 +69,49 @@ class LayoutContract08Test(unittest.TestCase):
         self.assertGreater(widths[0], 10)
         self.assertEqual(table.cell(1, 1).text, rows[1][1])
 
-    def test_unregistered_or_changed_or_korean_table_is_rejected(self):
+    def test_registered_rows_recover_malformed_key_and_drop_duplicate(self):
+        rows = [["Evidence", "Result"], ["Assay", "Retained"]]
+        lines = [
+            ["TABLE", "Trace (experiment/display_sources.csv · Table 2)"],
+            *[["ROW", *row] for row in rows],
+            ["P", "First interpretation [1]."],
+            ["TABLE", "Repeated trace (experiment/display_sources.csv: wrong_key)"],
+            *[["ROW", *row] for row in rows],
+            ["P", "Second interpretation [1]."],
+        ]
+        work, path = self.render(lines, {"trace": rows})
+        self.addCleanup(work.cleanup)
+        doc = Document(path)
+        self.assertEqual(len(doc.tables), 1)
+        self.assertEqual([[cell.text for cell in row.cells] for row in doc.tables[0].rows], rows)
+        captions=[p.text for p in doc.paragraphs if p.style.name == "Caption"]
+        self.assertEqual(captions, ["Table 1. Trace  (experiment/display_sources.csv · trace)"])
+        prose=[p.text for p in doc.paragraphs if "interpretation" in p.text]
+        self.assertEqual(prose, ["First interpretation [1].", "Second interpretation [1]."])
+
+    def test_manuscript_corrects_swapped_kind_and_canonicalizes_locator(self):
+        plan={"title":"Title","short":"Short","overview":["Overview."],
+              "sections":[{"heading":"Results","focus":"Results"}]}
+        sections=[[
+            ["FIG","trace","Trace (experiment/display_sources.csv · wrong key) [1]."],
+            ["TABLE","trace","Duplicate trace [1]."],
+            ["P","Interpretation [1]."],
+        ]]
+        rows=[["Evidence","Result"],["Assay","Retained"]]
+        with patch.object(manuscript,"tables",return_value={"trace":rows}), \
+             patch.object(manuscript,"compose_charts",return_value={}), \
+             patch.object(manuscript,"source_registry",return_value={}):
+            events=manuscript.blocks(plan,sections,preview=True)
+        tables=[event for event in events if event[0]=="TABLE"]
+        self.assertEqual(len(tables),1)
+        self.assertIn("experiment/display_sources.csv · trace",tables[0][1])
+        self.assertNotIn("wrong key",tables[0][1])
+
+    def test_unmatched_or_changed_or_korean_table_is_rejected(self):
         valid = [["Evidence", "Result"], ["Assay", "Retained"]]
         cases = [
-            ([['TABLE', 'Raw table'], ['ROW', *valid[0]], ['ROW', *valid[1]]], {"trace": valid}, "registered"),
+            ([['TABLE', 'Raw table'], ['ROW', *valid[0]],
+              ['ROW', 'Unregistered', 'Value']], {"trace": valid}, "exactly one registered"),
             ([['TABLE', 'Trace  (experiment/display_sources.csv · trace)'], ['ROW', *valid[0]],
               ['ROW', 'Assay', 'Changed']], {"trace": valid}, "differ"),
             ([['TABLE', 'Trace  (experiment/display_sources.csv · trace)'], ['ROW', *valid[0]],

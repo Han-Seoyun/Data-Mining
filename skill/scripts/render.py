@@ -14,7 +14,7 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
 from compose import charts, sha, tables
-from manuscript import assemble
+from manuscript import assemble, display_caption
 
 
 job = Path(sys.argv[1]).resolve()
@@ -223,14 +223,28 @@ pending_table = None
 
 
 def validate_events(events):
-    """Reject content that bypassed the registered English display contract."""
+    """Normalize registered tables and reject content outside the display contract."""
     table_keys = set(table_manifest)
-    active_table = None
+    normalized = []
+    active_caption = None
+    declared_key = None
     active_rows = []
+    emitted_tables = set()
 
     def finish_table():
-        if active_table is not None and active_rows != table_manifest[active_table]:
-            raise ValueError(f"Rendered rows differ from registered table: {active_table}")
+        if active_caption is None:
+            return
+        matches=[key for key,rows in table_manifest.items() if active_rows==rows]
+        key=declared_key if declared_key in matches else (matches[0] if len(matches)==1 else None)
+        if key is None:
+            if declared_key in table_keys:
+                raise ValueError(f"Rendered rows differ from registered table: {declared_key}")
+            raise ValueError("TABLE must match exactly one registered display")
+        if key in emitted_tables:
+            return
+        emitted_tables.add(key)
+        normalized.append(("TABLE",display_caption(active_caption, key)))
+        normalized.extend(("ROW",*row) for row in active_rows)
 
     for event in events:
         if not event or not all(isinstance(value, str) for value in event):
@@ -240,22 +254,24 @@ def validate_events(events):
         if event[0] == "TABLE":
             finish_table()
             match = re.search(r"experiment/display_sources\.csv\s*[·:]\s*([A-Za-z0-9_-]+)", event[1])
-            if not match or match.group(1) not in table_keys:
-                raise ValueError("TABLE must use a registered display key")
-            active_table = match.group(1)
+            active_caption = event[1]
+            declared_key = match.group(1) if match else None
             active_rows = []
         elif event[0] == "ROW":
-            if active_table is None:
+            if active_caption is None:
                 raise ValueError("ROW must follow a registered TABLE")
             active_rows.append(list(event[1:]))
         else:
             finish_table()
-            active_table = None
+            active_caption = None
+            declared_key = None
             active_rows = []
+            normalized.append(tuple(event))
     finish_table()
+    return normalized
 
 
-validate_events(lines)
+lines=validate_events(lines)
 
 
 def flush_table():

@@ -1,13 +1,23 @@
 """Translate the verified Solar plan and content blocks into layout events."""
 import json,re
-from compose import tables,verify,read,source_registry,validate_citations
+from compose import charts as compose_charts,tables,verify,read,source_registry,validate_citations
 from refine import collect
+
+
+def display_caption(caption,key):
+    """Replace any author-supplied locator with one canonical renderer locator."""
+    caption=re.sub(
+        r"\s*(?:\(\s*experiment/display_sources\.csv(?:\s*[·:]\s*[^)]*)?\s*\)"
+        r"|experiment/display_sources\.csv\s*[·:]\s*[A-Za-z0-9_-]+)",
+        "",caption,flags=re.I).rstrip()
+    return caption+f"  (experiment/display_sources.csv · {key})"
 
 def blocks(plan,sections,*,preview=False):
     lines=[('TITLE',plan['title']),('SHORT',plan['short'])]
     lines.extend(('P',text) for text in plan['overview'])
     emitted=set()
     data=tables()
+    figures=compose_charts()
     for spec,items in zip(plan['sections'],sections,strict=True):
         lines.append(('H',spec['heading']))
         for item in items:
@@ -16,11 +26,19 @@ def blocks(plan,sections,*,preview=False):
                 lines.append(tuple(item))
                 continue
             _,key,caption=item
+            if key in data:
+                kind='TABLE'
+            elif key in figures:
+                kind='FIG'
+            elif preview:
+                continue
+            else:
+                raise ValueError('Unknown display: '+key)
             # Static file locator only. Never rewrite the author's interpretation or citations.
-            caption=re.sub(r"\s*\(?experiment/display_sources\.csv\s*[·:]\s*[\w-]+\)?","",caption).rstrip()
-            if "experiment/display_sources.csv" not in caption:
-                caption += f"  (experiment/display_sources.csv · {key})" 
-            if not preview and (kind,key) in emitted:raise ValueError('Duplicate display: '+key)
+            caption=display_caption(caption,key)
+            if (kind,key) in emitted:
+                # Keep the first registered instance and all surrounding prose.
+                continue
             emitted.add((kind,key))
             if kind=='TABLE':
                 lines.append(('TABLE',caption))

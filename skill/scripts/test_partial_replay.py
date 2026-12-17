@@ -13,6 +13,30 @@ from test_retry_feedback import response
 
 
 class PartialReplayTests(unittest.TestCase):
+    def test_single_premature_replace_brace_is_recovered(self):
+        plan,sections=flow.decode(sample("Invalid decision [23]."))
+        spec={"s0.b6":["fix"],"s0.b7":["fix"]}
+        malformed=(
+            '{"replace":{"s0.b6":"Corrected first paragraph [23]."},'
+            '"s0.b7":"Corrected second paragraph [23]."},'
+            '"insert":{},"omit":[]}'
+        )
+        patch=partial.decode_patch(malformed,plan,sections,spec)
+        self.assertEqual(set(patch["replace"]),set(spec))
+        merged_plan,merged_sections=partial.merge(plan,sections,spec,patch)
+        self.assertEqual(merged_sections[0][6][1],"Corrected first paragraph [23].")
+        self.assertEqual(merged_sections[0][7][1],"Corrected second paragraph [23].")
+
+    def test_patch_recovery_still_requires_exact_requested_addresses(self):
+        plan,sections=flow.decode(sample("Invalid decision [23]."))
+        spec={"s0.b6":["fix"],"s0.b7":["fix"]}
+        malformed=(
+            '{"replace":{"s0.b6":"Corrected first paragraph [23]."},'
+            '"unrequested":"Unsupported text [23]."},"insert":{},"omit":[]}'
+        )
+        with self.assertRaisesRegex(ValueError,"unrecoverable"):
+            partial.decode_patch(malformed,plan,sections,spec)
+
     def test_patch_must_address_every_requested_field(self):
         plan,sections=flow.decode(sample("Invalid decision [23]."))
         spec=partial.targets(plan,sections)
