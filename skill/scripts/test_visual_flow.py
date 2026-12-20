@@ -15,6 +15,30 @@ from analysis.priority_panels import geo_counts, PAIRS
 
 
 class VisualFlow(unittest.TestCase):
+    def test_every_report_display_has_a_direct_experiment_locator(self):
+        keys={*compose.REQUIRED_CAPTIONS,*compose.COMPANION_CAPTIONS,*compose.COMPARISON_CAPTIONS}
+        for key in keys:
+            path=manuscript.display_source_path(key)
+            self.assertIsNotNone(path,key)
+            self.assertTrue(path.startswith("experiment/"),key)
+            self.assertTrue((compose.ROOT/path).is_file(),path)
+            caption=manuscript.display_caption("Evidence [24].",key)
+            self.assertTrue(caption.endswith(f"(Source: {path})"),caption)
+            self.assertEqual(manuscript.display_key(caption),key)
+        self.assertEqual(manuscript.display_source_path("priority_network"),
+                         "experiment/tables/priority_network_edges.csv")
+        for key in compose.COMPARISON_CAPTIONS:
+            self.assertEqual(manuscript.display_source_path(key),f"experiment/tables/{key}.csv")
+
+    def test_registry_caption_roundtrip_including_shared_source_files(self):
+        for row in compose.records("experiment/display_sources.csv"):
+            key=row["key"]
+            caption=manuscript.display_caption("Comparison [24].",key)
+            label="Figure" if row["kind"]=="FIG" else "Table"
+            self.assertIn("(Source: experiment/",caption)
+            self.assertEqual(manuscript.display_key(f"{label} 1. {caption}"),key)
+            self.assertEqual(manuscript.display_key(caption,row["kind"]),key)
+
     def test_companions_offered_to_author_and_traceable(self):
         main=compose.packet("complete")
         traces=compose.records("experiment/display_sources.csv")

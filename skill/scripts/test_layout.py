@@ -55,13 +55,16 @@ class LayoutTest(unittest.TestCase):
             self.assertEqual(str(table.cell(1, 1).paragraphs[0].runs[0].font.color.rgb), "B42318")
             self.assertNotEqual(str(table.cell(2, 1).paragraphs[0].runs[0].font.color.rgb), "B42318")
             caps = [p for p in doc.paragraphs if p.style.name == "Caption"]
-            self.assertEqual([p.text for p in caps], ["Table 1. Example  (experiment/display_sources.csv · candidates)", "Figure 1. Chart"])
+            self.assertEqual([p.text for p in caps],
+                             ["Table 1. Example  (Source: experiment/tables/candidate_assessment.csv)",
+                              "Figure 1. Chart"])
             self.assertEqual(caps[0]._p.getprevious().tag, qn("w:tbl"))
             self.assertTrue(caps[1]._p.getprevious().xpath(".//w:drawing"))
             for p in caps:
                 self.assertEqual(p.alignment, WD_ALIGN_PARAGRAPH.CENTER)
                 self.assertEqual(p.runs[0].font.size.pt, 10)
                 self.assertTrue(p.paragraph_format.keep_with_next)
+            self.assertEqual(caps[0].runs[-1].font.size.pt, 8)
             self.assertEqual(doc.core_properties.author, "Upstage Solar Mini 4.5")
             references = [p for p in doc.paragraphs if p.text.strip() == "References"]
             self.assertEqual(len(references), 1)

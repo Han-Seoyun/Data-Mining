@@ -1,16 +1,65 @@
 """Translate the verified Solar plan and content blocks into layout events."""
 import json,re
-from compose import charts as compose_charts,tables,verify,read,source_registry,validate_citations
+from functools import lru_cache
+from compose import (ROOT, charts as compose_charts, records, tables, verify, read,
+                     source_registry, validate_citations)
 from refine import collect
 
 
+@lru_cache(maxsize=None)
+def display_source_path(key):
+    """Resolve one compact, repository-relative experiment locator per display."""
+    rows=[row for row in records("experiment/display_sources.csv") if row["key"]==key]
+    paths=[]
+    for row in rows:
+        for path in row["evidence_files"].split("; "):
+            if path.startswith("experiment/") and path not in paths:
+                paths.append(path)
+    exact=f"experiment/tables/{key}.csv"
+    if exact in paths and (ROOT/exact).is_file():
+        return exact
+    table=next((path for path in paths
+                if path.startswith("experiment/tables/") and (ROOT/path).is_file()),None)
+    if table:
+        return table
+    figure=next((path for path in paths
+                 if path.startswith("experiment/figures/") and (ROOT/path).is_file()),None)
+    if figure:
+        return figure
+    return None
+
+
+def display_key(caption,kind=None):
+    """Recover the registered display key from either current or legacy locators."""
+    legacy=re.search(r"display_sources\.csv\s*[·:]\s*([A-Za-z0-9_-]+)",caption,re.I)
+    if legacy:
+        return legacy[1]
+    match=re.search(r"\(Source:\s*(experiment/[^)]+)\)\s*$",caption,re.I)
+    if not match:
+        return None
+    path=match[1].strip()
+    # A figure and a table can legitimately cite the same result file.
+    label=re.match(r"^(Figure|Table)\s+\d+\.",caption.strip(),re.I)
+    if label:
+        kind="FIG" if label[1].lower()=="figure" else "TABLE"
+    keys={row["key"] for row in records("experiment/display_sources.csv")
+          if (not kind or row["kind"]==kind) and display_source_path(row["key"])==path}
+    return next(iter(keys)) if len(keys)==1 else None
+
+
 def display_caption(caption,key):
-    """Replace any author-supplied locator with one canonical renderer locator."""
+    """Replace any author-supplied locator with one direct experiment file."""
     caption=re.sub(
         r"\s*(?:\(\s*experiment/display_sources\.csv(?:\s*[·:]\s*[^)]*)?\s*\)"
-        r"|experiment/display_sources\.csv\s*[·:]\s*[A-Za-z0-9_-]+)",
+        r"|experiment/display_sources\.csv\s*[·:]\s*[A-Za-z0-9_-]+"
+        r"|\(\s*Source:\s*experiment/[^)]*\))",
         "",caption,flags=re.I).rstrip()
-    return caption+f"  (experiment/display_sources.csv · {key})"
+    path=display_source_path(key)
+    if path is None:
+        # Synthetic layout tests may use temporary display keys. Production
+        # displays are required to resolve through display_sources.csv.
+        return caption+f"  (experiment/display_sources.csv · {key})"
+    return caption+f"  (Source: {path})"
 
 
 def connected_events(events):
@@ -77,19 +126,22 @@ def blocks(plan,sections,*,preview=False):
             else:
                 lines.append(('FIG',key,caption))
     sources=source_registry()
+    def cited_text(line):
+        return ' '.join(line[1:]) if line[0]=='ROW' else line[-1]
     for line in lines:
         if preview:continue
         if any(re.search('[가-힣]',s) for s in line):raise ValueError('Untranslated display or text')
-        if re.search(r'\[L\d+\]',line[-1],re.I):raise ValueError('Internal literature key is not a source citation')
-        validate_citations(line[-1])
-    used={int(n) for line in lines for n in re.findall(r'\[(\d+)\]',line[-1])}
+        if re.search(r'\[L\d+\]',cited_text(line),re.I):raise ValueError('Internal literature key is not a source citation')
+        validate_citations(cited_text(line))
+    used={int(n) for line in lines for n in re.findall(r'\[(\d+)\]',cited_text(line))}
     if not used and not preview:raise ValueError('Missing source citations')
     lines.append(('H','References'))
     for number in sorted(used):
         if preview and number not in sources:continue
         source=sources[number]
         lines.append(('REF',f"[{number}]  {source['id']}   ·   {source['label']}"))
-    return connected_events(lines)
+    import generation_record
+    return generation_record.include(connected_events(lines))
 
 def assemble(job):
     if not (job/'plan').is_dir():

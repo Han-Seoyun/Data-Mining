@@ -3,9 +3,11 @@ import re
 import json
 from pathlib import Path
 import science08
+import claim_checks
 
 # Each protected assertion needs its own source, including in the overview and captions.
 SOURCES = [
+    (r"\b(?:17706609|17707405|5066653|CHEMBL3887280)\b",28),
     (r"\b(?:AID\s*2283374|48 AIDs|57 AIDs|31 genes.{0,12}14 terms)\b",28),
     (r"\b501\.2\s*nM\b",28),
     (r"\b(?:the (?:row|assay|record)|ChEMBL|potency)\b.{0,65}\b(?:inhibition versus substrate activity|inhibitor or substrate)\b|"
@@ -40,6 +42,15 @@ SOURCES = [
     (r"R-HSA-211945|hsa00980", 31),
 ]
 RULES = [
+    (r"\b(?:solid (?:navy |teal )?(?:lines?|links?|edges?) (?:denote|show|mark|indicate|represent)s? (?:the )?(?:inferred|hypothesized|proposed)|"
+     r"dashe[ds] (?:orange )?(?:lines?|links?|edges?) (?:denote|show|mark|indicate|represent)s? (?:the )?(?:observed|measured|curated|database.recorded))\b",
+     "Solid navy records and solid teal computed overlaps differ from dashed orange hypotheses [26] [27] [28] [29]."),
+    (r"\b(?:shared nodes?|common.nodes?|node (?:total|count|score)|(?:common|shared).node (?:score|count)) "
+     r"(?:directly )?(?:prove|confirm|establish|quantif(?:y|ie)|measure|predict|demonstrate)(?:s|es)? (?:a |the )?(?:human |clinical |mixture )?(?:synergy|toxicity|risk|synergistic effects?)\b",
+     "The node total ranks overlap for follow-up [26]. Human joint effects remain unresolved."),
+    (r"\bpermethrin\s*(?:\+|and|with)\s*prallethrin\s+(?:leads?|led|ranks? first|ranked first)"
+     r".{0,40}(?:after|when|without|excluding|removing).{0,25}\b(?:EPA|PubChem) (?:alone|only)\b",
+     "The change of leader requires removing both EPA and PubChem together [26]."),
     (r"\b(?:17 neural (?:readouts|assays)|19 (?:paired|shared) (?:assay IDs|AIDs))\b.{0,50}\b(?:in human cells|in humans|human neuronal cultures)\b",
      "The matched KE 1983 assay readouts come from rat cells [29]."),
     (r"^(?!.*(?:prallethrin|permethrin|3\s*(?:/|of)\s*111))(?=.*\binventory\b).*\bq\s*=\s*(?!0\.125\b)0\.\d+",
@@ -96,12 +107,12 @@ RULES = [
      "Human synergy and psychiatric causation remain untested. Use surveillance priority."),
 ]
 FINAL = """FINAL_DECISION_REQUIRED_V1
-In the closing section, give each decision in its own short declarative sentence. Explicitly name PBO + prallethrin as the full common-node leader for molecular follow-up [26]. Give the separate PBO + pyrethrins symptom surveillance priority [23] [2] or [23] [10]. Explain why human synergy remains unresolved. Do not combine the two pairs in a single sentence. Name permethrin + prallethrin as the leader after excluding both EPA and PubChem together [26].
+Include one compact paragraph in the closing section on the attempted comparison, error, correction and verified consequence. For example, connect the changing eligibility problem to the fixed set of 12 pairs and the effect on ranking [26]. This belongs in the final section even when the corrections table appears earlier. Give each decision in its own short declarative sentence. Explicitly name PBO + prallethrin as the full common-node leader for molecular follow-up [26]. Give the separate PBO + pyrethrins symptom surveillance priority [23] [2] or [23] [10]. Explain why human synergy remains unresolved. A single equivalent uncertainty statement about human joint effects anywhere in this section is sufficient. Do not append another summary. Do not combine the two pairs in a single sentence. Name permethrin + prallethrin as the leader after excluding both EPA and PubChem together [26].
 
 Before returning JSON, perform a sentence-level citation preflight. Every quantitative result, database result and study observation must carry its own bracketed source before that sentence's final punctuation. A citation in the next sentence, at the end of a later clause, in a table caption or in an adjacent paragraph does not support an earlier sentence. Check every caption by the same rule. Keep these mandatory evidence statements somewhere outside the conclusion: NR3C1 omission reduces common-gene mental terms from 9 to 3 [27]; GSE53987 uses a 20,848-gene BH family [32]; NHANES Product uses N=1,640 and Detected uses N=1,448 [33]."""
 GUIDE = """AUTHORING_AND_CITATION_PREFLIGHT_V2
 Prefer short paragraphs where the sentences build a single argument together. Preserve enough detail to explain why the counterexample matters.
-Write concise declarative sentences in connected paragraphs. Give each paragraph a scientific question and develop it through related sentences in the same P block. A source change can require a new sentence without a new paragraph. Use the required figures priority_ranks, priority_network and priority_human and the required tables db_questions and analysis_corrections exactly once. Include priority_assays near the single-agent comparisons, priority_sensitivity near STRING and pathway results, and priority_geo near the brain and blood contrasts by default. Place priority_human near NHANES modifiers. Let figures carry the detailed values. Explain the decisive contrast immediately after each caption and avoid repeating rows or limitations.
+Write concise declarative sentences in connected paragraphs. Give each paragraph a scientific question and develop it through related sentences in the same P block. A source change can require a new sentence without a new paragraph. Use the required figures priority_ranks, priority_network and priority_human and the required tables db_questions and analysis_corrections exactly once. Include priority_assays near the single-agent comparisons, priority_sensitivity near STRING and pathway results, and priority_geo near the brain and blood contrasts by default. Place priority_human near NHANES modifiers. Include assay_comparison [28] and clinical_context [2] [11] [16] [17] [20] with the corresponding evidence. Let figures carry the detailed values. Explain the decisive contrast immediately after each caption and avoid repeating rows or limitations.
 
 Machine validation applies to prose and captions. Place bracketed citations before the final punctuation in the same sentence as each protected result. Never borrow a citation from the next sentence, a later sentence, an adjacent table, or another claim in the paragraph. Split sentences that combine different studies or sources. Use [20] for South India, [16] for bed nets, [17] for RID visits, [2] for 34/94, [10] for 31/407, [23] for inventory, [27] for NR3C1 omission, [28] for assay filtering, PBO potency and AID 2283374, [29] for AOP and neural readouts, [30] for STRING, [31] for every KEGG or Reactome result, [32] for every GEO result and denominator, [33] for every survey sample size and estimate, [34] for ClinPGx results and [42] for tacrolimus. Cite [24] for the database-question and correction-process displays, but add the scientific source in the same sentence when that process description repeats a protected scientific value.
 
@@ -134,6 +145,11 @@ def issues(text, *, citation_locations=None):
         for pat, source in SOURCES:
             hit = match(pat)
             if not hit:
+                continue
+            if source==30 and re.fullmatch(
+                    r"STRING (?:evidence )?channels?(?: and (?:pathway|background) (?:sensitivity|analysis|tests?))?",
+                    clean.strip(),re.I):
+                # A topic label alone contains no result or quantitative claim.
                 continue
             if source in (16,20) and {16,20} <= refs:
                 # Resolve the nearest following study ID, so correctly cited clauses coexist.
@@ -227,9 +243,24 @@ def validate_decision(blocks):
     if not any(pair(s,"pyrethrins") and 'prallethrin' not in s and 'surveill' in s and
                has(s,r'priorit|select|focus|prefer|first|sentinel') and has_surveillance_sources(s) for s in affirmative):
         raise ValueError("Final paragraph or closing section needs PBO + pyrethrins as surveillance priority [23] [2] or [23] [10].")
-    if not any('human' in s and 'synerg' in s and
-               has(s,r'unresolved|unproven|uncertain|untested|undetermined|unconfirmed|unknown|remains a hypothesis|yet to be (?:established|demonstrated|confirmed|tested)|not (?:yet )?(?:established|demonstrated|proven|confirmed|tested)')
-               and not has(s,r'\b(?:no longer|not|never)\s+(?:un\w+|a hypothesis)') for s in sentences):
+    # Read the whole closing section. Equivalent statements need no extra paragraph.
+    def concerns_joint_effect(s):
+        return (has(s, r"\b(?:humans?|people|patients?|clinical|human populations?)\b") and
+                has(s, r"synerg|(?:joint|combined|mixture|interactive|combined exposure) "
+                       r"(?:health |toxic |human )?(?:effects?|responses?|risks?|toxicity|interaction)|"
+                       r"(?:human|clinical|mixture) interaction"))
+    def unresolved(s):
+        if has(s, r"\b(?:no longer|not|never)\s+(?:un\w+|a hypothesis|an? open|unresolved)"):
+            return False
+        return has(s, r"\b(?:unresolved|unproven|uncertain|untested|undetermined|unconfirmed|unknown|unclear|"
+                      r"open (?:research )?questions?|remains? a hypothesis|(?:require|need)s? further (?:testing|study|research|investigation)|"
+                      r"yet to be (?:established|demonstrated|confirmed|tested)|"
+                      r"(?:not (?:yet )?|never )(?:established|demonstrated|proven|confirmed|tested|measured)|"
+                      r"cannot (?:be )?(?:establish|determine|confirm|infer|demonstrate)\w*)\b")
+    joint = [s for s in sentences if concerns_joint_effect(s)]
+    if (not any(unresolved(s) for s in joint) or
+        any(not unresolved(s) and has(s, r"\b(?:is|are|was|were|has been|have been) (?:clearly )?"
+                                         r"(?:established|confirmed|demonstrated|proven|resolved)\b") for s in joint)):
         raise ValueError("In the last paragraph or closing section explain that human synergy remains unresolved.")
     validate_texts([b[1] for b in blocks if b[0]=="P"])
 
@@ -276,7 +307,7 @@ def review_manuscript(job, plan, sections):
 def corrections():
     return ({f"Use [{number}]" for _,number in SOURCES}
             | {"Use molecular overlap sources [25] [26] for shared-gene ranks."} | {reason for _,reason in RULES}
-            | {reason for _,reason in science08.FACT_RULES} | set(CHECK_MESSAGES))
+            | {reason for _,reason in science08.FACT_RULES} | set(CHECK_MESSAGES) | set(claim_checks.MESSAGES))
 
 
 # One claim may be carried by a verified display where the display contains the value.
@@ -294,6 +325,45 @@ ANCHORS = {
     "modifiers": (r"0\.286\b",33,{"slope_modifiers","priority_human"},"minimum modifier BH q=0.286 [33]"),
 }
 
+def closing_correction(text):
+    """Recognize a documented correction and its outcome in one closing P block."""
+    clean = re.sub(r"\[\d+\]", "", text).casefold()
+    # Match study-specific actions and results. These are cues for targeted
+    # review, never a semantic proof or a reason to discard a draft.
+    cases = (
+        (26, r"\b(?:12|twelve)\b", r"fix|hold|held|same|common|restrict|constant|consisten|comparab|match|stable",
+         r"eligib|evaluab|bias|confound|unequal|inconsisten|comparab|distort|"
+         r"(?:chang|shift|vary|vari|differ|mix).{0,35}(?:cohort|candidate|composition|denominator|pair set|pool|pair count)|"
+         r"(?:cohort|candidate pool|composition|denominator|pair set|pool|pair count).{0,35}(?:chang|shift|var|differ)",
+         r"rank|leader|first|revers|lead\b|led\b|remained|source.depend|overtook|switch|isolat"),
+        (28, r"\b57\b", r"\b48\b", r"aid|assay|target", r"human|ambigu|filter|single|conflict|dt40"),
+        (30, r"VDR|CYP27B1|XRCC6P1", r"\b44\b", r"match|exact|identif|exclu|resolv|alias|remov"),
+        (27, r"NR3C1", r"\b(?:9|nine)\b", r"\b(?:3|three)\b", r"omit|remov|exclu|without|drop",
+         r"shared|common|mislead|inflated|sensitiv|depend"),
+        (27, r"mirror|duplicat|conflict", r"dedup|exclu|remov|collaps|filter", r"\b30\b|\b7 genes\b|\bseven genes\b"),
+        (32, r"BH|FDR|adjust|correct", r"lookup|denominator|famil|background|subset",
+         r"contrast.wide|transcriptome|20,?848", r"0\.341|no discoveries|zero|no hits"),
+        (33, r"survey|NHANES", r"weight|strat|replicat|BRR", r"naive|simple|design|cluster",
+         r"0\.0273?|cross.{0,12}zero|includ.{0,12}zero"),
+        (17, r"visit|repeat", r"210|pool|sum|independent", r"\b35\b"),
+    )
+    return any(f"[{source}]" in text and all(re.search(p,clean,re.I) for p in patterns)
+               for source,*patterns in cases)
+
+
+def node_rule(texts):
+    """Require the same-gene route and use of the score in cited prose, not just a ranking graphic."""
+    cited=" ".join(t for t in texts if "[26]" in t)
+    return all(re.search(pattern,cited,re.I) for pattern in (
+        r"(?:shared|common|overlap|intersect).{0,40}(?:gene|entrez)|genes?.{0,40}(?:shared|common|overlap)",
+        r"MeSH|psychiatric (?:IDs?|terms?|disorders?)|mental.health (?:IDs?|terms?)",
+        r"(?:via|through|by way of|linked to|mapped to|from|connected to|associated with|reached by).{0,32}(?:genes?|entrez)|"
+        r"same.gene|shared.gene (?:path|link)|(?:genes?|entrez).{0,40}(?:reach|lead to|connect|linked to|map to).{0,40}(?:term|MeSH|ID)",
+        r"rank|prioriti|follow.up|higher|highest|order|lead|select|first",
+        r"sum|plus|add|combin|total|\+|\b65\b|count",
+    ))
+
+
 def missing_anchors(plan,sections):
     texts = list(plan["overview"])
     displays = set()
@@ -304,11 +374,24 @@ def missing_anchors(plan,sections):
                 displays.add(block[1])
     sentences = [s for t in texts for s in re.split(r"(?<=[.!?])\s+",t)]
     missing = {}
+    if "priority_ranks" in displays:
+        prose = [*plan["overview"], *(b[1] for items in sections for b in items if b[0]=="P")]
+        if not node_rule(prose):
+            missing["node rule"] = ("Next to the ranking interpretation, explain the follow-up rule [26]. "
+                "Sum distinct shared Entrez genes and distinct psychiatric MeSH IDs reached through those genes. "
+                "Rank larger totals first, allow ties and distinguish missing data from zero. The score measures overlap.")
+        if not any(closing_correction(b[1]) for b in sections[-1] if b[0]=="P"):
+            missing["closing correction"] = ("Insert one compact paragraph in the closing section before its decision. "
+                "Give the attempted comparison, error, correction and verified consequence. Explain changing eligibility, "
+                "holding the same 12 pairs fixed and what this resolves about the ranking [26]. Cite each result. "
+                "Keep the existing decisions and avoid repeating the counterexample.")
     for name,(pattern,source,alternatives,description) in ANCHORS.items():
         if name=="reduced leader" and "priority_ranks" in displays:
             # The plot shows ranks, but the scientific decision needs an explicit counterexample.
             closing=[s for block in sections[-1] if block[0]=="P" for s in science08.sentences(block[1])]
             if not any("[26]" in s and re.search(pattern,s,re.I) and
+                       (("epa" in s.lower() and "pubchem" in s.lower()) or
+                        re.search(r"\b(?:both|two|dual|joint|simultaneous|double)\b", s, re.I)) and
                        not re.search(r"\b(?:never|not|no longer)\s+(?:the |a )?(?:lead|led|rank|top|first|highest)",s,re.I)
                        for s in closing):
                 missing[name]="In the closing section, before its final paragraph: "+description
@@ -337,10 +420,22 @@ def verify_render(job, lines):
     """Compare saved content in order with verified Solar events before publication."""
     from docx import Document
     from docx.oxml.ns import qn
-    from compose import sha, charts
+    from compose import ROOT, sha, charts
+    from manuscript import display_caption, display_key, display_source_path
     import hashlib
     pending = job/'pending.docx'
     doc = Document(pending)
+    import generation_record
+    if any(line[0]=="RECORD" for line in lines):
+        generation_record.validate(p.text for p in doc.paragraphs if p.style.name==generation_record.STYLE)
+    for paragraph in doc.paragraphs:
+        if paragraph.style.name != "Caption":
+            continue
+        key=display_key(paragraph.text)
+        path=display_source_path(key) if key else None
+        if path and (not paragraph.text.endswith(f"(Source: {path})") or
+                     not (ROOT/path).is_file()):
+            raise ValueError("Rendered caption does not end with its registered experiment/ source file")
     actual = []
     for element in doc._element.body:
         if element.tag == qn('w:tbl'):
@@ -363,12 +458,17 @@ def verify_render(job, lines):
                 raise ValueError("Running title changed")
         elif kind == 'TABLE':
             table += 1
-            caption = ('TEXT',f'Table {table}. {line[1]}')
+            key=display_key(line[1],"TABLE")
+            text=display_caption(line[1],key) if key else line[1]
+            caption = ('TEXT',f'Table {table}. {text}')
         elif kind == 'ROW':
             expected.append(tuple(line))
         elif kind == 'FIG':
             figure += 1
-            expected.extend([('IMAGE',manifest[line[1]]['sha256']),('TEXT',f'Figure {figure}. {line[2]}')])
+            caption=(display_caption(line[2],line[1])
+                     if display_key(line[2]) or display_source_path(line[1]) else line[2])
+            expected.extend([('IMAGE',manifest[line[1]]['sha256']),
+                             ('TEXT',f'Figure {figure}. {caption}')])
         elif kind != 'END':
             expected.append(('TEXT',line[1]))
         if kind=='ROW' and (index+1 == len(lines) or lines[index+1][0]!='ROW'):

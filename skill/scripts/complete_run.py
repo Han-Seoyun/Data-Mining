@@ -11,14 +11,30 @@ import manuscript
 import partial
 
 
-def json_value(raw):
+def json_value(raw, *, recover=False):
     text=raw.strip().lstrip("\ufeff")
     match=re.fullmatch(r"`{3}(?:json)?\s*(.*?)\s*`{3}",text,re.I|re.S)
-    return json.loads(match[1] if match else text)
+    text=match[1] if match else text
+    try:
+        return json.loads(text,object_pairs_hook=partial.unique_fields)
+    except json.JSONDecodeError as exc:
+        # A complete final block must close the block, blocks, section and sections.
+        # Repair a single misplaced container boundary only. Never edit a string,
+        # infer content, accept a truncated response or remove an unparsed field.
+        tail = re.search(r'(?<=")((?:\s*[\]}]){3,5})(\s*,\s*"references"\s*:\s*"References"\s*}\s*)\Z',text)
+        if not recover or not tail or not tail.start() <= exc.pos <= text.rfind('"References"'):
+            raise
+        end = re.sub(r"\s","",tail[1])
+        expected = "]]}]"
+        longer,shorter=sorted([end,expected],key=len,reverse=True)
+        if not any(longer[:i]+longer[i+1:]==shorter for i in range(len(longer))):
+            raise
+        fixed=text[:tail.start()]+expected+tail[2]
+        return json.loads(fixed,object_pairs_hook=partial.unique_fields)
 
 
 def decode(raw,*,recover=False):
-    doc=json_value(raw)
+    doc=json_value(raw,recover=recover)
     if not isinstance(doc,dict) or not compose.english(doc.get("title")):
         raise ValueError("Expected an English title")
     doc={k:doc[k] for k in ("title","short","overview","sections") if k in doc}
@@ -98,6 +114,16 @@ def repair_for(folder):
         # Never derive a patch from an incomplete or altered response. A fresh
         # full manuscript is the bounded recovery and is verified independently.
         return base+"\n\nRECOVERY: The prior local response could not be verified. Return a complete fresh JSON manuscript from the supplied evidence only.",None
+    # Historical second calls may already have used the strict-parser recovery.
+    # Match the entire old request before replay. Never reinterpret its output as a patch.
+    saved=folder/"prompt.txt"
+    if saved.is_file():
+        try:
+            json_value(raw)
+        except json.JSONDecodeError as error:
+            previous=base+"\nNo parseable manuscript. Return complete valid JSON, registered keys only. Format error: "+str(error)[:180]
+            if compose.read(saved)==previous:
+                return previous,None
     try:
         plan,sections=decode(raw,recover=True)
     except (ValueError,TypeError,KeyError) as exc:

@@ -279,19 +279,22 @@ def main() -> None:
     modifiers = read_csv(TABLES / "h5_nhanes_modifiers.csv")
     navy,teal,blue = "#15334E","#147871","#37578A"
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":11,"text.color":navy})
-    fig=plt.figure(figsize=(10,6))
-    fig.suptitle("Psychiatric gene associations and variation in symptom scores",
-                 fontsize=15,weight="bold",y=.975)
-    fig.text(.04,.876,"A    Human disease datasets by candidate pair",weight="bold",fontsize=13)
+    fig=plt.figure(figsize=(10,6.1))
+    fig.suptitle("Human disease annotations and variation in symptom scores",
+                 fontsize=16,weight="bold",y=.978)
+    fig.text(.04,.88,"A    Human disease datasets by candidate pair",weight="bold",fontsize=13)
+    fig.text(.96,.88,"Diagnosis datasets; no pesticide exposure measurement",
+             ha="right",fontsize=10.5,color="#425F74")
     ax=fig.add_axes([.035,.568,.93,.27])
     ax.axis("off")
-    cells=[["Ingredients","CTD terms\nbroad → strict","GEO genes\ntested / shared","Genes with\nBH q < 0.05","Pair context\nrecords"]]
+    cells=[["Ingredients","CTD terms\nbroad → strict","GEO genes\ntested / shared",
+            "Genes with\nBH q < 0.05","Named-pair\ncontext records"]]
     for r in (summary[0],summary[2],summary[1]):
         cells.append([r["chemical_a"].replace("Piperonyl butoxide","PBO")+" + "+r["chemical_b"].lower(),
                       f"{r['broad_shared_disorders']} → {r['strict_shared_disorders']}",
                       f"{r['geo_shared_genes_tested_any']} / {r['shared_genes']}",
                       str(r["geo_shared_genes_with_any_fdr_lt_0_05"]),str(r["curated_pair_context_records"])])
-    table=ax.table(cellText=cells,colWidths=[.30,.18,.19,.17,.16],cellLoc='center',bbox=[0,0,1,1])
+    table=ax.table(cellText=cells,colWidths=[.29,.18,.19,.17,.17],cellLoc='center',bbox=[0,0,1,1])
     table.auto_set_font_size(False)
     for (i,j),c in table.get_celld().items():
         c.set_facecolor(navy if i==0 else ("#E7EFF4" if i%2 else "#F3F7FA"))
@@ -302,9 +305,15 @@ def main() -> None:
             c.PAD=.04
         if not i:
             c.set_height(.25)
-    fig.text(.04,.516,"Both GEO hits were in depression blood samples. The GEO comparisons measured diagnosis, not exposure.",fontsize=10)
+    fig.text(.04,.517,
+             "GEO discoveries: 2, both in depression blood for permethrin + prallethrin.",
+             fontsize=10,color="#425F74")
+    fig.text(.04,.487,"Named-pair context records are not joint neuropsychiatric outcomes.",
+             fontsize=10,color="#425F74")
     fig.text(.04,.434,"B    NHANES   |   Change in PHQ-9 slope per doubling of urinary 3-PBA",weight="bold",fontsize=12.5)
-    ax=fig.add_axes([.31,.15,.5,.218])
+    # Reserve a distinct lower band for the interpretation and legend.  This
+    # prevents x ticks from colliding with the note at report insertion size.
+    ax=fig.add_axes([.31,.185,.5,.19])
     ax.axvline(0,ls="--",color="#7A8C9C",zorder=0)
     for i,r in enumerate(modifiers):
         beta=float(r["beta"])
@@ -317,10 +326,10 @@ def main() -> None:
            yticklabels=["Female vs male","Age per 10 years","High school or less"])
     ax.spines[["left","top","right"]].set_visible(False)
     ax.tick_params(axis="y",length=0)
-    fig.text(.04,.038,"95% intervals",weight="bold")
-    fig.text(.23,.038,"●  Taylor",color=teal)
-    fig.text(.36,.038,"■  Balanced repeated replication",color=blue)
-    fig.text(.73,.038,"BH across 3 Taylor tests",fontsize=10)
+    fig.text(.04,.105,"Slope differences with 95% intervals; all intervals cross zero.",weight="bold")
+    fig.text(.31,.04,"●  Taylor",color=teal)
+    fig.text(.43,.04,"■  Balanced repeated replication",color=blue)
+    fig.text(.73,.04,"BH across 3 Taylor tests",fontsize=10)
     fig.savefig(FIGURES/"priority_human.png",dpi=300)
     plt.close(fig)
 

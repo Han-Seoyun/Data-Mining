@@ -7,6 +7,8 @@ from PIL import Image
 from docx import Document
 import sys
 from docx.oxml.ns import qn
+from manuscript import display_key, display_source_path
+import generation_record
 
 
 def paragraph_text(paragraph):
@@ -32,7 +34,12 @@ if not doc.is_file() or doc.suffix.lower()!='.docx':
 output_dir=doc.parent
 status_path=output_dir/'page-inspection.json'
 source=Document(doc)
-if re.search(r'[\uac00-\ud7a3]', '\n'.join(paragraph_text(p) for p in source.paragraphs)
+metadata=[p for p in source.paragraphs if p.style.name==generation_record.STYLE]
+if metadata:
+ generation_record.validate(paragraph_text(p) for p in metadata)
+ for p in metadata:
+  assert_explicit_size(p,11,'Generation record must be explicitly formatted at 11 pt')
+if re.search(r'[\uac00-\ud7a3]', '\n'.join(paragraph_text(p) for p in source.paragraphs if p.style.name!=generation_record.STYLE)
              + '\n'.join(cell.text for table in source.tables for row in table.rows for cell in row.cells)):
  raise ValueError('Untranslated Korean text is not allowed in the English report')
 if round(source.styles['Normal'].font.size.pt,3)!=11:
@@ -82,7 +89,30 @@ for index,element in enumerate(body):
 for paragraph in source.paragraphs:
  if paragraph.style.name!='Caption':
   continue
- assert_explicit_size(paragraph,10,'Figure and table captions must be explicitly formatted at 10 pt')
+ text=paragraph_text(paragraph).strip()
+ key=display_key(text)
+ path=display_source_path(key) if key else None
+ if not key or not path or not text.endswith(f'(Source: {path})'):
+  raise ValueError('Every figure and table caption must end with its registered experiment/ source file')
+ if not (Path(__file__).resolve().parents[2]/path).is_file():
+  raise ValueError('Caption experiment/ source file is missing: '+path)
+ source_runs=[]
+ main_runs=[]
+ for run in paragraph._p.xpath('.//w:r[.//w:t[string-length(.) > 0]]'):
+  value=''.join(run.itertext(qn('w:t')))
+  (source_runs if 'Source: experiment/' in value else main_runs).append(run)
+ for run,points,message in [
+     *[(run,10,'Figure and table caption text must be explicitly formatted at 10 pt') for run in main_runs],
+     *[(run,8,'Caption source locators must be explicitly formatted at 8 pt') for run in source_runs]]:
+  properties=run.find(qn('w:rPr'))
+  expected=str(points*2)
+  size=None if properties is None else properties.find(qn('w:sz'))
+  complex_size=None if properties is None else properties.find(qn('w:szCs'))
+  if (size is None or size.get(qn('w:val'))!=expected or complex_size is None
+          or complex_size.get(qn('w:val'))!=expected):
+   raise ValueError(message)
+ if not main_runs or len(source_runs)!=1:
+  raise ValueError('Caption text and one compact experiment/ source locator are required')
  if paragraph.alignment is None or int(paragraph.alignment)!=1:
   raise ValueError('Figure and table captions must be centered')
  if paragraph._p.pPr is None or paragraph._p.pPr.find(qn('w:keepNext')) is None:
@@ -135,8 +165,25 @@ with tempfile.TemporaryDirectory() as td:
   w=app.Documents.Open(str(target),ReadOnly=True,AddToRecentFiles=False,Visible=False)
   w.Repaginate()
   # Word resolves actual layout. Compare the object end and both caption ends.
+  visual_flow=[]
   def page_at(pos):
    return int(w.Range(pos,pos).Information(3))
+  # The final heading and the paragraph before References delimit the decision.
+  # Use the rendered document, as a short closing paragraph can move by itself.
+  decision_pages=[]
+  paragraphs=source.paragraphs
+  refs=next((i for i,p in enumerate(paragraphs) if p.text.strip().lower()=="references"),None)
+  if refs is not None:
+   last=next((p for p in reversed(paragraphs[:refs]) if p.style.name.startswith("Heading")),None)
+   if last:
+    try:
+     marker=w.Content.Duplicate
+     if marker.Find.Execute(FindText=last.text[:150],Forward=True,Wrap=0,MatchWildcards=False,Format=False):
+      final=w.Range(marker.End,w.Content.End)
+      if final.Find.Execute(FindText="References",Forward=True,Wrap=0,MatchCase=True,MatchWildcards=False,Format=False):
+       decision_pages=[page_at(marker.Start),page_at(max(marker.Start,final.Start-2))]
+    except pywintypes.com_error:
+     decision_pages=[]
   for label,objects in (("Table",w.Tables),("Figure",w.InlineShapes)):
    for number in range(1,objects.Count+1):
     obj=objects.Item(number).Range
@@ -147,6 +194,19 @@ with tempfile.TemporaryDirectory() as td:
     endpoint=obj.End-2 if label=="Table" else obj.Start
     if len({page_at(endpoint),page_at(cap.Start),page_at(max(cap.Start,cap.End-2))})!=1:
      raise ValueError(f"Caption split from {label} {number}")
+    # Keep the interpretation after the caption on the same page when Word can
+    # resolve one. This is review advice, never a delivery blocker.
+    after=w.Range(cap.End,cap.End).Paragraphs.First.Range
+    key=display_key(cap.Text)
+    display_page=page_at(cap.Start)
+    interpretation_page=page_at(after.Start)
+    interpretation_end=page_at(max(after.Start,after.End-2))
+    has_prose=bool(after.Text.strip()) and not re.match(r"^(?:Figure|Table) \d+\.|^References$",after.Text.strip())
+    visual_flow.append(dict(
+     display=f"{label} {number}",key=key or "",page=display_page,
+     start_page=page_at(obj.Start),interpretation_page=interpretation_page,
+     interpretation_end_page=interpretation_end,has_following_text=has_prose,
+     interpretation_same_page=has_prose and display_page==interpretation_page==interpretation_end))
   w.ExportAsFixedFormat(str(pdf),17)
  finally:
   try:
@@ -164,6 +224,7 @@ with tempfile.TemporaryDirectory() as td:
    raise ValueError(f'Report exceeds the 20-page maximum: {len(f)} pages')
   im=Image.new('RGB',(4*244,346*((len(f)+3)//4)),'#d2d7db')
   review=[]
+  layout_advice=[]
   for i,page in enumerate(f):
    pix=page.get_pixmap(matrix=pymupdf.Matrix(.4,.4))
    im.paste(Image.frombytes('RGB',(pix.width,pix.height),pix.samples),(i%4*244,i//4*346))
@@ -173,12 +234,39 @@ with tempfile.TemporaryDirectory() as td:
    pic.save(output_dir/('page'+str(i+1)+'.png'))
    blocks=[b for b in page.get_text('blocks') if b[1]>45 and b[3]<800]+[j['bbox'] for j in page.get_image_info()]
    texts=page.get_text().splitlines()
-   review.append([i+1,len(page.get_image_info()),len(page.get_text()),texts[1:3],round(max([b[3] for b in blocks] or [0]))])
+   content_bottom=max([b[3] for b in blocks] or [0])
+   usable_bottom=page.rect.height-(18.7*72/25.4)
+   whitespace_mm=max(0,(usable_bottom-content_bottom)*25.4/72)
+   review.append([i+1,len(page.get_image_info()),len(page.get_text()),texts[1:3],round(content_bottom)])
+   if i+1<len(f) and whitespace_mm>45:
+    layout_advice.append(dict(page=i+1,kind='bottom_whitespace',
+                              millimetres=round(whitespace_mm,1)))
+  displays={item['key']:item for item in visual_flow if item['key']}
+  pair_flow=[]
+  for fig,table in (('priority_assays','assay_comparison'),('priority_sensitivity','analysis_corrections')):
+   if fig not in displays or table not in displays:
+    continue
+   left,right=displays[fig],displays[table]
+   together=(left['page']==right['start_page']==right['page'] and
+             left['interpretation_same_page'] and right['interpretation_same_page'])
+   pair_flow.append(dict(figure=fig,table=table,pages=[left['page'],right['page']],same_page=together))
+   if not together:
+    layout_advice.append(dict(page=left['page'],kind='linked_displays_split',figure=fig,table=table))
+  if decision_pages and decision_pages[0]!=decision_pages[1]:
+   layout_advice.append(dict(page=decision_pages[0],kind='closing_decision_split',end_page=decision_pages[1]))
+  for item in visual_flow:
+   if item['start_page']!=item['page']:
+    layout_advice.append(dict(page=item['start_page'],kind='table_continues',display=item['display']))
+   if not item['interpretation_same_page']:
+    layout_advice.append(dict(page=item['page'],kind='interpretation_on_next_page',
+                              display=item['display']))
   print(review)
   im.save(output_dir/'pages.png')
   (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=digest,
-      word_version=word_version,word_build=word_build,pages=review),indent=2),encoding='utf8')
+      word_version=word_version,word_build=word_build,pages=review,
+      visual_flow=visual_flow,linked_displays=pair_flow,decision_pages=decision_pages,layout_advice=layout_advice),indent=2),encoding='utf8')
   status_path.write_text(json.dumps(dict(
    sha256=digest,structural_checks='passed',word_layout='passed',
-   word_version=word_version,word_build=word_build,page_count=len(review)
+   word_version=word_version,word_build=word_build,page_count=len(review),
+   layout_advice=layout_advice
   ),indent=2),encoding='utf8')

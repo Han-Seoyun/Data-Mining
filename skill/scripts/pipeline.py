@@ -145,7 +145,12 @@ def check_author_inputs():
             raise ValueError("Missing or ambiguous display: "+key)
         display_types.append(("TABLE " if key in table_keys else "FIG ")+key+" ")
     import solar
+    import generation_record
+    generation_record.entries()
     shared=(author_instructions(),caption_contract(),solar.MODEL,FINAL,*display_types,
+            "agent and model record",
+            "one compact paragraph in the closing section", "experiment/tables/priority_network_edges.csv",
+            "edge_id", "source_identifier", "target_identifier", "line_style", "species", "condition",
             "reasoning_effort="+solar.EFFORT,"512K","Locked checks from CSV:")
     sizes={}
     for mode in ("complete","patch"):
@@ -185,8 +190,8 @@ def main():
     environment['max_attempts']=args.max_attempts
     (job/'environment.json').write_text(json.dumps(environment,ensure_ascii=False,indent=2),encoding='utf8')
     check_data()
-    from grounding import build_facts
-    (job/'locked-facts.json').write_text(json.dumps(build_facts(),indent=2),encoding='utf8')
+    from grounding import build_facts, unit_checks
+    (job/'locked-facts.json').write_text(json.dumps({**build_facts(), **unit_checks()},indent=2),encoding='utf8')
     figures=ROOT/'skill/scripts'
     rebuild=ROOT/'skill/scripts/analysis/rebuild5.py'
     from week14 import inventory

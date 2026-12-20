@@ -15,7 +15,8 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
 from compose import charts, sha, tables
-from manuscript import assemble, display_caption
+from manuscript import assemble, display_caption, display_key
+import generation_record
 
 
 job = Path(sys.argv[1]).resolve()
@@ -133,10 +134,12 @@ def highlighted_cells(rows):
         by_source = {}
         for i, row in enumerate(rows[1:], 1):
             token = str(row[col])
-            if not re.fullmatch(r"[0-9]+(?:/[0-9]+)?" if rank else r"[0-9]+", token):
+            pattern = r"(?:rank\s*)?([0-9]+)(?:/[0-9]+)?" if rank else r"([0-9]+)"
+            match = re.match(pattern, token, re.I)
+            if not match:
                 continue
             group = row[rows[0].index("Sources")] if "Sources" in rows[0] else ""
-            by_source.setdefault(group, {})[i] = int(token.split("/")[0])
+            by_source.setdefault(group, {})[i] = int(match.group(1))
         for values in by_source.values():
             if len(set(values.values())) > 1:
                 target = min(values.values()) if rank else max(values.values())
@@ -145,9 +148,55 @@ def highlighted_cells(rows):
     return result
 
 
+def emphasize_primary_metric(paragraph, text):
+    """Color the decisive number in a mixed result cell, preserving all text."""
+    match = re.search(r"(?<![\w.])\d+(?:/\d+)?", text)
+    if not match or match.span() == (0, len(text)):
+        return
+    original = paragraph.runs[0]
+    paragraph._p.remove(original._r)
+    for start, end, marked in ((0, match.start(), False),
+                               (match.start(), match.end(), True),
+                               (match.end(), len(text), False)):
+        if start == end:
+            continue
+        run = paragraph.add_run(text[start:end])
+        run.font.size = Pt(11)
+        run.font.name = layout["font"]
+        run.font.bold = marked
+        run.font.color.rgb = RGBColor.from_string("B42318" if marked else ink)
+        xml(run._r.get_or_add_rPr(), "szCs", val=22)
+
+
+def nowrap_metric(value, width):
+    """Keep a short numeric result together without changing its text."""
+    text = str(value).strip()
+    if len(text) > 48:
+        return False
+    metric = re.fullmatch(r"[-+−0-9.,% /]+(?:to [-+−0-9.]+)?", text)
+    interval = re.search(
+        r"(?:\bCI\b|\bq\s*=|\bp\s*=|\bOR\b|\bβ\s*=).*[-+−]?\d", text, re.I)
+    if not (metric or interval):
+        return False
+    # Do not force an overlong cell past its measured column. The small
+    # allowance covers Word's difference from Pillow's glyph metrics.
+    measured = cell_font(False).getlength(text) * 25.4 / 288 + 5
+    return measured <= width + 2
+
+
 def add_caption(label, number, text):
-    p = para(f"{label} {number}. {text}", layout["caption_pt"], False, accent, 3, 7, 12, True,
+    locator=re.search(
+        r"\s+(\((?:Source:\s*experiment/[^)]+|experiment/display_sources\.csv\s*·\s*[A-Za-z0-9_-]+)\))\s*$",
+        text,re.I)
+    visible=text[:locator.start()].rstrip() if locator else text
+    p = para(f"{label} {number}. {visible}", layout["caption_pt"], False, accent, 3, 7, 12, True,
              paragraph_style="Caption")
+    if locator:
+        run=p.add_run("  "+locator[1])
+        run.font.size=Pt(8)
+        run.font.name=layout["font"]
+        run.font.color.rgb=RGBColor.from_string(muted)
+        xml(run._r.get_or_add_rPr(),"szCs",val=16)
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
 
 
@@ -162,6 +211,9 @@ def add_table(caption, rows, number):
     table.autofit = False
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     widths = column_widths(rows)
+    if rows[0] == ["Study", "Exposure contrast", "Outcome", "Estimate or count"]:
+        # Leave room for the entire confidence interval and the longer outcome names.
+        widths = [28, 44, 48, 51]
     # Estimate height from the measured cell text, not just the row count.
     # Long prose tables can flow to the next page under their repeated header.
     height = sum(9 + 15 * max(
@@ -170,7 +222,10 @@ def add_table(caption, rows, number):
         for width,val in zip(widths,values)) for i,values in enumerate(rows))
     # Moderately tall tables often fit together if extra cell padding is
     # reduced. Body paragraphs retain their fixed 3/6 pt spacing throughout.
+    comparison = (rows[0][0] in {"Pitfall", "Study"} or
+                  {"Genes","Terms","Nodes","Rank"} <= set(rows[0]))
     tight_cells = 315 < height <= 420
+    before, after = (1,1) if comparison else (2,2) if tight_cells else (3,6)
     compact = height <= 420
     for column, width in zip(table.columns, widths):
         column.width = Mm(width)
@@ -181,14 +236,24 @@ def add_table(caption, rows, number):
             xml(row._tr.get_or_add_trPr(), "tblHeader")
         for index, (cell, value) in enumerate(zip(row.cells, values)):
             cell.width = Mm(widths[index])
+            if row_index and nowrap_metric(value, widths[index]):
+                xml(cell._tc.get_or_add_tcPr(), "noWrap")
             fill = ink if row_index == 0 else ("E6F2F1" if row_index % 2 else "F2F6F8")
             xml(cell._tc.get_or_add_tcPr(), "shd", fill=fill)
             cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
             marked = (row_index, index) in highlights
             color = "FFFFFF" if not row_index else ("B42318" if marked else ink)
             p = style(cell.paragraphs[0], str(value), 11, not row_index or marked,
-                      color, 2 if tight_cells else 3, 2 if tight_cells else 6, 15,
+                      color, before, after, 15,
                       compact or row_index < 2 or row_index >= len(rows)-2)
+            # Let Word break *before* a confidence interval, never at its range dash.
+            # An explicit word-processing break keeps the original w:t spans intact.
+            if (not marked and row_index and rows[0][index]=="Estimate or count"
+                    and re.search(r" \([−-]?\d+\.\d+–[−-]?\d+\.\d+\)$", str(value))):
+                pos=value.rindex("(")
+                p.runs[0].text=value[:pos]+"\n"+value[pos:]
+            if marked:
+                emphasize_primary_metric(p, str(value))
             if not row_index:
                 p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             elif re.fullmatch(r"[-+−0-9.,% /]+(?:to [-+−0-9.]+)?", str(value)):
@@ -259,13 +324,15 @@ def validate_events(events):
     for event in events:
         if not event or not all(isinstance(value, str) for value in event):
             raise ValueError("Invalid render event")
-        if any(re.search(r"[\uac00-\ud7a3]", value) for value in event):
+        if event[0]=="RECORD":
+            if not generation_record.allowed(event):
+                raise ValueError("Unexpected generation metadata")
+        elif any(re.search(r"[\uac00-\ud7a3]", value) for value in event):
             raise ValueError("Untranslated Korean text is not allowed in the English report")
         if event[0] == "TABLE":
             finish_table()
-            match = re.search(r"experiment/display_sources\.csv\s*[·:]\s*([A-Za-z0-9_-]+)", event[1])
             active_caption = event[1]
-            declared_key = match.group(1) if match else None
+            declared_key = display_key(event[1],"TABLE")
             active_rows = []
         elif event[0] == "ROW":
             if active_caption is None:
@@ -291,6 +358,13 @@ def flush_table():
         pending_table = None
 
 
+# A short closing decision reads as one unit. Leave longer sections free to flow.
+heading_positions=[i for i,e in enumerate(lines) if e[0]=="H" and e[1].strip().lower()!="references"]
+last_heading=heading_positions[-1] if heading_positions else len(lines)
+end=next((i for i in range(last_heading+1,len(lines)) if lines[i][0]=="H"),len(lines))
+closing=lines[last_heading+1:end]
+short_close=bool(closing) and all(b[0]=="P" for b in closing) and sum(len(b[1]) for b in closing)<1050
+
 for position,parts in enumerate(lines):
     kind = parts[0]
     text = parts[-1]
@@ -315,10 +389,12 @@ for position,parts in enumerate(lines):
         # Avoid a heading stranded with only a short opening line at page end.
         lead = (position > 0 and lines[position-1][0] == "H" and len(text)<180
                 and position+1 < len(lines) and lines[position+1][0] == "P")
-        p = para(text, color=accent if section_count == 0 else ink, keep=lead)
+        decision_line = short_close and last_heading < position < end
+        p = para(text, color=accent if section_count == 0 else ink,
+                 keep=lead or (decision_line and position+1 < end))
         # Long body paragraphs may flow with widow/orphan protection. Keep
         # the start of the interpretation attached to the preceding caption.
-        if len(text)>225:
+        if len(text)>225 and not decision_line:
             p.paragraph_format.keep_together = False
     elif kind == "H":
         section_count += 1
@@ -342,10 +418,15 @@ for position,parts in enumerate(lines):
             raise ValueError(f"Chart verification failed: {key}")
         picture = para("", 11, False, ink, 6, 4, 0, True)
         picture.alignment = 1
-        picture.add_run().add_picture(str(path), width=Mm(figure_width(path)))
+        # Composite panels include a second comparison below the main chart.
+        # Preserve the full text width on these panels and retain the aspect ratio.
+        height_limit = {"priority_network":136, "priority_geo":136, "priority_sensitivity":76}.get(key,112)
+        picture.add_run().add_picture(str(path), width=Mm(figure_width(path, maximum_height=height_limit)))
         add_caption("Figure", figure_count, text)
+    elif kind == "RECORD":
+        generation_record.append_paragraph(doc,text)
     elif kind == "REF":
-        paragraph = para(text, layout["reference_pt"], False, "16596D", 3, 5, layout["line_pt"])
+        paragraph = para(text, layout["reference_pt"], False, "16596D", 0, 0, layout["line_pt"])
         url = reference_url(text)
         if url:
             from docx.opc.constants import RELATIONSHIP_TYPE as RT

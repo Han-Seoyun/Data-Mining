@@ -165,6 +165,87 @@ def tables() -> dict[str, list[list[str]]]:
     return {"db_questions": db_questions, "analysis_corrections": analysis_corrections}
 
 
+# These tables are data displays. The writing model supplies all captions and prose.
+SUPPORT_FILES = {
+    "assay_comparison": ["experiment/tables/priority_assay_sensitivity.csv",
+                         "experiment/tables/priority_matched_assays.csv"],
+    "clinical_context": ["data/pair_human_review.csv", "data/human/psych_studies.csv",
+                         "experiment/tables/audit5_visits.csv", "experiment/tables/audit5_clinical.csv"],
+}
+
+
+def comparison_tables():
+    assay = _rows(SUPPORT_FILES["assay_comparison"][0])
+    header = ["Pair", "Matched AIDs", "Retained AIDs", "Genes", "Terms", "Nodes", "Rank"]
+    comparison = [header]
+    ranked = sorted((r for r in assay if r["nodes_rank"]),
+                    key=lambda r: (-int(r["nodes"]), r["a"], r["b"]))
+    for row in ranked:
+        rank = 1 + sum(int(other["nodes"]) > int(row["nodes"]) for other in ranked)
+        if row["nodes_rank"] != f"{rank}/{len(ranked)}":
+            raise ValueError("Assay-restricted rank or denominator")
+        label = " + ".join(row[k].replace("Piperonyl butoxide", "PBO") for k in ("a", "b"))
+        if int(row["genes"]) + int(row["mental"]) != int(row["nodes"]):
+            raise ValueError("Assay-restricted node total")
+        comparison.append([label, *(row[k] for k in
+                           ("matched_aids", "retained_aids", "genes", "mental", "nodes", "nodes_rank"))])
+
+    pairs, studies, visits, hospital = map(_rows, SUPPORT_FILES["clinical_context"])
+    cdc = _one(pairs, record="CDC MMWR 49(22) 2000")
+    net = _one(pairs, record="PMC9893672 Table 4")
+    rid = [r for r in visits if r["arm"] == "RID Shampoo"]
+    child = _one(studies, study_id="WagnerSchuman2015")
+    injury = _one(hospital, study_id="Iyadurai2024_type")
+    if (cdc["observation"] != "34 of 94 reported illness cases" or
+        net["observation"] != "3 of 503 events for deltamethrin and 0 of 140 events for dual product" or
+        len({r["visit"] for r in rid}) != 6 or len(rid) != 6 or
+        any((r["events"], r["n"]) != ("0", "35") for r in rid) or
+        not all(k in child["effect_estimate"] for k in ("aOR 2.42", "10배당", "count ratio 1.50")) or
+        child["population"] != "미국 8-15세" or child["cohort_dataset"] != "NHANES 2001-2002" or
+        child["contrast"] != "검출 이상 대 LOD 미만" or child["ci_p"] != "95% CI 1.06-5.57; 1.03-2.19" or
+        injury["estimate"] != "Adjusted OR 2.55" or "1.31-4.97" not in injury["uncertainty"]):
+        raise ValueError("Clinical comparison, denominator or CI has changed")
+    clinical = [
+        ["Study", "Exposure contrast", "Outcome", "Estimate or count"],
+        ["CDC [2]", "PBO + pyrethrins", "Neurologic signs or symptoms", "34/94 illness reports"],
+        ["NHANES [11] ages 8–15", "Urinary 3-PBA, tenfold rise", "Hyperactivity / impulsivity", "Count ratio 1.50 (1.03–2.19)"],
+        ["NHANES [11] ages 8–15", "3-PBA detected vs undetected", "ADHD diagnosis", "Adjusted OR 2.42 (1.06–5.57)"],
+        ["Bed nets [16]", "Deltamethrin −/+ PBO", "Headache entries", "3/503 vs 0/140"],
+        ["RID [17]", "Formula unverified", "Local paraesthesia", "0/35 at each of 6 visits"],
+        ["Hospital [20]", "Ingestion for self-harm, type II vs I", "Admission, N=" + injury["n_total"],
+         "Adjusted OR 2.55 (1.31–4.97)"],
+    ]
+    return {"assay_comparison": comparison, "clinical_context": clinical}
+
+
+def report_tables():
+    # Preserve all historical queries in the archive. Only current questions
+    # belong in the opening table. The trial and assay panels retain their own units.
+    out = tables()
+    header, *rows = out["db_questions"]
+    by_code = {row[-1]: row for row in rows}
+    out["db_questions"] = [header] + [by_code[code] for code in
+                                     ("D1", "D2", "E11", "D3", "E14", "E12", "E4", "E5")]
+    # Short, evidence-linked rendering of the four checks used in the decision.
+    # Preserve the eight full descriptions in experiment/tables/analysis_corrections.csv.
+    primary = _one(_rows("experiment/tables/priority_assay_sensitivity.csv"),
+                   a="Piperonyl butoxide", b="Prallethrin")
+    coverage = _one(_rows("experiment/tables/recheck_coverage.csv"), scenario="all")
+    control = _rows("experiment/tables/audit5_influence.csv")
+    baseline = _one(control, omit_gene="", omit_pmid="")["n_remaining"]
+    reduced = _one(control, omit_gene="NR3C1", omit_pmid="")["n_remaining"]
+    string_map = _one(_rows("experiment/tables/priority_string.csv"), screen="full",
+                      network="functional",channel_filter="combined_700")
+    out["analysis_corrections"] = [
+        ["Pitfall", "Correction", "Result", "Trace"],
+        ["Changing cohort", "Fix eligible pairs", coverage["fixed_cohort_pairs"] + " across all screens", "E10"],
+        ["Target ambiguity", "Restrict human AIDs", primary["matched_aids"] + " → " + primary["retained_aids"] + " AIDs", "E11"],
+        ["VDR alias", "Exact STRING IDs", string_map["mapped"] + " human proteins", "E14"],
+        ["Shared labels", "Omit NR3C1", f"Common-gene terms {baseline} to {reduced}", "E7"],
+    ]
+    return {**out, **comparison_tables()}
+
+
 if __name__ == "__main__":
     import json
     print(json.dumps(tables(), ensure_ascii=False, indent=2))

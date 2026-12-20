@@ -9,6 +9,7 @@ REQUIRED_CAPTIONS = {
     "priority_ranks": (26,27), "priority_network": (26,27,28,29),
     "priority_human": (27,32,33,34),
 }
+COMPARISON_CAPTIONS = {"assay_comparison": (28,), "clinical_context": (2,11,16,17,20)}
 COMPANION_CAPTIONS = {
     "priority_assays": (28,29), "priority_sensitivity": (30,31), "priority_geo": (32,),
 }
@@ -47,9 +48,10 @@ def source_registry():
                                   forbidden_patterns=patterns)
         if sorted(result)!=list(range(1,max(result)+1)):
             raise ValueError('Source numbers must be contiguous from 1')
-        for number,extra in ((24,'EPA assay mappings. DB conditions in data/source_register.csv. D and E codes in experiment/display_sources.csv.'),
+        for number,extra in ((24,'EPA assay mappings. CTD Entrez join J04 in experiment/tables/join_audit.csv. DB conditions in data/source_register.csv. D and E codes in experiment/display_sources.csv.'),
                              (26,'recheck_coverage.csv, week14_nodes.csv and week14_edges.csv. Distinct Entrez and same-gene MeSH nodes, rank with ties.'),
                              (27,'week14_edges.csv and expanded_paths.csv.'),
+                             (28,'data/chembl_human_target_activities.csv, single-protein activity 17706609. priority_assay_sensitivity.csv.'),
                              (29,'priority_event_audit.csv and aop442_key_event_chain.csv.'),
                              (30,'priority_string.csv and priority_string_mapping.csv.'),(32,'h5_geo_set_summary.csv and h5_geo_set_results.csv.'),(33,'joint_markers.csv.')):
             if number in result:
@@ -220,8 +222,12 @@ def caption_contract():
         if ("FIG",key) not in registered or not set(ids)<=refs.keys():
             raise ValueError("Unlinked companion figure or source: "+key)
         extra.append("FIG "+key+" "+" ".join(f"[{n}]" for n in ids))
+    for key,ids in COMPARISON_CAPTIONS.items():
+        if ("TABLE",key) not in registered or not set(ids)<=refs.keys():
+            raise ValueError("Unlinked comparison table or source: "+key)
+        extra.append("TABLE "+key+" "+" ".join(f"[{n}]" for n in ids))
     return ("Mandatory caption sources by display: "+", ".join(phrases)+". "
-            "Include these companion figures by default in the corresponding results, citing all panels: "
+            "Use these figures and compact tables by default in their own results, citing all panels and studies: "
             +", ".join(extra)+". If space is tight, trim repeated prose before dropping a companion.")
 
 
@@ -235,6 +241,8 @@ def current_records():
             raise ValueError("Empty evidence extract: "+path)
         return "SOURCE "+path+" (selected rows)\n"+json.dumps(selected,ensure_ascii=False)
     return [
+        subset("h5_geo_contrasts",lambda r: True),
+        subset("priority_assay_sensitivity",lambda r: r["nodes_rank"] in {"1/9","2/9"}),
         subset("priority_matched_assays",lambda r: r["a"]=="Piperonyl butoxide" and
                r["b"]=="Prallethrin" and r["aid"]=="2283374"),
         subset("priority_human_geo",lambda r: float(r["contrast_wide_fdr_bh"])<.05),
@@ -268,15 +276,15 @@ def packet(section,plan=None):
         else:
             rows=[r for r in rows if "hsa00980" in str(r) or "R-HSA-211981" in str(r)]
         texts.append("SOURCE experiment/tables/"+name+".csv\n"+json.dumps(rows,ensure_ascii=False))
-    network=records('experiment/tables/priority_network_edges.csv')
-    texts.append("SOURCE experiment/tables/priority_network_edges.csv\n"+json.dumps([
-        {k:row[k] for k in ("source_identifier","target_identifier","condition","species","record_id",
-                            "source_database","relation","evidence_class","line_style")}
-        for row in network],ensure_ascii=False))
+    # The full edge register is supplied once by priority.facts() below.
+    texts.append("SOURCE experiment/tables/priority_network_edges.csv. Use the network edge register below. "
+                 "Match each edge_id to its endpoint IDs, record, species or applicability, conditions and line style. "
+                 "Do not confuse the E01–E10 edge numbers with D/E trace codes in the tables.")
     texts.append("SUPPORTING EVIDENCE. The historical four candidates, seven genes, joint assay table, "
                  "and original 12-gene lookup are surveillance analyses. Apply them only to PBO + pyrethrins. "
                  "The clinical papers, tissue comparisons and NHANES models have their own populations. "
                  "In [11], report the symptom count ratio of 1.50 per TENFOLD rise in urinary 3-PBA. "
+                 "For ADHD diagnosis the separate OR 2.42 compares detected versus undetected 3-PBA [11]. "
                  "Do not transfer a population association to a named mixture. "
                  "The shared-seven project background contains 1,321 genes [31].")
     texts.extend(supporting_records())
@@ -295,8 +303,10 @@ def packet(section,plan=None):
         texts.append('SOURCE '+f+'\n'+json.dumps(selected,ensure_ascii=False))
     texts.append("DISPLAY INDEX. db_questions uses experiment/tables/db_questions.csv. "
                  "analysis_corrections uses experiment/tables/analysis_corrections.csv. "
-                 "Their D/E keys resolve in experiment/display_sources.csv. "
-                 "Use exactly one of each required display. Do not append a file path or number to a caption.")
+                 "Use the supplied shortened db_questions and analysis_corrections rows. "
+                 "assay_comparison and clinical_context use the corresponding experiment/tables CSVs. "
+                 "The renderer appends a direct experiment/ file locator after the explanation and citations in each bottom caption. Additional inputs resolve in experiment/display_sources.csv. "
+                 "Use exactly one of each required display. Do not append a file path or number to a caption. Never print FIG, TABLE or an internal key such as priority_ranks in caption text.")
     texts+=['Available FIG keys: '+json.dumps({k:{s:v[s] for s in ('title','panel_a','panel_b','caveat') if s in v} for k,v in charts().items() if offered_chart(k)}),
             'Available TABLE keys and values: '+json.dumps(tables())]
     texts.append("Use the 48-pair recheck for the final choice. For Cha [21], report 22/59 and suppress the unresolved percentage.")
@@ -317,21 +327,22 @@ def packet(section,plan=None):
     texts.append('Before returning JSON, apply the editorial checks above. Preserve denominators and the distinctions in the evidence checks. Omit redundant discussion and unsupported citations.')
     import priority
     texts.append('CURRENT PRIORITY ANALYSIS. This section determines the final interaction candidate. The historical focal and shared-seven analyses concern surveillance only. joint_markers.csv reports survey models. '+json.dumps(priority.facts(),ensure_ascii=False))
-    from grounding import build_facts
+    from grounding import build_facts, unit_checks
     from evidence_gate import GUIDE, FINAL, ANCHORS
-    texts.extend([GUIDE, 'Locked checks from CSV: '+json.dumps(build_facts(),ensure_ascii=False)])
-    texts.append("Integrate the checks into the relevant arguments. Cite each claim in its own sentence within a connected paragraph. These checks are neither paragraph breaks nor standalone lines. Do not repeat them in the conclusion: "+json.dumps(list(dict.fromkeys(entry[3] for entry in ANCHORS.values()))))
+    texts.extend([GUIDE, 'Locked checks from CSV: '+json.dumps({**build_facts(), **unit_checks()},ensure_ascii=False)])
+    texts.append("Integrate the checks into the relevant arguments. Cite each claim in its own sentence within a connected paragraph. These checks are neither paragraph breaks nor standalone lines. Avoid a list of repeated checks in the conclusion. Integrate the required correction and the two-source reversal there once: "+json.dumps(list(dict.fromkeys(entry[3] for entry in ANCHORS.values()))))
     if section in ('complete','patch') or (section!='plan' and index==len(plan['sections'])-1):
         texts.append(FINAL)
     if section=="complete":
         texts.append('Return JSON directly as text. No tools. The short field is a running title, not a summary. Set "references" to the literal string "References" only. Never include a bibliography, source list or reference section. The renderer supplies cited records once. Keep citations in prose or captions. Use each overview element and each ["P", text] for a connected paragraph of related sentences. Keep the comparison, counterevidence and consequence together. Break between ideas, never automatically after a period or citation. Put the interpretation directly after its figure or table, before changing topics.')
     texts.append(read(here.parent/'references/science_contract.md'))
+    texts.append(read(here.parent/'references/authoring/decision_flow.md'))
     if section in ("complete","patch"):
         texts.append("For the finished document, check each required display against its FIG or TABLE type, "
                      "exact key and caption citations. Match every numeric claim to its pair, population, "
                      "denominator and source. Keep the full-screen result, the reduced-source result and the "
                      "surveillance decision distinct. Put their synthesis in prose in the closing section. "
-                     "Report each result once where it supports the argument. Return no checklist. "
+                     "Retain the single closing paragraph on the attempted analysis, error, correction and result. Return no checklist. "
                      "In a patch, change only the authorized locations.")
     # Finish with the requested output shape, after all reference material.
     if section=="complete":

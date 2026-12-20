@@ -17,20 +17,20 @@ FIGURES = {
     'priority_ranks': ('priority_ranks','Candidate ranks depend on the screening sources',
                        '20 available pairs versus the same 12 in each scenario. Parentheses show rank.',
                        'recheck_node_sensitivity recheck_coverage recheck_hub_impact'),
-    'priority_network': ('priority_network','PBO and prallethrin share a dopamine transporter assay',
-                         'Solid lines for records and calculated overlaps. Dashed lines for hypotheses.',
+    'priority_network': ('priority_network','PBO–prallethrin evidence map and curated AOP sequence',
+                         'Solid lines are observed, curated or computed evidence; dashed lines are inferred hypotheses. Edge IDs E01–E10 resolve to identifiers, species and conditions in priority_network_edges.csv. The AOP IDs are a curated event sequence. ChEMBL activities 5066653 and 17706609 measure different endpoints.',
                          'priority_network_edges priority_network_summary priority_event_audit data/pubchem_aop442_neuro_assays.csv priority_matched_assays expanded_edges expanded_paths chemical_target_evidence_edges data/aop442_key_event_chain.csv data/chembl_human_target_activities.csv data/pubextra_active_targets.csv'),
     'priority_assays': ('priority_panels','Shared assay IDs and rat neuronal responses',
-                        'Human-target AIDs and rat neuronal readouts have separate denominators. No mixture measurement.',
+                        'AID counts and the rat-cell activity classes use separate denominators. All records are single-agent; no mixture treatment was measured.',
                         'priority_assay_sensitivity priority_event_audit'),
     'priority_sensitivity': ('priority_panels','How evidence filters and gene pools change the results',
-                             'Separate STRING functional and physical queries. Use the primary 46/133 row for inference.',
+                             'Separate STRING functional and physical queries. Bold 46/133 is primary; project-background rows are sensitivity analyses.',
                              'priority_string priority_pathway_summary'),
     'priority_geo': ('priority_panels','Psychiatric case–control contrasts in brain and blood',
-                     'Raw and contrast-wide BH discovery counts by tissue. Diagnosis contrasts without exposure data.',
-                     'priority_human_geo'),
-    'priority_human': ('human_priority','Psychiatric gene associations and variation in symptom scores',
-                       'GEO diagnosis contrasts, CTD filters and NHANES population modifiers have distinct units.',
+                     'Tested is candidate-pair coverage; BH families contain all genes in each contrast: 20,848 brain and 16,333 blood. No exposure data.',
+                     'priority_human_geo h5_geo_set_results'),
+    'priority_human': ('human_priority','Human disease annotations and variation in symptom scores',
+                       'CTD terms, GEO diagnosis contrasts and NHANES modifiers have distinct units. GEO has no pesticide exposure measurement; every modifier interval crosses zero.',
                        'priority_human priority_human_geo priority_pgx audit_pair_diseases h5_nhanes_modifiers data/pair_human_review.csv data/priority_pgx/sources.csv'),
 }
 OUTPUTS = ['recheck_'+k for k in 'node_sensitivity hub_impact source_support coverage decision'.split()]
@@ -52,7 +52,7 @@ def manifest():
         inputs.extend(p for p in sorted((ROOT/'data'/folder).glob('*')) if p.is_file() and not p.name.startswith('.'))
     inputs += [EXP/'tables'/(k+'.csv') for k in (
         'network48 expanded_edges expanded_paths audit5_ranking week14_nodes chemical_target_evidence_edges '
-        'audit_pair_diseases audit5_labels audit5_visits h5_nhanes_modifiers').split()]
+        'audit_pair_diseases audit5_labels audit5_visits h5_nhanes_modifiers h5_geo_set_results').split()]
     inputs += [ROOT/'skill/scripts/analysis'/(k+'.py') for k in SCRIPTS+['net5_analyze','h5_analyze','collect_priority_pgx','collect_priority_string']]
     outputs = [EXP/'tables'/(k+'.csv') for k in OUTPUTS]+[EXP/'figures'/(k+'.png') for k in FIGURES]
     return {key:{p.relative_to(ROOT).as_posix():digest(p) for p in paths}
@@ -122,6 +122,18 @@ def facts():
     if (len(events)!=19 or len(kept)!=17 or tuple(counts.values())!=(2,10,5,0)
         or any(r['species']!='Rattus norvegicus' or r['event_id']!='1983' for r in events)):
         raise ValueError('Check rat MEA comparison and non-neural controls')
+    network_edges = rows('priority_network_edges')
+    expected_ids = {f'E{i:02d}' for i in range(1,11)}
+    styles = {'database-recorded': ('solid','observed-or-curated record'),
+              'derived-record': ('solid','computed overlap'),
+              'analyst-inferred': ('dashed','inferred hypothesis')}
+    if (len(network_edges) != len(expected_ids) or {r['edge_id'] for r in network_edges} != expected_ids or
+        any(not r[k].strip() for r in network_edges for k in
+            ('record_id','source_identifier','target_identifier','species','condition')) or
+        any(styles.get(r['evidence_class']) != (r['line_style'],r['statement_type'])
+            for r in network_edges) or
+        {r['edge_id'] for r in network_edges if r['line_style']=='dashed'} != {'E08','E10'}):
+        raise ValueError('Check network edge IDs, species, conditions and evidence styles')
     string = [r for r in rows('priority_string') if r['screen']=='full']
     if {(r['network'],r['channel_filter']):(r['mapped'],int(r['edges'])) for r in string} != {
         ('functional','combined_700'):('44',120), ('functional','nontext_support'):('44',115),
@@ -150,6 +162,7 @@ def facts():
                              for r in rows('priority_assay_sensitivity') if r['nodes_rank'] in ('1/9','2/9')],
         'lead assay [28]':'57 same human-target PubChem AIDs, 48 AIDs after filters, 31 genes + 14 terms = 45 nodes, rank 1/9. Separate single-agent records.',
         'lead example [28] [27]':'AID 2283374, CIDs 5794 and 9839306, SLC6A3 Entrez 6531. Separate CTD disease edge to schizophrenia D012559, PMID 16762269.',
+        'network edge register [26] [27] [28] [29]':network_edges,
         'lead AOP [29]':dict(scope='KE 1983 keyword matches in rat cells only. Separate assay calls, direction unknown. 19 paired AIDs before removing 2 cytotoxicity readouts.',retained=counts),
         'lead STRING [30]':[{k:r[k] for k in ('network','channel_filter','mapped','edges')} for r in string],
         'lead pathway [31]':rows('priority_pathway_summary'),

@@ -2,6 +2,7 @@
 from pathlib import Path
 from collections import Counter
 from docx import Document
+import generation_record
 import hashlib, json, re, sys
 
 NEG = re.compile(r'\b(?:cannot|not|no|never|neither|nor|without|lack(?:s|ed|ing)?|absent|unable)\b',re.I)
@@ -51,14 +52,16 @@ def review_text(text):
     sentences=[s for s in re.split(r'(?<=[.!?])\s+(?=[A-Z])',text.strip()) if s]
     vague=sorted({match.lower() for match in VAGUE.findall(text)})
     negative=sum(bool(NEG.search(sentence)) for sentence in sentences)
-    return dict(factual_flags=flags(text),ambiguous_terms=vague,
+    repeated=sorted(set(re.findall(r"\b([a-zA-Z]{3,})\s+\1\b",text,re.I)))
+    return dict(factual_flags=flags(text),ambiguous_terms=vague,duplicate_words=repeated,
                 multiple_negative_sentences=negative>1,
                 negative_ending=bool(sentences and NEG.search(sentences[-1])))
 
 def audit(path):
     from evidence_gate import block_errors, advice
     from science08 import sentences as split_sentences
-    from compose import COMPANION_CAPTIONS
+    from compose import COMPANION_CAPTIONS, COMPARISON_CAPTIONS
+    from manuscript import display_key
     doc=Document(path)
     body=[]
     issues=[]
@@ -66,10 +69,14 @@ def audit(path):
     headings={}
     section='opening'
     display_keys=[]
+    caption_identifiers=[]
+    caption_positions={}
     short_runs=[]
     for i,p in enumerate(doc.paragraphs):
         text=p.text.strip()
         if not text:continue
+        if p.style.name==generation_record.STYLE and generation_record.allowed(("RECORD",text)):
+            continue
         if text.casefold().rstrip(':') in ('references','bibliography'):
             break
         if p.style.name.startswith('Heading'):
@@ -77,7 +84,13 @@ def audit(path):
             headings[section]=text
         if p.style.name=='Caption':
             captions[str(i)]=len(text.split())
-            display_keys.extend(re.findall(r"display_sources\.csv\s*·\s*([\w-]+)",text))
+            visible=text.partition("(Source: experiment/")[0].partition("(experiment/display_sources.csv")[0]
+            if re.search(r"\b(?:FIG|TABLE)\s+[a-z][a-z0-9_]*_|\b(?:priority|analysis|clinical|assay|db)_\w+",visible):
+                caption_identifiers.append(i)
+            key=display_key(text)
+            if key:
+                caption_positions[key]=i
+                display_keys.append(key)
         hits=flags(text)+block_errors(text)
         if hits:issues.append([i,hits])
         if p.style.name=='Normal' and p.runs and p.runs[0].font.size and p.runs[0].font.size.pt==11:
@@ -104,7 +117,7 @@ def audit(path):
         if sum(bool(NEG.search(s)) for s in sentences)>1:repeated.append(i)
         review=review_text(t)
         review['science_advice']=advice(t)
-        if review['ambiguous_terms'] or review['multiple_negative_sentences'] or review['science_advice']:
+        if review['duplicate_words'] or review['ambiguous_terms'] or review['multiple_negative_sentences'] or review['science_advice']:
             style.append([i,review])
     text=' '.join(t for _,_,t in body)
     counts=lambda expr:dict(Counter(x.lower() for x in expr.findall(text)))
@@ -112,7 +125,39 @@ def audit(path):
     interpretation=any(re.search(
         r"(?:includ|cross|span|cover)\w*\s+(?:zero|0\b)|uncertain (?:direction|sign)|(?:direction|sign) (?:remains|is) uncertain",
         t,re.I) for t in product)
-    flow=dict(single_sentence_paragraphs=sum(map(len,short_runs)),
+    closing = [i for i, sec, _ in body if sec == body[-1][1]]
+    repeated_close = {}
+    long_sentences, stacked_questions = [], []
+    for i, sec, paragraph in body:
+        sentences = split_sentences(paragraph)
+        if any(len(sentence.split()) > 30 for sentence in sentences):
+            long_sentences.append(i)
+        if len(re.findall(r'\bwhy\b', paragraph, re.I)) > 1:
+            stacked_questions.append(i)
+        if i in closing:
+            for sentence in sentences:
+                normalized = re.sub(r'\[\d+\]|\W+', '', sentence.casefold())
+                if len(normalized) > 25:
+                    repeated_close.setdefault(normalized, []).append(i)
+    # Flag a possible transcription of display rows, not a scientific error.
+    # Count distinct matched effect estimates in the paragraphs next to the table.
+    numeric_echo=[]
+    for key,patterns in {
+            "clinical_context":(r"\b1\.50\b",r"\b2\.42\b",r"\b2\.55\b",r"\b503\b",r"\b94\b",r"\b35\b"),
+            "assay_comparison":(r"\b31 genes\b",r"\b14 terms\b",r"\b21 genes\b",r"\b8 terms\b",r"\b45 nodes\b",r"\b29 nodes\b")
+    }.items():
+        start=caption_positions.get(key)
+        if start is None:continue
+        stop=min((i for i in [*caption_positions.values(), *map(int,headings)] if i>start),default=start+7)
+        excerpt=" ".join(t for i,_,t in body if start<i<stop)
+        excerpt=re.sub(r"\[\d+\]","",excerpt)
+        if sum(bool(re.search(p,excerpt,re.I)) for p in patterns)>=4:
+            numeric_echo.append(key)
+    flow=dict(internal_keys_in_captions=caption_identifiers,possible_table_repetition=numeric_echo,
+              comparison_tables_absent=sorted(set(COMPARISON_CAPTIONS)-set(display_keys)),
+              repeated_closing_sentences=[ids for ids in repeated_close.values() if len(ids)>1],
+              longer_sentences=long_sentences,stacked_questions=stacked_questions,
+              single_sentence_paragraphs=sum(map(len,short_runs)),
               consecutive_single_sentence_runs=[r for r in short_runs if len(r)>=3],
               displayed=display_keys,companion_figures_absent=sorted(set(COMPANION_CAPTIONS)-set(display_keys)),
               check_product_interval_interpretation=bool(product) and not interpretation)

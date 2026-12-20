@@ -12,6 +12,8 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
+import claim_checks
+
 
 REGISTRY = Path(__file__).resolve().parents[1] / "references" / "sections.json"
 
@@ -141,7 +143,7 @@ FACT_RULES = (
 
 
 def block_errors(text: str) -> list[str]:
-    errors = citation_errors(text)
+    errors = [*citation_errors(text), *claim_checks.errors(text)]
     for sentence in _sentences(text.replace("−", "-")):
         if re.search(r"\b(?:503|140) headache (?:events|reports|cases)\b",sentence,re.I) and (
                 "[16]" in sentence or re.search(r"bed[- ]?net|deltamethrin|Ilombe",sentence,re.I)):

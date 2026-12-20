@@ -49,7 +49,7 @@ def additional_tables():
                         *(r[k] for k in ('genes','mental_ids','nodes','rank','fixed_rank'))])
     if len(out)!=7:
         raise ValueError('Incomplete node sensitivity analysis')
-    return {**week14_tables.tables(),'node_sensitivity':out}
+    return {**week14_tables.report_tables(),'node_sensitivity':out}
 
 
 def display_rows(charts,tables):
@@ -72,10 +72,16 @@ def display_rows(charts,tables):
             paths.append('experiment/tables/figure_selection.csv')
         yield ('FIG',key,'',script,paths)
     for key,rows in tables.items():
-        if key in TABLES:
+        if key in week14_tables.SUPPORT_FILES:
+            yield ("TABLE",key,"",SCRIPTS+"week14_tables.py",
+                   ["experiment/tables/"+key+".csv",*week14_tables.SUPPORT_FILES[key]])
+        elif key in TABLES:
             script='skill/scripts/analysis/week14_nodes.py' if key=='node_sensitivity' else SCRIPTS+'compose.py'
             yield ('TABLE',key,'',script,[table_path(TABLES[key])])
         else:
+            # Keep all archived traces addressable even when a printed table shows a subset.
+            if key in ("analysis_corrections","db_questions"):
+                rows=week14_tables.tables()[key]
             for row in rows[1:]:
                 paths=week14_tables.trace_map()[row[-1]].split('; ')
                 yield ('TABLE',key,row[-1],SCRIPTS+'week14_tables.py',['experiment/tables/'+key+'.csv',*paths])
@@ -88,7 +94,7 @@ def encoded(rows):
 
 
 def inventory(charts,tables,*,initialize=False):
-    outputs={EXP/'tables'/(k+'.csv'):encoded(v) for k,v in week14_tables.tables().items()}
+    outputs={EXP/'tables'/(k+'.csv'):encoded(v) for k,v in {**week14_tables.tables(), **week14_tables.comparison_tables()}.items()}
     traces=[['kind','key','code','generator','evidence_files','sha256_in_file_order','rendered_png_sha256']]
     for kind,key,code,script,paths in display_rows(charts,tables):
         if not (ROOT/script).is_file() or not any(p.startswith('experiment/') for p in paths):

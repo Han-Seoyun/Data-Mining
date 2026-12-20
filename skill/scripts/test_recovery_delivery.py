@@ -59,6 +59,11 @@ class RecoveryDelivery(TestCase):
         self.assertEqual(len(doc.inline_shapes), 1)
         self.assertEqual(len(doc.tables), 1)
         self.assertIn("References", paragraphs)
+        recovered=[p for p in doc.paragraphs if p.style.name=="Caption"]
+        self.assertEqual(len(recovered),2)
+        for caption in recovered:
+            self.assertIn("(Source: experiment/",caption.runs[-1].text)
+            self.assertEqual([r.font.size.pt for r in caption.runs],[10,8])
 
     def test_repeated_local_render_failure_keeps_visuals_and_prose(self):
         charts = self.job / "charts"
@@ -96,4 +101,4 @@ class RecoveryDelivery(TestCase):
         block[:] = ["FIG", "db_questions", "Codes resolve in experiment/display_sources.csv [24]."]
         plan, sections = complete_run.decode(json.dumps(data), recover=True)
         lines = complete_run.validate(None, plan, sections)
-        self.assertIn(("TABLE", block[2] + "  (experiment/display_sources.csv · db_questions)"), lines)
+        self.assertIn(("TABLE", block[2] + "  (Source: experiment/tables/db_questions.csv)"), lines)

@@ -12,8 +12,16 @@ from test_retry_feedback import response
 from test_evidence_gate import PLAN,CLOSE,gate,course_blocks
 
 
+RULE = ("Rank pairs for molecular follow-up by adding distinct shared Entrez genes and "
+        "psychiatric MeSH IDs reached through those genes. A larger total indicates "
+        "more evidence overlap. The lead has 46 genes and 19 terms, 65 nodes [26].")
+REPAIR = ("Source removal changed which pairs were eligible. Fixing the same 12 pairs "
+          "across all screens isolated the change in the leader [26].")
+
+
 def sample(close=CLOSE):
     blocks=course_blocks()+[["FIG","priority_ranks","Ranks [26]."],["FIG","priority_human","Human comparisons [27] [32] [33]."]]+[["P",v[3]+"."] for v in gate.ANCHORS.values()]+[["P",close]]
+    blocks[-1:-1]=[["P",RULE],["P",REPAIR]]
     return json.dumps(dict(PLAN,sections=[dict(heading="Test",blocks=blocks)]))
 
 

@@ -143,6 +143,7 @@ def render_recovery(job, blocks, notice):
     section.header.paragraphs[0].add_run(notice).bold = True
     charts = compose.charts()
     tables = compose.tables() if blocks else {}
+    has_manuscript=bool(blocks)
     if not blocks:
         # Only registered, digest-checked source images, never a generated conclusion.
         blocks = [["FIG", key, charts[key]["title"]] for key in
@@ -182,9 +183,13 @@ def render_recovery(job, blocks, notice):
                         p.paragraph_format.keep_with_next = i == len(rows) - 1
             counts[kind] += 1
             label = "Figure" if kind == "FIG" else "Table"
-            caption = doc.add_paragraph()
+            caption = doc.add_paragraph(style="Caption")
             caption.alignment = 1
-            caption.add_run(f"{label} {counts[kind]}. {display_caption(text, key)}").font.size = Pt(10)
+            caption.paragraph_format.keep_together = True
+            visible, marker, path = display_caption(text, key).rpartition("  (Source: ")
+            caption.add_run(f"{label} {counts[kind]}. {visible if marker else path}").font.size = Pt(10)
+            if marker:
+                caption.add_run(marker + path).font.size = Pt(8)
         else:
             p = doc.add_paragraph()
             run = p.add_run(text)
@@ -195,6 +200,10 @@ def render_recovery(job, blocks, notice):
             else:
                 p.paragraph_format.line_spacing = Pt(15)
         cited.update(compose.cited_numbers(text))
+    if has_manuscript:
+        import generation_record
+        for value in generation_record.entries():
+            generation_record.append_paragraph(doc,value)
     sources = compose.source_registry()
     if cited & sources.keys():
         doc.add_paragraph().add_run("References").bold = True

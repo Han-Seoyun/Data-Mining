@@ -58,15 +58,23 @@ def display_errors(sections):
             key,caption=item[1:]
             ids=compose.cited_numbers(caption)
             messages=[]
-            expected=set(compose.REQUIRED_CAPTIONS.get(key,compose.COMPANION_CAPTIONS.get(key,())))
+            expected=set(compose.REQUIRED_CAPTIONS.get(key,compose.COMPANION_CAPTIONS.get(key,compose.COMPARISON_CAPTIONS.get(key,()))))
             if not ids:
                 suffix=" "+" ".join(f"[{number}]" for number in sorted(expected)) if expected else ""
                 messages.append("Supply registered caption sources for "+key+suffix+".")
             elif expected and not ids & expected:
                 messages.append("Use a pertinent registered caption source for "+key+": "+
                                 " ".join(f"[{number}]" for number in sorted(expected))+".")
-            elif key in compose.COMPANION_CAPTIONS and not expected<=ids:
+            elif (key in compose.COMPANION_CAPTIONS or key in compose.COMPARISON_CAPTIONS) and not expected<=ids:
                 messages.append("Cite all panels for "+key+" "+" ".join(f"[{n}]" for n in sorted(expected))+".")
+            if key=="assay_comparison" and re.search(
+                    r"\b(?:two|2) (?:evaluable|eligible|assay[- ]restricted) (?:lead and comparator )?pairs\b",
+                    caption,re.I) and not re.search(r"\b(?:9|nine)\b",caption,re.I):
+                messages.append("The assay table ranks all nine evaluable pairs [28]. Only the plot compares two pairs.")
+            if key=="priority_assays" and re.search(r"\bnodes?\b",caption,re.I):
+                messages.append("Caption only human-target AID filtering and rat neuronal responses [28] [29]. The separate assay_comparison table carries nodes.")
+            if key=="priority_human" and re.search(r"\b(?:ClinPGx|tacrolimus|pharmacogen\w*|rs35599367)\b",caption,re.I):
+                messages.append("Caption only CTD, GEO, pair-context counts and NHANES slopes [27] [32] [33] [34]. Keep drug context in prose.")
             if key=="net5_channel_pathway_sensitivity" and not {30,31}<=ids:
                 messages.append("Cite both STRING [30] and pathway [31] panels.")
             if key=="candidates" and re.search(r"(?:plus|and|additional|fifth).{0,40}(?:PBO|piperonyl butoxide)\s*\+\s*prallethrin",caption,re.I):
@@ -124,11 +132,11 @@ def targets(plan,sections):
             candidates=[j for j,b in enumerate(sections[-1]) if b[0]=="P"]
             def affected_by_decision(text):
                 if scope=="synerg":
-                    return bool(re.search(r"human.{0,60}synerg|synerg.{0,60}human",text,re.I))
+                    return bool(re.search(r"synerg|(?:joint|combined|mixture) (?:human )?(?:effects?|response|interaction)",text,re.I))
                 pair=rf"\b(?:PBO|piperonyl butoxide)\s*(?:\+|and|with|–|-)\s*{scope}\b"
                 return bool(re.search(pair,text,re.I))
             affected=[j for j in candidates if affected_by_decision(sections[-1][j][1])]
-            for j in affected or candidates[-1:]:
+            for j in (affected or candidates)[-1:]:
                 add(f"s{len(sections)-1}.b{j}",str(exc))
     for i,omitted in enumerate(plan.get("omitted",[])):
         add(f"omit.{i}","Confirm removal of unregistered or duplicate display "+str(omitted)+
@@ -157,6 +165,8 @@ Use exactly this outer shape: {"replace":{},"insert":{},"omit":[]}. Put ALL repl
 "insert": object keyed by requested add.KEY or fact.NAME. Each value has "before" (existing sI.bJ in the relevant section), "text" (English interpretation with citations), and for add.KEY only "caption" (English, cited, no number). A new display is placed immediately before its interpretation.
 "omit": array of the exact omit.I keys to acknowledge excluded unsupported or duplicate displays. Do not invent a substitute.
 Use every requested issue key exactly once in replace, insert, or omit according to its prefix, and use no other keys. Preserve unflagged text. Address all findings, keeping their denominators and conclusions. Indices are zero-based.
+For fact.closing correction insert one P block before a decision in the final section. Link the attempted comparison to the error, corrective action and its demonstrated effect. For fact.node rule insert the scoring rule beside the rank interpretation. Keep the order and wording of unflagged paragraphs.
+For a decision issue, correct only the missing meaning in that field. Do not restate any accepted decision or repeat the closing section. For a scientific correction preserve the other sentences and their sources. If an interpretation is missing its support, add the precise source and comparison in the affected sentence.
 For citation_locations, sentence numbers start at 1 within each field. Correct EVERY listed sentence, including repeated mentions at the end of the field. Put the specified bracketed source before that sentence's period. For citation-only issues preserve all original wording and existing correct sources. Return the entire corrected field once. Never return citation_locations as an output key.
 """ + json.dumps(dict(issues=spec,citation_locations=locations,display_ids=media,original=context),ensure_ascii=False,sort_keys=True)
 

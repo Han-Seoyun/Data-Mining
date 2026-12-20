@@ -33,6 +33,61 @@ def _require(condition, label):
         raise ValueError(f"Changed {label}")
 
 
+def unit_checks(root: Path = ROOT):
+    """Resolve trial arms, database units and BH multiplicity from the actual rows."""
+    from collections import Counter
+    root = Path(root)
+    def exp(name):
+        return _rows(root, f"experiment/tables/{name}.csv")
+
+    left = Counter(r["entrez_gene_id"] for r in _rows(root, "data/ctd_human_chemical_gene_interactions.csv")
+                   if r["entrez_gene_id"])
+    right = Counter(r["gene_id"] for r in _rows(root, "data/ctd_neuro_mental_gene_disease.csv") if r["gene_id"])
+    shared = left.keys() & right.keys()
+    joined = sum(left[g] * right[g] for g in shared)
+    j04 = _one(exp("join_audit"), join_id="J04")
+    actual = len(left), len(shared), joined
+    _require(actual == (1313, 400, 7880) == tuple(int(j04[k]) for k in
+             ("left_unique_ids", "matched_left_ids", "joined_rows")), "J04 gene ID vs row count")
+
+    fixed = [r for r in exp("recheck_node_sensitivity") if r["fixed12"] == "1"]
+    ties = []
+    for cond in ("all", "without_PubChem", "without_EPA", "without_EPA_PubChem"):
+        cohort = [r for r in fixed if r["scenario"] == cond]
+        lead = _one(cohort, a="Piperonyl butoxide", b="Prallethrin")
+        score = int(lead["combined_nodes"])
+        scores = [int(r["combined_nodes"]) for r in cohort]
+        rank = 1 + sum(x > score for x in scores)
+        _require(len(cohort) == 12 and lead["combined_rank_fixed12"] == f"{rank}/12", "fixed ranks")
+        ties.append(scores.count(score))
+    _require(ties == [1, 1, 1, 8], "number of pairs at the lead pair's rank")
+
+    contrasts = exp("h5_geo_contrasts")
+    families = {"GSE53987": 20848, "GSE251778": 16333}
+    _require(Counter(r["study_id"] for r in contrasts) == {"GSE53987": 9, "GSE251778": 1}
+             and all(int(r["tested_genes"]) == families[r["study_id"]] and
+                     r["fdr_family"].startswith("all ") and "contrast" in r["fdr_family"]
+                     for r in contrasts), "BH families by GEO contrast")
+    hit = _one(exp("priority_human"), chemical_a="Piperonyl butoxide", chemical_b="Prallethrin")
+    _require((hit["geo_shared_genes_tested_any"], hit["shared_genes"],
+              hit["geo_shared_genes_with_any_fdr_lt_0_05"]) == ("45", "46", "0"), "lead GEO coverage")
+    assay = _one(_rows(root, "data/chembl_human_target_activities.csv"), activity_id="17706609")
+    direct = {k:assay[k] for k in ("activity_id", "chemical_name", "assay_chembl_id", "gene_symbol",
+              "target_organism", "standard_type", "standard_relation", "standard_value", "standard_units", "bao_label")}
+    _require(tuple(direct.values()) == ("17706609", "Piperonyl butoxide", "CHEMBL3887280",
+             "CYP3A4", "Homo sapiens", "IC50", "=", "3000.0", "nM", "single protein format")
+             and "inhibition" in assay["assay_description"].lower(), "direct CYP3A4 assay")
+    paths = [r for r in exp("expanded_paths") if r["chemical_a"] == "Piperonyl butoxide" and
+             r["chemical_b"] == "Pyrethrins" and r["common_gene"] == "True"]
+    expanded = {"Autism Spectrum Disorder":"CYP2B6", "Schizophrenia":"NR3C1"}
+    for name, gene in expanded.items():
+        _require({r["chemical"] for r in paths if r["disease"] == name and r["symbol"] == gene}
+                 == {"Piperonyl butoxide", "Pyrethrins"}, "shared gene in expanded set")
+    return {"J04 [24]":dict(input_unique_entrez=len(left), matched_unique_entrez=len(shared), joined_rows=joined),
+            "ties [26]":ties, "BH families [32]":families, "direct assay [28]":direct,
+            "expanded PBO + pyrethrins [27]":expanded}
+
+
 def build_facts(root: Path = ROOT) -> dict[str, str]:
     """Calculate critical claims and reject changed inputs before Solar sees them."""
     root = Path(root)
@@ -184,13 +239,13 @@ def build_facts(root: Path = ROOT) -> dict[str, str]:
         "selection_[23]": "PBO+pyrethrins: 8/111 products; lift 3.482; p=0.0001984; BH q=0.125 across 630 pairs, so q>0.05.",
         "surveillance_[25] [26]": "PBO+pyrethrins only. Standalone CTD shared genes=0; expanded=7, rank 12/20; Jaccard=7/123, rank 13/20.",
         "mental_sensitivity_[27]": "PBO+pyrethrins common-gene mental terms are 9 at baseline and 3 after omitting NR3C1. Do not write 12 to 9.",
-        "CTD_sides_[27]": "Autism: PBO-CYP1A1/CYP1A2, pyrethrins-CYP2B6. Schizophrenia: PBO-IL1B, pyrethrins-AKT1/CASP4.",
+        "CTD_sides_[27]": "Standalone CTD only. Autism: PBO-CYP1A1/CYP1A2, pyrethrins-CYP2B6. Schizophrenia: PBO-IL1B, pyrethrins-AKT1/CASP4.",
         "GEO_[32]": "PBO+pyrethrins schizophrenia hippocampus shared set: 7/7 tested; nominal p<0.05 for CD40 and REV3L; contrast-wide discoveries=0.",
         "REV3L_[32]": "REV3L original-12 exploratory q=0.00367; primary 20,848-gene contrast-wide q=0.341. Keep the families separate.",
         "NHANES_[33]": "N=1,640; 3-PBAxTCPy beta=0.0273, Taylor CI crosses 0. Both-detected N=1,448 keeps continuous log2 concentrations, not binary detection.",
         "bed_net_[16]": "Arms are deltamethrin alone and deltamethrin+PBO; pyrethrins and a PBO-only arm are absent; 3/503 vs 0/140 are event counts.",
-        "hospital_[20]": "South India single-pyrethroid ingestion cohort N=379; type-II admission OR=2.55. Cite PMC11670549 as [20], not bed-net [16].",
-        "lead_sensitivity_[26]": "PBO+prallethrin full/PubChem-removed/EPA-removed/both-removed nodes=65/50/65/0; fixed ranks=1/12, 1/12, 1/12, tied 5/12.",
+        "hospital_[20]": "South India deliberate single-pyrethroid ingestion cohort N=379; type-II admission OR=2.55. Cite PMC11670549 as [20], not bed-net [16].",
+        "lead_sensitivity_[26]": "PBO+prallethrin full/PubChem-removed/EPA-removed/both-removed nodes=65/50/65/0; fixed ranks=sole first, sole first, sole first, tied 5/12.",
         "STRING_[30]": "Lead 46 genes, 44 mapped; functional edges=120, non-text=115, experimental>0=68, experimental>=0.700=18; physical edges=26.",
         "pathways_[31]": "Pair background n=133, selected=46. KEGG pathway size=9, hits=8, tests=218, q=0.0636. Reactome size=11, hits=10, tests=612, q=0.0597.",
         "ChEMBL_[28]": "Activity 5066653: CYP3A4 active Potency=501.2 nM in an inhibitors-and-substrates assay; the saved row does not establish direction.",
