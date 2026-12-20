@@ -127,7 +127,7 @@ def errors(text: str) -> list[str]:
                                                     r"\b(?:two|2) (?:of|among) (?:the |these )?28\b|"
                                                     r"\bnot (?:all |every )?(?:the )?28\b") and
                 (_has(coverage, r"\black(?:ed|ing)? mappings? on both sides\b") or
-                 _has(coverage, r"\bboth (?:ingredients?|sides).{0,20}lack(?:ed|ing)? (?:a )?mapp") or
+                 _has(coverage, r"\bboth (?:ingredients?|sides)(?:(?!\b(?:and|but|whereas|while)\b|[;,.]).){0,20}\black(?:ed|ing)? (?:a )?mapp") or
                  _has(coverage, r"\black(?:ed|ing)? (?:a )?mapp.{0,20}both (?:ingredients?|sides)"))):
             result.append(Critical(UNEVALUABLE_PAIRS))
 

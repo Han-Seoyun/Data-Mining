@@ -11,7 +11,7 @@ def response(folder, prompt, answer, session):
     (folder/'prompt.txt').write_text(prompt, encoding='utf8')
     event=dict(type='text', sessionID=session, part=dict(text=answer))
     (folder/'response.jsonl').write_text(json.dumps(event)+'\n', encoding='utf8')
-    (folder/'answer.txt').write_text(answer, encoding='utf8')
+    (folder/'answer.txt').write_bytes(answer.encode('utf8'))
     meta=dict(provider='upstage', model='solar-mini-4-5', variant='max', outcome='succeeded', session=session,
               hash={name:compose.sha(folder/name) for name in ('prompt.txt','response.jsonl','answer.txt')})
     (folder/'audit.json').write_text(json.dumps(meta), encoding='utf8')

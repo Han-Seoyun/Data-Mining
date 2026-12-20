@@ -75,7 +75,7 @@ Build the results around the ordered VISUAL PLAN. Start from its 12 figures and 
 
 Check every result sentence and caption independently. Put source numbers before its own period, including repeated mentions. For PBO + pyrethrins, state in the same sentence that omitting NR3C1 reduced the number of mental-health terms linked through a shared gene from 9 to 3 [27]. Keep this separate from shared disease IDs. Place db_questions [24] near the opening, priority_coverage [24] before the CTD comparison, assay_comparison [28] after interpreting priority_assays, analysis_corrections [24] [28] after the sensitivity results and clinical_context [2] [11] [16] [17] [20] with the human evidence. Put only the key in the key field. The renderer supplies file paths, display numbers and trace labels.
 
-Explain the attempted comparison, its specific error, the correction and the resulting decision in the interpretation following analysis_corrections. The renderer appends the project owner’s agent and model record and the original report request here. Leave these metadata fields to the renderer. Keep all authored text in English.
+Explain what the analysis_corrections table changes in the adjacent interpretation. In the conclusion, give one connected paragraph on the attempted comparison, specific error, correction and resulting decision. The renderer places the project owner’s agent and model record and original request in a single paragraph after the conclusion, immediately before References. Leave all of this metadata to the renderer. Keep all authored text in English. Cite Reactome R-HSA-211945 with [31] in the interpretation itself, even if the adjacent figure cites it. Separate that lookup from event 1983 [29]. When explaining surveillance in the conclusion, give the inventory signal [23] and a distinct surveillance observation [2] or [10] with its own denominator.
 
 Use the evidence and layout map for every display. Let the reader compare like units in the figure or table. In the adjacent prose explain the decisive difference, its best alternative explanation and its consequence. Use a short transition when moving between evidence types. Keep one synthesis in the closing section. Separate GEO, survey comparisons, drug context and clinical evidence into distinct paragraphs. Within each, explain only the decision-relevant contrast, leaving detailed estimates in the displays. Do not repeat the entire rank sequence, assay table or clinical case series in the overview and conclusion. State the scope of a limitation where it changes the interpretation. Use a new P block at a change in study design, sample, estimand or scientific question. Keep a result and its interpretation together. During a patch, revise the requested block in place without duplicating a conclusion or adding a second list of results.
 
@@ -165,7 +165,7 @@ Use the registered displays with English captions. Explain what the result chang
 
 ## 실험 과정과 작성 기록
 
-시도·실수·개선 결과를 다루는 절에서 교정표와 결과 해석 직후에 [작성 기록 조판기](scripts/generation_record.py)가 다음 정보를 11pt로 한 번 배치한다. 결론의 개선 요약은 별도로 유지한다.
+결론에 시도·실수·개선 결과를 한 단락으로 정리한다. 결론의 마지막 연구 문단 직후, 참고문헌 제목 직전에 [작성 기록 조판기](scripts/generation_record.py)가 아래 정보를 **11pt 한 단락으로 한 번만** 넣는다. 기록용 소제목, 목록, 강제 줄바꿈과 새 페이지를 쓰지 않는다. 교정표 옆에는 결과 해석만 둔다. 부분 복구에서도 확보한 본문 끝에 같은 규칙을 적용한다.
 
 - [프로젝트 이력](references/contract/generation_record.json)은 사용자가 제공한 연구·스킬 개발용 에이전트와 모델명이다. GJC는 에이전트별 스킬에 따라 모델을 달리 지정했다. 이력을 보고서 공동 작성자 또는 개별 실행 증명으로 인용하지 않는다.
 - 이 프로젝트의 기준 실행 환경은 Oh-My-Codex(OMX)와 Codex CLI다. 실제 작성 모델 ID와 추론 수준은 실행기의 검증된 설정에서 가져온다. API가 반환한 세부 모델명은 해당 원고 또는 마지막 교정의 검증된 응답 기록에서 읽는다. 세부 버전이 없는 실행에서는 날짜를 추정하지 않는다. 다른 환경에서 실행할 때 기준 환경을 그 실행의 측정값으로 오인하지 않도록 구별한다.
@@ -177,7 +177,7 @@ Use the registered displays with English captions. Explain what the result chang
 - 물질명과 약어는 처음에 풀어 쓴다. prallethrin, permethrin, pyrethrins를 구별한다. `signal`, `bridge`, `coverage` 같은 표현은 가능한 한 간선의 종류, 측정 지표, 매핑된 개수와 분모로 바꾼다. `does not prove`, `does not mean`, `is only`의 반복을 줄이되 음성 결과와 불확실성은 판단에 필요한 위치에 남긴다.
 - [등록된 42개 출처](references/sections.json)의 저자·연도·식별자·연구 대상을 대조한다. 수치와 해석을 뒷받침하는 번호를 해당 문장 또는 캡션의 마침표 앞에 `[26] [27]`처럼 개별 표기한다. 문헌 추출 행 번호, D/E 코드, 번호 범위로 인용을 대신하지 않는다. 자체 계산에는 분석표 번호를, 외부 관찰에는 해당 논문이나 기관 자료 번호를 붙인다.
 - 사람 연구 인용은 노출·결과·효과척도를 함께 확인한다. 소변 3-PBA 농도 10배당 과잉행동·충동성 증상 수 비는 1.50이다 [11]. 검출군 대 미검출군의 ADHD 진단 오즈비는 2.42다 [11]. 모기장 단면조사의 3/503과 0/140은 제품군별 전체 이상사례 중 두통 사건 수다 [16]. 인도 병원 입원 비교는 자해 목적의 급성 섭취 환자에 한정한다 [20]. [1]은 곤충 해독 효소, [3]은 해당 성분을 포함한 단일 제품 신고, [5]의 CYP3A4 mRNA는 사람 간세포 자료다. [18]은 시험관 내 억제와 사람에서 관찰한 felodipine 노출량 변화를 구분한다. Wolansky의 가산성 [4], Horton의 산전 PBO·permethrin [13], Dresser의 페퍼민트유 [18], EFSA의 소르비탄 평가 [19]를 서로 바꾸지 않는다.
-- 구조화 호출에서 Solar는 영문 JSON 하나를 반환한다. `title`, `short`, 문단 배열 `overview`, 절 배열 `sections`의 네 필드만 순서대로 사용한다. 각 절은 `heading`과 `blocks`로 구성한다. 본문은 `["P", text]`, 그림은 `["FIG", key, caption]`, 표는 `["TABLE", key, caption]`이다. 각 절은 해석 문단으로 마친다. 마지막 문단 뒤에는 문단 배열, 블록 배열, 절 객체, 절 배열, 최상위 객체를 모두 닫는다(`]]}]}`). 조판기가 `References` 제목과 실제 인용한 등록 서지만 한 번씩 넣는다. 작성 세션은 도구나 실행기를 재호출하지 않는다.
+- 전체 원고는 **JSON Lines**로 받는다. [줄 단위 판독기](scripts/manuscript_records.py)가 줄마다 독립된 배열 하나를 읽는다. `["TITLE", 제목]`과 `["SHORT", 머리말]`을 한 번씩 쓰고 `["OVERVIEW", 문단]`은 필요한 만큼 반복한다. 각 절은 `["H", 제목]`으로 시작한다. 본문은 `["P", 문단]`, 그림은 `["FIG", key, caption]`, 표는 `["TABLE", key, caption]`이다. 각 절을 해석 문단으로 끝내고 결론 마지막 P의 `]`에서 멈춘다. 바깥 객체·배열이나 줄 사이 쉼표는 쓰지 않는다. `References`와 인용한 서지는 조판기가 붙인다. 부분 교정은 요청한 주소의 변경분만 별도 JSON 객체로 받는다. 작성 세션은 도구나 실행기를 재호출하지 않는다.
 
 ## 보고서에 반드시 남길 여섯 가지 근거
 
@@ -252,7 +252,7 @@ Use the registered displays with English captions. Explain what the result chang
 
 **작성 요청은 오류가 발생해도 DOCX 한 개를 반환하는 것이 원칙이다.** 검사 결과는 승인 상태에 적용한다. 검토본은 결론과 필수 도표가 온전하고 검증을 더 진행한 원고를 우선한다. 조판이나 교정이 실패하면 [부분 복구기](scripts/recovery.py)가 같은 실행의 확인된 Solar 응답에서 완성된 문단과 등록 도표를 순서대로 보존한다. 끊긴 문장, 누락된 인용과 결론을 다른 모델이나 코드가 대신 쓰지 않는다. 원고가 전혀 없으면 오류 문서로 구분한다. 입력·응답 무결성 검사를 통과하지 못한 내용은 사용하지 않는다.
 
-**응답 끝의 구조 오류를 본문 유실과 구분한다.** [완성 원고 판독기](scripts/complete_run.py)는 정상 종료와 입력·응답 해시를 확인한다. 오류 위치가 문자열 끝이고 완결된 마지막 해석 문단과 절 배열이 남아 있을 때 최상위 객체의 닫는 중괄호 한 개만 메모리에서 보완해 본다. 전체 JSON을 중복 키 없이 읽고 기존 원고·근거 검사를 통과해야 일반 조판본으로 처리한다. 원응답은 그대로 보존하고 `completion.json`의 `recoveries`에 복구 내역을 남긴다. 구조만 해결되면 재작성 요청을 보내지 않는다. 문장 중단, 내부 구분자 오류, 실제 조기 종료에는 이 처리를 적용하지 않는다. 서로 다른 응답을 합치지 않는다.
+**문장 손실과 닫는 괄호 오류를 구별한다.** [원고 판독기](scripts/complete_run.py)는 정상 종료 및 요청·응답 해시를 확인한다. 완결된 줄 사이의 쉼표, 마지막 P의 문자열이 닫힌 뒤 남은 괄호 하나 또는 누락된 `]` 하나는 메모리에서만 정리하고 전체를 다시 읽는다. 기존 중첩 형식은 맨 끝의 `}` 한 개 누락도 복구한다. 원문은 보존하고 `completion.json`의 `recoveries`에 위치와 조치를 남긴다. 정상 해석된 원고는 일반 근거 검사·조판으로 진행한다. 중간 오류나 미완성 문장은 임의로 완성하지 않는다. 재요청할 때 줄·열과 출력 방식을 알려주고, 끝까지 실패하면 검증된 한 응답의 완성된 항목만 보존한다.
 
 **기본은 전체 작성 1회다. 유효한 원고에는 필요한 위치의 부분 교정을 한 번만 허용한다.** 첫 응답의 JSON 구조가 깨져 원고를 확보하지 못한 경우에만 대체 작성 이후에도 부분 교정 기회를 보전한다. 이때만 최대 세 번째 호출이 가능하며 교정 대상이 없는 경우 호출하지 않는다. 문체·분량 권고나 공백 때문에 Solar를 반복 호출하지 않는다. 첫 조판본을 작업 경로에 보존한 뒤 검증한다. 같은 작업의 정상 문단과 근거는 유지한다. 새로운 검수 모델을 호출하지 않는다.
 
@@ -263,7 +263,7 @@ Use the registered displays with English captions. Explain what the result chang
 | 중대한 수치·해석 오류, 핵심 결론 불일치, 필수 도표 누락 | 원고 문맥과 교정 위치, 오류 근거를 같은 모델의 새 세션에 전달한다. 전체 원고 작성용 응답 형식은 이 요청에서 제외한다. `replace`와 `insert`로 지적된 범위만 고치고 병합 후 동일한 세 기준만 다시 적용한다. |
 | 미등록·중복 도표 | 등록되지 않은 키와 중복 표시를 제외하고 기록한다. 필수 그림·표가 빠졌을 때만 해당 키의 삽입을 요청한다. |
 | 개요 배열이 문자열 하나씩 여러 배열로 분할된 경우 | 최상위 `overview` 바로 다음에 연속된 익명 문자열 배열만 있고 `sections`가 바로 이어지면 배열 경계만 합친다. 문자열·순서·필드를 보존하고 끝까지 파싱한다. 손상된 본문을 추측하지 않는다. |
-| 완성된 마지막 블록의 닫는 괄호 한 개 누락·중복 | 마지막 문자열과 References 필드가 온전하고 정상 구조와 괄호 한 개만 다른 경우 메모리에서 구문만 복구한다. 원본 응답과 해시는 보존한다. 검증 후 교정 기회를 근거 오류에 사용할 수 있다. |
+| 마지막 P 배열의 닫는 괄호 하나가 남거나 빠진 경우와 구형 최상위 객체의 `}` 한 개 누락 | 끝의 기호 한 개만 복구하고 전체를 재해석한다. 구형 `references` 표식이 없어도 적용한다. 구조 문제만 해결되면 재작성을 생략하고 교정 기회는 근거 오류에 쓴다. |
 | 구조를 복구할 수 없는 첫 응답 | 검증 가능한 최초 원고가 없을 때만 전체 JSON을 한 번 더 요청할 수 있다. 손상된 기록은 근거로 전달하지 않는다. 응답과 조판본이 남아 있는 재조판 모드에서는 모델을 호출하지 않는다. |
 | 반복 어미·모호한 단어 등 편집 경고 | 문맥을 확인한다. 단순 문자열 일치나 선택 주제 생략만으로 추가 호출·승인 보류를 하지 않는다. |
 | 20쪽 초과 또는 렌더링 장애 | 20쪽을 넘으면 남은 교정 기회에 긴 문단부터 중복을 압축하고 다시 렌더링한다. Word 사용 불가 등 환경 문제는 원고를 보존하고 환경 복구 후 같은 응답으로 재조판한다. |

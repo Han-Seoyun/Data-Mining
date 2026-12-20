@@ -9,6 +9,7 @@ import compose
 import evidence_gate
 import generation_record
 import manuscript
+import manuscript_records
 import partial
 
 
@@ -52,12 +53,16 @@ def _closed_root(text):
     """Accept a single missing final } only after an otherwise complete manuscript."""
     if not text.startswith("{") or not text.endswith(("]", '"References"')):
         return None
+    return _finished_object(text + "}")
+
+
+def _finished_object(text):
     try:
-        obj = json.loads(text + "}", object_pairs_hook=partial.unique_fields)
+        obj = json.loads(text, object_pairs_hook=partial.unique_fields)
     except ValueError:
         return None
     required = {"title", "short", "overview", "sections"}
-    if (not required <= obj.keys() <= required | {"references"}
+    if (not isinstance(obj, dict) or not required <= obj.keys() <= required | {"references"}
             or next(reversed(obj)) not in ("sections", "references")
             or obj.get("references", "References") != "References"):
         return None
@@ -73,8 +78,10 @@ def _closed_root(text):
 
 def json_value(raw, *, recover=False, allow_overview=True, repairs=None):
     text=raw.strip().lstrip("\ufeff")
-    match=re.fullmatch(r"`{3}(?:json)?\s*(.*?)\s*`{3}",text,re.I|re.S)
+    match=re.fullmatch(r"`{3}(?:jsonl?|ndjson)?\s*(.*?)\s*`{3}",text,re.I|re.S)
     text=match[1] if match else text
+    if text.startswith("["):
+        return manuscript_records.parse(text, recover=recover, repairs=repairs)
     try:
         return json.loads(text,object_pairs_hook=partial.unique_fields)
     except json.JSONDecodeError as exc:
@@ -83,6 +90,15 @@ def json_value(raw, *, recover=False, allow_overview=True, repairs=None):
             if repaired is not None:
                 if repairs is not None:
                     repairs.append(dict(stage="structure", reason=str(exc), action="close missing root object"))
+                return repaired
+        # A single extra closer after the final quoted value can be removed
+        # only if the resulting *entire* document parses and ends in prose.
+        if (recover and text.startswith("{") and exc.pos < len(text)
+                and re.fullmatch(r"[\]}][\s\]}]*", text[exc.pos:])):
+            repaired = _finished_object(text[:exc.pos] + text[exc.pos+1:])
+            if repaired is not None:
+                if repairs is not None:
+                    repairs.append(dict(stage="structure", reason=str(exc), action="remove extra terminal closer"))
                 return repaired
         if recover and allow_overview:
             repaired=_overview_boundary(text,exc.pos)
@@ -193,11 +209,11 @@ def repair_for(folder):
         # Do not spend a second authoring call against a mismatched run.
         if str(exc).startswith(("Source or task changed", "Changed input or output")):
             raise
-        return base+"\n\nRECOVERY: The prior local response could not be verified. Return a complete fresh JSON manuscript from the supplied evidence only.",None
+        return base+"\n\nRECOVERY: The prior local response could not be verified. Return a fresh full manuscript as JSON Lines from the supplied evidence only.",None
     except (RuntimeError,OSError,KeyError,TypeError,json.JSONDecodeError):
         # Never derive a patch from an incomplete or altered response. A fresh
         # full manuscript is the bounded recovery and is verified independently.
-        return base+"\n\nRECOVERY: The prior local response could not be verified. Return a complete fresh JSON manuscript from the supplied evidence only.",None
+        return base+"\n\nRECOVERY: The prior local response could not be verified. Return a fresh full manuscript as JSON Lines from the supplied evidence only.",None
     # Historical second calls may already have used the strict-parser recovery.
     # Match the entire old request before replay. Never reinterpret its output as a patch.
     saved=folder/"prompt.txt"
@@ -212,9 +228,13 @@ def repair_for(folder):
         plan,sections=decode(raw,recover=True)
     except (ValueError,TypeError,KeyError) as exc:
         detail = str(exc)[:180]
-        if isinstance(exc, json.JSONDecodeError) and exc.pos == len(exc.doc):
-            detail = "The previous response ended before the JSON object was complete. Close all arrays and the root object."
-        return base+"\nNo parseable manuscript. Return complete valid JSON, registered keys only. Format error: "+detail,None
+        if isinstance(exc, json.JSONDecodeError):
+            detail = f"{exc.msg} at line {exc.lineno}, column {exc.colno}"
+        return (base + "\nRECOVERY: " + detail +
+                ". Return a fresh complete JSON Lines manuscript. Start with the TITLE record. "
+                "Close each line independently with one square bracket. Escape quotes within strings. "
+                "Use registered keys only. No enclosing document or separators between lines. "
+                "Stop immediately after the final P record."), None
     spec=partial.targets(plan,sections)
     if not spec:
         # A page overflow is the only presentation failure needing Solar editing.
@@ -235,8 +255,10 @@ def malformed_json_problem(problem):
     if problem.get("attempt")!=1 or problem.get("stage")!="structure":
         return False
     reason=str(problem.get("reason", ""))
+    if reason.startswith("JSON Lines "):
+        return True
     return bool(re.search(
-        r"(?:Expecting (?:value|property name|[',:] delimiter)|Unterminated string|"
+        r"(?:Expecting (?:value|property name|(?:'[:,]'|[:,]) delimiter)|Unterminated string|"
         r"Extra data|Invalid \\escape|Invalid control character).*(?:line \d+ column \d+|char \d+)",
         reason,re.I|re.S))
 

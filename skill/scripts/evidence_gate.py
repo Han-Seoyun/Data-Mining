@@ -70,7 +70,7 @@ RULES = [
     (r"(?:causes?|establishes|proves|confirms|demonstrates) (?:a )?human synerg(?:y|ism)",
      claim_checks.Critical("Human mixture synergy remains unresolved.")),
 
-    (r"\b1,?640\b(?:(?!\b1,?448\b).){0,55}\bboth\b.{0,40}\bdetected\b(?!\s*(?:subset|model|group))",
+    (r"\b1,?640\b(?:(?!\b1,?448\b).){0,55}\bboth\b.{0,40}\bdetected\b(?!\s*(?:(?:subset|model|group)\b|(?:N\s*=?\s*)?1,?448\b))",
      claim_checks.Critical("Both markers detected N=1,448. The full model N=1,640 includes nondetects [33].")),
     (r"\b(?:product model|primary (?:model|analysis|sample))\b(?:(?!\b(?:subset|sensitivity|versus|whereas|compared|detected model|1,?640)\b)[^;]){0,120}\b1,?448\b(?!\s+(?:with|who had|in the)\s+(?:both|detected)\b)",
      claim_checks.Critical("NHANES Product model N=1,640. Detected sensitivity subset N=1,448 [33].")),
@@ -155,7 +155,10 @@ def issues(text, *, citation_locations=None):
                 # Resolve the nearest following study ID, so correctly cited clauses coexist.
                 anchor=re.search(pat,s,re.I)
                 following=re.search(r"\[(16|20)\]",s[anchor.end():]) if anchor else None
-                if (following and int(following[1])==source) or re.search(r"(?:\[16\]\s*\[20\]|\[20\]\s*\[16\])\.?$",s):
+                # One caption may end in a source cluster covering several studies.
+                tail = re.search(r"(?:\[\d+\]\s*)+\.?$", s)
+                cluster = set(re.findall(r"\[(\d+)\]", tail[0])) if tail else set()
+                if (following and int(following[1])==source) or {"16","20"} <= cluster:
                     if not re.search(r"\[(?:16|20)\].+\b(?:bed[- ]net|south india)\b",s,re.I):
                         continue
                 if following and int(following[1])==source:
@@ -427,7 +430,7 @@ def verify_render(job, lines):
     doc = Document(pending)
     import generation_record
     if any(line[0]=="RECORD" for line in lines):
-        generation_record.validate(p.text for p in doc.paragraphs if p.style.name==generation_record.STYLE)
+        generation_record.validate_document(doc)
     for paragraph in doc.paragraphs:
         if paragraph.style.name != "Caption":
             continue

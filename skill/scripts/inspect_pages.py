@@ -36,7 +36,7 @@ status_path=output_dir/'page-inspection.json'
 source=Document(doc)
 metadata=[p for p in source.paragraphs if p.style.name==generation_record.STYLE]
 if metadata:
- generation_record.validate(paragraph_text(p) for p in metadata)
+ generation_record.validate_document(source)
  for p in metadata:
   assert_explicit_size(p,11,'Generation record must be explicitly formatted at 11 pt')
 if re.search(r'[\uac00-\ud7a3]', '\n'.join(paragraph_text(p) for p in source.paragraphs if p.style.name!=generation_record.STYLE)
@@ -180,7 +180,8 @@ with tempfile.TemporaryDirectory() as td:
      marker=w.Content.Duplicate
      if marker.Find.Execute(FindText=last.text[:150],Forward=True,Wrap=0,MatchWildcards=False,Format=False):
       final=w.Range(marker.End,w.Content.End)
-      if final.Find.Execute(FindText="References",Forward=True,Wrap=0,MatchCase=True,MatchWildcards=False,Format=False):
+      boundary=metadata[0].text[:70] if metadata else "References"
+      if final.Find.Execute(FindText=boundary,Forward=True,Wrap=0,MatchCase=True,MatchWildcards=False,Format=False):
        decision_pages=[page_at(marker.Start),page_at(max(marker.Start,final.Start-2))]
     except pywintypes.com_error:
      decision_pages=[]

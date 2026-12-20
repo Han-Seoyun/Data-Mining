@@ -11,7 +11,10 @@ from zipfile import ZipFile, ZIP_DEFLATED
 
 def manuscript_prefix(raw):
     """Close open containers after the last complete value. Never finish a string."""
-    text = re.sub(r"^\s*\x60{3}(?:json)?\s*", "", raw.lstrip("\ufeff"), flags=re.I)
+    text = re.sub(r"^\s*\x60{3}(?:jsonl?|ndjson)?\s*", "", raw.lstrip("\ufeff"), flags=re.I)
+    if text.lstrip().startswith("["):
+        import manuscript_records
+        return manuscript_records.parse(text, prefix=True, recover=True)
     stack = []
     last = None
     for token in re.finditer(r'"(?:[^"\\]|\\.)*"|[{}\[\]]|"', text):
@@ -66,22 +69,20 @@ def recovered_blocks(job):
 
 def recovery_score(blocks):
     """Prefer a complete closing argument, then core displays and retained prose."""
-    import evidence_gate
+    import release_review
     import partial
-    closing = []
+    headings = [{"heading": ""}]
+    sections = [[]]
     displays = set()
     for block in blocks:
         if block[0] == "H":
-            closing = []
+            headings.append({"heading": block[1]})
+            sections.append([])
         elif block[0] == "P":
-            closing.append(block)
+            sections[-1].append(block)
         elif block[0] in ("TABLE", "FIG"):
             displays.add(block[1])
-    try:
-        evidence_gate.validate_decision(closing)
-        decision = True
-    except ValueError:
-        decision = False
+    decision = not release_review.decision_targets({"sections": headings}, sections)
     return decision, len(displays & partial.REQUIRED.keys()), len(blocks)
 
 
@@ -270,7 +271,14 @@ def deliver(job, destination, stage):
         data = render_recovery(job, blocks, notice)
     except Exception as exc:
         print("Basic DOCX recovery:", type(exc).__name__)
-        data = plain_document([notice] + [block[-1] for block in blocks if block[0] in ("TITLE","H","P")])
+        lines = [notice] + [block[-1] for block in blocks if block[0] in ("TITLE","H","P")]
+        if blocks:
+            try:
+                import generation_record
+                lines.extend(generation_record.entries())
+            except (ImportError, ValueError, OSError, KeyError, TypeError, RuntimeError):
+                pass  # Keep the verified prose even if the metadata files are unavailable.
+        data = plain_document(lines)
     destination.mkdir(parents=True, exist_ok=True)
     target = destination / f"Reproduction_{datetime.now():%Y-%m-%d_%H-%M-%S_%f}_{status}.docx"
     with target.open("xb") as out:

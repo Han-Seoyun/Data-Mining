@@ -141,7 +141,7 @@ def flush_table():
 # A short closing decision reads as one unit. Leave longer sections free to flow.
 heading_positions=[i for i,e in enumerate(lines) if e[0]=="H" and e[1].strip().lower()!="references"]
 last_heading=heading_positions[-1] if heading_positions else len(lines)
-end=next((i for i in range(last_heading+1,len(lines)) if lines[i][0]=="H"),len(lines))
+end=next((i for i in range(last_heading+1,len(lines)) if lines[i][0] in ("H","RECORD")),len(lines))
 closing=lines[last_heading+1:end]
 short_close=bool(closing) and all(b[0]=="P" for b in closing) and sum(len(b[1]) for b in closing)<1050
 

@@ -25,8 +25,10 @@ def full():
 class Structure13(unittest.TestCase):
     def test_complete_packet_ends_with_one_unambiguous_protocol(self):
         packet = compose.packet("complete")
-        self.assertIn("title, short, overview, sections.", packet)
-        self.assertIn("]]}]}", packet[-100:])
+        self.assertIn("OUTPUT FORMAT — JSON Lines", packet)
+        self.assertIn("single closing square bracket", packet[-100:])
+        self.assertNotIn("]]}]}",packet)
+        self.assertNotIn("OUTPUT FORMAT — JSON Lines", compose.packet("patch"))
         self.assertNotIn('"references":"References"', packet)
         self.assertNotIn('Set "references" to the literal', packet)
         self.assertNotIn("last five non-whitespace characters", compose.packet("patch"))

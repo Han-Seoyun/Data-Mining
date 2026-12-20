@@ -363,7 +363,7 @@ def packet(section,plan=None):
         texts.append("CORRECTION MODE. The final patch request defines the entire response. "
                      "Use this evidence only for flagged items. Do not generate a new manuscript.")
     elif section=='complete':
-        texts.append('Write the complete English report now as a single JSON object. Schema: {"title":"...","short":"...","overview":["..."],"sections":[{"heading":"...","blocks":[["P","..."],["FIG","key","caption"],["P","..."],["TABLE","key","caption"],["P","..."]]}]}. Build the results around the ordered visual plan by default. Keep each chart and its interpretation together. Trim secondary material where it repeats an answer. Use exact available keys, no duplicate displays, and end each section with prose. Use concise English. Include the decision and counterevidence. Cite each result with its own supplied source number before the period. Use only JSON, no outline or commentary.')
+        texts.append('Write the complete English report now as JSON Lines with one self-contained array per line. Build the results around the ordered visual plan by default. Keep each chart and its interpretation together. Trim secondary material where it repeats an answer. Use exact available keys, no duplicate displays, and end each section with prose. Use concise English. Include the decision and counterevidence. Cite each result with its own supplied source number before the period. Use only JSON, no outline or commentary.')
     elif section=='plan':
         texts.append('Decide the structure. Return a JSON object with title, short (running title), overview (array of opening paragraphs), sections (ordered array of objects with heading and focus), and references (use References as the heading). Source identifiers and labels are fixed by sections.json and must not be regenerated. Plan where to interpret selected visuals, avoid duplicate displays and reserve the closing argument for the conclusion. The array lengths are your choice.')
     else:
@@ -381,7 +381,7 @@ def packet(section,plan=None):
     if section in ('complete','patch') or (section!='plan' and index==len(plan['sections'])-1):
         texts.append(FINAL)
     if section=="complete":
-        texts.append('Return JSON directly as text. No tools. The short field is a running title, not a summary. Omit the references field and any bibliography or source list. The renderer supplies cited records once. Keep citations in prose or captions. Use each overview element and each ["P", text] for a connected paragraph of related sentences. Keep the comparison, counterevidence and consequence together. Break between ideas, never automatically after a period or citation. Put the interpretation directly after its figure or table, before changing topics.')
+        texts.append('Return JSON Lines directly as text. No tools. SHORT is a running title. Omit the bibliography and any source list. The renderer supplies cited records once. Keep citations in prose or captions. Use each OVERVIEW record and each ["P", text] for a connected paragraph of related sentences. Keep the comparison, counterevidence and consequence together. Break between ideas, never automatically after a period or citation. Put the interpretation directly after its figure or table, before changing topics.')
     texts.append(read(here.parent/'references/science_contract.md'))
     texts.append(read(here.parent/'references/authoring/decision_flow.md'))
     if section in ("complete","patch"):
@@ -393,11 +393,23 @@ def packet(section,plan=None):
                      "In a patch, change only the authorized locations.")
     # Finish with the requested output shape, after all reference material.
     if section=="complete":
-        texts.append('Use exactly '+json.dumps(REPORT_TITLE)+' in title. The overview is one flat JSON array of strings, e.g. ["First paragraph.", "Next paragraph."]. Never close the array between paragraphs. '
-                     'Return exactly four fields in this order: title, short, overview, sections. '
-                     'Do not include process commentary, tool calls, Markdown fences or instructions in the manuscript. '
-                     'Finish with a complete ["P","..."] block. Close the block, blocks array, section, sections array and root object. '
-                     'The last five non-whitespace characters must be ]]}]}.')
+        texts.append(
+            'OUTPUT FORMAT — JSON Lines. Use one complete flat array per physical line. '
+            'Write TITLE and SHORT once, then one OVERVIEW record per opening paragraph. '
+            'Start each section with H. Repeat P, FIG and TABLE as needed in reading order. '
+            'The following lines show the syntax. Use the exact TITLE. Replace all placeholders with your own English text and registered keys.\n'
+            + json.dumps(["TITLE", REPORT_TITLE], ensure_ascii=False) + '\n'
+            '["SHORT","Running title"]\n'
+            '["OVERVIEW","Opening paragraph."]\n'
+            '["H","Section heading"]\n'
+            '["P","Connected paragraph."]\n'
+            '["FIG","figure_key","Caption with citations."]\n'
+            '["P","Interpretation."]\n'
+            '["TABLE","table_key","Caption with citations."]\n'
+            '["P","Interpretation."]\n'
+            'Use double-quoted JSON strings. Escape embedded quotes. No Markdown, outer array, '
+            'object, comma between lines, field labels outside arrays or process commentary. '
+            'End the conclusion with a complete P record. Stop at its single closing square bracket.')
     return '\n\n'.join(texts)
 
 def english(value):

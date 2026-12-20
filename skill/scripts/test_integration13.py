@@ -62,8 +62,9 @@ class ManuscriptContract(unittest.TestCase):
             values=record.entries(record.model_for(folder))
             record.validate(values)
             self.assertIn(model," ".join(values))
-            self.assertIn("이 저장소의 스킬을 읽고 보고서를 작성하라.",values[-2])
-            self.assertTrue(values[-1].startswith("English translation: "))
+            self.assertEqual(len(values),1)
+            self.assertIn("이 저장소의 스킬을 읽고 보고서를 작성하라.",values[0])
+            self.assertIn("Read the skill in this repository",values[0])
             for change in (dict(provider="other"),dict(model="other"),dict(variant="low")):
                 audit.write_text(json.dumps(dict(data,**change)),encoding="utf8")
                 self.assertIsNone(record.model_for(folder))

@@ -17,21 +17,24 @@ class RecordTests(unittest.TestCase):
         plan['sections'].insert(0,dict(heading='Analysis corrections',focus='Analysis corrections'))
         lines=manuscript.blocks(plan,[first,sections[0][2:]])
         record=[t for k,*args in lines if k=="RECORD" for t in args]
-        self.assertEqual(record.count(PROMPT),1)
+        self.assertEqual(len(record),1)
+        self.assertEqual(record[0].count(PROMPT),1)
         text=" ".join(record)
         for label in ("Oh-My-Codex","OpenCode CLI","Solar Mini 4.5","MAX","Solar Pro 4","GJC",
                       "GPT Astra 6","GPT Sol 6.1","GPT Luna 6","GPT 6.3 Astra","GPT 6.2 Astra",
                       "GPT 6.1 Terra","solar-mini-4-5"):
             self.assertIn(label,text)
-        self.assertEqual(lines.index(("P","Comparison [24]."))+1,
-                         next(i for i,line in enumerate(lines) if line[0]=="RECORD"))
-        self.assertLess(lines.index(("RECORD",PROMPT)),lines.index(("H","Test")))
+        index=lines.index(("RECORD",text))
+        self.assertGreater(index,lines.index(("H","Test")))
+        self.assertEqual(lines[index-1][0],"P")
+        self.assertEqual(lines[index+1],("H","References"))
         self.assertTrue(editorial_audit.flags("자료 무단 삽입"))
         self.assertEqual(lines,manuscript.blocks(plan,[first,sections[0][2:]],preview=True))
 
     def test_strict_language_boundary(self):
         import generation_record as record
-        self.assertTrue(record.allowed(("RECORD",PROMPT)))
+        self.assertTrue(record.allowed(("RECORD",record.entries()[0])))
+        self.assertFalse(record.allowed(("RECORD",PROMPT)))
         for bad in (("P",PROMPT),("RECORD",PROMPT+" 추가"),("RECORD","한국어"),("RECORD",PROMPT,"x")):
             self.assertFalse(record.allowed(bad))
         self.assertFalse(compose.english(PROMPT))
@@ -45,6 +48,6 @@ class RecordTests(unittest.TestCase):
         import generation_record as record
         entries=record.entries()
         record.validate(entries)
-        for wrong in [entries[:-1],entries+entries,entries[:-1]+[PROMPT+" 추가"],list(reversed(entries))]:
+        for wrong in [entries[:-1],entries+entries,entries[:-1]+[PROMPT+" 추가"],[entries[0].replace(PROMPT,"")]]:
             with self.assertRaises(ValueError):
                 record.validate(wrong)

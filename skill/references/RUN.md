@@ -8,7 +8,7 @@
 
 [최상위 스킬](../SKILL.md)의 영문 작성 구간을 [입력 조립기](../scripts/compose.py)가 직접 읽는다. 시작과 끝 표시는 각 한 번만 유지한다. 전체 원고와 부분 교정은 같은 [과학적 기준](science_contract.md), [DB·교안 지침](authoring/course.md), [도표와 논증 연결](authoring/decision_flow.md), [출처 번호](sections.json)와 동결된 분석표를 사용한다. 전체 원고는 완결 JSON, 교정은 요청받은 필드의 변경만 반환한다. 스킬의 실행 예시와 과거 DOCX는 모델 입력에 포함하지 않는다.
 
-[실험 과정과 작성 기록](contract/generation_record.json)은 [조판 모듈](../scripts/generation_record.py)이 교정표의 해석 다음에 삽입한다. 연구 단계에 사용한 모델 이력, 기준 실행 환경, 보고서 작성 모델과 외부 요청 원문을 구분한다. 내부 원고·교정 요청에는 이력과 외부 요청 원문을 섞지 않는다. 본문은 등록한 원문 인용에만 한글을 허용한다. 로컬 조판기는 [머리말](../assets/student-header.xml) 왼쪽에 짧은 제목, 오른쪽에 학번·이름을 넣는다. [꼬리말](../assets/student-footer.xml) 오른쪽에는 자동 쪽 번호만 둔다. 학번과 이름은 Solar에 전달하지 않는다.
+[실험 과정과 작성 기록](contract/generation_record.json)은 [조판 모듈](../scripts/generation_record.py)이 결론 직후 참고문헌 앞에 11pt 한 문단으로 삽입한다. 연구 단계에 사용한 모델 이력, 기준 실행 환경, 보고서 작성 모델과 외부 요청 원문을 구분한다. 내부 원고·교정 요청에는 이력과 외부 요청 원문을 섞지 않는다. 본문은 등록한 원문 인용에만 한글을 허용한다. 로컬 조판기는 [머리말](../assets/student-header.xml) 왼쪽에 짧은 제목, 오른쪽에 학번·이름을 넣는다. [꼬리말](../assets/student-footer.xml) 오른쪽에는 자동 쪽 번호만 둔다. 학번과 이름은 Solar에 전달하지 않는다.
 
 경로 문제를 확인할 때는 다음 순서를 따른다.
 
@@ -22,7 +22,7 @@
 - 기본 write는 Solar Mini 4.5 MAX에 완결 원고를 한 번 요청한다. 첫 출력의 모델, 세션, 입력·응답 해시와 조판 구조가 유효하면 근거·Word 검사보다 먼저 작업 경로에 review-only-1.docx를 보존한다. 임의 문장을 추가하거나 기존 보고서로 대체하지 않는다.
 - [핵심 판정](../scripts/release_review.py)에서 결론의 방향, 중대한 수치·해석 오류, 필수 그림 3개와 표 2개의 누락만 자동 부분 교정 대상으로 삼는다. [부분 교정](../scripts/partial.py)은 해당 위치의 replace·insert만 요청한다. 인용 위치·표현, 부가 분석·반례의 배치, 중복 표시와 선택 그림은 별도 진단이다. `evidence-review.json`의 `corrections`와 `advice`를 구분한다. 조판 후에는 같은 문장의 편집 경고로 최초 판정을 뒤집지 않는다. 20쪽 초과는 먼저 같은 원고로 재배치하고 여전히 초과할 때만 남은 교정 기회를 사용한다. 일반 작성은 최대 2회다. 첫 JSON의 구조를 복구하지 못해 두 번째에 최초 유효 원고가 나온 경우에만, 지정된 위치의 교정을 한 번 더 허용한다. 세 번째 전체 작성은 금지한다. 검토본은 호출 번호별로 보존한다. 1로 설정하면 재호출을 생략한다. 단순 문체 경고와 Word 환경 문제에는 작성 요청을 추가하지 않는다.
 - OpenCode 생성 대기 및 API 읽기 제한 600초, 세션 확인 제한 90초, 조판 제한 90초, Word 검사 제한 120초다. 데이터 재계산 시간은 별도다. 전체 완료 시간을 보장하는 수치는 아니다.
-- [원고 판독](../scripts/complete_run.py)은 응답 끝의 구분자 오류를 확인한다. 마지막 문단·절 배열이 완결되고 최상위 `}` 하나만 빠진 정상 종료 응답은 원문을 유지한 채 메모리에서 닫고 기존 구조·근거·조판 검사를 계속한다. `completion.json`의 `recoveries`에서 `close missing root object`를 확인할 수 있다. 다른 응답을 섞거나 끊긴 문장을 채우지 않는다. `references` 표식이 있던 과거 형식도 읽을 수 있다. 원본의 요청문·응답과 해시를 수정해 재사용하지 않는다.
+- 전체 응답은 [JSON Lines](../scripts/manuscript_records.py)로 판독한다. [기존 원고도 읽는 실행기](../scripts/complete_run.py)는 줄 사이의 쉼표, 정상 종료한 마지막 문단 배열의 닫는 괄호 하나 누락·중복 또는 구형 객체의 누락된 마지막 `}`를 메모리에서 복구하고 전체 구조를 확인한다. `completion.json`의 `recoveries`에 조치를 남긴다. 원응답과 해시는 바꾸지 않는다. 문장 중단이나 내부 오류가 남으면 위치를 알려 다시 요청한다. 복구본은 한 응답에서만 구성한다.
 - [공통 조판](../scripts/display_layout.py)은 부분 복구에도 표 열 너비와 행 보호, 그림과 캡션 묶음, 머리행 반복을 적용한다. `pagination.json`의 `interpretation_on_next_page`는 해석의 시작이 넘어간 경우이고 `interpretation_continues`는 해석이 같은 쪽에서 시작한 경우다. 둘 다 배치 권고다.
 - 생성 모드의 [독립 실행기](../scripts/reproduce.py)는 제출 루트 report/에 DOCX 한 개를 새 이름으로 반환한다. 작업 루트 completion.json의 passed는 검증 통과, review_only는 온전한 검토본, incomplete는 하위 파이프라인에서 조판본을 확보하지 못한 상태다. 검토본은 세션과 조판 해시가 일치하는 파일만 대상으로 삼아 페이지 검사 도달 여부, 핵심 결론과 반례, 필수 도표 수, 최신 순으로 선택한다. 결론 재확인이 필요하면 파일명에 CheckConclusion을 붙인다. 종료 코드 0은 승인본, 2는 검토본·부분본·오류 문서다. 코드 2에서는 표시된 경로와 미해결 단계를 전달한다.
 - 같은 실행을 재개하면 complete-1부터 존재하는 마지막 슬롯(예외 교정 시 complete-3)까지 보존된 응답을 우선 재검증한다. Word만 복구할 때는 같은 작업 경로에서 `pipeline.py replay "<제출 폴더 밖의 기존 작업 경로>"`을 사용한다. replay는 Solar를 호출하지 않는다. 완결된 과거 응답을 다른 빈 작업 경로에서 재조판할 때는 해당 complete-N의 prompt.txt, answer.txt, response.jsonl, audit.json만 동일한 하위 경로로 복사한다. 두 번째 응답의 검증에는 첫 번째 기록도 필요하다. 새 독립 작성은 항상 새 작업 경로에서 시작한다.
