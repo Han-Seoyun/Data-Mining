@@ -28,10 +28,10 @@ os.chdir(job)
 chart_manifest = charts()
 table_manifest = tables()
 
-# A second, deterministic typesetting pass may request tighter exhibit treatment
-# after Word reports page-flow advice.  It never changes body type, body spacing,
-# margins, exhibit order or report content.
+# Start full reports with compact exhibit spacing even when Word cannot run.
+# A second pass can use Word line counts and different starting widths.
 COMPACT_LAYOUT = os.environ.get("DM_LAYOUT_COMPACT", "").strip() == "1"
+TIGHT_SPACING = COMPACT_LAYOUT or "--complete" in sys.argv[2:]
 doc = Document()
 doc.core_properties.author = "Upstage Solar Mini 4.5"
 section = doc.sections[0]
@@ -75,6 +75,7 @@ def reference_url(text):
 
 
 figure_count = 0
+figure_keys = []
 table_count = 0
 section_count = 0
 pending_table = None
@@ -138,7 +139,7 @@ lines, reference_map = renumber_events(lines)
 def flush_table():
     global pending_table
     if pending_table is not None:
-        add_table(doc, *pending_table, compact_layout=COMPACT_LAYOUT)
+        add_table(doc, *pending_table, compact_layout=TIGHT_SPACING)
         pending_table = None
 
 
@@ -185,7 +186,7 @@ for position,parts in enumerate(lines):
         if text.strip().lower() == "references":
             para(text, layout["reference_pt"], True, ink, 8, 6, layout["line_pt"], True)
         else:
-            para(text, layout["heading_pt"], True, ink, 8 if section_count == 1 else 3, 5 if COMPACT_LAYOUT else 10, 20, True,
+            para(text, layout["heading_pt"], True, ink, 8 if section_count == 1 else 3, 5 if TIGHT_SPACING else 10, 20, True,
                  paragraph_style="Heading 1")
     elif kind == "TABLE":
         table_count += 1
@@ -200,12 +201,13 @@ for position,parts in enumerate(lines):
         path = Path("charts") / (key + ".png")
         if not path.exists() or sha(path) != chart_manifest[key]["sha256"]:
             raise ValueError(f"Chart verification failed: {key}")
-        add_picture(doc, str(path), key, compact_layout=COMPACT_LAYOUT)
-        add_caption(doc, "Figure", figure_count, text, compact_layout=COMPACT_LAYOUT)
+        add_picture(doc, str(path), key, compact_layout=COMPACT_LAYOUT, tight_spacing=TIGHT_SPACING)
+        figure_keys.append(key)
+        add_caption(doc, "Figure", figure_count, text, compact_layout=TIGHT_SPACING)
     elif kind == "RECORD":
         generation_record.append_paragraph(doc,text)
     elif kind == "REF":
-        paragraph = para(text, layout["reference_pt"], False, "16596D", 0, 0 if COMPACT_LAYOUT else 2, layout["line_pt"])
+        paragraph = para(text, layout["reference_pt"], False, "16596D", 0, 0 if TIGHT_SPACING else 2, layout["line_pt"])
         # Keep the bracketed reference number visible when an entry wraps.
         paragraph.paragraph_format.left_indent = Mm(6.5)
         paragraph.paragraph_format.first_line_indent = Mm(-6.5)
@@ -226,11 +228,19 @@ if "--layout-output" in sys.argv[2:]:
     output = Path(sys.argv[sys.argv.index("--layout-output")+1]).resolve()
     if output.parent != job or not output.is_dir():
         raise ValueError("Layout workspace must be a child of this job")
-fitted = False
+counts = None
 if COMPACT_LAYOUT and (job/"pagination.json").is_file():
-    from page_fit import fit_displays
     measures = json.loads((job/"pagination.json").read_text(encoding="utf8"))
-    fitted = fit_displays(doc, measures.get("body_lines", []))
+    counts = measures.get("body_lines") or None
+fitted = False
+if figure_keys:
+    from page_fit import fit_displays, restore_comparison_spacing
+    try:
+        if COMPACT_LAYOUT and counts:
+            restore_comparison_spacing(doc, measures)
+        fitted = fit_displays(doc, counts, figure_keys)
+    except (TypeError, AttributeError, KeyError, IndexError, ValueError, OSError) as exc:
+        print("Optional exhibit sizing skipped:", type(exc).__name__)
 target = output / "pending.docx"
 if target.exists():
     raise FileExistsError(target)
@@ -241,6 +251,7 @@ doc.save(target)
     "tables": table_count,
     "sections": section_count,
     "layout_mode": "compact" if COMPACT_LAYOUT else "standard",
-    "measured_fit": fitted,
+    "measured_fit": fitted and counts is not None,
+    "initial_fit": fitted and counts is None,
     "reference_map": {str(stable): visible for stable, visible in reference_map.items()},
 }, indent=2), encoding="utf8")

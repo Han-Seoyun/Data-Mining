@@ -112,7 +112,7 @@ def visual_advice(body, headings, captions):
     number = re.compile(r"(?<![\w.])[-−]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:/\d+)?(?!\w)")
     identifier = re.compile(r"\b(?:(?:CID|AID|AEID|KE|AOP|PMID|Entrez(?: Gene)?|activity)\s+"
                             r"(?:ID\s+)?|R-HSA-)\d+\b",re.I)
-    numeric_lists, repeats, previous = {}, [], {}
+    numeric_lists, repeats, previous, dense = {}, [], {}, {}
     boundaries = {int(pos):title for pos,title in headings.items()}
     boundaries.update({pos:key for key,pos in captions.items()})
     opening = next(iter(headings.values()), "").strip().casefold()=="summary"
@@ -123,6 +123,14 @@ def visual_advice(body, headings, captions):
         while marker and marker[0] < pos:
             location = marker[1]
             marker = next(marks,None)
+        # A sequence of short sentences can still read the entire chart back.
+        # These counts inform the human review only. No retry or deletion.
+        if location in captions:
+            clean = identifier.sub("", re.sub(r"\[\d+\]", "", text))
+            clean = re.sub(r"\b(?:3-PBA|PHQ-9|log2|95%|log₂)\b", "", clean, flags=re.I)
+            words, values = len(clean.split()), len(number.findall(clean))
+            if values >= 8 or (words > 90 and values >= 4):
+                dense.setdefault(location, []).append(dict(paragraph=pos, words=words, values=values))
         for sentence in sentences(text):
             plain = identifier.sub("",re.sub(r"\[\d+\]", "", sentence))
             values = [v.replace(",","").replace("−","-") for v in number.findall(plain)]
@@ -138,7 +146,7 @@ def visual_advice(body, headings, captions):
                     if earlier!=pos and len(shared & old)>=3 and [earlier,pos] not in repeats:
                         repeats.append([earlier,pos])
                 previous.setdefault(source,[]).append((pos,shared))
-    return dict(summary_heading=opening,numeric_lists=numeric_lists,
+    return dict(summary_heading=opening,numeric_lists=numeric_lists,dense_interpretations=dense,
                 repeated_result_locations=repeats)
 
 

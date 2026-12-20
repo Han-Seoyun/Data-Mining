@@ -418,6 +418,14 @@ def packet(section,plan=None):
     texts.append(
         "FINAL EDIT. Follow visual → key finding → interpretation → impact on candidate selection. "
         "Use this reasoning within the argument, without stage labels or a formula for each paragraph. "
+        "The displayed estimates already count as reported evidence. Use prose for the decision they change. "
+        "After each display, lead with its discriminating finding and explain its bearing on the candidate. "
+        "Stop when that question is answered. Start a separate P for a different population, rival explanation, "
+        "condition or scope. Do not describe the display itself or copy its legend. "
+        "For the coverage and ranking panels, leave inventories and sensitivity series on the page. "
+        "For GEO, survey and clinical panels, contrast the designs and uncertainty without listing genes, "
+        "counts, confidence limits, subgroup estimates or study rows already shown. "
+        "State each limitation where it changes the interpretation and avoid repeating it as a paragraph ending. "
         "If a companion table follows, let the figure establish the contrast and the table resolve its effect on the choice. "
         "Keep a displayed value in prose only if it changes the decision, identifies a crucial denominator or distinguishes an assay. "
         "Avoid repeating the same estimate in the opening, adjacent paragraph and closing. "
@@ -429,6 +437,14 @@ def packet(section,plan=None):
         "The renderer adds the Summary heading. Open with the two priorities and their distinct reasons. "
         "Leave test statistics, cohort counts and identifiers in the results. In Conclusion preserve the decision, "
         "conditional mechanism, source-dependent reversal and uncertainty even after shortening. "
+        "Source check for every section, especially Summary and Conclusion: in the fixed cohort, "
+        "retaining at least one of the two sources sufficed to preserve the lead in the tested screens [26]. "
+        "Only joint removal of PubChem and EPA reversed it. Never require both to be retained. "
+        "Urinary 3-PBA is a pyrethroid marker. TCPy is an organophosphate-related marker [14]. "
+        "Neither measures a named mixture. The Walters surveillance category combines moderate, high, or fatal "
+        "outcomes among all 407 cases [10]. Never label all 31 severe, neurological, or specific to a single pair. "
+        "Use blood lead (Pb) and manganese for the metal study [51]. Distinguish the metal from the leading candidate. "
+        "These checks apply only when discussing those claims. They are not a request to repeat any figures. "
         "Apply these preferences only to requested fields. Never shorten an accepted block in a citation-only patch.")
     # Finish with the requested output shape, after all reference material.
     if section=="complete":

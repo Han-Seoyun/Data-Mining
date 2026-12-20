@@ -43,6 +43,21 @@ SOURCES = [
     (r"R-HSA-211945|hsa00980", 31),
 ]
 RULES = [
+    (r"\bTCPy\b\s*\)?\s+(?:is|was|are|were)\s+(?!not\b|never\b|neither\b)(?:"
+     r"(?:(?:an?|the|a urinary)\s+)?(?:pyrethroid|pyrethrin)(?:s|[- ]class)?\s+"
+     r"(?:metabolites?|biomarkers?|markers?)|"
+     r"(?:(?:an?|the|a urinary)\s+)?(?:metabolites?|biomarkers?|markers?)\s+of\s+"
+     r"(?:(?:an?|the|different|distinct)\s+){0,2}(?:pyrethroid|pyrethrin)(?:s| class(?:es)?)?\b)",
+     claim_checks.Critical("3-PBA and TCPy represent different pesticide classes [14]. TCPy is an organophosphate-related marker.")),
+    (r"(?:\b31\s*(?:of|/)\s*407\b\s+(?:were |were classified as )?severe(?:-only)?(?: cases?)?\b|"
+     r"\b31\s+severe(?:-only)? cases?\b.{0,24}\b407\b)",
+     claim_checks.Critical("Walters reports 31 of 407 cases in the combined moderate, high-severity, or fatal category [10].")),
+    (r"(?:\b(?:primary choice|molecular ranking|lead(?:er)?|first[- ]place ranking|rank 1)\b"
+     r"\s+(?:depends? on|requires?)\s+retaining (?:both (?:source types|EPA and PubChem|PubChem and EPA)|"
+     r"(?:PubChem and EPA|EPA and PubChem) together)\b|"
+     r"\bPBO\s*(?:\+|and|with|[-–/])\s*prallethrin\b.{0,55}\b(?:only when|requires?)\b"
+     r".{0,25}\bboth (?:EPA and PubChem|PubChem and EPA)\b.{0,35}\b(?:lead|first|rank))",
+     claim_checks.Critical("PBO + prallethrin stays first when either PubChem or EPA alone is removed. Only joint removal changes the leader [26].")),
     (r"\b(?:solid (?:navy |teal )?(?:lines?|links?|edges?) (?:denote|show|mark|indicate|represent)s? (?:the )?(?:inferred|hypothesized|proposed)|"
      r"dashe[ds] (?:orange )?(?:lines?|links?|edges?) (?:denote|show|mark|indicate|represent)s? (?:the )?(?:observed|measured|curated|database.recorded))\b",
      claim_checks.Critical("Solid navy records and solid teal computed overlaps differ from dashed orange hypotheses [26] [27] [28] [29].")),

@@ -27,6 +27,55 @@ class WindowsSetup(unittest.TestCase):
         self.assertIn("windows.ps1", (REFS / "windows.md").read_text(encoding="utf8"))
 
     @unittest.skipUnless(os.name == "nt" and shutil.which("powershell.exe"), "Windows CLI")
+    def test_run_recovers_review_after_outer_zero_or_review_exit(self):
+        """Exercise the real PS wrapper with dummy bytes and an offline inspection stub."""
+        import sys
+        from test_external_word_replay import ExternalWordReplayTests
+        for outer, inspection in ((0, 0), (2, 0), (0, 1)):
+            with self.subTest(outer=outer, inspection=inspection), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp) / "repository"
+                root.mkdir()
+                job, review, pipeline = ExternalWordReplayTests().fixture(root)
+                work = Path(temp) / "outside work"
+                work.mkdir()
+                (root / "skill/references/contract").mkdir(parents=True)
+                shutil.copy(REFS / "contract/generation_record.json", root / "skill/references/contract")
+                for name in ("windows.ps1", "external_word_replay.py"):
+                    shutil.copy(SCRIPT.parent / name, pipeline.parent)
+                previous = review.parent / "earlier.docx"
+                previous.write_bytes(b"untouched")
+                staged = root / "fixture.bin"
+                review.rename(staged)
+                (root / "omx.cmd").write_text(
+                    '@echo off\n"%TEST_PY%" -B "%~dp0fixture.py"\nexit /b %errorlevel%\n', encoding="ascii")
+                (root / "fixture.py").write_text(
+                    'from pathlib import Path\n'
+                    f'Path({str(job)!r}).rename({str(work/job.name)!r})\n'
+                    f'Path({str(staged)!r}).rename({str(review)!r})\n'
+                    f'raise SystemExit({outer})\n', encoding="utf8")
+                pipeline.write_text(
+                    'from pathlib import Path\nimport os,sys,hashlib,json\n'
+                    'assert sys.argv[1]=="replay" and "UPSTAGE_API_KEY" not in os.environ\n'
+                    'job=Path(sys.argv[2])\n(job/"once").touch(exist_ok=False)\n'
+                    f'if {inspection}: raise SystemExit(1)\n'
+                    'output=job/"report.docx"\noutput.write_bytes(b"checked")\n'
+                    '(job/"completion.json").write_text(json.dumps(dict(status="passed",'
+                    'output=output.name,sha256=hashlib.sha256(output.read_bytes()).hexdigest())))\n',
+                    encoding="utf8")
+                env = dict(os.environ, UPSTAGE_API_KEY="test", TEST_PY=sys.executable,
+                           SOLAR_WORK_ROOT=str(work), DATAMINING_PYTHON312=sys.executable)
+                env["PATH"] = str(root) + os.pathsep + env["PATH"]
+                result = subprocess.run(["powershell.exe","-NoProfile","-File",
+                                         str(pipeline.with_name("windows.ps1")), "-Mode","Run"],
+                                        env=env, cwd=root, capture_output=True, timeout=40)
+                self.assertTrue((work/job.name/"once").is_file(), result.stderr[:350])
+                self.assertEqual(result.returncode, 2 if inspection else 0, result.stderr[:350])
+                self.assertEqual(previous.read_bytes(), b"untouched")
+                only, = [f for f in review.parent.glob("*.docx") if f != previous]
+                self.assertEqual(only.read_bytes(), b"solar review" if inspection else b"checked")
+                self.assertEqual(only == review, bool(inspection))
+
+    @unittest.skipUnless(os.name == "nt" and shutil.which("powershell.exe"), "Windows CLI")
     def test_run_prompt_and_child_exit_status_with_fake_omx(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp)

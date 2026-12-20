@@ -37,7 +37,10 @@ SHIFT = re.compile(
     r"Permethrin (?:\+|plus) prallethrin\b|(?:The )?NHANES\b|ClinPGx\b|"
     r"The RID record|The primary pathway analysis|A separate (?:flaw|study|analysis)|"
     r"Removing the highest.impact hub|The seven.gene and legacy 12.gene analyses|"
-    r"In the Korean|Prenatal PBO))", re.I)
+    r"The (?:both.detected (?:model|sample)|two blood findings|bed.net study|"
+    r"South India hospital cohort|survey modifier panels|historical seven.gene|"
+    r"Wagner.Schuman analysis|primary q values|strongest measured single.chemical record)|"
+    r"In the hippocampal|In the Korean|Prenatal PBO))", re.I)
 
 
 def paragraphs(text):
@@ -61,7 +64,7 @@ VISUAL_TASK = {
     "db_questions": "Decide which evidence can be linked for screening and what still lacks a common exposure.",
     "network48": "Distinguish missing coverage from measured zero overlap and explain why expanding sources matters.",
     "audit5_comparison": "Explain why frequency informs surveillance while shared targets guide molecular screening.",
-    "priority_ranks": "Explain the shared-node rule and contrast single removals with joint exclusion on the same cohort.",
+    "priority_ranks": "Explain the shared-node rule and contrast single removals with joint exclusion on the same cohort. Leave the sequence of totals and ranks in the figure.",
     "candidate_decisions": "Weigh the strongest alternative and explain why the primary choice still merits follow-up. Skip row summaries.",
     "priority_network": "Trace one informative join. Separate measured inhibition from the conditional exposure and neural mechanism.",
     "priority_assays": "Distinguish single-agent readouts, illustrative Bliss outcomes and eligibility for actual mixture classification.",
@@ -71,10 +74,10 @@ VISUAL_TASK = {
     "analysis_corrections": "Explain which correction changes the comparison most and why it matters for selection.",
     "audit5_bridge": "Interpret the one-sided rat coverage for the surveillance pair and separate the pathway lookup.",
     "audit5_mental": "Explain how different genes reach a shared disease label and what hub removal reveals.",
-    "priority_geo": "Weigh the adjusted tissue findings against confounding and missing pair exposure.",
+    "priority_geo": "Weigh the adjusted tissue findings against confounding and missing pair exposure. The grid shows gene counts. Explain why the blood result does or does not change molecular priority.",
     "priority_human": "Move from GEO to individual variation. Distinguish the drug evidence, pesticide hypothesis and survey modifiers.",
-    "priority_survey": "Interpret the direction and uncertainty of the product term across variance methods without reciting limits.",
-    "clinical_context": "Explain how population and denominator differences shape surveillance. Leave study estimates in the table.",
+    "priority_survey": "Explain what agreement across variance methods means for the product term. Leave all sample-size rows, coefficients, intervals and modifier q-values in the graphics.",
+    "clinical_context": "Explain how population and denominator differences shape surveillance. Leave study estimates in the table. Compare the relevant designs and stop before reciting studies row by row.",
 }
 
 

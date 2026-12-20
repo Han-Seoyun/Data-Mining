@@ -77,7 +77,7 @@ def compact_decision(blocks):
     if not blocks or any(b[0]!="P" for b in blocks):
         return False
     printable = (layout["height_mm"]-2*layout["vertical_mm"]) * 72/25.4
-    return sum(body_height(b[1]) for b in blocks) <= printable * 0.45
+    return sum(body_height(b[1]) for b in blocks) <= printable * 0.55
 
 
 def column_widths(rows, total=171):
@@ -277,7 +277,11 @@ def add_table(doc, caption, rows, number, *, compact_layout=False):
         # Keep at least two observations on each side of each page boundary.
         before, after = 2, 2
     if list(rows[0]) == ["Pair", "Nodes", "Rank", "Seven-study match", "Decision evidence"]:
-        before, after = 3, 6
+        # A full paragraph's 3/6 pt gaps per row formerly pushed the entire
+        # next evidence map onto another page. Keep the 11 pt cell text.
+        before, after = (1, 1) if compact_layout else (2, 2)
+    elif len(rows) >= 8 and not compact_layout and not comparison:
+        before, after = 2, 2
     keep_table = height <= 420 and not (compact_layout and clinical_series)
     for column, width in zip(table.columns, widths):
         column.width = Mm(width)
@@ -347,14 +351,15 @@ FIT_WIDTH = {
 }
 
 
-def add_picture(doc, source, key, *, compact_layout=False):
+def add_picture(doc, source, key, *, compact_layout=False, tight_spacing=False):
     """Keep an inline display on a single line and bind it to its caption."""
     limit = figure_height_limit(key, compact_layout=compact_layout)
     maximum = FIT_WIDTH.get(key, 170) if compact_layout else 170
     width = figure_width(source, maximum_width=maximum, maximum_height=limit)
     if hasattr(source, "seek"):
         source.seek(0)
-    picture = style(doc.add_paragraph(), "", 11, False, ink, 3 if compact_layout else 6,
-                    2 if compact_layout else 3, 0, True)
+    tight = compact_layout or tight_spacing
+    picture = style(doc.add_paragraph(), "", 11, False, ink, 3 if tight else 6,
+                    2 if tight else 3, 0, True)
     picture.alignment = WD_ALIGN_PARAGRAPH.CENTER
     picture.add_run().add_picture(source, width=Mm(width))

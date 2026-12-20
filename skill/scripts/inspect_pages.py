@@ -171,10 +171,12 @@ def connect_word():
    raise
   try:
    return win.Dispatch(pythoncom.GetActiveObject('Word.Application')),False
-  except (pywintypes.com_error,OSError):
+  except (pywintypes.com_error,OSError) as active_error:
    status_path.write_text(json.dumps(dict(
     sha256=digest,structural_checks='passed',word_layout='unavailable',
     reason='Word automation logon session unavailable',
+    dispatch_hresult=hex(exc.args[0] & 0xffffffff),
+    active_hresult=getattr(active_error,'hresult',None),
     retry=['python','-B','-X','utf8','skill/scripts/pipeline.py','replay',str(output_dir.parent)]
    ),indent=2),encoding='utf8')
    raise RuntimeError(
@@ -191,15 +193,16 @@ with tempfile.TemporaryDirectory() as td:
  pdf=Path(td)/'check.pdf'
  w=None
  try:
-  # Reuse the application only. Work on a byte-identical temporary copy in
-  # that case so we cannot close a document already open in a user's window.
-  target=doc
-  if not owns_word:
-   target=Path(td)/'inspection.docx'
-   target.write_bytes(doc.read_bytes())
-   if hashlib.sha256(target.read_bytes()).hexdigest()!=digest:
-    raise ValueError('DOCX changed before Word inspection')
-  w=app.Documents.Open(str(target),ReadOnly=True,AddToRecentFiles=False,Visible=False)
+  # A private copy also protects an open file when COM reuses an application.
+  # Late-bound Word can ignore keyword arguments. Pass ReadOnly, AddToRecentFiles
+  # and Visible by position and leave all unrelated options missing.
+  target=Path(td)/'inspection.docx'
+  target.write_bytes(doc.read_bytes())
+  if hashlib.sha256(target.read_bytes()).hexdigest()!=digest:
+   raise ValueError('DOCX changed before Word inspection')
+  w=app.Documents.Open(str(target),False,True,False,*([pythoncom.Missing]*7),False)
+  if not w.ReadOnly:
+   raise RuntimeError('Word did not open the private inspection copy read-only')
   w.Repaginate()
   line_counts=[]
   if not (output_dir.parent/'layout-choice.json').is_file():
@@ -242,7 +245,9 @@ with tempfile.TemporaryDirectory() as td:
     display_page=page_at(cap.Start)
     interpretation_page=page_at(after.Start)
     interpretation_end=page_at(max(after.Start,after.End-2))
-    has_prose=bool(after.Text.strip()) and not re.match(r"^(?:Figure|Table) \d+\.|^References$",after.Text.strip())
+    has_prose=(bool(after.Text.strip(' \r\n\t\x01\x07')) and
+               not after.Information(12) and after.Paragraphs.First.OutlineLevel==10 and
+               not re.match(r"^(?:Figure|Table) \d+\.|^References$",after.Text.strip()))
     visual_flow.append(dict(
      display=f"{label} {number}",key=key or "",page=display_page,position=int(obj.Start),
      start_page=page_at(obj.Start),interpretation_page=interpretation_page,
@@ -275,12 +280,17 @@ with tempfile.TemporaryDirectory() as td:
    pic=Image.open(Path(td)/'p.png')
    pic.thumbnail((760,1100))
    pic.save(output_dir/('page'+str(i+1)+'.png'))
-   blocks=[b for b in page.get_text('blocks') if b[1]>45 and b[3]<800]+[j['bbox'] for j in page.get_image_info()]
+   # A single PDF text block may also include the header or page number.
+   # Keep body lines independently and use the actual page margins.
+   usable_bottom=page.rect.height-source.sections[0].bottom_margin.pt
+   usable_top=source.sections[0].top_margin.pt
+   blocks=[line['bbox'] for part in page.get_text('dict',flags=pymupdf.TEXTFLAGS_TEXT)['blocks']
+           for line in part.get('lines',[])
+           if usable_top-3 <= (line['bbox'][1]+line['bbox'][3])/2 <= usable_bottom+3]
+   blocks.extend(j['bbox'] for j in page.get_image_info() if j['bbox'][1] >= usable_top-3)
    texts=page.get_text().splitlines()
-   content_bottom=max([b[3] for b in blocks] or [0])
-   usable_bottom=page.rect.height-(18.7*72/25.4)
+   content_bottom=max([b[3] for b in blocks] or [usable_top])
    whitespace_mm=max(0,(usable_bottom-content_bottom)*25.4/72)
-   usable_top=18.7*72/25.4
    usable_height=max(1,usable_bottom-usable_top)
    density=max(0,min(1,(content_bottom-usable_top)/usable_height))
    review.append([i+1,len(page.get_image_info()),len(page.get_text()),texts[1:3],round(content_bottom)])
@@ -346,8 +356,10 @@ with tempfile.TemporaryDirectory() as td:
     layout_advice.append(dict(page=item['page'],kind=kind,display=item['display']))
   print(review)
   im.save(output_dir/'pages.png')
+  from layout_choice import gap_summary
   (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=digest,
       word_version=word_version,word_build=word_build,pages=review,body_lines=line_counts,
+      interior_gaps=gap_summary(page_metrics),
       page_metrics=page_metrics,visual_flow=visual_flow,linked_displays=pair_flow,
       decision_pages=decision_pages,layout_advice=layout_advice),indent=2),encoding='utf8')
   status_path.write_text(json.dumps(dict(

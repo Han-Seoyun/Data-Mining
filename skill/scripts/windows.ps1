@@ -143,6 +143,8 @@ function Start-ProfessorPrompt {
     $allowed = "shell_environment_policy.include_only=['PATH','Path','PATHEXT','SystemRoot','WINDIR','COMSPEC','USERPROFILE','HOME','APPDATA','LOCALAPPDATA','ProgramFiles*','ProgramData','SystemDrive','USERNAME','USERDOMAIN','TEMP','TMP','TMPDIR','PSModulePath','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS','SOLAR_WORK_ROOT','DATAMINING_PYTHON312','PYTHONUTF8','PYTHONDONTWRITEBYTECODE','MPLCONFIGDIR','MPLBACKEND','UPSTAGE_API_KEY','HTTPS_PROXY','HTTP_PROXY','NO_PROXY','REQUESTS_CA_BUNDLE']"
     $reports = Join-Path $root 'report'
     $before = @(Get-ChildItem -LiteralPath $reports -Filter '*.docx' -File -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
+    $beforeJobs = @(Get-ChildItem -LiteralPath $work -Directory -Filter 'solar-reproduction-*' -ErrorAction SilentlyContinue |
+                    ForEach-Object { $_.Name })
     Push-Location -LiteralPath $root
     try {
         & $omx exec --ephemeral --no-subagents -s workspace-write --add-dir $work -c sandbox_workspace_write.network_access=true -c shell_environment_policy.ignore_default_excludes=true -c $allowed $request
@@ -150,6 +152,34 @@ function Start-ProfessorPrompt {
     } finally { Pop-Location }
     $created = @(Get-ChildItem -LiteralPath $reports -Filter '*.docx' -File -ErrorAction SilentlyContinue |
                  Where-Object { $_.Name -notin $before -and $_.Name -notlike '~$*' -and $_.Length -gt 0 })
+    # Word COM is unavailable inside some OMX sandbox logon sessions.  When that
+    # is the only recorded blocker, replay the existing Solar job once from this
+    # desktop caller.  The helper never calls the model and preserves the review
+    # copy unless a digest-verified approved document is ready.
+    if ($omxExit -in @(0, 2) -and $created.Count -eq 1 -and $created[0].Name -match '_Review\.docx$') {
+        $newJobs = @(Get-ChildItem -LiteralPath $work -Directory -Filter 'solar-reproduction-*' -ErrorAction SilentlyContinue |
+                     Where-Object { $_.Name -notin $beforeJobs })
+        if ($newJobs.Count -eq 1) {
+            $replay = Join-Path $PSScriptRoot 'external_word_replay.py'
+            $pipeline = Join-Path $PSScriptRoot 'pipeline.py'
+            # Run may have selected an already provisioned interpreter without
+            # creating the optional external venv. Use the same validated Python.
+            $replayExit = 2
+            try {
+                & $python -B -X utf8 $replay --job $newJobs[0].FullName --delivered $created[0].FullName --pipeline $pipeline
+                $replayExit = $LASTEXITCODE
+            } catch {
+                Write-Warning "Could not start desktop inspection."
+            }
+            if ($replayExit -eq 0) {
+                $omxExit = 0
+                $created = @(Get-ChildItem -LiteralPath $reports -Filter '*.docx' -File -ErrorAction SilentlyContinue |
+                             Where-Object { $_.Name -notin $before -and $_.Name -notlike '~$*' -and $_.Length -gt 0 })
+            } else {
+                Write-Warning "Desktop Word replay was unavailable. The original review document was retained."
+            }
+        }
+    }
     if ($created.Count -ne 1) {
         Write-Warning "Expected one new DOCX. Found $($created.Count). Check the OMX and harness status before retrying."
         if ($omxExit) { exit $omxExit }

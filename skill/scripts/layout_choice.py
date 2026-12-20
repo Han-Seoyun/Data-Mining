@@ -9,6 +9,15 @@ from tempfile import TemporaryDirectory
 from compose import ROOT, here, read, sha
 
 
+def gap_summary(metrics):
+    """Exclude the final page and the fixed bottom margin from the interior metric."""
+    gaps = [row["bottom_whitespace_mm"] for row in metrics[:-1]]
+    return dict(pages=len(gaps), mean_mm=round(sum(gaps)/max(1,len(gaps)),1),
+                maximum_mm=max(gaps,default=0), total_mm=round(sum(gaps),1),
+                over_15_mm=[i for i,gap in enumerate(gaps,1) if gap > 15],
+                over_50_mm=[i for i,gap in enumerate(gaps,1) if gap > 50])
+
+
 def penalty(pagination):
     """Balance large and repeated gaps against exhibit flow on Word's actual pages."""
     count = len(pagination["pages"])
@@ -23,7 +32,10 @@ def penalty(pagination):
             for row in pagination.get("page_metrics", [])[:-1]]
     continues = sum(a["kind"] == "interpretation_continues" for a in advice)
     splits = sum(a["kind"] == "table_continues" for a in advice)
-    cost = (sum(gaps) + max(gaps, default=0) + 30*separated + 8*continues
+    # Penalize both the total and individual half-empty pages. A short last
+    # bibliography page must not outweigh repeated large gaps in the argument.
+    cost = (sum(gaps) + max(gaps, default=0) + sum((gap/10)**2 for gap in gaps)
+            + 40*separated + 10*continues
             + 35*int(tail) + 35*splits)
     return (0, breaks, round(cost + 55*count, 1), count, separated)
 
@@ -94,12 +106,14 @@ def inspect_with_fallback(job, inspect, check):
         return
     selected = False
     try:
-        result = {"selected":"standard", "standard":penalty(original)}
+        result = {"selected":"standard", "standard":penalty(original),
+                  "standard_gaps":gap_summary(original.get("page_metrics", []))}
         marker.write_text(json.dumps(result), encoding="utf8")
         with TemporaryDirectory(dir=job, prefix="layout-") as tmp:
             folder = Path(tmp)
             alt = _compare(job, folder, inspect, check)
             result["compact"] = penalty(alt)
+            result["compact_gaps"] = gap_summary(alt.get("page_metrics", []))
             if (result["compact"] < result["standard"] and
                     len(alt["pages"]) <= len(original["pages"])):
                 _adopt(job, folder)
