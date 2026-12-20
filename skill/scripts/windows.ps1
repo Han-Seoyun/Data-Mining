@@ -141,10 +141,23 @@ function Start-ProfessorPrompt {
     }
     # Codex normally filters names containing KEY. Pass a narrow allowlist only.
     $allowed = "shell_environment_policy.include_only=['PATH','Path','PATHEXT','SystemRoot','WINDIR','COMSPEC','USERPROFILE','HOME','APPDATA','LOCALAPPDATA','ProgramFiles*','ProgramData','SystemDrive','USERNAME','USERDOMAIN','TEMP','TMP','TMPDIR','PSModulePath','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS','SOLAR_WORK_ROOT','DATAMINING_PYTHON312','PYTHONUTF8','PYTHONDONTWRITEBYTECODE','MPLCONFIGDIR','MPLBACKEND','UPSTAGE_API_KEY','HTTPS_PROXY','HTTP_PROXY','NO_PROXY','REQUESTS_CA_BUNDLE']"
+    $reports = Join-Path $root 'report'
+    $before = @(Get-ChildItem -LiteralPath $reports -Filter '*.docx' -File -ErrorAction SilentlyContinue | ForEach-Object { $_.Name })
     Push-Location -LiteralPath $root
     try {
         & $omx exec --ephemeral --no-subagents -s workspace-write --add-dir $work -c sandbox_workspace_write.network_access=true -c shell_environment_policy.ignore_default_excludes=true -c $allowed $request
+        $omxExit = $LASTEXITCODE
     } finally { Pop-Location }
+    $created = @(Get-ChildItem -LiteralPath $reports -Filter '*.docx' -File -ErrorAction SilentlyContinue |
+                 Where-Object { $_.Name -notin $before -and $_.Name -notlike '~$*' -and $_.Length -gt 0 })
+    if ($created.Count -ne 1) {
+        Write-Warning "Expected one new DOCX. Found $($created.Count). Check the OMX and harness status before retrying."
+        if ($omxExit) { exit $omxExit }
+        exit 3
+    }
+    Write-Host "Delivered file: $($created[0].FullName)"
+    if ($created[0].Name -match '_(Review|Partial|Error)\.docx$') { exit 2 }
+    exit $omxExit
 }
 if ($Mode -in @('Install','Prepare','Verify')) {
     # A dedicated PowerShell process isolates this change from the parent shell.

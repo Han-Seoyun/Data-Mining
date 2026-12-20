@@ -67,5 +67,6 @@ powershell.exe -NoProfile -File .\skill\scripts\windows.ps1 -Mode Run
 - WinGet이 없거나 프로그램 설치가 제한되면 시스템 관리자가 위 도구를 준비한 후 `Prepare`를 실행한다. PowerShell 정책상 스크립트가 차단되면 허용된 터미널에서 [Python 실행 절차](RUN.md)를 사용한다.
 - Python을 찾지 못하면 `py -3.12 --version`을 확인하거나 `DATAMINING_PYTHON312`에 64비트 Python 3.12 실행 파일을 지정한다. 다른 PC에서 가져온 가상환경을 복사하지 않는다. 충돌 시 새 외부 작업 폴더를 지정하고 `Prepare`를 다시 실행한다.
 - API 키가 감지되지 않으면 새 터미널에서 `Run`의 보호된 입력을 사용한다. 인증 오류, 사용량 초과, 조직 네트워크 제한은 계정과 네트워크부터 확인한다. 키를 다른 사람과 공유하지 않는다.
+- `app runtime provisioning service is unavailable` 메시지와 함께 명령 실행 전에 중단되면 데스크톱 앱 안의 중첩 세션에서 벗어나 새 Windows 터미널에서 독립 Codex CLI와 OMX를 실행한다. `Get-Command codex -All`로 실행 경로를 확인한다. [Windows 실행 환경](https://developers.openai.com/codex/windows/)의 조직 정책과 권한은 유지한다. 새 DOCX가 정확히 하나 생기지 않았다면 `Run`은 OMX가 정상 종료해도 종료 코드 3을 반환한다. 기존 작업 기록을 확인해 중복 요청을 피한다.
 - Word가 등록돼도 비대화형 세션의 COM 연결은 실패할 수 있다. Word를 직접 열 수 있는 계정으로 접속해 [기존 실행의 페이지 검사 복구](RUN.md)를 따른다. 조판본이 있으면 원고를 새로 요청하지 않는다.
 - 실행 결과는 새 `report/*.docx`의 경로와 하네스 상태로 확인한다. `Review`는 검토용, `Partial`은 원고 일부 복구, `Error`는 원고 복구 불가를 뜻한다. OMX 종료 코드만으로 승인 여부를 판단하지 않는다. 저장소 밖의 원고·검사 기록에는 연구 내용이 있으므로 별도 보관한다.

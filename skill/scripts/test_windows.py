@@ -52,3 +52,7 @@ class WindowsSetup(unittest.TestCase):
             self.assertIn("--no-subagents", args)
             self.assertNotIn(env["UPSTAGE_API_KEY"], str(args))
             self.assertNotIn(env["UPSTAGE_API_KEY"].encode(), result.stdout + result.stderr)
+            (path / "omx.cmd").write_text("@echo off\nexit /b 0\n", encoding="ascii")
+            empty = subprocess.run(["powershell.exe", "-NoProfile", "-File", str(SCRIPT), "-Mode", "Run"],
+                                   cwd=path, env=env, capture_output=True, timeout=40)
+            self.assertEqual(empty.returncode, 3, "An empty CLI success cannot be reported as a delivered file")
