@@ -16,6 +16,15 @@ REFS = ROOT / "skill/references"
 
 
 class WindowsSetup(unittest.TestCase):
+    @unittest.skipUnless((ROOT / "README.md").exists(), "Three-folder input")
+    def test_root_pip_entry_matches_windows_setup(self):
+        lines = (ROOT / "requirements.txt").read_text(encoding="ascii").splitlines()
+        self.assertEqual([s.strip() for s in lines if s.strip() and not s.startswith("#")], [
+            "--only-binary :all:",
+            "-c skill/references/windows-py312.lock",
+            "-r skill/references/requirements.txt",
+        ])
+
     def test_frozen_dependencies_and_guide(self):
         lock = (REFS / "windows-py312.lock").read_text(encoding="ascii").lower().splitlines()
         for f in (REFS / "requirements.txt", REFS / "study/figure-requirements.txt"):

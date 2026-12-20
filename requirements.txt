@@ -1,0 +1,6 @@
+# Report reproduction on Windows x64, CPython 3.12.
+# Use an isolated environment. See README.md for Word, fonts, OMX and authentication.
+# Use the same constraints and direct dependencies as windows.ps1 -Mode Prepare.
+--only-binary :all:
+-c skill/references/windows-py312.lock
+-r skill/references/requirements.txt

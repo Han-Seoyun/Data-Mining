@@ -11,7 +11,7 @@ Windows x64의 로그인된 데스크톱 세션에서 PowerShell 5.1 또는 7을
 | Codex CLI와 OMX | 설치된 명령을 우선 사용한다. 없으면 npm에서 `@openai/codex@0.179.0`과 `oh-my-codex@0.21.3`을 설치한다. 새 OMX에만 저장소 밖에서 `omx setup --scope user`를 실행해 사용자 구성을 준비한다. |
 | Codex 계정 | [Codex CLI](https://developers.openai.com/codex/cli/)의 `codex login`과 `codex login status`로 확인한다. 회사·학교 정책에 따라 설치와 네트워크 사용 승인이 필요할 수 있다. |
 | Upstage 계정 | [Upstage Console](https://console.upstage.ai/)에서 Solar Mini 4.5 사용 권한과 잔액을 확인한다. `Run`의 보안 입력 또는 현재 프로세스의 `UPSTAGE_API_KEY`를 사용한다. Git·Codex 로그인과 별도다. |
-| Python 패키지 | [직접 의존성](requirements.txt), [시각화 패키지](study/figure-requirements.txt), [Windows 고정 버전](windows-py312.lock)을 사용한다. 기본 경로는 `%LOCALAPPDATA%\DataMining-Solar\venv312`다. 전역 Python 패키지는 변경하지 않는다. |
+| Python 패키지 | [루트 requirements.txt](../../requirements.txt)에서 [직접 의존성](requirements.txt), [시각화 패키지](study/figure-requirements.txt), [Windows 고정 버전](windows-py312.lock)을 사용한다. 기본 경로는 `%LOCALAPPDATA%\DataMining-Solar\venv312`다. 전역 Python 패키지는 변경하지 않는다. |
 | Word와 글꼴 | 라이선스가 있는 Microsoft Word 데스크톱을 설치·활성화하고 최초 실행 대화상자를 완료한다. Calibri 보통·굵게와 맑은 고딕을 준비한다. Word COM 등록은 사전 진단이며 실제 쪽 검사는 조판 뒤 실행한다. |
 | 네트워크와 저장 공간 | GitHub, WinGet, npm, PyPI 및 패키지 다운로드, Codex와 `api.upstage.ai`에 HTTPS 연결이 필요하다. 설치용으로 2 GiB 이상, 반복 실행에는 4 GiB 이상 여유를 권장한다. 새 작성 시 프로젝트 근거와 작성 지침을 Upstage로 보낸다. |
 
@@ -19,8 +19,10 @@ Windows x64의 로그인된 데스크톱 세션에서 PowerShell 5.1 또는 7을
 
 Git이 없으면 Microsoft Store의 앱 설치 관리자에서 WinGet을 준비하고 `winget install --exact --id Git.Git --source winget`을 실행한 후 터미널을 다시 연다. [Git for Windows](https://git-scm.com/downloads/win)로 설치해도 된다. 코드와 의존성을 검토한 뒤 신뢰하는 복제본에서 실행한다.
 
+소유권 이전이 수락되기 전에는 아래 주소 대신 현재 저장소의 **Code → HTTPS** 주소를 사용한다. 비공개 저장소에 접근할 수 있는 계정이 필요하다.
+
 ```powershell
-git clone https://github.com/han-seo-yun/Data-Mining.git
+git clone https://github.com/Han-Seoyun/Data-Mining.git
 Set-Location Data-Mining
 powershell.exe -NoProfile -File .\skill\scripts\windows.ps1 -Mode Check
 ```
