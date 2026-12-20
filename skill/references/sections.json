@@ -185,7 +185,7 @@
     },
     "33": {
       "id": "NHANES reanalysis",
-      "label": "h5_nhanes_validation.csv and h5_nhanes_modifiers.csv. Survey design sensitivity.",
+      "label": "h5_nhanes_validation.csv, h5_nhanes_modifiers.csv and nhanes_product_modifiers.csv. Survey design and exploratory heterogeneity.",
       "forbidden_patterns": []
     },
     "34": {

@@ -146,8 +146,8 @@
   "skill/scripts/analysis/h5_analyze.py": "067dd62b9b9c44263246e607ba835bb967bb4dda62ef748dc8da8b309b29087b",
   "skill/scripts/collection/papers48.py": "9e26ad7dfc699215b1eaca9920ca057a069f52b1c110489f79d52de82b7b0b44",
   "experiment/solar5.md": "b4d2156a762c7bfc980b7d9cf097557396417f968e323beeadf83a8e570e57a1",
-  "skill/references/guidance.json": "5537c2edfd1c424b827df9c83efb8318ddaddafbe5f112a58b72ed0c7b254339",
-  "skill/references/sections.json": "62d0fc332b0363ab1727710c1063cffc6f609bbe6e92de7ba9fed21cc10893db",
+  "skill/references/guidance.json": "6d8a0dc660c4c229e2a204760c693e73a5a5173ba3f94055c08692a0d9b3d8a4",
+  "skill/references/sections.json": "57bb330ca212bc4db0ea3992841ec0a31d7d6cd818a6e28c0f6957b3d95cab10",
   "experiment/tables/audit5_arms.csv": "f1bf65285c321c733e6563b5804ec115fcd42600e5b12717221de148dc12a1bc",
   "experiment/tables/audit5_assays.csv": "d29e9f72f1a3230d387fb98ebdf9c1d70705a930576749122a198ae3db18677f",
   "experiment/tables/audit5_clinical.csv": "b3472dc5ad2153b53967b16cb1d9ccda80a79f350194e33ff6aabc2f583f444c",
@@ -184,5 +184,7 @@
   "experiment/figures/net5_channel_pathway_sensitivity.png": "e55a45afb023dccf55e149a7f13e5054e13407a4c85098091c8faa4345d1cee0",
   "experiment/figures/h5_geo_contrasts.png": "ff3fee183839f374bcf26a5ca9d950ae8bcb107f41eb1f9d82e1f56d5755ff7f",
   "experiment/figures/h5_nhanes_validation.png": "3091b4a818ee7e555bbd9ee800a1d154a91e7aaf6d16468dac4bb0147e8e7aff",
-  "experiment/provenance/charts5.json": "3abe962d8065c7215a60d902b0cf0a7139390413490a97e8b0b1052f158514a0"
+  "experiment/provenance/charts5.json": "3abe962d8065c7215a60d902b0cf0a7139390413490a97e8b0b1052f158514a0",
+  "data/classroom_occurrences.csv": "0010789f79d198351440da2d6c20a8cd47e3d4b78a2ae7af5e1f2bc28adfef80",
+  "experiment/tables/classroom_mapping.csv": "5c1b8e92d7b0111bfb6370ac5fdd829b95563a1d7f7637e02887bd301e237659"
 }

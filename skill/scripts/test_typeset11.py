@@ -35,7 +35,11 @@ class Typeset11Test(unittest.TestCase):
         lines = [["P", "Body text."], ["H", "References"], ["REF", "[1] Registered source"]]
         work, doc = self.render(lines, {})
         self.addCleanup(work.cleanup)
-        for p, before, after in ((doc.paragraphs[0], 3, 6), (doc.paragraphs[-1], 0, 0)):
+        reference = doc.paragraphs[-1].paragraph_format
+        self.assertTrue(reference.keep_together)
+        self.assertAlmostEqual(reference.left_indent.mm, 6.5, places=1)
+        self.assertAlmostEqual(reference.first_line_indent.mm, -6.5, places=1)
+        for p, before, after in ((doc.paragraphs[0], 3, 6), (doc.paragraphs[-1], 0, 2)):
             self.assertEqual(p.runs[0].font.size.pt, 11)
             self.assertEqual(p.paragraph_format.line_spacing.pt, 15)
             self.assertEqual(p.paragraph_format.space_before.pt, before)

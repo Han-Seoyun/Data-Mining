@@ -201,10 +201,10 @@ def add_table(doc, caption, rows, number, *, compact_layout=False):
     comparison = (rows[0][0] in {"Pitfall", "Study"} or
                   {"Genes","Terms","Nodes","Rank"} <= set(rows[0]))
     tight_cells = 315 < height <= 420
-    before, after = ((0, 0) if comparison else (1, 1)) if compact_layout else (
-        (1,1) if comparison else (2,2) if tight_cells else (3,6))
+    # Preserve the table grid and breathing room when fitting neighbouring figures.
+    before, after = ((0,0) if compact_layout else (1,1)) if comparison else (2,2) if tight_cells else (3,6)
     # Keep a short source index intact. Longer tables still flow by whole rows.
-    keep_table = height <= 420 and (comparison or rows[0][0] == "Database / source" or not compact_layout)
+    keep_table = height <= 420
     for column, width in zip(table.columns, widths):
         column.width = Mm(width)
     for row_index, values in enumerate(rows):
@@ -250,23 +250,33 @@ def figure_width(path, maximum_width=171, maximum_height=112):
 
 def figure_height_limit(key, *, compact_layout=False):
     """Return a stable height cap without changing the figure aspect ratio."""
-    normal = {"priority_network":136, "priority_geo":136, "priority_assays":108,
-              "priority_sensitivity":76, "priority_human":108}
+    normal = {"priority_network":136, "priority_geo":140, "priority_assays":108,
+              "priority_sensitivity":76, "priority_human":139}
     compact = {
         "priority_network":124,
-        "priority_geo":124,
+        "priority_geo":140,
         "priority_coverage":96,
         "priority_assays":76,
-        "priority_sensitivity":68,
-        "priority_human":102,
+        "priority_sensitivity":76,
+        "priority_human":139,
     }
     return (compact if compact_layout else normal).get(key, 104 if compact_layout else 112)
+
+
+# Widths in mm, keyed to the source graphic. Dense interval panels retain full width.
+FIT_WIDTH = {
+    "priority_coverage": 148, "network48": 142, "audit5_comparison": 128,
+    "priority_ranks": 130, "priority_network": 139, "priority_assays": 130,
+    "priority_sensitivity": 149, "audit5_bridge": 131, "audit5_mental": 135,
+    "priority_geo": 170, "priority_human": 170, "priority_survey": 165,
+}
 
 
 def add_picture(doc, source, key, *, compact_layout=False):
     """Keep an inline display on a single line and bind it to its caption."""
     limit = figure_height_limit(key, compact_layout=compact_layout)
-    width = figure_width(source, maximum_width=170, maximum_height=limit)
+    maximum = FIT_WIDTH.get(key, 170) if compact_layout else 170
+    width = figure_width(source, maximum_width=maximum, maximum_height=limit)
     if hasattr(source, "seek"):
         source.seek(0)
     picture = style(doc.add_paragraph(), "", 11, False, ink, 3 if compact_layout else 6,

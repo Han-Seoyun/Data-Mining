@@ -8,6 +8,8 @@ ROOT=Path(__file__).resolve().parents[3]
 P=ROOT/'experiment/provenance'
 scripts=['audit5.py','charts5.py','net5_analyze.py','h5_analyze.py']
 def inputs():
+    yield ROOT/'data/classroom_occurrences.csv'
+    yield ROOT/'experiment/tables/classroom_mapping.csv'
     for folder in ['review5','detail5','net5','h5']:
         for p in sorted((ROOT/'data'/folder).rglob('*')):
             if p.is_file():yield p

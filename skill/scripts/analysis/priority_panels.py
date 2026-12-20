@@ -23,7 +23,7 @@ def read(key):
 def frame(title, height, sub):
     fig = plt.figure(figsize=(10, height))
     fig.suptitle(title, x=.035, y=.965, ha="left", va="top", fontsize=17, weight="bold")
-    fig.text(.035, 1-.49/height, sub, va="top", fontsize=12, color=MUTED)
+    fig.text(.035, 1-(.58 if height > 8 else .49)/height, sub, va="top", fontsize=12, color=MUTED)
     return fig
 
 def panel(fig, box, xmax, rows):
@@ -155,7 +155,7 @@ def geo_scope_results():
 def geo():
     counts=geo_counts()
     blood_results,rev=geo_scope_results()
-    fig=frame("Psychiatric case–control contrasts in brain and blood",7.7,
+    fig=frame("Psychiatric case–control contrasts in brain and blood",8.15,
               "Each cell gives nominal hits, contrast-wide BH discoveries and candidate-pair genes tested.")
     a=panel(fig,[.035,.322,.93,.505],100,11)
     for j,name in enumerate(LABELS):

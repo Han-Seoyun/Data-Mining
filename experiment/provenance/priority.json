@@ -13,6 +13,8 @@
     "data/ctd_human_chemical_gene_interactions.csv": "e4478e1a4a1e563b750d386fd59f01703b16e222a2ad859014a7503404be5022",
     "data/human_neurotox_gene_priority.csv": "5fd81dc10c9e5748cd2cf7b5c6e782bbf02930bc65d40a6a0e7bcab6dac40b13",
     "data/pubextra_edges.csv": "e5326aead8db77234c06a4d124cc215277d787f73b1a2f579a83cfe1e43a89e6",
+    "data/human/nhanes_2013_adults.csv": "7a6975ee361dc95aa5a05b97428b01fded277e189ccd2d694d3ef0e632f29162",
+    "data/human/joint/tcpyr.csv": "5db9eb88b8e43ce1be22d28817140e40d074d9f86bf860243649e113fcf7fd21",
     "data/priority_pgx/permethrin.json": "0bf2445b4bb1c9c137ccbd6b539b29d432b46add98b6f5acd030249f67ee28b0",
     "data/priority_pgx/piperonyl_butoxide.json": "878e24d7dd84cc34dd57dda71d253e689f0b2f1b30cc46152d4fb64106641068",
     "data/priority_pgx/pmid21903774.json": "15b8bd23075de0c03b4652619c0154eebf4ba61eaf9bce662e93fb4ae31d77cb",
@@ -66,8 +68,9 @@
     "skill/scripts/analysis/priority_string.py": "998c7ea9bb9170109f6cced01708a8271a7413abb98f56e4469f07d25a3213d8",
     "skill/scripts/analysis/priority_network.py": "05b2d882d77730d0897890cfdf1410930692015aac2b63b5d080a75bd51a820b",
     "skill/scripts/analysis/priority_ranks.py": "43678f94b826c89a466c25f3a97bb38e042c0b2c5d2f5831c7f3ad68b56665ce",
-    "skill/scripts/analysis/human_priority.py": "bf99970a7bad6947ef2fded3457b2e8d0551a3f91bc0c7297bb3b9ffb147b521",
-    "skill/scripts/analysis/priority_panels.py": "c03b6d0717d335a477f9b95b1dfee0726bbafd5cc8524bfd01dc1f5f99a87868",
+    "skill/scripts/analysis/nhanes_product_modifiers.py": "93d19143a79261224050e81b0da5d143662f3ece58323fb75079a34d4c9a7970",
+    "skill/scripts/analysis/human_priority.py": "b840b306e468ab4f8b327369a3b4d5d3f7abef4614a0d731d81ab279e32ad035",
+    "skill/scripts/analysis/priority_panels.py": "8d6e7da7868dca52f7a34ba84528f93a8924974934c010d931b81f3cf3d078cb",
     "skill/scripts/analysis/visual_comparisons.py": "d1f7a58eba9b22a203fd1d16ef081eb0b79edf9a0935bb7820af8faa24ec51e6",
     "skill/scripts/analysis/net5_analyze.py": "1d9ce536048868298eb80141b6d6d204dc4eae9dacfff8dd4cdf7b7cccd376c0",
     "skill/scripts/analysis/h5_analyze.py": "067dd62b9b9c44263246e607ba835bb967bb4dda62ef748dc8da8b309b29087b",
@@ -81,6 +84,7 @@
     "experiment/tables/recheck_source_support.csv": "f1cea916ecbdbdb32b8d843f95e4e6dc0d913274c4441aa9ef26ba1ef93fb4de",
     "experiment/tables/recheck_coverage.csv": "4207a33d9a9e62e67772c641a416cb1faa4553f7744277ef94123ead43fe3550",
     "experiment/tables/recheck_decision.csv": "046981ae3a83c1f26e715ab3a194744862967fc750079418791da50f9a41952f",
+    "experiment/tables/nhanes_product_modifiers.csv": "357f56b07dec96b563409eb2f92c92d20f183692adbdb3b1141406019fcbb558",
     "experiment/tables/priority_network_edges.csv": "a46970960c6aced27fa9f9d16170dc65de43429dbd3204ac2a74e6179d581e11",
     "experiment/tables/priority_network_summary.csv": "83b8366ca081870d54c30cc14436ee40c7bf2c5e413f3328130aaae137efc567",
     "experiment/tables/priority_event_audit.csv": "2d35314b1d858eab0871b28dc5b702bf6a1d78ef8263cc36f2f593a33f58a1d2",
@@ -99,7 +103,7 @@
     "experiment/figures/priority_network.png": "84ac4d210b681d04db5730603a4c4638603a845c11c27382e15ab6360e151558",
     "experiment/figures/priority_assays.png": "3679870bb2a3c745276f7a19df31aea82c8147df0c4aceedba14d2f7a3c2bb26",
     "experiment/figures/priority_sensitivity.png": "e7fc065e8724ca59c207c347702ec5635f0cd14ab3dd01abaf485121cb98d5ce",
-    "experiment/figures/priority_geo.png": "74225007a9d979d7fd085881d55b0ad47c3baf6bb57eeec55998fde91e474b53",
-    "experiment/figures/priority_human.png": "fd25e630c832f7ade4583925357805a6de31eca884ae9caca64ddbbb86893117"
+    "experiment/figures/priority_geo.png": "1f92b55935f11811ccd39fdee8a933ba41d195cd186e94111c1a72f66f263813",
+    "experiment/figures/priority_human.png": "d379993c014098acee42056fb166c4cfc6506d33526b5cd62c06d262fd00605e"
   }
 }

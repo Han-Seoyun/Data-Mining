@@ -384,6 +384,9 @@ def packet(section,plan=None):
         texts.append('Return JSON Lines directly as text. No tools. SHORT is a running title. Omit the bibliography and any source list. The renderer supplies cited records once. Keep citations in prose or captions. Use each OVERVIEW record and each ["P", text] for a connected paragraph of related sentences. Keep the comparison, counterevidence and consequence together. Break between ideas, never automatically after a period or citation. Put the interpretation directly after its figure or table, before changing topics.')
     texts.append(read(here.parent/'references/science_contract.md'))
     texts.append(read(here.parent/'references/authoring/decision_flow.md'))
+    if section != "plan":
+        from pair_context import prompt as event_prompt
+        texts.append(event_prompt())
     if section in ("complete","patch"):
         texts.append("For the finished document, check each required display against its FIG or TABLE type, "
                      "exact key and caption citations. Match every numeric claim to its pair, population, "

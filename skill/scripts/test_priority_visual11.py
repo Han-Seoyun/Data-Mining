@@ -47,14 +47,18 @@ class PriorityVisual11(unittest.TestCase):
 
     def test_human_panel_does_not_claim_to_display_clinpgx(self):
         text = self.source("human_priority.py")
-        self.assertIn("Named-pair context", text)
+        self.assertIn("Named-pair context records", text.replace("\\n", " "))
         self.assertIn("Diagnosis datasets; no pesticide exposure measurement", text)
         self.assertNotIn("ClinPGx", text[text.index("fig=plt.figure"):])
 
     def test_human_panel_reserves_separate_axis_and_note_bands(self):
         text = self.source("human_priority.py")
-        self.assertIn("fig.add_axes([.31,.185,.5,.19])", text)
-        self.assertIn('fig.text(.04,.105,"Slope differences with 95% intervals', text)
+        self.assertIn("fig.add_axes([.28,y,.52,.155])", text)
+        self.assertIn("plot_differences(modifiers,.392,", text)
+        self.assertIn("plot_differences(product,.13,", text)
+        self.assertIn("fig.text(.04,.059,", text)
+        self.assertIn("BH across three Taylor tests per panel", text)
+        self.assertIn("nhanes_product_modifiers.csv", text)
 
 
 if __name__ == "__main__":

@@ -172,6 +172,16 @@ def build_facts(root: Path = ROOT) -> dict[str, str]:
                  for m in ("taylor","brr")), "NHANES modifier intervals")
     _close(min(float(r["taylor_fdr_bh_3_tests"]) for r in modifiers),0.2859122804938321,
            "NHANES minimum modifier q")
+    product_modifiers = _rows(root, "experiment/tables/nhanes_product_modifiers.csv")
+    _require(len(product_modifiers)==3 and {r["modifier"] for r in product_modifiers}=={"sex","age","education"},
+             "NHANES exploratory product modifier family")
+    for row in product_modifiers:
+        _require(row["n"]=="1640" and row["design_df"]=="15" and
+                 row["term"] == "3-PBA x TCPy x " + row["modifier"] and
+                 all(float(row[m+"_ci_low_t15"]) < 0 < float(row[m+"_ci_high_t15"]) for m in ("taylor","brr")),
+                 "NHANES exploratory product modifier intervals")
+    _close(min(float(r["taylor_fdr_bh_3_tests"]) for r in product_modifiers),0.3784239702,
+           "NHANES exploratory product modifier minimum q")
     detected = _one(_rows(root, "experiment/tables/joint_markers.csv"),
                     model="Detected", term="3-PBA x TCPy")
     _require((detected["n"], detected["below_pba"], detected["below_tcpy"]) == ("1448", "0", "0"),

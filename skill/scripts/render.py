@@ -175,7 +175,7 @@ for position,parts in enumerate(lines):
         if text.strip().lower() == "references":
             para(text, layout["reference_pt"], True, ink, 8, 6, layout["line_pt"], True)
         else:
-            para(text, layout["heading_pt"], True, ink, 8 if section_count == 1 else 3, 10, 20, True,
+            para(text, layout["heading_pt"], True, ink, 8 if section_count == 1 else 3, 5 if COMPACT_LAYOUT else 10, 20, True,
                  paragraph_style="Heading 1")
     elif kind == "TABLE":
         table_count += 1
@@ -195,7 +195,11 @@ for position,parts in enumerate(lines):
     elif kind == "RECORD":
         generation_record.append_paragraph(doc,text)
     elif kind == "REF":
-        paragraph = para(text, layout["reference_pt"], False, "16596D", 0, 0, layout["line_pt"])
+        paragraph = para(text, layout["reference_pt"], False, "16596D", 0, 2, layout["line_pt"])
+        # Keep the bracketed reference number visible when an entry wraps.
+        paragraph.paragraph_format.left_indent = Mm(6.5)
+        paragraph.paragraph_format.first_line_indent = Mm(-6.5)
+        paragraph.paragraph_format.keep_together = True
         url = reference_url(text)
         if url:
             from docx.opc.constants import RELATIONSHIP_TYPE as RT

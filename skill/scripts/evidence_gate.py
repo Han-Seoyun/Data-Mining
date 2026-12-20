@@ -70,7 +70,7 @@ RULES = [
     (r"(?:causes?|establishes|proves|confirms|demonstrates) (?:a )?human synerg(?:y|ism)",
      claim_checks.Critical("Human mixture synergy remains unresolved.")),
 
-    (r"\b1,?640\b(?:(?!\b1,?448\b).){0,55}\bboth\b.{0,40}\bdetected\b(?!\s*(?:(?:subset|model|group)\b|(?:N\s*=?\s*)?1,?448\b))",
+    (r"\b1,?640\b(?:(?!\b(?:1,?448|whereas|versus|compared with)\b)[^;]){0,55}\bboth\b(?:(?!\b1,?448\b)[^;]){0,40}\bdetected\b(?!\s*(?:(?:subset|model|group|sensitivity(?: analysis)?)\b|(?:N\s*=?\s*)?1,?448\b))",
      claim_checks.Critical("Both markers detected N=1,448. The full model N=1,640 includes nondetects [33].")),
     (r"\b(?:product model|primary (?:model|analysis|sample))\b(?:(?!\b(?:subset|sensitivity|versus|whereas|compared|detected model|1,?640)\b)[^;]){0,120}\b1,?448\b(?!\s+(?:with|who had|in the)\s+(?:both|detected)\b)",
      claim_checks.Critical("NHANES Product model N=1,640. Detected sensitivity subset N=1,448 [33].")),
@@ -200,7 +200,8 @@ def issues(text, *, citation_locations=None):
             for val in re.findall(r"\bq\s*=\s*([0-9.]+[0-9])",clean,re.I):
                 if val not in {"0.341","0.00367","0.00214"}:
                     result.append(CHECK_MESSAGES[2])
-        if match(r"(?:3-PBA|TCPy|NHANES|marker).{0,80}(?:interaction|product term)|interaction (?:coefficient|estimate)"):
+        if (match(r"(?:3-PBA|TCPy|NHANES|marker).{0,80}(?:interaction|product term)|interaction (?:coefficient|estimate)")
+                and not match(r"\b(?:modifier|heterogeneity|three[- ]way|female|male|education|per decade|age group)\b")):
             for val in re.findall(r"(?:interaction (?:coefficient|estimate)|product term|β|beta)\s*(?:of|=|was|is)?\s*([+-]?\d+\.\d+)",clean,re.I):
                 if not (0.02699<=float(val)<=0.02731 or
                         (match(r"detect|subset|sensitivity|1,?448") and 0.05899<=float(val)<=0.05935)):
@@ -244,7 +245,7 @@ def validate_decision(blocks):
         return any(has(other,r"\[(?:2|10)\]") and has(other,r"surveillance|pyrethrins|cdc|34/94|31/407")
                    for other in sentences if "prallethrin" not in other)
     if not any(pair(s,"pyrethrins") and 'prallethrin' not in s and 'surveill' in s and
-               has(s,r'priorit|select|focus|prefer|first|sentinel') and has_surveillance_sources(s) for s in affirmative):
+               has(s,r'priorit|select|focus|prefer|first|sentinel|choice|choos|chosen') and has_surveillance_sources(s) for s in affirmative):
         raise ValueError("Final paragraph or closing section needs PBO + pyrethrins as surveillance priority [23] [2] or [23] [10].")
     # Read the whole closing section. Equivalent statements need no extra paragraph.
     def concerns_joint_effect(s):
@@ -325,7 +326,7 @@ ANCHORS = {
     "mental terms": (r"NR3C1",27,set(),"NR3C1 omission reduces common-gene mental terms from 9 to 3 [27]"),
     "tissue": (r"0\.341\b",32,set(),"REV3L hippocampal contrast-wide q=0.341 [32]"),
     "survey": (r"0\.0273?\b",33,{"markers","h5_nhanes_validation"},"primary interaction beta=0.0273 [33]"),
-    "modifiers": (r"0\.286\b",33,{"slope_modifiers","priority_human"},"minimum modifier BH q=0.286 [33]"),
+    "modifiers": (r"0\.286\b",33,{"slope_modifiers","priority_human"},"minimum 3-PBA slope modifier BH q=0.286 [33]"),
 }
 
 def closing_correction(text):

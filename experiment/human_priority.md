@@ -13,7 +13,7 @@ Run `python -B skill/scripts/analysis/human_priority.py` from the project root. 
 | `experiment/tables/priority_human.csv` | Pair-level evidence layers and coverage states |
 | `experiment/tables/priority_human_geo.csv` | Pair-specific shared genes retested from the complete saved GEO matrices |
 | `experiment/tables/priority_pgx.csv` | Exact name and variant lookups with a separate drug-study example |
-| `experiment/figures/priority_human.png` | Two panels for human disease evidence and NHANES slope differences with 95% intervals |
+| `experiment/figures/priority_human.png` | Three panels for human disease evidence, NHANES slope differences and heterogeneity of the marker product coefficient with 95% intervals |
 
 ## Inputs and fields
 
@@ -29,6 +29,7 @@ Run `python -B skill/scripts/analysis/human_priority.py` from the project root. 
 | `data/priority_pgx/sources.csv` and saved JSONs | file, source, retrieved_kst, version, url, http, sha256 | Chemical and variant lookup plus PMID 21903774 |
 | `experiment/tables/h5_nhanes_modifiers.csv` | modifier, beta, Taylor and BRR t15 intervals, taylor_fdr_bh_3_tests | PHQ-9 slope differences for sex, age and education |
 | `data/ctd_human_chemical_gene_interactions.csv` and `data/human_neurotox_gene_priority.csv` | Entrez ID, gene symbol | Mapping shared Entrez IDs to symbols for GEO comparison |
+| `experiment/tables/nhanes_product_modifiers.csv` | modifier, term, beta, Taylor and BRR t15 intervals, taylor_fdr_bh_3_tests | Exploratory differences in the two-marker coefficient by sex, age and education |
 
 ## Results
 

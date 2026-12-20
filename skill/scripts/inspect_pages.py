@@ -204,7 +204,7 @@ with tempfile.TemporaryDirectory() as td:
     interpretation_end=page_at(max(after.Start,after.End-2))
     has_prose=bool(after.Text.strip()) and not re.match(r"^(?:Figure|Table) \d+\.|^References$",after.Text.strip())
     visual_flow.append(dict(
-     display=f"{label} {number}",key=key or "",page=display_page,
+     display=f"{label} {number}",key=key or "",page=display_page,position=int(obj.Start),
      start_page=page_at(obj.Start),interpretation_page=interpretation_page,
      interpretation_end_page=interpretation_end,has_following_text=has_prose,
      interpretation_starts_here=has_prose and display_page==interpretation_page,
@@ -259,16 +259,22 @@ with tempfile.TemporaryDirectory() as td:
    layout_advice.append(dict(page=len(f),kind='sparse_reference_tail',
                              millimetres=page_metrics[-1]['bottom_whitespace_mm'],
                              reference_start_page=reference_start))
+  visual_flow.sort(key=lambda item:item['position'])
   displays={item['key']:item for item in visual_flow if item['key']}
   pair_flow=[]
-  for fig,table in (('priority_assays','assay_comparison'),('priority_sensitivity','analysis_corrections')):
+  for fig,table in (('priority_coverage','db_questions'),('priority_assays','assay_comparison'),
+                    ('priority_sensitivity','analysis_corrections'),('priority_survey','clinical_context')):
    if fig not in displays or table not in displays:
     continue
    left,right=displays[fig],displays[table]
-   together=(left['page']==right['start_page']==right['page'] and
-             left['interpretation_same_page'] and right['interpretation_same_page'])
-   pair_flow.append(dict(figure=fig,table=table,pages=[left['page'],right['page']],same_page=together))
-   if not together:
+   if list(displays).index(table) != list(displays).index(fig) + 1:
+    continue  # Historical drafts sometimes put the database index first.
+   connected=(left['page']==right['start_page']==right['page'] and
+              left['interpretation_same_page'] and right['interpretation_starts_here'])
+   pair_flow.append(dict(figure=fig,table=table,pages=[left['page'],right['page']],
+                         same_page=connected and right['interpretation_same_page'],
+                         comparison_and_takeaway_start_together=connected))
+   if not connected:
     layout_advice.append(dict(page=left['page'],kind='linked_displays_split',figure=fig,table=table))
   if decision_pages and decision_pages[0]!=decision_pages[1]:
    layout_advice.append(dict(page=decision_pages[0],kind='closing_decision_split',end_page=decision_pages[1]))

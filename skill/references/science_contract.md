@@ -17,7 +17,7 @@ Apply this contract to the overview, prose, captions, tables and conclusion. It 
 - ChEMBL activity 5066653 reports active PBO–CYP3A4 potency of 501.2 nM in an assay for inhibitors and substrates [28]. Activity 5066653 leaves the mode unresolved [28]. Activity 17706609 measured inhibition of human CYP3A4 by PBO in a single protein format (IC50 3,000 nM) [28]. Altered prallethrin internal exposure remains a metabolic hypothesis [28].
 - PubChem AID 2283374 contains separate single-chemical records for the two lead ingredients and maps to SLC6A3. It is not a mixture experiment. A gene–disease link from SLC6A3 to schizophrenia is a separate CTD-derived literature association.
 - STRING is a downstream protein-network analysis [30]. The shared-node screen uses CTD, ChEMBL, EPA and PubChem plus the documented paper rows in the frozen edge table. Do not list STRING as an input source for the 46 shared genes.
-- For KE 1983, distinguish 19 shared rat-cell assay IDs, two cytotoxicity readouts and 17 neural readouts. Among the 17, two are active for both chemicals, ten inactive for both and five discordant [29]. The activity calls have no signed direction. AOP 442 is class-level evidence and is not a measured lead-mixture response.
+- In priority_assays only, for PBO + prallethrin at KE 1983, distinguish 19 shared rat-cell assay IDs, two cytotoxicity readouts and 17 neural readouts. Among the 17, two are active for both chemicals, ten inactive for both and five discordant [29]. The activity calls have no signed direction. AOP 442 is class-level evidence and is not a measured lead-mixture response.
 
 ## Statistical units and denominators
 
@@ -26,7 +26,8 @@ Apply this contract to the overview, prose, captions, tables and conclusion. It 
 - STRING maps 44/46 symbols. At combined score ≥0.7 there are 120 functional edges, 115 with any non-text evidence, 68 with experimental support, 18 with experimental score ≥0.7, and 26 edges in the separate physical query [30]. These are evidence-channel filters, not five independent networks.
 - GEO set coverage and the BH family are different denominators. The lead has 45/46 genes tested in at least one of 10 contrasts and zero contrast-wide discoveries. GSE53987 tests 20,848 genes per contrast and GSE251778 tests 16,333 genes. The legacy 12-gene REV3L q=0.00367 is exploratory; its whole-transcriptome hippocampal q=0.341 is primary [32].
 - The alternative permethrin + prallethrin pair has two contrast-wide discoveries, CD69 and NR4A2, in GSE251778. Sex and platform are confounded and participant pesticide exposure was not measured [32].
-- NHANES Product uses N=1,640; Detected uses N=1,448. The centered log2 product coefficient is 0.0273, Taylor CI −0.077 to 0.132 and BRR CI −0.079 to 0.134 [33]. Modifier minimum q=0.286 and all reported modifier intervals cross zero. Biomarkers do not identify either named pair.
+- In audit5_bridge, PBO + pyrethrins has only one-sided KE 1983 coverage. Count 19 PBO records (4 active) and zero records for pyrethrins [29]. Label missing data explicitly. Keep matched AIDs and any prallethrin extrapolation in the lead section.
+- NHANES Product uses N=1,640; Detected uses N=1,448. The centered log2 product coefficient is 0.0273, Taylor CI −0.077 to 0.132 and BRR CI −0.079 to 0.134 [33]. Panel B minimum q=0.286 concerns differences in the 3-PBA slope. Panel C minimum q=0.378 concerns differences in the two-marker product coefficient. Each family adjusts three Taylor tests separately. Both sets of Taylor and BRR modifier intervals cross zero [33]. Biomarkers do not identify either named pair.
 
 ## Human evidence and citations
 

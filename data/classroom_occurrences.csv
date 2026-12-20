@@ -1,0 +1,179 @@
+case_id,source_slot,source_ingredient,source_cas
+C-001,1,Bifenthrin,82657-04-3
+C-002,1,Bifenthrin,82657-04-3
+C-003,1,Bifenthrin,82657-04-3
+C-003,3,Ethoxylated castor oil,61791-12-6
+C-004,1,Bifenthrin,82657-04-3
+C-004,3,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",52623-95-7
+C-005,1,Bifenthrin,82657-04-3
+C-005,3,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",9002-92-0
+C-006,1,Cyphenothrin,39515-40-7
+C-007,1,Cyphenothrin,39515-40-7
+C-008,1,Cyphenothrin,39515-40-7
+C-008,2,Imiprothrin,72963-72-5
+C-009,1,d-Phenothrin,26002-80-2
+C-009,2,Prallethrin,23031-36-9
+C-010,1,d-Phenothrin,26002-80-2
+C-011,1,d-Phenothrin,26002-80-2
+C-012,1,d-Phenothrin,26002-80-2
+C-012,3,Polyethylene glycolmono (tristyrylphenyl) ether,99734-09-5
+C-013,1,d-Phenothrin,26002-80-2
+C-013,3,Bis(2-ethylhexyl) maleate,142-16-5
+C-014,1,d-Phenothrin,26002-80-2
+C-015,1,d-Phenothrin,26002-80-2
+C-015,3,Calcium dodecylbenzenesulfonate,26264-06-2
+C-016,1,d-Phenothrin,26002-80-2
+C-016,3,Ethoxylated castor oil,61791-12-6
+C-017,1,d-Phenothrin,26002-80-2
+C-017,3,"Polyethylene glycol(1,1,3,3-tetramethylbu tyl)phenyl phosphate",52623-95-7
+C-018,1,d-Phenothrin,26002-80-2
+C-018,3,"α-Dodecyl-ω-hydroxy-poly(ox y-1,2-ethanediyl)",9002-92-0
+C-019,1,d-Phenothrin,26002-80-2
+C-020,1,Deltamethrin,52918-63-5
+C-021,1,Deltamethrin,52918-63-5
+C-022,1,Deltamethrin,52918-63-5
+C-022,3,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",9036-19-5
+C-023,1,Deltamethrin,52918-63-5
+C-023,3,Sodium dodecyl sulfate,151-21-3
+C-024,1,Deltamethrin,52918-63-5
+C-024,2,Piperonyl butoxide (PBO),51-03-6
+C-025,1,Deltamethrin,52918-63-5
+C-025,2,Piperonyl butoxide (PBO),51-03-6
+C-026,1,Deltamethrin,52918-63-5
+C-026,3,Ethoxylated castor oil,61791-12-6
+C-027,1,Deltamethrin,52918-63-5
+C-028,1,Deltamethrin,52918-63-5
+C-028,3,Polyoxyethylene octylphenylether,9002-93-1
+C-029,1,Deltamethrin,52918-63-5
+C-029,3,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",52623-95-7
+C-030,1,Deltamethrin,52918-63-5
+C-031,1,Deltamethrin,52918-63-5
+C-031,3,"α-Dodecyl-ω-hydroxy-poly(ox y-1,2-ethanediyl)",9002-92-0
+C-032,1,Etofenprox,80844-07-1
+C-033,1,Etofenprox,80844-07-1
+C-034,1,Imiprothrin,72963-72-5
+C-034,2,Cyphenothrin,39515-40-7
+C-035,1,Imiprothrin,72963-72-5
+C-035,2,Zeta-Cypermethrin,52315-07-8
+C-036,1,Imiprothrin,72963-72-5
+C-036,2,Cyphenothrin,39515-40-7
+C-037,1,Imiprothrin,72963-72-5
+C-037,2,Zeta cypermethrin,52315-07-8
+C-038,1,Lambda-cyhalothrin,91465-08-6
+C-039,1,Lambda-cyhalothrin,91465-08-6
+C-040,1,Lambda-cyhalothrin,91465-08-6
+C-040,3,Calcium dodecylbenzenesulfonate,26264-06-2
+C-041,1,Lambda-cyhalothrin,91465-08-6
+C-041,3,Ethoxylated castor oil,61791-12-6
+C-042,1,Lambda-cyhalothrin,91465-08-6
+C-042,3,"Polyethylene glycol(1,1,3,3-tetramethylbu tyl)phenyl phosphate",52623-95-7
+C-043,1,Lambda-cyhalothrin,91465-08-6
+C-043,3,"α-Dodecyl-ω-hydroxy-poly(ox y-1,2-ethanediyl)",9002-92-0
+C-044,1,Lambda-cyhalothrin,91465-08-6
+C-044,2,PBO,18693
+C-045,1,Lambda-cyhalothrin,91465-08-6
+C-045,2,Piperonyl butoxide (PBO),51-03-6
+C-046,1,Lambda-cyhalothrin,91465-08-6
+C-047,1,Methofluthrin,240494-70-6
+C-048,1,Metofluthrin,240494-70-6
+C-049,1,Metofluthrin,240494-70-6
+C-049,3,"Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts",68953-91-3
+C-050,1,Metofluthrin,240494-70-6
+C-050,3,Ethoxylated propoxylated alcohols (C=8-18),69013-18-9
+C-051,1,Metofluthrin,240494-70-6
+C-052,1,Metofluthrin,240494-70-6
+C-053,1,Metofluthrin,240494-70-6
+C-054,1,Metofluthrin,240494-70-6
+C-055,1,Metofluthrin,240494-70-6
+C-056,1,Permethrin,52645-53-1
+C-057,1,Permethrin,52645-53-1
+C-057,3,Ethoxylated castor oil,61791-12-6
+C-058,1,Permethrin,52645-53-1
+C-058,3,Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer),원본 식별번호 오류: 확인 필요
+C-059,1,Permethrin,52645-53-1
+C-059,3,Polyoxyethylene sorbitan monooleate,9005-65-6
+C-060,1,Permethrin,52645-53-1
+C-060,3,Polyoxyethylene Sorbitan Trioleate,9005-70-3
+C-061,1,Permethrin,52645-53-1
+C-062,1,Prallethrin,23031-36-9
+C-062,2,d-Phenothrin,26002-80-2
+C-062,3,Polyethylene glycol monostearate,9004-99-3
+C-063,1,Prallethrin,23031-36-9
+C-063,2,d-Phenothrin,26002-80-2
+C-063,3,Sorbitan monooleate,1338-43-8
+C-064,1,Prallethrin,23031-36-9
+C-064,2,d-Phenothrin,26002-80-2
+C-065,1,Prallethrin,23031-36-9
+C-066,1,Prallethrin,23031-36-9
+C-066,2,d-Phenothrin,26002-80-2
+C-067,1,Prallethrin,23031-36-9
+C-067,2,Permethrin,52645-53-1
+C-068,1,Prallethrin,23031-36-9
+C-069,1,Prallethrin,23031-36-9
+C-069,3,Polyethylene glycol monostearate,9004-99-3
+C-070,1,Prallethrin,23031-36-9
+C-070,3,Sorbitan monooleate,1338-43-8
+C-071,1,Prallethrin,23031-36-9
+C-072,1,Prallethrin,23031-36-9
+C-073,1,Prallethrin,23031-36-9
+C-074,1,Prallethrin,23031-36-9
+C-075,1,Prallethrin,23031-36-9
+C-076,1,Prallethrin,23031-36-9
+C-077,1,Prallethrin,23031-36-9
+C-077,2,Piperonyl butoxide (PBO),51-03-6
+C-078,1,Prallethrin,23031-36-9
+C-078,2,Piperonyl butoxide (PBO),51-03-6
+C-079,1,Prallethrin,23031-36-9
+C-079,2,Piperonyl butoxide (PBO),51-03-6
+C-080,1,Prallethrin,23031-36-9
+C-081,1,Pyrethrins,8003-34-7
+C-081,3,"α-Hydro-ω-hydroxyp oly(oxy-1,2-ethanediyl)",25322-68-3
+C-082,1,Pyrethrins,8003-34-7
+C-082,2,Piperonyl butoxide (PBO),51-03-6
+C-083,1,Pyrethrins,8003-34-7
+C-083,2,Piperonyl butoxide (PBO),51-03-6
+C-084,1,Pyrethrins,8003-34-7
+C-084,2,Piperonyl butoxide (PBO),51-03-6
+C-085,1,Pyrethrins,8003-34-7
+C-085,2,Piperonyl butoxide (PBO),51-03-6
+C-085,3,Sorbitan monooleate,1338-43-8
+C-086,1,Pyrethrins,8003-34-7
+C-086,2,Piperonyl butoxide (PBO),51-03-6
+C-087,1,Pyrethrins,8003-34-7
+C-087,2,Piperonyl butoxide (PBO),51-03-6
+C-088,1,Pyrethrins,8003-34-7
+C-089,1,Pyrethrins,8003-34-7
+C-089,2,Piperonyl butoxide (PBO),51-03-6
+C-090,1,Pyrethrins,8003-34-7
+C-090,2,Piperonyl butoxide (PBO),51-03-6
+C-091,1,Pyrethrins,8003-34-7
+C-092,1,Pyrethrins,8003-34-7
+C-092,2,페퍼민트오일,8006-90-4
+C-093,1,Pyrethrins,8003-34-7
+C-093,2,페퍼민트오일,8006-90-4
+C-094,1,Pyrethrins,8003-34-7
+C-095,1,Pyrethrins,8003-34-7
+C-095,2,페퍼민트오일,8006-90-4
+C-096,1,Pyrethrins,8003-34-7
+C-097,1,Pyrethrins,8003-34-7
+C-098,1,Transfluthrin,118712-89-3
+C-099,1,Transfluthrin,118712-89-3
+C-100,1,Transfluthrin,118712-89-3
+C-101,1,Transfluthrin,118712-89-3
+C-101,3,(Z)-9-octadecenoic acid,112-80-1
+C-102,1,Zeta-Cypermethrin,52315-07-8
+C-103,1,Zeta-Cypermethrin,52315-07-8
+C-104,1,Zeta-Cypermethrin,52315-07-8
+C-104,3,"(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)",9004-98-2
+C-105,1,Zeta-Cypermethrin,52315-07-8
+C-105,3,"Alcohols, C12-14, ethoxylated",68439-50-9
+C-106,1,Zeta-Cypermethrin,52315-07-8
+C-106,3,"Polyethylene glycol(1,1,3,3-tetramethylbu tyl)phenyl phosphate",52623-95-7
+C-107,1,Zeta-Cypermethrin,52315-07-8
+C-107,3,Calcium dodecylbenzenesulfonate,26264-06-2
+C-108,1,Zeta-Cypermethrin,52315-07-8
+C-108,3,Ethoxylated castor oil,61791-12-6
+C-109,1,Zeta-Cypermethrin,52315-07-8
+C-109,3,Polyoxyethylene sorbitan monooleate,9005-65-6
+C-110,1,α-Cypermethrin,67375-30-8
+C-111,1,α-Cypermethrin,67375-30-8

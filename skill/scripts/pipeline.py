@@ -270,12 +270,30 @@ def inspect_and_publish(job,historical=False):
     publish(job)
     print('Review all pages, values, references and conclusions before submission.')
 
+def optimize_review(job):
+    """Fit the selected full review draft once, without changing its scientific status."""
+    import complete_run
+    import evidence_gate
+    from layout_choice import inspect_with_fallback
+    if json.loads(read(job/'evidence-review.json')).get('status') != 'needs_correction':
+        return
+    evidence_gate.verify_render(job, complete_run.preview_events(job))
+    inspect_with_fallback(job, _inspect_pages, check_layout)
+    check_layout(job, job/'pending.docx')
+
+
 def check_clearance(job,pending):
+    if json.loads(read(job/'evidence-review.json')).get('status') != 'passed_rules':
+        raise ValueError('Missing evidence clearance')
+    check_layout(job,pending)
+
+
+def check_layout(job,pending):
     evidence=json.loads(read(job/'evidence-review.json'))
     pages=json.loads(read(job/'pagination.json'))
     review=json.loads(read(job/'editorial-review.json'))
     digest=sha(pending)
-    if evidence['status']!='passed_rules' or evidence.get('render_sha256')!=digest or review['release_blockers']:
+    if evidence.get('render_sha256')!=digest or review['release_blockers']:
         raise ValueError('Missing evidence clearance')
     if not 1<=len(pages['pages'])<=20:
         raise ValueError('Page count outside allowed range')

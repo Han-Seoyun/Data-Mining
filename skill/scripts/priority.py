@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT/'experiment'
 LOCK = EXP/'provenance/priority.json'
-SCRIPTS = ['recheck_nodes','priority_assays','priority_string','priority_network','priority_ranks','human_priority','priority_panels','visual_comparisons']
+SCRIPTS = ['recheck_nodes','priority_assays','priority_string','priority_network','priority_ranks','nhanes_product_modifiers','human_priority','priority_panels','visual_comparisons']
 FIGURES = {
     'priority_coverage': ('visual_comparisons','Identifier matches and the scope of human assay evidence',
                           'The first four joins have different denominators. The 547 single-substance SID × AID rows include repeated identifiers.',
@@ -37,9 +37,10 @@ FIGURES = {
                      'priority_human_geo h5_geo_set_results'),
     'priority_human': ('human_priority','Human disease annotations and variation in symptom scores',
                        'CTD terms, GEO diagnosis contrasts and NHANES modifiers have distinct units. GEO has no pesticide exposure measurement; every modifier interval crosses zero.',
-                       'priority_human priority_human_geo priority_pgx audit_pair_diseases h5_nhanes_modifiers data/pair_human_review.csv data/priority_pgx/sources.csv'),
+                       'priority_human priority_human_geo priority_pgx audit_pair_diseases h5_nhanes_modifiers nhanes_product_modifiers data/pair_human_review.csv data/priority_pgx/sources.csv'),
 }
 OUTPUTS = ['priority_survey'] + ['recheck_'+k for k in 'node_sensitivity hub_impact source_support coverage decision'.split()]
+OUTPUTS += ['nhanes_product_modifiers']
 OUTPUTS += ['priority_'+k for k in 'network_edges network_summary event_audit matched_assays assay_sensitivity pathways pathway_summary human human_geo pgx string string_mapping'.split()]
 
 
@@ -54,6 +55,7 @@ def manifest():
         'trials48_pair_screen ctd_human_chemical_gene_interactions human_neurotox_gene_priority pubextra_edges'
     ).replace('  ',' ').split()]
     inputs = [p.with_suffix('.csv') for p in inputs]
+    inputs += [ROOT/'data/human/nhanes_2013_adults.csv', ROOT/'data/human/joint/tcpyr.csv']
     for folder in ['priority_pgx','priority_string','priority_string/resolved','h5','net5']:
         inputs.extend(p for p in sorted((ROOT/'data'/folder).glob('*')) if p.is_file() and not p.name.startswith('.'))
     inputs += [EXP/'tables'/(k+'.csv') for k in (
@@ -170,10 +172,13 @@ def facts():
         'lead assay [28]':'57 same human-target PubChem AIDs, 48 AIDs after filters, 31 genes + 14 terms = 45 nodes, rank 1/9. Separate single-agent records.',
         'lead example [28] [27]':'AID 2283374, CIDs 5794 and 9839306, SLC6A3 Entrez 6531. Separate CTD disease edge to schizophrenia D012559, PMID 16762269.',
         'network edge register [26] [27] [28] [29]':network_edges,
-        'lead AOP [29]':dict(scope='KE 1983 keyword matches in rat cells only. Separate assay calls, direction unknown. 19 paired AIDs before removing 2 cytotoxicity readouts.',retained=counts),
+        'lead AOP [29]':dict(scope='PBO + prallethrin only, priority_assays. KE 1983 keyword matches in rat cells only. Separate assay calls, direction unknown. 19 paired AIDs before removing 2 cytotoxicity readouts.',retained=counts),
         'lead STRING [30]':[{k:r[k] for k in ('network','channel_filter','mapped','edges')} for r in string],
         'lead pathway [31]':rows('priority_pathway_summary'),
         'priority_geo [32] counts by contrast and pair [nominal p < .05, contrast-wide BH q < .05, tested]':geo_panel,
         'human [27] [32] [34]':[{k:r[k] for k in ('chemical_a','chemical_b','broad_shared_disorders','strict_shared_disorders','geo_shared_genes_tested_any','geo_shared_genes_with_any_fdr_lt_0_05','geo_contrast_gene_tests','trial_direct_pair_neuro_or_psychiatric')} for r in human],
+        'NHANES [33] exploratory differences in the two-marker product coefficient, separate three-test BH family':[
+            {k:r[k] for k in ('modifier','n','term','beta','taylor_ci_low_t15','taylor_ci_high_t15','taylor_fdr_bh_3_tests')}
+            for r in rows('nhanes_product_modifiers')],
         'PGx [34] and drug study [42]':rows('priority_pgx')
     }

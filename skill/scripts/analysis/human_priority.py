@@ -277,15 +277,16 @@ def main() -> None:
     write_csv(TABLES / "priority_human_geo.csv", geo_detail)
 
     modifiers = read_csv(TABLES / "h5_nhanes_modifiers.csv")
+    product = read_csv(TABLES / "nhanes_product_modifiers.csv")
     navy,teal,blue = "#15334E","#147871","#37578A"
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":11,"text.color":navy})
-    fig=plt.figure(figsize=(10,6.1))
+    fig=plt.figure(figsize=(10,8.1))
     fig.suptitle("Human disease annotations and variation in symptom scores",
                  fontsize=16,weight="bold",y=.978)
-    fig.text(.04,.88,"A    Human disease datasets by candidate pair",weight="bold",fontsize=13)
-    fig.text(.96,.88,"Diagnosis datasets; no pesticide exposure measurement",
+    fig.text(.04,.908,"A    Human disease datasets by candidate pair",weight="bold",fontsize=13)
+    fig.text(.96,.908,"Diagnosis datasets; no pesticide exposure measurement",
              ha="right",fontsize=10.5,color="#425F74")
-    ax=fig.add_axes([.035,.568,.93,.27])
+    ax=fig.add_axes([.035,.679,.93,.205])
     ax.axis("off")
     cells=[["Ingredients","CTD terms\nbroad → strict","GEO genes\ntested / shared",
             "Genes with\nBH q < 0.05","Named-pair\ncontext records"]]
@@ -305,31 +306,32 @@ def main() -> None:
             c.PAD=.04
         if not i:
             c.set_height(.25)
-    fig.text(.04,.517,
-             "GEO discoveries: 2, both in depression blood for permethrin + prallethrin.",
-             fontsize=10,color="#425F74")
-    fig.text(.04,.487,"Named-pair context records are not joint neuropsychiatric outcomes.",
-             fontsize=10,color="#425F74")
-    fig.text(.04,.434,"B    NHANES   |   Change in PHQ-9 slope per doubling of urinary 3-PBA",weight="bold",fontsize=12.5)
-    # Reserve a distinct lower band for the interpretation and legend.  This
-    # prevents x ticks from colliding with the note at report insertion size.
-    ax=fig.add_axes([.31,.185,.5,.19])
-    ax.axvline(0,ls="--",color="#7A8C9C",zorder=0)
-    for i,r in enumerate(modifiers):
-        beta=float(r["beta"])
-        for method,dy,col in [("taylor",-.105,teal),("brr",.105,blue)]:
-            lo,hi=[float(r[method+"_ci_"+k+"_t15"]) for k in ("low","high")]
-            ax.errorbar(beta,i+dy,xerr=[[beta-lo],[hi-beta]],fmt="o" if method=="taylor" else "s",
-                        color=col,capsize=3,ms=5,lw=1.7)
-        ax.text(.78,i,f"q = {float(r['taylor_fdr_bh_3_tests']):.3f}",va="center")
-    ax.set(ylim=(2.55,-.55),xlim=(-.45,.74),yticks=[0,1,2],
-           yticklabels=["Female vs male","Age per 10 years","High school or less"])
-    ax.spines[["left","top","right"]].set_visible(False)
-    ax.tick_params(axis="y",length=0)
-    fig.text(.04,.105,"Slope differences with 95% intervals; all intervals cross zero.",weight="bold")
-    fig.text(.31,.04,"●  Taylor",color=teal)
-    fig.text(.43,.04,"■  Balanced repeated replication",color=blue)
-    fig.text(.73,.04,"BH across 3 Taylor tests",fontsize=10)
+    fig.text(.04,.646,"CD69 and NR4A2 pass BH in depression blood for permethrin + prallethrin.",
+             fontsize=10.5,color="#425F74")
+    fig.text(.04,.618,"Named-pair records describe study context. GEO contrasts measure diagnosis, not exposure.",
+             fontsize=10.5,color="#425F74")
+
+    def plot_differences(rows, y, title):
+        fig.text(.04,y+.18,title,weight="bold",fontsize=12.5)
+        ax=fig.add_axes([.28,y,.52,.155])
+        ax.axvline(0,ls="--",color="#7A8C9C",zorder=0)
+        for i,r in enumerate(rows):
+            beta=float(r["beta"])
+            for method,dy,col in [("taylor",-.125,teal),("brr",.125,blue)]:
+                lo,hi=[float(r[method+"_ci_"+k+"_t15"]) for k in ("low","high")]
+                ax.errorbar(beta,i+dy,xerr=[[beta-lo],[hi-beta]],fmt="o" if method=="taylor" else "s",
+                            color=col,capsize=3,ms=5,lw=1.7)
+            ax.text(.765,i,f"q = {float(r['taylor_fdr_bh_3_tests']):.3f}",va="center")
+        ax.set(ylim=(2.55,-.55),xlim=(-.45,.74),yticks=[0,1,2],
+               yticklabels=["Female vs male","Age per 10 years","High school or less"])
+        ax.spines[["left","top","right"]].set_visible(False)
+        ax.tick_params(axis="y",length=0)
+    plot_differences(modifiers,.392,"B    PHQ-9 slope difference per doubling of urinary 3-PBA")
+    plot_differences(product,.13,"C    Difference in the PHQ-9 coefficient for the 3-PBA × TCPy product")
+    fig.text(.04,.059,"NHANES adults (n = 1,640)   |   95% intervals   |   BH across three Taylor tests per panel",fontsize=11)
+    fig.text(.04,.02,"●  Taylor",color=teal)
+    fig.text(.19,.02,"■  Balanced repeated replication",color=blue)
+    fig.text(.96,.02,"Centered log₂ markers",color="#425F74",ha="right")
     fig.savefig(FIGURES/"priority_human.png",dpi=300)
     plt.close(fig)
 

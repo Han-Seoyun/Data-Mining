@@ -74,7 +74,8 @@ def contradictions(text):
                     r"(?:interaction (?:coefficient|estimate)|product (?:term|coefficient)|"
                     r"(?:3-PBA\s*[×x*]\s*TCPy|TCPy\s*[×x*]\s*3-PBA)(?=\s+(?:β|beta)))"
                     r"\s*(?:(?:was|is|of|=|β|beta)\s*){0,3}([+−-]?\d+\.\d+)",clause,re.I)
-                if estimate:
+                modifier = _has(clause, r"\b(?:modifier|heterogeneity|three[- ]way|female|male|education|per decade|age group)\b")
+                if estimate and not modifier:
                     value=estimate[1].replace("−","-")
                     expected=0.05933793 if _has(clause,r"\b(?:detected|sensitivity|1,?448)\b") else 0.02726827
                     tolerance=0.5*10**(-len(value.partition(".")[2]))+0.00031
@@ -98,7 +99,10 @@ def contradictions(text):
 def targets(plan, sections, *, sectioned=False):
     """The same addresses drive both approval and the optional Solar patch."""
     from partial import fields, REQUIRED
+    from pair_context import issues as pair_issues
     result=decision_targets(plan,sections)
+    for address, message in pair_issues(sections):
+        result.setdefault(address,[]).append(message)
     for address,text in fields(plan,sections):
         for message in contradictions(text):
             result.setdefault(address,[]).append(message)

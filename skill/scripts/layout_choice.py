@@ -20,7 +20,10 @@ def penalty(pagination):
     tail = any(a["kind"] == "sparse_reference_tail" for a in advice)
     gaps = sum(max(0, row["bottom_whitespace_mm"] - 45)
                for row in pagination.get("page_metrics", [])[:-1])
-    return (0, breaks, count, int(tail), round(gaps, 1))
+    # A continuation is less disruptive than a detached caption or an empty
+    # half-page. Use it to break ties, never to demand a new manuscript.
+    continues = sum(a["kind"] == "interpretation_continues" for a in advice)
+    return (0, breaks, count, int(tail), round(gaps + 5 * continues, 1))
 
 
 def _compare(job, folder, inspect, check):

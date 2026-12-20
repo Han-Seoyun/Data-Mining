@@ -73,6 +73,28 @@ def deliver_review(job, destination):
     if not candidates:
         return None
     score, source, digest = max(candidates)
+    # Run only on the chosen full draft, after any Solar correction. Preserve the
+    # signed original if Word, the comparison or the integrity check is unavailable.
+    folder = job/f"complete-{score[-1]}"
+    pending = folder/"pending.docx"
+    if pending.is_file() and (folder/"evidence-review.json").is_file():
+        try:
+            import pipeline
+            evidence = json.loads(compose.read(folder/"evidence-review.json"))
+            meta = json.loads(compose.read(folder/"render.json"))
+            if (evidence.get("status") == "needs_correction" and
+                    digest == meta.get("standard_sha256", meta["sha256"]) and
+                    compose.sha(pending) == meta["sha256"]):
+                pipeline.optimize_review(folder)
+                meta = json.loads(compose.read(folder/"render.json"))
+                if (meta.get("standard_sha256") == digest and meta.get("layout_mode") == "compact"
+                        and compose.sha(pending) == meta["sha256"]):
+                    complete_run.record(job, **{**state, "review_layout": "compact",
+                        "review_delivery_sha256": meta["sha256"], "review_source": source.name})
+                    source, digest = pending, meta["sha256"]
+        except (OSError, ValueError, TypeError, KeyError, RuntimeError, ImportError,
+                subprocess.SubprocessError) as exc:
+            print("Original review draft retained after layout check:", type(exc).__name__)
     destination.mkdir(parents=True,exist_ok=True)
     flag = "" if score[1] else "_CheckConclusion"
     target=destination/f"Reproduction_{datetime.now():%Y-%m-%d_%H-%M-%S_%f}_Solar_Mini_4.5_MAX{flag}_Review.docx"

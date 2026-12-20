@@ -73,7 +73,9 @@ Plan each results page around a comparison. Show the observed contrast in the vi
 
 Build the results around the ordered VISUAL PLAN. Start from its 12 figures and 4 tables, with no quota or page target. Use a short transition to pose the comparison. Let the graphic show the pattern, then explain its implication in a connected paragraph immediately after the caption. A nearby table should resolve a different question, such as the denominator or a change in rank. Avoid narrating rows. Use priority_ranks for the final ranking, priority_network for the mechanism and priority_human for human evidence. Retain the counterexample, psychiatric analysis and individual variation. If space is tight, remove duplicate prose first. Drop secondary displays only when their distinct point is covered elsewhere. Never shrink text or add filler.
 
-Check every result sentence and caption independently. Put source numbers before its own period, including repeated mentions. For PBO + pyrethrins, state in the same sentence that omitting NR3C1 reduced the number of mental-health terms linked through a shared gene from 9 to 3 [27]. Keep this separate from shared disease IDs. Place db_questions [24] near the opening, priority_coverage [24] before the CTD comparison, assay_comparison [28] after interpreting priority_assays, analysis_corrections [24] [28] after the sensitivity results and clinical_context [2] [11] [16] [17] [20] with the human evidence. Put only the key in the key field. The renderer supplies file paths, display numbers and trace labels.
+Where a comparison table is available use figure → concise interpretation → comparison table → consequence for candidate selection. Keep each comparison together within its section. Pair priority_coverage with db_questions, priority_assays with assay_comparison, priority_sensitivity with analysis_corrections, and priority_survey with clinical_context. Where the graphic contains its own matrix, use that comparison directly. Give the takeaway before detailed counterevidence and avoid long blocks that span pages.
+Keep event 1983 scoped to the current figure. In audit5_bridge only PBO has rat records and pyrethrins has missing coverage [29]. Reserve the shared rat AIDs for PBO + prallethrin in priority_assays [29]. Tie observed PBO inhibition [28] to conditional clearance, possible changes in parent exposure, and a class-level sodium-channel hypothesis [29]. Distinguish a testable hypothesis from measured human effects.
+Check every result sentence and caption independently. Put source numbers before its own period, including repeated mentions. For PBO + pyrethrins, state in the same sentence that omitting NR3C1 reduced the number of mental-health terms linked through a shared gene from 9 to 3 [27]. Keep this separate from shared disease IDs. Place priority_coverage [24] and then db_questions [24] before the CTD comparison, assay_comparison [28] after interpreting priority_assays, analysis_corrections [24] [28] after the sensitivity results and clinical_context [2] [11] [16] [17] [20] with the human evidence. Put only the key in the key field. The renderer supplies file paths, display numbers and trace labels.
 
 Explain what the analysis_corrections table changes in the adjacent interpretation. In the conclusion, give one connected paragraph on the attempted comparison, specific error, correction and resulting decision. The renderer places the project owner’s agent and model record and original request in a single paragraph after the conclusion, immediately before References. Leave all of this metadata to the renderer. Keep all authored text in English. Cite Reactome R-HSA-211945 with [31] in the interpretation itself, even if the adjacent figure cites it. Separate that lookup from event 1983 [29]. When explaining surveillance in the conclusion, give the inventory signal [23] and a distinct surveillance observation [2] or [10] with its own denominator.
 
@@ -119,6 +121,8 @@ Use the registered displays with English captions. Explain what the result chang
 
 ### 1. 어떤 자료를 왜 결합했는가
 
+[수업 자료 범위 대조](../experiment/classroom_scope.md)에서 원본 조합표의 111개 사례와 178개 성분 출현 기록, 정규화한 성분 36개와 관측된 48쌍을 확인한다. INCB 별도 목록을 분석한 것으로 기술하지 않는다. 제목만 알려진 공지와 원본의 동일성은 확인 전까지 단정하지 않는다.
+
 - 연구 질문에서 출발해 후보 모집단, DB별 질문과 추출량, 실제 식별자 연결 하나, 분석 중 발견한 오류와 수정 전후의 차이를 보여 준다. DB 이름만 나열하지 않는다.
 - [제품 목록](../data/chemical_inventory.csv)과 DB 추출본은 원자료로, [통합 간선](../experiment/tables/expanded_edges.csv)·집계·순위·통계량은 파생 결과로 구분한다. 조회일·버전·조건은 [수집 이력](../data/source_register.csv), [ClinPGx·문헌](../data/priority_pgx/sources.csv), [STRING 최초 조회](../data/priority_string/sources.csv)와 [식별자 재조회](../data/priority_string/resolved/sources.csv)에서 확인한다. 기록이 없는 값은 추정하지 않는다.
 - 미수집, 검색 결과 없음, 측정 후 비활성, 활성, 관측된 교집합 0을 구분한다. EPA와 PubChem에 중복 수록된 시험, 한 연구의 여러 판독값, 같은 참여자의 반복 방문을 독립 근거로 합산하지 않는다.
@@ -143,6 +147,9 @@ Use the registered displays with English captions. Explain what the result chang
 
 ### 3. 물질에서 정신질환으로 이어지는 각 연결은 무엇을 보여 주는가
 
+- 최종 분자 후보 PBO + prallethrin의 선정 논리는 [근거와 반례](../experiment/selection_interpretation.md)를 따른다. 사람 CYP3A4 시험에서 관찰한 PBO 저해 [28]와 이후의 가설을 분리한다. prallethrin 제거에 이 효소가 기여하고 다른 경로의 보상이 작다는 조건에서만 대사 변화 → 모물질 내부 노출 변화 가능성 → 계열 수준의 나트륨 통로와 활동전위 가설 [29]을 연결한다. 사람에서 기질 여부와 실제 노출량 및 상승작용은 미확정이다.
+- 그림 번호가 바뀌어도 `audit5_bridge`에는 PBO + pyrethrins만 배정한다. 사건 1983의 랫드 자료는 PBO 19건 중 활성 4건, pyrethrins 자료 0건이다. 결측을 비활성으로 세지 않는다. `priority_assays`의 PBO + prallethrin 공통 AID 19개와 신경계 지표 17개를 이 그림의 해석에 옮기지 않는다.
+
 [간선별 식별자·종·실험 조건](../experiment/tables/priority_network_edges.csv)을 따라 아래 경로를 검증한다. 표적 종과 세포 실험계의 종을 따로 적고, 종이 알려지지 않은 연결은 미상으로 유지한다.
 
 1. **식별자 연결** — PubChem CID 5794와 9839306 각각의 단독 시험에서 AID 2283374가 겹치며 사람 표적 SLC6A3(Entrez 6531)에 연결된다 [28]. SLC6A3와 조현병(MeSH D012559)의 관계는 별도의 CTD 문헌 연결이다 [27]. 같은 시험 번호에 두 단독 기록이 있어도 혼합 노출로 집계하지 않는다.
@@ -160,7 +167,7 @@ Use the registered displays with English captions. Explain what the result chang
 | [KEGG·Reactome](../experiment/tables/priority_pathway_summary.csv) [31] | 주분석은 두 물질 합집합 133개 중 공통 유전자 46개를 선택한다. 배경 내 경로 유전자와의 교집합은 KEGG hsa00980에서 8/9개(218개 경로 검정, q=0.0636), Reactome R-HSA-211981에서 10/11개(612개 검정, q=0.0597)다. 두 주분석 모두 q>0.05다. 엄격 선별 KEGG q=0.00330 및 배경 1,321개에서 q=3.32×10⁻⁶은 민감도 결과로 구분한다. |
 | [CTD·사람 조직 GEO](../experiment/tables/priority_human_geo.csv) [27] [32] | 분자 후보의 CTD 공통 질환은 넓은 기준 2개, 엄격 기준 0개다. 확장 유전자 경유 19개와 구별한다. 뇌 9개·혈액 1개 대조에서 한 번 이상 검정된 45/46개 중 대조별 전체 유전자 BH 통과는 0개다. [검정군](../experiment/tables/h5_geo_contrasts.csv)은 GSE53987 뇌 대조마다 20,848개, GSE251778 혈액 대조에서 16,333개다. 대안 후보의 CD69·NR4A2만 GSE251778 혈액에서 남는다. 성별·플랫폼 교란과 노출 미측정을 반영한다. |
 | [감시 후보의 정신질환 분석](../experiment/tables/h5_geo_set_summary.csv) [27] [32] | CTD 기준 강화로 5개에서 2개, 공유 유전자 경유 질환은 NR3C1 제외로 9개에서 3개가 된다. 7개 유전자의 대조별 전체 보정 통과는 0개다. REV3L의 12개 표적 탐색 q=0.00367과 해마 전체 검정 q=0.341을 분리한다. |
-| [NHANES 복합표본](../experiment/tables/h5_nhanes_validation.csv)·[개인차](../experiment/tables/h5_nhanes_modifiers.csv) [33] | 주모형 1,640명, 양쪽 검출군 1,448명이다. 중심화한 log₂ 3-PBA와 log₂ TCPy의 곱항 계수 0.0273의 95% 구간은 Taylor −0.077에서 0.132, 균형반복복제법(BRR) −0.079에서 0.134다. 소변 3-PBA가 두 배가 될 때 PHQ-9 점수 변화량을 성별·연령·교육별로 비교한다. 집단 간 기울기 차이의 모든 구간이 0을 포함하고 Taylor 검정의 최소 BH q=0.286이다. 바이오마커로 특정 조합이나 개인의 위험을 지목하지 않는다. |
+| [NHANES 복합표본](../experiment/tables/h5_nhanes_validation.csv)·[개인차](../experiment/tables/h5_nhanes_modifiers.csv) [33] | 주모형 1,640명, 양쪽 검출군 1,448명이다. 중심화한 log₂ 3-PBA와 log₂ TCPy의 곱항 계수 0.0273의 95% 구간은 Taylor −0.077에서 0.132, 균형반복복제법(BRR) −0.079에서 0.134다. 소변 3-PBA가 두 배가 될 때 PHQ-9 점수 변화량을 성별·연령·교육별로 비교한다. 기울기 차이의 최소 BH q=0.286이다. [곱항의 개인차](../experiment/tables/nhanes_product_modifiers.csv)는 별도 탐색 분석으로 최소 BH q=0.378이다. 각 패널에서 세 개의 Taylor 검정을 따로 보정했다. 두 패널의 Taylor와 BRR 95% 구간은 모두 0을 포함한다. 바이오마커로 특정 조합이나 개인의 위험을 지목하지 않는다. |
 | [임상 맥락](../data/pair_human_review.csv)·[ClinPGx](../experiment/tables/priority_pgx.csv) [34] [42] | 검색 건수, 등록 조건과 실제 관찰 결과를 분리한다. PBO·prallethrin·pyrethrins의 정확 일치 검색은 0건이며 permethrin·warfarin 대조는 일치한다. CYP3A4*22(rs35599367)는 타크로리무스 약동학 사례에 한정한다. |
 
 ## 실험 과정과 작성 기록
@@ -190,6 +197,9 @@ Use the registered displays with English captions. Explain what the result chang
 
 ## 한 페이지에서 관찰과 판단 연결하기
 
+- **그림 → 핵심 해석 → 비교표 → 후보 선정에 미치는 영향** 순서를 적용한다. 원자료 연결, 시험 선별, 네트워크 민감도, 사람 자료의 네 묶음에서 그림과 표 사이에 소제목을 넣지 않는다. 나머지는 그림에 포함된 비교 행렬로 같은 질문에 답한다. 긴 논증은 바로 아래의 핵심 판단과 별도 반례 문단으로 나눈다.
+- 근거 교정이 남아도 선택된 완전한 검토본에는 동일한 Word 배치 비교를 한 번 적용한다. 원고·그림·표·출처가 동일한지 대조하고, 배치 비교가 실패하면 원본을 유지한다. 조판 결과로 과학 검토 상태를 통과로 바꾸지 않는다.
+
 - 한 페이지에 답할 질문을 정한다. 그림은 독자가 비교할 차이를 보여 주고, 바로 아래의 문단은 그 차이가 선택을 바꾼 이유를 설명한다. 검산이나 반례를 보여 줄 때만 같은 쪽에 비교표를 붙인다. 남는 공간을 채우려는 반복 설명, 무관한 도표, 빈 줄은 넣지 않는다.
 - **표적과 기전**은 근거 지도와 두 ChEMBL 시험을 한 그림에 둔다. 효력과 억제 IC50의 시험 조건을 비교하고 혼합 노출 가설로 이어지는 추론을 구분한다.
 - **시험 선별**은 사람 표적·랫드 반응 그림, 선별이 바꾼 판단, 평가 가능한 9쌍의 순위표, 선택에 대한 해석을 한 묶음으로 둔다. 그림에 나온 두 후보와 표의 전체 후보군을 구분한다.
@@ -206,8 +216,8 @@ Use the registered displays with English captions. Explain what the result chang
 
 | 유형과 등록 키 | 설명할 질문 | 출처 |
 |---|---|---|
-| TABLE [db_questions](../experiment/tables/db_questions.csv) | 각 DB가 어떤 질문에 답했으며 무엇을 얼마나 추출했는가 | [24] |
 | FIG [priority_coverage](../experiment/figures/priority_coverage.png) | ID 연결률과 결합 행 수가 왜 다르며, PubChem의 사람 표적·시험계 기록은 어디에 집중되는가 | [24] |
+| TABLE [db_questions](../experiment/tables/db_questions.csv) | 각 DB가 어떤 질문에 답했으며 무엇을 얼마나 추출했는가 | [24] |
 | FIG [network48](../experiment/figures/network48.png) | CTD 단독으로 양쪽이 확인되는 7쌍에서 공통 유전자와 공통 정신질환 ID는 어떻게 다른가 | [25] [27] |
 | FIG [audit5_comparison](../experiment/figures/audit5_comparison.png) | 자주 등재된 조합과 공통 유전자가 많은 조합은 왜 다른가 | [23] [26] |
 | FIG [priority_ranks](../experiment/figures/priority_ranks.png) | 출처를 바꾸면 같은 후보군의 순위가 어떻게 바뀌는가 | [26] [27] |
@@ -219,7 +229,7 @@ Use the registered displays with English captions. Explain what the result chang
 | FIG [audit5_bridge](../experiment/figures/audit5_bridge.png) | 감시 조합에서 CYP3A4 대사 경로와 신경계 사건 사이에 어떤 근거가 빠져 있는가 | [26] [28] [29] [31] |
 | FIG [audit5_mental](../experiment/figures/audit5_mental.png) | 감시 조합은 서로 다른 유전자를 통해 어떻게 같은 질환명에 연결되며, 확장 분석은 특정 유전자에 얼마나 의존하는가 | [27] |
 | FIG [priority_geo](../experiment/figures/priority_geo.png) | 뇌와 혈액에서 명목상 차이 중 다중검정 보정 후 남는 것은 무엇인가 | [32] |
-| FIG [priority_human](../experiment/figures/priority_human.png) | CTD 선별, GEO 결과, 조합별 기록과 NHANES 효과수정 구간은 어떻게 다른가 | [27] [32] [33] [34] |
+| FIG [priority_human](../experiment/figures/priority_human.png) | CTD·GEO 및 조합별 기록, 3-PBA 기울기와 두 지표 곱항의 개인차는 어떻게 다른가 | [27] [32] [33] [34] |
 | FIG [priority_survey](../experiment/figures/priority_survey.png) | NHANES 주효과와 곱항이 분산 추정법 또는 검출 기준에 따라 얼마나 달라지는가 | [33] |
 | TABLE [clinical_context](../experiment/tables/clinical_context.csv) | 사람 연구별 모집단·관측 단위·비교 조건·결과의 차이는 무엇인가 | [2] [11] [16] [17] [20] |
 
@@ -231,7 +241,7 @@ Use the registered displays with English captions. Explain what the result chang
 - 예전 후보 순위, 중복 GEO 열지도와 감시 조합의 중복 경로도는 기본 목록에서 제외한다. 원자료의 셀, 번호, 이미지나 범례를 임의로 바꾸지 않는다. 최종 후보 근거 지도는 남색 실선으로 DB 기록, 청록 실선으로 계산한 교집합, 주황 점선으로 추론을 표시한다. prallethrin에서 AOP 계열로 잇는 구간과 큐레이션된 사건 간 연결을 구별한다. KER 번호는 AOP-Wiki 공개 페이지의 ker_page_id다.
 - [지면 규격](assets/layout.json)과 [페이지 배치 규칙](assets/page-layout.md)을 적용한다. A4 세로 단일 단, 좌우 19.5mm, 상하 18.7mm, Calibri 본문 11pt, 고정 행간 15pt, 문단 앞 3pt·뒤 6pt다. 별도 표지 없이 첫 페이지에서 제목 22pt, 연구 개요, 첫 섹션 제목 16pt와 실제 분석을 시작한다. 머리말은 본문 제목과 별도로 배치한다.
 - **첫 쪽부터 참고문헌까지 [머리말](assets/student-header.xml) 왼쪽 상단에 짧은 영문 제목, 오른쪽 상단에 `20251261 한서윤`을 표시한다.** 제목은 Solar가 작성한 `short`를 사용한다. 두 항목은 한 줄에 9pt 굵은 청록색으로 놓고 오른쪽 맞춤 탭과 아래쪽 가는 구분선을 사용한다. [꼬리말](assets/student-footer.xml)은 오른쪽 자동 쪽 번호만 둔다. 기본 조판, 공백 조정본, 검토본과 복구본 모두 동일하다. 학번·이름은 조판기가 직접 넣으며 Solar 요청, 문서 제목, 본문과 작성자 메타데이터에는 추가하지 않는다.
-- **표 안의 글자와 References 제목·항목·DOI·URL·하이퍼링크는 모두 11pt**다. 참고문헌 제목은 별도 문단에 둔다. 개별 참고문헌은 11pt, 고정 행간 15pt에 문단 앞뒤 0pt로 하여 남는 지면을 활용한다. 본문은 앞 3pt·뒤 6pt를 유지한다. 일반 섹션 제목 스타일을 적용하지 않는다.
+- **표 안의 글자와 References 제목·항목·DOI·URL·하이퍼링크는 모두 11pt**다. 참고문헌 제목은 별도 문단에 둔다. 개별 참고문헌은 11pt, 고정 행간 15pt, 문단 앞 0pt·뒤 2pt로 둔다. 6.5mm 내어쓰기로 긴 항목의 번호를 구분하고 같은 항목의 줄은 함께 둔다. 본문은 앞 3pt·뒤 6pt를 유지한다. 일반 섹션 제목 스타일을 적용하지 않는다.
 - Matplotlib 제목은 그림 맨 위에 둔다. Solar는 번호 없는 영문 캡션을 쓴다. 조판기는 등장 순으로 번호를 붙여 **표와 그림 모두 바로 아래에 10pt 가운데 정렬**한다. 그림과 캡션, 표 마지막 행과 캡션은 각각 같은 쪽에 둔다.
 - 표는 171mm 안에서 머리글과 셀 내용의 실제 폭에 맞춘다. 같은 조건에서 비교값이 다르면 제품 수·공통 CTD 유전자 수·노드 수 최댓값, 순위 분자의 최솟값(동률 포함), 0보다 큰 BH 발견 수를 진한 빨강(`#B42318`) 굵게 표시한다. 강조 의미를 캡션에서 설명한다. 통계적 유의성은 보정 기준으로 판단한다.
 - 단어·문장·문단·섹션 수와 추가 도표 수에 상한을 두지 않는다. 20쪽은 상한이다. 논증이 끝나면 마친다. 지면이 부족하면 중복 설명과 선택 도표를 먼저 줄인다. 글자 축소, 페이지 잘라내기, 일괄 새 페이지 시작, 빈칸을 채우는 문장은 피한다.
@@ -272,7 +282,7 @@ Use the registered displays with English captions. Explain what the result chang
 - 그림·표와 캡션의 분리, 해석 문단이 다음 쪽에서 시작하는 경우, 같은 쪽에서 시작해 다음 쪽으로 이어지는 경우를 구분한다. 지면 권고만으로 Solar를 다시 호출하지 않는다.
 - [지면 비교](scripts/layout_choice.py)는 Word가 연관 도표 분리, 결론 분리, 하단 공백, 참고문헌 꼬리 등을 보고할 때 같은 원고의 조판을 한 번만 추가로 시도한다. 문장과 표 값, 그림 해시를 대조하고 지면이 개선될 때만 교체한다. 권고나 추가 조판 실패는 기본본 전달을 막지 않는다. 본문 11pt와 20쪽 상한은 유지한다.
 - `priority_assays → assay_comparison`, `priority_sensitivity → analysis_corrections`는 번호 대신 등록 키로 연결한다. 첫 해석은 해당 시각화의 핵심 대조에 집중한다. 다른 변수·표본·연구 설계로 바뀌면 새 문단으로 이어간다. 측정값을 이미 보여 준 표와 결론에 다시 나열하지 않는다.
-- 표의 열 너비는 제목과 숫자·문장 길이에 따라 배분한다. 비교할 핵심 수치만 굵은 빨간색으로 표시한다. 신뢰구간과 음수의 부호가 줄 끝에서 떨어지지 않게 한다. 표와 그림 모두 바로 아래 10pt 가운데 캡션을 두고 곧바로 비교의 의미를 해석한다. Word에서 마지막 쪽을 제외한 본문 영역의 하단 공백이 45mm를 넘는지, 표가 분리되는지, 캡션 바로 아래 해석의 끝이 같은 쪽인지, 연관 도표 두 묶음과 결론의 처음과 끝이 같은 쪽인지 확인한다. 결과는 pagination.json의 visual_flow, linked_displays, decision_pages, layout_advice에 남긴다. 배치 권고만으로 산출물을 차단하거나 재작성하지 않는다.
+- 표의 열 너비는 제목과 숫자·문장 길이에 따라 배분한다. 비교할 핵심 수치만 굵은 빨간색으로 표시한다. 신뢰구간과 음수의 부호가 줄 끝에서 떨어지지 않게 한다. 표와 그림 모두 바로 아래 10pt 가운데 캡션을 두고 곧바로 비교의 의미를 해석한다. Word에서 마지막 쪽을 제외한 본문 영역의 하단 공백이 45mm를 넘는지, 표가 분리되는지, 캡션 바로 아래 해석의 끝이 같은 쪽인지, 연관 도표 네 묶음과 결론의 처음과 끝이 같은 쪽인지 확인한다. 결과는 pagination.json의 visual_flow, linked_displays, decision_pages, layout_advice에 남긴다. 배치 권고만으로 산출물을 차단하거나 재작성하지 않는다.
 
 ## 제출 직전 확인과 종료
 
