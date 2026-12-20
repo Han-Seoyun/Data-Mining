@@ -62,6 +62,24 @@ def cell_font(bold):
         return ImageFont.load_default(size=44)
 
 
+def body_height(text):
+    """Estimate wrapped 11 pt line height to choose Word keep flags only."""
+    font = cell_font(False)
+    width = (layout["width_mm"]-2*layout["side_mm"]) * 72/25.4 * 44/layout["body_pt"]
+    # Reserve room for word wrapping. Very long text must remain free to paginate.
+    lines = sum(max(1,math.ceil(font.getlength(line)/(width*0.94)))
+                for line in text.splitlines())
+    return lines * layout["line_pt"] + layout["after_pt"]
+
+
+def compact_decision(blocks):
+    """Keep a decision together when it fits comfortably in part of a page."""
+    if not blocks or any(b[0]!="P" for b in blocks):
+        return False
+    printable = (layout["height_mm"]-2*layout["vertical_mm"]) * 72/25.4
+    return sum(body_height(b[1]) for b in blocks) <= printable * 0.45
+
+
 def column_widths(rows, total=171):
     # Measure 11 pt at 4x resolution, including horizontal cell padding.
     minimum, preferred = [], []
@@ -148,16 +166,56 @@ def nowrap_metric(value, width):
     return measured <= width + 2
 
 
+def caption_view(text):
+    """Keep a standalone Solar title visible and preserve its full description in Word."""
+    # Only a single trailing cluster may apply to the whole display. Never move
+    # a study citation from one sentence to a different claim.
+    match = re.fullmatch(
+        r"(?P<title>[^.?!\[\]\n]+)(?P<stop>[.?])\s+"
+        r"(?P<detail>[^\[\]\n]+?)\s+(?P<refs>\[\d+\](?:\s*\[\d+\])*)\."
+        r"(?P<source>  \(Source: experiment/[^)]+\))", text)
+    if not match:
+        return text, None
+    title, detail = match["title"], match["detail"]
+    if not 2 <= len(title.split()) <= 14 or len(detail.split()) < 7:
+        return text, None
+    # Do not detach a result from its qualification, unit, or abbreviation.
+    if (re.search(r"\b(?:e\.g|i\.e|al|vs|Dr|Fig|[A-Z])$", title)
+            or re.search(r"[<>=%]|\b(?:is|are|was|were|found|showed|differed|increased|decreased)\b",
+                         title, re.I)
+            or re.match(r"(?:but|however|except|unless|although|only|yet|whereas|instead)\b",
+                        detail, re.I)):
+        return text, None
+    question = "?" if match["stop"] == "?" else ""
+    return (f"{title}{question} {match['refs']}.{match['source']}",
+            text[:match.start("source")])
+
+
 def add_caption(doc, label, number, text, *, compact_layout=False):
+    short, description = caption_view(text)
+    if description:
+        if label == "Figure" and len(doc.inline_shapes):
+            doc.inline_shapes[-1]._inline.docPr.set("descr", description)
+            text = short
+        elif label == "Table" and doc.tables:
+            xml(doc.tables[-1]._tbl.tblPr, "tblDescription", val=description)
+            text = short
     locator=re.search(
         r"\s+(\((?:Source:\s*experiment/[^)]+|experiment/display_sources\.csv\s*·\s*[A-Za-z0-9_-]+)\))\s*$",
         text,re.I)
     visible=text[:locator.start()].rstrip() if locator else text
     caption_after = 4 if compact_layout else 6
-    p = style(doc.add_paragraph(), f"{label} {number}. {visible}", layout["caption_pt"], False, accent, 3,
+    p = style(doc.add_paragraph(), f"{label} {number}. {visible}", layout["caption_pt"], False, accent, 2 if compact_layout else 3,
              caption_after, 12, True,
              paragraph_style="Caption")
     if locator:
+        # Keep the source prefix with its path. A Word line break inside the
+        # existing paragraph leaves the verified text and locator unchanged.
+        available = (layout["width_mm"] - 2*layout["side_mm"]) * 72 / 25.4
+        title_pt = cell_font(False).getlength(p.text) * layout["caption_pt"] / 44
+        locator_pt = cell_font(True).getlength("  " + locator[1]) * 8 / 44
+        if title_pt < available and title_pt + locator_pt > available - 3:
+            p.runs[0].add_break()
         run=p.add_run("  "+locator[1])
         run.font.size=Pt(8)
         run.font.name=layout["font"]
@@ -208,8 +266,19 @@ def add_table(doc, caption, rows, number, *, compact_layout=False):
     tight_cells = 315 < height <= 420
     # Preserve the table grid and breathing room when fitting neighbouring figures.
     before, after = ((0,0) if compact_layout else (1,1)) if comparison else (2,2) if tight_cells else (3,6)
+    if compact_layout and not comparison:
+        before, after = 1, 1
     # Keep a short source index intact. Longer tables still flow by whole rows.
-    keep_table = height <= 420
+    clinical_series = (list(rows[0]) in (["Source", "Comparison", "Outcome", "Result"],
+                                        ["Study", "Exposure contrast", "Outcome", "Estimate or count"])
+                       and len(rows) >= 8)
+    if compact_layout and clinical_series:
+        # Independent clinical reports can continue under a repeated header.
+        # Keep at least two observations on each side of each page boundary.
+        before, after = 2, 2
+    if list(rows[0]) == ["Pair", "Nodes", "Rank", "Seven-study match", "Decision evidence"]:
+        before, after = 3, 6
+    keep_table = height <= 420 and not (compact_layout and clinical_series)
     for column, width in zip(table.columns, widths):
         column.width = Mm(width)
     for row_index, values in enumerate(rows):
@@ -228,7 +297,7 @@ def add_table(doc, caption, rows, number, *, compact_layout=False):
             color = "FFFFFF" if not row_index else ("B42318" if marked else ink)
             p = style(cell.paragraphs[0], str(value), 11, not row_index or marked,
                       color, before, after, 15,
-                      row_index < 2 or row_index >= len(rows)-2 or
+                      row_index < (3 if clinical_series else 2) or row_index >= len(rows)-2 or
                       keep_table)
             # Let Word break *before* a confidence interval, never at its range dash.
             # An explicit word-processing break keeps the original w:t spans intact.

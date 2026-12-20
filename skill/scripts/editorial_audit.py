@@ -48,6 +48,25 @@ def flags(text):
             result.append(key)
     return sorted(set(result))
 
+def scope_advice(text):
+    """Review only. Do not route these strings through flags() or a model retry."""
+    checks = (
+        (r"\bAOP(?:-Wiki)?\s+(?:supplies|contains|provides|lists|has)\s+442\s+event",
+         "Check 7 event rows for pathway ID 442 in db_questions.csv."),
+        (r"\brat dose[- ]additivity for permethrin\s+(?:plus|\+|and)\s+prallethrin\b",
+         "Check Wolansky's 11-agent mixture. Prallethrin was absent."),
+        (r"(?<!among )(?<!of )(?<!from )\b20 evaluable pairs are (?:shown|plotted|displayed)\b",
+         "Check priority_ranks. Three examples are displayed from the larger ranking cohorts."),
+        (r"\b(?:remain|are|were) primary because (?:their )?q[- ]values? (?:exceed|are above)",
+         "Check the preselected pathway background. The q value describes the result."),
+        (r"\b(?:28|twenty-eight) unevaluable pairs,? including (?:two|2) (?:measured )?zero",
+         "Check the denominator. The two measured zeros are among the 20 evaluable pairs."),
+        (r"\bpsychiatric causation remains? unresolved because [^.]{0,120}fractional responses",
+         "Separate missing Bliss inputs from missing exposure data in disease comparisons."),
+    )
+    return [message for pattern, message in checks if re.search(pattern, text, re.I)]
+
+
 def review_text(text):
     """Return actionable factual/terminology/style signals without rewriting text."""
     sentences=[s for s in re.split(r'(?<=[.!?])\s+(?=[A-Z])',text.strip()) if s]
@@ -85,6 +104,44 @@ def _restore_stable_citations(text, visible_to_stable):
         text,
     )
 
+def visual_advice(body, headings, captions):
+    """Locate possible read-backs using paragraph positions, without changing release status."""
+    from science08 import sentences
+    # Exclude bibliographic markers and alphanumeric IDs. Retain measured zeros
+    # in a series and distinguish signed estimates from their magnitudes.
+    number = re.compile(r"(?<![\w.])[-−]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:/\d+)?(?!\w)")
+    identifier = re.compile(r"\b(?:(?:CID|AID|AEID|KE|AOP|PMID|Entrez(?: Gene)?|activity)\s+"
+                            r"(?:ID\s+)?|R-HSA-)\d+\b",re.I)
+    numeric_lists, repeats, previous = {}, [], {}
+    boundaries = {int(pos):title for pos,title in headings.items()}
+    boundaries.update({pos:key for key,pos in captions.items()})
+    opening = next(iter(headings.values()), "").strip().casefold()=="summary"
+    location = "opening"
+    marks = iter(sorted(boundaries.items()))
+    marker = next(marks,None)
+    for pos, _, text in body:
+        while marker and marker[0] < pos:
+            location = marker[1]
+            marker = next(marks,None)
+        for sentence in sentences(text):
+            plain = identifier.sub("",re.sub(r"\[\d+\]", "", sentence))
+            values = [v.replace(",","").replace("−","-") for v in number.findall(plain)]
+            if len(values)>=4:
+                locations = numeric_lists.setdefault(location,[])
+                if pos not in locations:
+                    locations.append(pos)
+            shared = set(values) - {"0.05","95"}
+            if len(shared)<3:
+                continue
+            for source in re.findall(r"\[(\d+)\]", sentence):
+                for earlier, old in previous.get(source,[]):
+                    if earlier!=pos and len(shared & old)>=3 and [earlier,pos] not in repeats:
+                        repeats.append([earlier,pos])
+                previous.setdefault(source,[]).append((pos,shared))
+    return dict(summary_heading=opening,numeric_lists=numeric_lists,
+                repeated_result_locations=repeats)
+
+
 def audit(path):
     from evidence_gate import block_errors, advice
     from science08 import sentences as split_sentences
@@ -96,6 +153,7 @@ def audit(path):
     body=[]
     issues=[]
     captions={}
+    label_words={}
     headings={}
     section='opening'
     display_keys=[]
@@ -115,6 +173,8 @@ def audit(path):
         if p.style.name=='Caption':
             captions[str(i)]=len(text.split())
             visible=text.partition("(Source: experiment/")[0].partition("(experiment/display_sources.csv")[0]
+            label=re.sub(r"^(?:Figure|Table)\s+\d+\.\s*|\[\d+\]", "", visible).strip()
+            label_words[str(i)]=len(label.rstrip(".").split())
             if re.search(r"\b(?:FIG|TABLE)\s+[a-z][a-z0-9_]*_|\b(?:priority|analysis|clinical|assay|db)_\w+",visible):
                 caption_identifiers.append(i)
             key=display_key(text)
@@ -122,7 +182,7 @@ def audit(path):
                 caption_positions[key]=i
                 display_keys.append(key)
         validation_text=_restore_stable_citations(text,visible_to_stable)
-        hits=flags(validation_text)+block_errors(validation_text)
+        hits=flags(validation_text)+block_errors(validation_text)+scope_advice(validation_text)
         if hits:issues.append([i,hits])
         if p.style.name=='Normal' and p.runs and p.runs[0].font.size and p.runs[0].font.size.pt==11:
             body.append((i,section,text))
@@ -188,7 +248,14 @@ def audit(path):
         excerpt=re.sub(r"\[\d+\]","",excerpt)
         if sum(bool(re.search(p,excerpt,re.I)) for p in patterns)>=4:
             numeric_echo.append(key)
-    flow=dict(internal_keys_in_captions=caption_identifiers,possible_table_repetition=numeric_echo,
+    # Style advice is local only. A long caption must never drop sources or cause a model retry.
+    prose={i:t for i,_,t in body}
+    takeaways={key:len(re.sub(r"\[\d+\]", "", prose[i+1]).split())
+               for key,i in caption_positions.items() if i+1 in prose}
+    flow=dict(caption_phrase_words=label_words,
+              long_caption_labels=[i for i,n in label_words.items() if n>8],
+              long_takeaways=[key for key,n in takeaways.items() if n>55],
+              internal_keys_in_captions=caption_identifiers,possible_table_repetition=numeric_echo,
               comparison_tables_absent=sorted(set(COMPARISON_CAPTIONS)-set(display_keys)),
               repeated_closing_sentences=[ids for ids in repeated_close.values() if len(ids)>1],
               longer_sentences=long_sentences,stacked_questions=stacked_questions,
@@ -196,6 +263,7 @@ def audit(path):
               consecutive_single_sentence_runs=[r for r in short_runs if len(r)>=3],
               displayed=display_keys,companion_figures_absent=sorted(set(COMPANION_CAPTIONS)-set(display_keys)),
               check_product_interval_interpretation=bool(product) and not interpretation)
+    flow.update(visual_advice(body, headings, caption_positions))
     return dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),body_words=sum(words.values()),
         paragraphs=len(body),words_by_heading_index=dict(words),headings=headings,caption_words=captions,
         negative_markers=counts(NEG),forms=counts(FORMS),terms_to_clarify=counts(VAGUE),

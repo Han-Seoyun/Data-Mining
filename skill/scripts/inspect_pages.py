@@ -27,6 +27,42 @@ def assert_explicit_size(paragraph, points, message):
   if complex_size is None or complex_size.get(qn('w:val')) != expected:
    raise ValueError(message)
 
+
+def word_paragraph_range(document, exact_text, minimum_start=0):
+ """Return the first exact Word paragraph at or after ``minimum_start``.
+
+ Word ``Find`` can leave a duplicated whole-document range unchanged even
+ when it reports a match. That made a closing-section span start on page 1.
+ Paragraph ranges give us an unambiguous, style-independent boundary.
+ """
+ wanted=(exact_text or '').strip(' \t\r\n\x07')
+ if not wanted:
+  return None
+ for number in range(1,document.Paragraphs.Count+1):
+  current=document.Paragraphs.Item(number).Range
+  if current.Start<minimum_start:
+   continue
+  if current.Text.strip(' \t\r\n\x07')==wanted:
+   return current.Duplicate
+ return None
+
+
+def closing_page_span(document, heading_titles, decision, metadata_text, page_at):
+ """Measure the decision section up to the next heading or metadata block."""
+ if decision is None or decision>=len(heading_titles):
+  return []
+ start=word_paragraph_range(document,heading_titles[decision])
+ if start is None:
+  return []
+ boundary_text=(heading_titles[decision+1] if decision+1<len(heading_titles)
+                else metadata_text or 'References')
+ boundary=word_paragraph_range(document,boundary_text,start.End)
+ if boundary is None and boundary_text!='References':
+  boundary=word_paragraph_range(document,'References',start.End)
+ if boundary is None:
+  return []
+ return [page_at(start.Start),page_at(max(start.Start,boundary.Start-2))]
+
 if len(sys.argv)!=2:
  raise SystemExit('Usage: inspect_pages.py <DOCX>')
 doc=Path(sys.argv[1]).resolve()
@@ -165,6 +201,13 @@ with tempfile.TemporaryDirectory() as td:
     raise ValueError('DOCX changed before Word inspection')
   w=app.Documents.Open(str(target),ReadOnly=True,AddToRecentFiles=False,Visible=False)
   w.Repaginate()
+  line_counts=[]
+  if not (output_dir.parent/'layout-choice.json').is_file():
+   try:
+    from page_fit import measure_blocks
+    line_counts=measure_blocks(source,w)
+   except (AttributeError,ValueError,TypeError,IndexError,pywintypes.com_error):
+    pass  # An optional measurement never blocks delivery.
   # Word resolves actual layout. Compare the object end and both caption ends.
   visual_flow=[]
   def page_at(pos):
@@ -176,18 +219,12 @@ with tempfile.TemporaryDirectory() as td:
   if refs is not None:
    headings=[p for p in paragraphs[:refs] if p.style.name.startswith("Heading")]
    decision=decision_index([p.text for p in headings])
-   if decision is not None:
-    last=headings[decision]
-    try:
-     marker=w.Content.Duplicate
-     if marker.Find.Execute(FindText=last.text[:150],Forward=True,Wrap=0,MatchWildcards=False,Format=False):
-      final=w.Range(marker.End,w.Content.End)
-      boundary=(headings[decision+1].text[:70] if decision+1<len(headings)
-                else metadata[0].text[:70] if metadata else "References")
-      if final.Find.Execute(FindText=boundary,Forward=True,Wrap=0,MatchCase=True,MatchWildcards=False,Format=False):
-       decision_pages=[page_at(marker.Start),page_at(max(marker.Start,final.Start-2))]
-    except pywintypes.com_error:
-     decision_pages=[]
+   try:
+    decision_pages=closing_page_span(
+     w,[p.text for p in headings],decision,
+     metadata[0].text if metadata else 'References',page_at)
+   except pywintypes.com_error:
+    decision_pages=[]
   for label,objects in (("Table",w.Tables),("Figure",w.InlineShapes)):
    for number in range(1,objects.Count+1):
     obj=objects.Item(number).Range
@@ -225,7 +262,7 @@ with tempfile.TemporaryDirectory() as td:
  with pymupdf.open(pdf) as f:
   if len(f)>20:
    (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=digest,
-       pages=list(range(1,len(f)+1)),overflow=True)),encoding='utf8')
+       pages=list(range(1,len(f)+1)),overflow=True,body_lines=line_counts)),encoding='utf8')
    raise ValueError(f'Report exceeds the 20-page maximum: {len(f)} pages')
   im=Image.new('RGB',(4*244,346*((len(f)+3)//4)),'#d2d7db')
   review=[]
@@ -251,9 +288,17 @@ with tempfile.TemporaryDirectory() as td:
                             bottom_whitespace_mm=round(whitespace_mm,1),
                             vertical_density=round(density,3),
                             images=len(page.get_image_info())))
-   if i+1<len(f) and whitespace_mm>45:
-    layout_advice.append(dict(page=i+1,kind='bottom_whitespace',
-                              millimetres=round(whitespace_mm,1)))
+  # Add interior-gap advice only after all following-page metrics are known.
+  # The extra context lets a layout pass distinguish an isolated short page
+  # from a split figure/table flow without changing the advisory threshold.
+  for index,metric in enumerate(page_metrics[:-1]):
+   if metric['bottom_whitespace_mm']>15:
+    following=page_metrics[index+1]
+    layout_advice.append(dict(
+     page=index+1,kind='bottom_whitespace',
+     millimetres=metric['bottom_whitespace_mm'],next_page=index+2,
+     next_page_images=following['images'],
+     next_page_density=following['vertical_density']))
   # An in-text citation at a line break is not a bibliography heading.
   reference_start=next((i+1 for i,page in enumerate(f)
                         if re.search(r'^References\s*$',page.get_text(),re.I|re.M)),None)
@@ -265,20 +310,30 @@ with tempfile.TemporaryDirectory() as td:
   visual_flow.sort(key=lambda item:item['position'])
   displays={item['key']:item for item in visual_flow if item['key']}
   pair_flow=[]
-  for fig,table in (('priority_coverage','db_questions'),('priority_assays','assay_comparison'),
+  for fig,table in (('priority_coverage','db_questions'),('priority_ranks','candidate_decisions'),
+                    ('priority_assays','assay_comparison'),
                     ('priority_sensitivity','analysis_corrections'),('priority_survey','clinical_context')):
    if fig not in displays or table not in displays:
     continue
    left,right=displays[fig],displays[table]
    if list(displays).index(table) != list(displays).index(fig) + 1:
     continue  # Historical drafts sometimes put the database index first.
-   connected=(left['page']==right['start_page']==right['page'] and
-              left['interpretation_same_page'] and right['interpretation_starts_here'])
+   displays_same_page=left['page']==right['start_page']==right['page']
+   connected=(displays_same_page and left['interpretation_same_page'] and
+              right['interpretation_starts_here'])
+   full_flow=connected and right['interpretation_same_page']
    pair_flow.append(dict(figure=fig,table=table,pages=[left['page'],right['page']],
-                         same_page=connected and right['interpretation_same_page'],
-                         comparison_and_takeaway_start_together=connected))
-   if not connected:
-    layout_advice.append(dict(page=left['page'],kind='linked_displays_split',figure=fig,table=table))
+                         same_page=displays_same_page,
+                         figure_interpretation_same_page=left['interpretation_same_page'],
+                         table_interpretation_same_page=right['interpretation_same_page'],
+                         comparison_and_takeaway_start_together=connected,
+                         full_flow_same_page=full_flow))
+   if not full_flow:
+    layout_advice.append(dict(
+     page=left['page'],kind='linked_displays_split',figure=fig,table=table,
+     pages=[left['page'],right['page']],page_gap=right['start_page']-left['page'],
+     figure_interpretation_end_page=left['interpretation_end_page'],
+     table_interpretation_end_page=right['interpretation_end_page']))
   if decision_pages and decision_pages[0]!=decision_pages[1]:
    layout_advice.append(dict(page=decision_pages[0],kind='closing_decision_split',end_page=decision_pages[1]))
   for item in visual_flow:
@@ -292,7 +347,7 @@ with tempfile.TemporaryDirectory() as td:
   print(review)
   im.save(output_dir/'pages.png')
   (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=digest,
-      word_version=word_version,word_build=word_build,pages=review,
+      word_version=word_version,word_build=word_build,pages=review,body_lines=line_counts,
       page_metrics=page_metrics,visual_flow=visual_flow,linked_displays=pair_flow,
       decision_pages=decision_pages,layout_advice=layout_advice),indent=2),encoding='utf8')
   status_path.write_text(json.dumps(dict(

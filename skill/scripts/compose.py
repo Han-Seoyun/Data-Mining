@@ -108,8 +108,9 @@ def offered_chart(key):
     return key=='network48' or key.startswith(('priority_','h5_','net5_','audit5_'))
 
 
-def display_menu(route):
+def display_menu(route, *, include_tasks=False):
     """Give Solar one ordered list of comparisons and only the corresponding assets."""
+    from article_structure import VISUAL_TASK
     figures,values=charts(),tables()
     entries,plots,grids=[],{},{}
     for key,item in route.items():
@@ -121,6 +122,8 @@ def display_menu(route):
             continue
         sources=' '.join(f'[{n}]' for n in item['cite'])
         entries.append(f"{item['kind']} {key} {sources} — {item['focus']}")
+        if include_tasks and key in VISUAL_TASK:
+            entries.append("Adjacent prose — "+VISUAL_TASK[key])
     return ['VISUAL PLAN. Read in order. Use the RESULTS SECTIONS map for headings. Keep internal display keys out of headings. No forced page breaks or quota. '
             'Use each selected key once. Preserve the five required displays. In correction mode address flagged items only.\n'
             +'\n'.join(entries),
@@ -336,7 +339,7 @@ def packet(section,plan=None):
                  "For counts of reviewed cases or trials use [34], the CDC reports [2] and RID arm [17] separately. "
                  "Source [27] concerns disease annotation, never case ascertainment or trials. "
                  "The clinical papers, tissue comparisons and NHANES models have their own populations. "
-                 "In [11], report the symptom count ratio of 1.50 per TENFOLD rise in urinary 3-PBA. "
+                 "The clinical table already reports [11]. If discussed, give the observed contrast as a symptom count ratio of 1.50 per TENFOLD rise in urinary 3-PBA. "
                  "For ADHD diagnosis the separate OR 2.42 compares detected versus undetected 3-PBA [11]. "
                  "Do not transfer a population association to a named mixture. "
                  "The shared-seven project background contains 1,321 genes [31].")
@@ -358,10 +361,10 @@ def packet(section,plan=None):
                  "analysis_corrections uses experiment/tables/analysis_corrections.csv. "
                  "Use the supplied shortened db_questions and analysis_corrections rows. "
                  "candidate_decisions uses experiment/tables/candidate_decisions.csv. assay_comparison and clinical_context use their named experiment/tables CSVs. "
-                 "The renderer appends a direct experiment/ file locator after the explanation and citations in each bottom caption. Additional inputs resolve in experiment/display_sources.csv. "
+                 "The renderer appends a direct experiment/ file locator after the short title and citations in each bottom caption. Additional inputs resolve in experiment/display_sources.csv. "
                  "Use exactly one of each required display. Do not append a file path or number to a caption. Never print FIG, TABLE or an internal key such as priority_ranks in caption text.")
-    texts.extend(display_menu(route))
-    texts.append("Use the 48-pair recheck for the final choice. For Cha [21], report 22/59 and suppress the unresolved percentage.")
+    texts.extend(display_menu(route,include_tasks=section!="complete"))
+    texts.append("Use the 48-pair recheck for the final choice. If Cha [21] changes the argument, use 22/59 and suppress the unresolved percentage.")
     texts.append(caption_contract()+" Follow the visual plan for each remaining caption. "
                  "Use separate bracketed identifiers before the period.")
     if section=='patch':
@@ -382,10 +385,14 @@ def packet(section,plan=None):
     from grounding import build_facts, unit_checks
     from evidence_gate import GUIDE, FINAL, ANCHORS
     texts.extend([GUIDE, 'Locked checks from CSV: '+json.dumps({**build_facts(), **unit_checks()},ensure_ascii=False)])
-    texts.append("Integrate the checks into the relevant arguments. Cite each claim in its own sentence within a connected paragraph. These checks are neither paragraph breaks nor standalone lines. Avoid a list of repeated checks in the conclusion. Explain the two-source reversal in Conclusion. Give the correction separately in Experimental Challenges and Improvements. Evidence checks: "+json.dumps(list(dict.fromkeys(entry[3] for entry in ANCHORS.values()))))
+    texts.append("Cross-check values against the following records. A correctly labelled display can carry the quantitative detail. "
+                 "Use the matching population, denominator and citation whenever a value enters prose. "
+                 "Do not turn the records into a paragraph checklist. Explain the two-source reversal in Conclusion. "
+                 "Give the correction separately in Experimental Challenges and Improvements. Evidence checks: "
+                 +json.dumps(list(dict.fromkeys(entry[3] for entry in ANCHORS.values()))))
     from closing_sections import decision_index
     if section in ('complete','patch') or (section!='plan' and index==decision_index(
-            [spec['heading'] for spec in plan['sections']])):
+            [spec['heading'] for spec in plan['sections']], template_summary=False)):
         texts.append(FINAL)
     if section=="complete":
         texts.append('Return JSON Lines directly as text. No tools. SHORT is a running title. Omit the bibliography and any source list. The renderer supplies cited records once. Keep citations in prose or captions. Use each OVERVIEW record and each ["P", text] for a connected paragraph of related sentences. Use a fresh P for a changed judgment, supporting analysis, counterexample or scope. Let the next paragraph explain how the comparison affects the decision. Break between ideas, never automatically after a period or citation. Put the interpretation directly after its figure or table, before changing topics.')
@@ -407,20 +414,37 @@ def packet(section,plan=None):
                      "surveillance decision distinct. Put their synthesis under Conclusion. "
                      "Follow Conclusion with a separate heading Experimental Challenges and Improvements and one compact paragraph on the attempted analysis, error, correction and result. Return no checklist. "
                      "In a patch, change only the authorized locations.")
+    # Keep this next to the output contract in every mode, after the long evidence extracts.
+    texts.append(
+        "FINAL EDIT. Follow visual → key finding → interpretation → impact on candidate selection. "
+        "Use this reasoning within the argument, without stage labels or a formula for each paragraph. "
+        "If a companion table follows, let the figure establish the contrast and the table resolve its effect on the choice. "
+        "Keep a displayed value in prose only if it changes the decision, identifies a crucial denominator or distinguishes an assay. "
+        "Avoid repeating the same estimate in the opening, adjacent paragraph and closing. "
+        "Give each FIG and TABLE a standalone title only (aim for 4–8 English words excluding citations), "
+        "then all assigned [IDs] before one final period. Stop after the title and references. Never narrate panels, counts, controls or results there. Keep the correct pair name when it disambiguates the display. "
+        "The renderer appends Source. Follow with one or two connected sentences on the decisive implication. "
+        "Keep the estimates in the display. Do not narrate ranks, confidence limits, clinical rows or every panel. "
+        "Keep additional paragraphs for distinct reasoning. Expand CTD, MeSH, AOP, AID, PHQ-9 and BH at first use in prose when used. For pathway enrichment name the one-sided Fisher exact test and the BH family [31] once in the methods or results. "
+        "The renderer adds the Summary heading. Open with the two priorities and their distinct reasons. "
+        "Leave test statistics, cohort counts and identifiers in the results. In Conclusion preserve the decision, "
+        "conditional mechanism, source-dependent reversal and uncertainty even after shortening. "
+        "Apply these preferences only to requested fields. Never shorten an accepted block in a citation-only patch.")
     # Finish with the requested output shape, after all reference material.
     if section=="complete":
         texts.append(
             'OUTPUT FORMAT — JSON Lines. Use one complete flat array per physical line. '
-            'Write TITLE and SHORT once, then one OVERVIEW record per opening paragraph. '
+            'Write TITLE and SHORT once, then one OVERVIEW record per opening paragraph. The renderer adds the Summary heading. '
             'Start each section with H. Repeat P, FIG and TABLE as needed in reading order. '
             'Follow these H boundaries and display keys. Retain a single H per topic unless a distinct subtopic needs one. Add P records as required for evidence, counterexamples and scope. Omit unused optional keys and empty sections. Use the exact TITLE. Write original English in place of every placeholder.\n'
             + json.dumps(["TITLE", REPORT_TITLE], ensure_ascii=False) + '\n'
             '["SHORT","Running title"]\n'
-            '["OVERVIEW","Opening paragraph."]\n'
+            '["OVERVIEW","Lead with both named priorities, why their purposes differ and the decisive qualification. Cite the evidence. Leave numerical detail to the results."]\n'
             + '\n'.join(layout_example(route)) + '\n'
             '["H","Conclusion"]\n'
-            '["P","Decision with decisive evidence and citations."]\n'
-            '["P","Counterexample and scope with citations."]\n'
+            '["P","Justify the molecular choice from shared nodes. Connect observed inhibition to conditional metabolism, exposure and neural inference. Cite each source."]\n'
+            '["P","Name the leader after joint exclusion of EPA and PubChem within the same 12. Explain why this qualifies the primary choice. Cite the comparison."]\n'
+            '["P","Justify the independent surveillance choice. Explain the unresolved human joint effect without replaying estimates. Cite the separate evidence."]\n'
             '["H","Experimental Challenges and Improvements"]\n'
             '["P","Documented attempt, specific error, corrective action and verified outcome with citations."]\n'
             'Use double-quoted JSON strings. Escape embedded quotes. No Markdown, outer array, '

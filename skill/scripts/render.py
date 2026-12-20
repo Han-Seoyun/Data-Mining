@@ -8,7 +8,8 @@ from docx import Document
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt
 
-from display_layout import accent, add_caption, add_picture, add_table, ink, layout, style, xml
+from display_layout import (add_caption, add_picture, add_table, body_height,
+                            compact_decision, ink, layout, style, xml)
 
 from compose import charts, sha, tables
 from manuscript import assemble, display_caption, display_key
@@ -147,7 +148,7 @@ if last_heading is None:
     last_heading=len(lines)
 end=next((i for i in range(last_heading+1,len(lines)) if lines[i][0] in ("H","RECORD")),len(lines))
 closing=lines[last_heading+1:end]
-short_close=bool(closing) and all(b[0]=="P" for b in closing) and sum(len(b[1]) for b in closing)<1050
+short_close=compact_decision(closing)
 
 for position,parts in enumerate(lines):
     kind = parts[0]
@@ -168,13 +169,16 @@ for position,parts in enumerate(lines):
         lead = (position > 0 and lines[position-1][0] == "H" and len(text)<180
                 and position+1 < len(lines) and lines[position+1][0] == "P")
         decision_line = short_close and last_heading < position < end
-        p = para(text, color=accent if section_count == 0 else ink,
-                 keep=lead or (decision_line and position+1 < end))
+        p = para(text, color=ink, keep=lead or (decision_line and position+1 < end))
         # Long body paragraphs may flow with widow/orphan protection. Keep
         # the start of the interpretation attached to the preceding caption.
         reflection = (position > 0 and lines[position-1][0] == "H"
                       and is_improvements(lines[position-1][1]) and len(text)<1050)
-        if len(text)>225 and not decision_line and not reflection:
+        # Keep a compact takeaway with its visual. Let longer explanations
+        # flow with widow protection, preserving every authored sentence.
+        follows_visual = position > 0 and lines[position-1][0] in ("FIG","ROW","END")
+        compact_takeaway = follows_visual and body_height(text) <= 4*layout["line_pt"] + layout["after_pt"]
+        if len(text)>225 and not (decision_line or reflection or compact_takeaway):
             p.paragraph_format.keep_together = False
     elif kind == "H":
         section_count += 1
@@ -201,7 +205,7 @@ for position,parts in enumerate(lines):
     elif kind == "RECORD":
         generation_record.append_paragraph(doc,text)
     elif kind == "REF":
-        paragraph = para(text, layout["reference_pt"], False, "16596D", 0, 2, layout["line_pt"])
+        paragraph = para(text, layout["reference_pt"], False, "16596D", 0, 0 if COMPACT_LAYOUT else 2, layout["line_pt"])
         # Keep the bracketed reference number visible when an entry wraps.
         paragraph.paragraph_format.left_indent = Mm(6.5)
         paragraph.paragraph_format.first_line_indent = Mm(-6.5)
@@ -222,6 +226,11 @@ if "--layout-output" in sys.argv[2:]:
     output = Path(sys.argv[sys.argv.index("--layout-output")+1]).resolve()
     if output.parent != job or not output.is_dir():
         raise ValueError("Layout workspace must be a child of this job")
+fitted = False
+if COMPACT_LAYOUT and (job/"pagination.json").is_file():
+    from page_fit import fit_displays
+    measures = json.loads((job/"pagination.json").read_text(encoding="utf8"))
+    fitted = fit_displays(doc, measures.get("body_lines", []))
 target = output / "pending.docx"
 if target.exists():
     raise FileExistsError(target)
@@ -232,5 +241,6 @@ doc.save(target)
     "tables": table_count,
     "sections": section_count,
     "layout_mode": "compact" if COMPACT_LAYOUT else "standard",
+    "measured_fit": fitted,
     "reference_map": {str(stable): visible for stable, visible in reference_map.items()},
 }, indent=2), encoding="utf8")

@@ -105,12 +105,12 @@ RULES = [
     (r"(?:reaching significance|significant after correction|significantly expressed).{0,90}0\.341\b|0\.341\b.{0,50}(?:passed|met the threshold)",
      "REV3L q=0.341 across 20,848 genes, q=0.00367 within original 12 [32]."),
     (r"(?:proves?|proven|establish(?:es|ed)|confirm(?:s|ed)|demonstrate(?:s|d)) (?:a |the )?(?:human |clinical |causal )?(?:synerg(?:y|ism|istic effect)|psychiatric causation)|(?:synergy|synergism) (?:in humans )?(?:is|was) (?:confirmed|established|proven)|(?:causes?|induces?) (?:autism|schizophrenia|depression)",
-     claim_checks.Critical("Human synergy and psychiatric causation remain untested. Use surveillance priority.")),
+     claim_checks.Critical("Human synergy remains untested [44]. Psychiatric causation is not assessed by the CTD and GEO evidence [27] [32].")),
 ]
 FINAL = """FINAL_DECISION_REQUIRED_V1
 Use Conclusion for the scientific decisions. Reserve the attempt, error, correction and verified consequence for the separate section Experimental Challenges and Improvements immediately following Conclusion. Give each decision in its own short declarative sentence. Explicitly name PBO + prallethrin as the full common-node leader for molecular follow-up [26]. Give the separate PBO + pyrethrins symptom surveillance priority [23] [2] or [23] [10]. Explain why human synergy remains unresolved. A single equivalent uncertainty statement about human joint effects anywhere in this section is sufficient. Do not append another summary. Do not combine the two pairs in a single sentence. Name permethrin + prallethrin as the leader after excluding both EPA and PubChem together [26].
 
-Before returning JSON, perform a sentence-level citation preflight. Every quantitative result, database result and study observation must carry its own bracketed source before that sentence's final punctuation. A citation in the next sentence, at the end of a later clause, in a table caption or in an adjacent paragraph does not support an earlier sentence. Check every caption by the same rule. Keep these mandatory evidence statements somewhere outside the conclusion: NR3C1 omission reduces common-gene mental terms from 9 to 3 [27]; GSE53987 uses a 20,848-gene BH family [32]; NHANES Product uses N=1,640 and Detected uses N=1,448 [33]."""
+Before returning JSON, perform a sentence-level citation preflight. Every quantitative result, database result and study observation must carry its own bracketed source before that sentence's final punctuation. Check captions separately. Keep interpretive evidence with its results. Explain once how omitting NR3C1 reduces common-gene mental terms from 9 to 3 [27]. The tissue and survey displays already carry the GSE53987 20,848-gene BH family [32] and NHANES Product N=1,640 versus Detected N=1,448 [33]. Give these denominators in prose only when needed for interpretation or absent from the displayed evidence. Preserve the decision and counterexample in Conclusion without repeating the data series."""
 GUIDE = """AUTHORING_AND_CITATION_PREFLIGHT_V2
 Prefer short paragraphs where the sentences build a single argument together. Preserve enough detail to explain why the counterexample matters.
 Write concise declarative sentences in connected paragraphs. Give each paragraph a scientific question and develop it through related sentences in the same P block. A source change can require a new sentence without a new paragraph. Use the required figures priority_ranks, priority_network and priority_human and the required tables db_questions and analysis_corrections exactly once. Follow the ordered VISUAL PLAN for the other comparisons. Select by scientific contribution. The number of secondary figures or tables never triggers correction. Let figures carry the detailed values. Explain the decisive contrast immediately after each caption and avoid repeating rows or limitations.
@@ -324,10 +324,10 @@ ANCHORS = {
     "inventory correction": (r"\bq\s*(?:=|of|is|was)\s*0\.125\b",23,set(),
                              "inventory p=0.0001984 and BH q=0.125 across 630 pairs [23]"),
     "shared genes": (r"\b(?:7|seven)\b.{0,45}(?:shared|common|genes?)|(?:shared|common) genes?.{0,35}\b(?:7|seven)\b",
-                     26,{"identifier_trail","shared"},"seven shared genes after expansion [26]"),
+                     26,{"identifier_trail","shared","audit5_comparison"},"seven shared genes after expansion [26]"),
     "mental terms": (r"NR3C1",27,set(),"NR3C1 omission reduces common-gene mental terms from 9 to 3 [27]"),
-    "tissue": (r"0\.341\b",32,set(),"REV3L hippocampal contrast-wide q=0.341 [32]"),
-    "survey": (r"0\.0273?\b",33,{"markers","h5_nhanes_validation"},"primary interaction beta=0.0273 [33]"),
+    "tissue": (r"0\.341\b",32,{"priority_geo"},"REV3L hippocampal contrast-wide q=0.341 [32]"),
+    "survey": (r"0\.0273?\b",33,{"markers","h5_nhanes_validation","priority_survey"},"primary interaction beta=0.0273 [33]"),
     "modifiers": (r"0\.286\b",33,{"slope_modifiers","priority_human"},"minimum 3-PBA slope modifier BH q=0.286 [33]"),
 }
 
@@ -432,6 +432,7 @@ def verify_render(job, lines):
     from docx.oxml.ns import qn
     from compose import ROOT, sha, charts
     from manuscript import display_caption, display_key, display_source_path
+    from display_layout import caption_view
     import hashlib
     from reference_numbering import renumber_events
     lines, _ = renumber_events(lines, strict=True)
@@ -463,6 +464,24 @@ def verify_render(job, lines):
     expected = []
     manifest = charts()
     table = figure = 0
+
+    def verified_caption(text, kind, ordinal):
+        # Older DOCX files retain the full caption in print. A compact caption
+        # is valid only with all original words and citations in the same object.
+        short, description = caption_view(text)
+        if description is None:
+            return text
+        if kind == "FIG":
+            stored = doc.inline_shapes[ordinal-1]._inline.docPr.get("descr")
+        else:
+            prop = doc.tables[ordinal-1]._tbl.tblPr.find(qn("w:tblDescription"))
+            stored = prop.get(qn("w:val")) if prop is not None else None
+        if stored is None:
+            return text
+        if stored != description:
+            raise ValueError(f"Solar description changed for {kind} {ordinal}")
+        return short
+
     for index,line in enumerate(lines):
         kind = line[0]
         if kind == 'SHORT':
@@ -472,6 +491,7 @@ def verify_render(job, lines):
             table += 1
             key=display_key(line[1],"TABLE")
             text=display_caption(line[1],key) if key else line[1]
+            text=verified_caption(text,kind,table)
             caption = ('TEXT',f'Table {table}. {text}')
         elif kind == 'ROW':
             expected.append(tuple(line))
@@ -479,6 +499,7 @@ def verify_render(job, lines):
             figure += 1
             caption=(display_caption(line[2],line[1])
                      if display_key(line[2]) or display_source_path(line[1]) else line[2])
+            caption=verified_caption(caption,kind,figure)
             expected.extend([('IMAGE',manifest[line[1]]['sha256']),
                              ('TEXT',f'Figure {figure}. {caption}')])
         elif kind != 'END':

@@ -10,20 +10,22 @@ from compose import ROOT, here, read, sha
 
 
 def penalty(pagination):
-    """Prefer coherent comparisons, then avoid extra pages and excess bottom gaps."""
+    """Balance large and repeated gaps against exhibit flow on Word's actual pages."""
     count = len(pagination["pages"])
     if not 1 <= count <= 20:
         return (1, 0, 0, 0, 0)
     advice = pagination.get("layout_advice", [])
-    breaks = sum(a["kind"] in {"linked_displays_split", "closing_decision_split",
-                               "interpretation_on_next_page", "no_following_prose", "table_continues"} for a in advice)
+    breaks = sum(a["kind"] in {"interpretation_on_next_page", "no_following_prose"}
+                 for a in advice)
+    separated = sum(a["kind"] in {"linked_displays_split","closing_decision_split"} for a in advice)
     tail = any(a["kind"] == "sparse_reference_tail" for a in advice)
-    gaps = sum(max(0, row["bottom_whitespace_mm"] - 45)
-               for row in pagination.get("page_metrics", [])[:-1])
-    # A continuation is less disruptive than a detached caption or an empty
-    # half-page. Use it to break ties, never to demand a new manuscript.
+    gaps = [max(0, row["bottom_whitespace_mm"] - 15)
+            for row in pagination.get("page_metrics", [])[:-1]]
     continues = sum(a["kind"] == "interpretation_continues" for a in advice)
-    return (0, breaks, count, int(tail), round(gaps + 5 * continues, 1))
+    splits = sum(a["kind"] == "table_continues" for a in advice)
+    cost = (sum(gaps) + max(gaps, default=0) + 30*separated + 8*continues
+            + 35*int(tail) + 35*splits)
+    return (0, breaks, round(cost + 55*count, 1), count, separated)
 
 
 def _compare(job, folder, inspect, check):

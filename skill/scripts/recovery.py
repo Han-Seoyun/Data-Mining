@@ -82,12 +82,19 @@ def recovery_score(blocks):
             sections[-1].append(block)
         elif block[0] in ("TABLE", "FIG"):
             displays.add(block[1])
-    decision = not release_review.decision_targets({"sections": headings}, sections)
-    return decision, len(displays & partial.REQUIRED.keys()), len(blocks)
+    from conclusion_check import comparison
+    plan = {"sections": headings}
+    # An intact overview in a truncated stream cannot stand in for a conclusion.
+    has_summary_only = len(headings)==2 and headings[1]["heading"].strip().casefold()=="summary"
+    decision = not has_summary_only and not release_review.decision_targets(plan, sections)
+    support = comparison(plan, sections)["closing"]
+    # With comparable coverage, prefer the explanation over unrelated extra text.
+    return decision, len(displays & partial.REQUIRED.keys()), sum(support.values()), len(blocks)
 
 
 def read_blocks(doc):
     import compose
+    from article_structure import SUMMARY
 
     def valid(text):
         return compose.english(text) and not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]", text)
@@ -98,18 +105,24 @@ def read_blocks(doc):
     if valid(short) and len(short) <= 72 and "\n" not in short and not re.search(r"\[\d+\]", short):
         yield ["SHORT", short]
     overview = doc.get("overview", [])
+    has_summary = False
     for text in overview if isinstance(overview, list) else [overview]:
         if valid(text):
+            if not has_summary:
+                yield ["H", SUMMARY]
+                has_summary = True
             yield ["P", text]
     sections = doc.get("sections")
     if not isinstance(sections, list):
         return
     charts, tables = compose.charts(), compose.tables()
     seen = set()
-    for section in sections:
+    for index, section in enumerate(sections):
         if not isinstance(section, dict) or not isinstance(section.get("blocks"), list):
             continue
         heading = section.get("heading")
+        if index == 0 and has_summary and valid(heading) and heading.strip().casefold() == SUMMARY.casefold():
+            heading = None
         for block in section["blocks"]:
             if not isinstance(block, list) or not block or not all(map(valid, block)):
                 continue

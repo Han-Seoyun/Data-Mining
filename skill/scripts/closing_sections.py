@@ -11,13 +11,16 @@ def is_improvements(title):
                                "experimental challenges and improvements made"}
 
 
-def decision_index(headings):
+def decision_index(headings, *, template_summary=True):
     """Use the explicit decision when present, with a legacy last-section fallback."""
     eligible = [i for i, title in enumerate(headings)
-                if not is_improvements(title) and title.strip().casefold() != "references"]
-    return next((i for i in reversed(eligible)
-                 if re.search(r"\b(?:conclusions?|decisions?|recommendations?)\b", headings[i], re.I)),
-                eligible[-1] if eligible else None)
+                if not is_improvements(title) and title.strip().casefold() != "references"
+                and not (template_summary and i == 0 and title.strip().casefold() == "summary")]
+    for pattern in (r"\bconclusions?\b", r"\b(?:decisions?|recommendations?)\b"):
+        for i in reversed(eligible):
+            if re.search(pattern, headings[i], re.I):
+                return i
+    return eligible[-1] if eligible else None
 
 
 def plan_decision(plan, sections):
@@ -25,7 +28,9 @@ def plan_decision(plan, sections):
     # Older diagnostics can have only one generic heading for several groups.
     if len(headings) != len(sections):
         return len(sections) - 1 if sections else None
-    return decision_index(headings)
+    # The plan holds overview separately. A legacy author section called
+    # Summary can still be the closing discussion in that representation.
+    return decision_index(headings, template_summary=False)
 
 
 def event_decision(events):

@@ -26,8 +26,8 @@ class PageFlow13(unittest.TestCase):
         rows = [["Pair", "Genes", "Terms", "Nodes", "Rank"],
                 ["Lead pair", "31", "14", "45", "1/9"],
                 ["Comparison pair", "21", "8", "29", "2/9"]]
-        lines = [["TITLE", "Test"], ["SHORT", "Test"],
-                 ["P", "Body paragraph."],
+        lines = [["TITLE", "Test"], ["SHORT", "Test"], ["H", "Summary"],
+                 ["P", "Body paragraph."], ["H","Assays"],
                  ["FIG", "priority_assays", "Assay comparison."],
                  ["P", "Figure interpretation."],
                  ["TABLE", "Pair comparison."],
@@ -86,6 +86,12 @@ class PageFlow13(unittest.TestCase):
 
         for doc in (standard_doc,compact_doc):
             self.check_page_furniture(doc)
+            self.assertEqual([p.text for p in doc.paragraphs[:4]], ["Test","Summary","Body paragraph.","Assays"])
+            for p in (doc.paragraphs[1],doc.paragraphs[3]):
+                self.assertEqual(p.style.name,"Heading 1")
+                self.assertEqual(p.runs[0].font.size.pt,16)
+                self.assertTrue(p.paragraph_format.keep_with_next)
+                self.assertFalse(p.paragraph_format.page_break_before)
             self.assertEqual(doc.sections[0].header.paragraphs[0].text, "Test\t20251261 한서윤")
         self.assertEqual(standard_meta["layout_mode"], "standard")
         self.assertEqual(compact_meta["layout_mode"], "compact")

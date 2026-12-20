@@ -4,6 +4,7 @@ import re
 from pathlib import Path
 
 import claim_checks
+import conclusion_check
 import interaction_rules
 from closing_sections import plan_decision
 import compose
@@ -29,23 +30,19 @@ def decision_targets(plan, sections):
     issues = {}
 
     def request(topic, message):
-        key = next((key for key,t in reversed(paragraphs) if _has(t,topic)),paragraphs[-1][0])
+        # Sharing one ingredient does not make the counterexample a repair target.
+        key = next((key for key,t in reversed(paragraphs)
+                    if topic.search(conclusion_check.normalize(t))), paragraphs[-1][0])
         issues.setdefault(key,[]).append(message)
 
-    # Do not enforce a prescribed order, sentence boundary, exact ranking phrase,
-    # a separate limitation paragraph, or the location of a counterexample.
-    pbo = _has(text,r"\bpbo\b|piperonyl[- ]butoxide")
-    if not (pbo and _has(text,r"\bprallethrin\b") and
-            _has(text,r"prioriti|lead|first|top|select|rank|follow[- ]?up|molecular|network|mechanis|nominat|further (?:study|testing)")):
-        request(r"(?:\bpbo\b|piperonyl butoxide).{0,24}\bprallethrin\b","Identify PBO + prallethrin as the molecular follow-up priority [26].")
-    if not (pbo and _has(text,r"\bpyrethrins?\b") and
-            _has(text,r"surveill|monitor|sentinel|watch|track|vigilance|case finding|exposure follow[- ]?up")):
-        request(r"\bpyrethrins?\b","Identify PBO + pyrethrins as the surveillance priority [23] [2].")
-    if not _has(text,r"un(?:resolved|proven|certain|tested|determined|confirmed|known|clear|established|verified)|"
-                     r"hypothes|open question|inconclusive|cannot|not yet|yet to be|remains? to be|no (?:direct |joint |human )?(?:evidence|test|measurement|proof|inference)|"
-                     r"not .{0,30}(?:establish|demonstrat|prov|measur|confirm|test|show|infer|assess|observ)|"
-                     r"remain.{0,24}(?:test|establish|confirm|investigat)|(?:need|require|await|warrant).{0,45}(?:test|study|research|investigat|confirm|validat)"):
-        request(r"synerg|human (?:joint|combined|mixture)|joint effect",
+    # Same correction budget as before. Missing detail is advisory.
+    found = conclusion_check.signals(text)
+    if not found["molecular"]:
+        request(conclusion_check.LEAD,"Identify PBO + prallethrin as the molecular follow-up priority [26].")
+    if not found["surveillance"]:
+        request(conclusion_check.WATCH,"Identify PBO + pyrethrins as the surveillance priority [23] [2].")
+    if not found["joint_scope"]:
+        request(re.compile(r"synerg|human (?:joint|combined|mixture)|joint effect",re.I),
                 "Keep human mixture synergy unresolved. The analysis prioritizes follow-up.")
     return issues
 
@@ -55,8 +52,12 @@ def contradictions(text):
     messages=[]
     for line in science08.sentences(text):
         messages.extend(interaction_rules.contradictions(line))
-        normalized=re.sub(r"\bpiperonyl[- ]butoxide\b","PBO",line,flags=re.I)
+        normalized=conclusion_check.normalize(line)
         normalized=re.sub(r"\bplus\b","+",normalized,flags=re.I)
+        # Keep a leading condition ("After excluding both ..., PBO + ...") with its result.
+        if any(conclusion_check.reversed_ranking(part)
+               for part in re.split(r";|\b(?:whereas|while|but)\b",normalized,flags=re.I)):
+            messages.append("With all sources PBO + prallethrin leads. After joint EPA and PubChem exclusion permethrin + prallethrin leads the same 12 pairs [26].")
         # Never associate a number with a different pair across a direct contrast.
         for clause in re.split(r";|\b(?:whereas|while|but)\b|(?:,|\band)\s+(?=PBO\s*(?:\+|with|and))",normalized,flags=re.I):
             for finding in gate.block_errors(clause):
@@ -136,7 +137,8 @@ def review(folder,plan,sections,*,sectioned=False):
             notes={"diagnostics":[type(exc).__name__]}
         proof=dict(profile="core",status="needs_correction" if required else "passed_rules",
                    checks=["decision","critical_claims","required_displays"],
-                   corrections=required,advice=notes)
+                   corrections=required,advice=notes,
+                   conclusion_review=conclusion_check.comparison(plan,sections))
         (Path(folder)/"evidence-review.json").write_text(json.dumps(proof,indent=2),encoding="utf8")
     if required:
         def label(addr):

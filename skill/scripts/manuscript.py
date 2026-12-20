@@ -5,7 +5,7 @@ from compose import (ROOT, charts as compose_charts, records, tables, verify, re
                      source_registry, validate_citations)
 from refine import collect
 from closing_sections import arrange, event_decision, is_improvements
-from article_structure import SECTION_BY_DISPLAY, paragraphs
+from article_structure import SECTION_BY_DISPLAY, SUMMARY, paragraphs
 
 
 @lru_cache(maxsize=None)
@@ -114,12 +114,16 @@ def topic_paragraphs(events):
 def blocks(plan,sections,*,preview=False,response_model=None):
     from compose import REPORT_TITLE, reference_label
     lines=[('TITLE',REPORT_TITLE),('SHORT',plan['short'])]
+    if plan['overview']:
+        lines.append(('H', SUMMARY))
     lines.extend(('P',text) for text in plan['overview'])
     emitted=set()
     data=tables()
     figures=compose_charts()
-    for spec,items in zip(plan['sections'],sections,strict=True):
-        lines.append(('H',spec['heading']))
+    for index,(spec,items) in enumerate(zip(plan['sections'],sections,strict=True)):
+        if not (plan['overview'] and index == 0
+                and spec['heading'].strip().casefold() == SUMMARY.casefold()):
+            lines.append(('H',spec['heading']))
         # A missing H between two registered subjects is a layout problem.
         # Keep Solar's own headings, order, prose, captions and block addresses.
         group = None

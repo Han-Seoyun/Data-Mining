@@ -51,6 +51,8 @@ def assemble(job):
     def figure(key,t):emit('FIG',key,t)
     emit('TITLE',a['title'])
     emit('SHORT',a['short'])
+    from article_structure import SUMMARY
+    emit('H',SUMMARY)
     para(a['summary'])
     section(a)
     para(a['methods'])

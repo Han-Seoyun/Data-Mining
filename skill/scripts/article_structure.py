@@ -2,6 +2,7 @@
 import re
 
 # Labels belong to the document template. No finding or paragraph is supplied here.
+SUMMARY = "Summary"
 GROUPS = (
     ("Database Integration and Coverage", ("priority_coverage", "db_questions")),
     ("Candidate Prioritization", ("network48", "audit5_comparison", "priority_ranks", "candidate_decisions")),
@@ -19,6 +20,7 @@ def author_map():
             "Follow this sequence. Keep paired displays together. Add subtopics when needed. "
             "Separate a heading from prose, and never collapse the research under one H. "
             "Omit empty sections. The overview precedes the first H. "
+            "The renderer adds the Summary heading. Supply only overview prose, never a second Summary section. "
             "In a patch or individual-section request, keep existing sections and addresses.\n"
             + "\n".join(title + " — " + ", ".join(keys) for title, keys in GROUPS))
 
@@ -52,17 +54,33 @@ def paragraphs(text):
         start = boundary.end()
     yield text[start:]
 
+# A table answers a different question from its companion figure. These are
+# author instructions, never text inserted into a document.
+VISUAL_TASK = {
+    "priority_coverage": "Explain how repeated identifiers affect the interpretation of matched rows.",
+    "db_questions": "Decide which evidence can be linked for screening and what still lacks a common exposure.",
+    "network48": "Distinguish missing coverage from measured zero overlap and explain why expanding sources matters.",
+    "audit5_comparison": "Explain why frequency informs surveillance while shared targets guide molecular screening.",
+    "priority_ranks": "Explain the shared-node rule and contrast single removals with joint exclusion on the same cohort.",
+    "candidate_decisions": "Weigh the strongest alternative and explain why the primary choice still merits follow-up. Skip row summaries.",
+    "priority_network": "Trace one informative join. Separate measured inhibition from the conditional exposure and neural mechanism.",
+    "priority_assays": "Distinguish single-agent readouts, illustrative Bliss outcomes and eligibility for actual mixture classification.",
+    "assay_comparison": "Explain whether the leading pair survives filtering and what the restricted comparison can support.",
+    "priority_interactions": "Compare reference models and explain why observed examples do not classify the candidate pairs.",
+    "priority_sensitivity": "Explain how the evidence channel and prespecified background change confidence in the signal.",
+    "analysis_corrections": "Explain which correction changes the comparison most and why it matters for selection.",
+    "audit5_bridge": "Interpret the one-sided rat coverage for the surveillance pair and separate the pathway lookup.",
+    "audit5_mental": "Explain how different genes reach a shared disease label and what hub removal reveals.",
+    "priority_geo": "Weigh the adjusted tissue findings against confounding and missing pair exposure.",
+    "priority_human": "Move from GEO to individual variation. Distinguish the drug evidence, pesticide hypothesis and survey modifiers.",
+    "priority_survey": "Interpret the direction and uncertainty of the product term across variance methods without reciting limits.",
+    "clinical_context": "Explain how population and denominator differences shape surveillance. Leave study estimates in the table.",
+}
+
+
 def layout_example(route):
     """Give the model the complete section boundaries without authoring any findings."""
     import json
-    # Demonstrate where the scientific question changes, without setting a
-    # paragraph count or supplying prose for the author to copy.
-    second_focus = {
-        "candidate_decisions": "Explain the strongest counterexample and its effect on selection.",
-        "priority_network": "Separate the conditional mechanism from recorded evidence.",
-        "priority_interactions": "Distinguish the study comparison from the limits of transfer to the inventory.",
-        "priority_human": "Interpret the genetic network separately from population differences.",
-    }
     for heading, keys in GROUPS:
         included = [key for key in keys if key in route]
         if not included:
@@ -70,7 +88,6 @@ def layout_example(route):
         yield json.dumps(["H", heading], separators=(",", ":"))
         for key in included:
             kind = route[key]["kind"]
-            yield json.dumps([kind, key, "Caption with source numbers."], separators=(",", ":"))
-            yield '["P","Interpret the comparison in context with its citations."]'
-            if key in second_focus:
-                yield json.dumps(["P",second_focus[key]], separators=(",", ":"))
+            refs = " ".join(f"[{number}]" for number in route[key]["cite"])
+            yield json.dumps([kind, key, f"Brief name of the comparison {refs}."], separators=(",", ":"))
+            yield json.dumps(["P", VISUAL_TASK[key] + " Cite the relevant evidence."], separators=(",", ":"))

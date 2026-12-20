@@ -21,7 +21,7 @@ FIGURES = {
                         'Full sample n=1,640 with Taylor and BRR intervals. Both detected n=1,448 with Taylor only. Bold marks the product term.',
                         'priority_survey h5_nhanes_validation joint_markers'),
     'priority_ranks': ('priority_ranks','Candidate ranks depend on the screening sources',
-                       '20 available pairs versus the same 12 in each scenario. Parentheses show rank.',
+                       'Three examples are plotted. Parentheses show ranks among 20 evaluable pairs in A and the same 12 in every scenario in B.',
                        'recheck_node_sensitivity recheck_coverage recheck_hub_impact'),
     'priority_network': ('priority_network','PBO–prallethrin evidence map and curated AOP sequence',
                          'Solid lines are observed, curated or computed evidence; dashed lines are inferred hypotheses. Edge IDs E01–E10 resolve to identifiers, species and conditions in priority_network_edges.csv. The AOP IDs are a curated event sequence. ChEMBL activities 5066653 and 17706609 measure different endpoints.',
@@ -179,7 +179,9 @@ def facts():
             sum(float(x['contrast_wide_fdr_bh'])<.05 for x in subset)!=int(r['geo_contrast_fdr_lt_0_05'])):
             raise ValueError('Check GEO denominator')
     return {
-        'selection [26]':rows('recheck_decision'),
+        'recheck_decision.csv':[
+            {**r, 'source': '[23] product co-listings' if r['criterion']=='human_symptom_surveillance'
+             else '[26] network ranking'} for r in rows('recheck_decision')],
         'assay figure [28]':[{k:r[k] for k in ('a','b','matched_aids','retained_aids','nodes','nodes_rank')}
                              for r in rows('priority_assay_sensitivity') if r['nodes_rank'] in ('1/9','2/9')],
         'lead assay [28]':'57 same human-target PubChem AIDs, 48 AIDs after filters, 31 genes + 14 terms = 45 nodes, rank 1/9. Separate single-agent records.',

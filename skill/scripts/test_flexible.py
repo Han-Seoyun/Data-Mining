@@ -25,7 +25,8 @@ class TestFlexible(unittest.TestCase):
             compose.parse(json.dumps(section),"section-1")
             lines=manuscript.blocks(plan,[section]*n)
             self.assertEqual(sum(x[0]=="P" for x in lines),1+5*n)
-            self.assertEqual(sum(x[0]=="H" for x in lines),n+1)
+            self.assertEqual(sum(x[0]=="H" for x in lines),n+2)  # Summary and References
+            self.assertEqual(lines[2], ("H","Summary"))
             self.assertFalse(any(x[0] in ("FIG","TABLE") for x in lines))
 
     def test_visual_choices(self):

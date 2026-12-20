@@ -73,6 +73,7 @@ def parse(text, *, prefix=False, recover=False, repairs=None):
             raise
     else:
         rows = text.split("\n")
+    summary_label = False
     for number, line in enumerate(rows, 1):
         if not wrapped and not line.strip():
             continue
@@ -81,6 +82,15 @@ def parse(text, *, prefix=False, recover=False, repairs=None):
                 row = line
             else:
                 row = _read_line(line, number, number == len(rows), recover, repairs)
+            # Tolerate an explicit template heading only at the opening.
+            # Keep every Solar paragraph and all subsequent section indices.
+            if isinstance(row,list) and len(row)==2 and isinstance(row[1],str):
+                if row[0]=="H":
+                    summary_label = not doc["sections"] and row[1].strip().casefold()=="summary"
+                    if summary_label:
+                        continue
+                if summary_label and row[0]=="P":
+                    row=["OVERVIEW",row[1]]
             _append(doc, row)
         except ValueError as exc:
             if prefix:
