@@ -14,6 +14,7 @@ from compose import charts, sha, tables
 from manuscript import assemble, display_caption, display_key
 import generation_record
 from closing_sections import event_decision, is_improvements
+from reference_numbering import renumber_events
 
 
 job = Path(sys.argv[1]).resolve()
@@ -130,6 +131,7 @@ def validate_events(events):
 
 
 lines=validate_events(lines)
+lines, reference_map = renumber_events(lines)
 
 
 def flush_table():
@@ -230,4 +232,5 @@ doc.save(target)
     "tables": table_count,
     "sections": section_count,
     "layout_mode": "compact" if COMPACT_LAYOUT else "standard",
+    "reference_map": {str(stable): visible for stable, visible in reference_map.items()},
 }, indent=2), encoding="utf8")

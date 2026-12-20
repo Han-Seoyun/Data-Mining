@@ -58,12 +58,41 @@ def review_text(text):
                 multiple_negative_sentences=negative>1,
                 negative_ending=bool(sentences and NEG.search(sentences[-1])))
 
+def _stable_citation_map(doc, registry):
+    """Recover visible-to-stable citation IDs from rendered references.
+
+    The DOCX uses first-citation-order numbers for readers, while the science
+    checks deliberately retain stable IDs. The registered source identifier
+    embedded in every reference entry is the lossless bridge between them.
+    """
+    by_id={source["id"]: stable for stable,source in registry.items()}
+    visible_to_stable={}
+    for paragraph in doc.paragraphs:
+        match=re.match(r"^\[(\d+)\]\s+(.+?)\s+·\s+",paragraph.text.strip())
+        if not match:
+            continue
+        source_id=match[2].strip()
+        stable=by_id.get(source_id)
+        if stable is not None:
+            visible_to_stable[int(match[1])]=stable
+    return visible_to_stable
+
+def _restore_stable_citations(text, visible_to_stable):
+    """Translate display citations back to validation IDs without changing text."""
+    return re.sub(
+        r"\[(\d+)\]",
+        lambda match:f"[{visible_to_stable.get(int(match[1]),int(match[1]))}]",
+        text,
+    )
+
 def audit(path):
     from evidence_gate import block_errors, advice
     from science08 import sentences as split_sentences
     from compose import COMPANION_CAPTIONS, COMPARISON_CAPTIONS
     from manuscript import display_key
     doc=Document(path)
+    from compose import source_registry
+    visible_to_stable=_stable_citation_map(doc,source_registry())
     body=[]
     issues=[]
     captions={}
@@ -92,7 +121,8 @@ def audit(path):
             if key:
                 caption_positions[key]=i
                 display_keys.append(key)
-        hits=flags(text)+block_errors(text)
+        validation_text=_restore_stable_citations(text,visible_to_stable)
+        hits=flags(validation_text)+block_errors(validation_text)
         if hits:issues.append([i,hits])
         if p.style.name=='Normal' and p.runs and p.runs[0].font.size and p.runs[0].font.size.pt==11:
             body.append((i,section,text))
@@ -106,7 +136,8 @@ def audit(path):
                 # Registered tables are cited by their caption.  Cell-local source
                 # checks would reject correct tables merely because a citation is
                 # placed in the adjacent caption.
-                if flags(cell.text):issues.append(['Table '+str(n),flags(cell.text)])
+                validation_text=_restore_stable_citations(cell.text,visible_to_stable)
+                if flags(validation_text):issues.append(['Table '+str(n),flags(validation_text)])
     words=Counter()
     ends=[]
     repeated=[]
@@ -116,8 +147,9 @@ def audit(path):
         sentences=split_sentences(t)
         if NEG.search(sentences[-1]):ends.append(i)
         if sum(bool(NEG.search(s)) for s in sentences)>1:repeated.append(i)
-        review=review_text(t)
-        review['science_advice']=advice(t)
+        validation_text=_restore_stable_citations(t,visible_to_stable)
+        review=review_text(validation_text)
+        review['science_advice']=advice(validation_text)
         if review['duplicate_words'] or review['ambiguous_terms'] or review['multiple_negative_sentences'] or review['science_advice']:
             style.append([i,review])
     text=' '.join(t for _,_,t in body)

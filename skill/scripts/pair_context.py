@@ -28,7 +28,7 @@ def prompt():
     return (
         "Event 1983 [29]. Bind each caption and its following interpretation to the display key. "
         "In audit5_bridge count PBO records alone. Zero pyrethrins records means missing coverage. "
-        "No shared rat denominator or prallethrin mechanism belongs to this panel. "
+        "The 4 active PBO records include the LDH cytotoxicity control AID 2284068. Never describe rat results for both ingredients in this caption. No shared rat denominator or prallethrin mechanism belongs to this panel. "
         "In priority_assays distinguish matched AIDs from neural readouts after removing controls. "
         "These are separate exposures, with no signed mixture response. "
         "During correction remove the misplaced comparison only at its flagged address. "

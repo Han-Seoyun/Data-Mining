@@ -1,7 +1,7 @@
 {
   "audit5_comparison": {
     "title": "Product records and shared gene sensitivity",
-    "caveat": "Four original candidates plus one additional comparator. Both means removing PubChem and EPA.",
+    "caveat": "Four original pairs plus PBO + prallethrin. These examples differ from the five chosen for the literature table. Both means removing PubChem and EPA.",
     "source": "experiment/figures/audit5_comparison.png",
     "fn": "charts5.compare",
     "tables": [
@@ -9,25 +9,26 @@
     ],
     "cols": "a, b, cases, original, ctd, shared_genes, common_without_PubChem, common_without_EPA, common_without_PubChem_EPA",
     "rule": "Original four plus PBO/prallethrin. Sort by descending cases, original first. Fixed count fills.",
-    "sha256": "62b19e3c1ce116d2303e46b7c2eabf4cd95ed93d9a2d916315dcf72ad2ac9f3a"
+    "sha256": "6f5ca5f2d1ed5a14076d9e301e57eb0494e15937d612621092332725be02ff2d"
   },
   "audit5_bridge": {
     "title": "Identifier trail and AOP 442 event coverage",
-    "caveat": "Rat-system context at event 1983. No matched pair outcome.",
+    "caveat": "PBO + pyrethrins only. Rat data for PBO alone include an active LDH cytotoxicity control. Pyrethrins coverage is missing.",
     "source": "experiment/figures/audit5_bridge.png",
     "fn": "charts5.bridge",
     "tables": [
       "experiment/tables/audit5_stable.csv",
       "experiment/tables/audit5_events.csv",
-      "experiment/tables/joint_pathways.csv"
+      "experiment/tables/joint_pathways.csv",
+      "data/pubchem_aop442_neuro_assays.csv"
     ],
-    "cols": "gene, left, right, entrez, uniprot, chemical, event, records, active, species, accession, reactome_id",
-    "rule": "Select CYP3A4 and R-HSA-211945. Retain AOP sequence order. Aggregate rows by event and ingredient.",
-    "sha256": "60a3760daa4f8a55f2fc0ce2d51d6be97f4a916ab212af7f6e0e301dd6a902eb"
+    "cols": "gene, left, right, entrez, uniprot, chemical, event, records, active, species, accession, reactome_id, chemical_name, aop442_event_id, aid, activity_outcome, assay_name",
+    "rule": "Select CYP3A4 and R-HSA-211945. Retain AOP order. Aggregate by event and ingredient. Identify active PBO LDH control AID 2284068.",
+    "sha256": "27d7e79f2b0f9543b8541f3c1f83213f5bce439a1f79a637b3d10ac3ff5eaf0f"
   },
   "audit5_mental": {
     "title": "Psychiatric annotations and leave-one-gene-out analysis",
-    "caveat": "Separate CTD standalone disease paths from expanded common-gene terms.",
+    "caveat": "PBO + pyrethrins only. Separate CTD standalone disease paths from expanded common-gene terms.",
     "source": "experiment/figures/audit5_mental.png",
     "fn": "charts5.mental",
     "tables": [
@@ -36,7 +37,7 @@
     ],
     "cols": "start, end, relation, scope, omit_gene, omit_pmid, n_remaining",
     "rule": "Standalone links sorted by ingredient then gene per disease. Expanded source sensitivity omits one gene at a time, keeping all publications.",
-    "sha256": "617bcd6e4a554c589c24dc4e2e92babf2502310b2ffdf55e90eac08d58dc0ab9"
+    "sha256": "14e5f79b70453c48796dc0847b775b4ca573b96c2c074c6c33817d70de2a2ac1"
   },
   "net5_channel_pathway_sensitivity": {
     "title": "Human STRING networks and pathway sensitivity",

@@ -83,4 +83,4 @@ class SubmissionChecks(unittest.TestCase):
 
     def test_caption_sources(self):
         self.assertTrue(partial.display_errors([[["TABLE","clinical_context","Clinical outcomes [2]."]]]))
-        self.assertFalse(partial.display_errors([[["TABLE","clinical_context","Study contrasts [2] [11] [16] [17] [20]."]]]))
+        self.assertFalse(partial.display_errors([[["TABLE","clinical_context","Study contrasts [2] [11] [16] [17] [20] [34]."]]]))

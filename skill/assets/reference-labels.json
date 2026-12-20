@@ -8,5 +8,5 @@
   "31": "KEGG 2021 and Reactome 2022. priority_pathway_summary.csv and net5_pathway_ora.csv. Membership in joint_pathways.csv.",
   "32": "GSE53987 and GSE251778. h5_geo_contrasts.csv, priority_human_geo.csv and h5_geo_set_results.csv.",
   "33": "Survey interactions and modifiers. priority_survey.csv from joint_markers.csv and h5_nhanes_validation.csv. Modifiers in h5_nhanes_modifiers.csv and nhanes_product_modifiers.csv.",
-  "34": "ClinicalTrials.gov, DailyMed and ClinPGx. audit5_labels.csv and data/priority_pgx/sources.csv."
+  "34": "ClinicalTrials.gov, DailyMed and ClinPGx. Pair inventory in priority_human.csv and pair_human_review.csv. Variant links in priority_pgx_edges.csv and data/priority_pgx/sources.csv."
 }

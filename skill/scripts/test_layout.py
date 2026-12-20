@@ -21,7 +21,7 @@ class LayoutTest(unittest.TestCase):
     def test_layout(self):
         lines = [["TABLE", "Example  (experiment/display_sources.csv · candidates)"], ["ROW", "Ingredients", "Product records"],
                  ["ROW", "A long ingredient description for a wider column", "8"],
-                 ["ROW", "Short", "2"], ["FIG", "sample", "Chart"],
+                 ["ROW", "Short", "2"], ["FIG", "sample", "Chart [1]"],
                  ["H", "References"], ["REF", "[1] PMID 123 Example"]]
         with tempfile.TemporaryDirectory() as td:
             image = Path(td, "charts", "sample.png")
@@ -44,7 +44,10 @@ class LayoutTest(unittest.TestCase):
             Path(td, "evidence-review.json").write_text("{}")
             with patch.object(compose, "charts", return_value=charts):
                 evidence_gate.verify_render(Path(td), lines)
-                with self.assertRaisesRegex(ValueError, "Rendered content differs"):
+                with self.assertRaisesRegex(
+                    ValueError,
+                    "Rendered content differs|Cited source has no reference entry|Reference entry is not cited",
+                ):
                     evidence_gate.verify_render(Path(td), lines[:-1] + [["REF","[2] Other"]])
             doc = Document(path)
             self.assertEqual(audit(path)["body_words"], 0)
@@ -57,7 +60,7 @@ class LayoutTest(unittest.TestCase):
             caps = [p for p in doc.paragraphs if p.style.name == "Caption"]
             self.assertEqual([p.text for p in caps],
                              ["Table 1. Example  (Source: experiment/tables/candidate_assessment.csv)",
-                              "Figure 1. Chart"])
+                              "Figure 1. Chart [1]"])
             self.assertEqual(caps[0]._p.getprevious().tag, qn("w:tbl"))
             self.assertTrue(caps[1]._p.getprevious().xpath(".//w:drawing"))
             for p in caps:

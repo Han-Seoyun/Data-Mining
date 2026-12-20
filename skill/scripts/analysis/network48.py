@@ -3,6 +3,7 @@ from collections import defaultdict
 from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.colors import ListedColormap
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -141,22 +142,24 @@ def main():
 
 def plot(df):
     names = (df.chemical_a+" + "+df.chemical_b).str.replace("Piperonyl butoxide","PBO").str.replace("페퍼민트오일","peppermint oil")
-    fig,(ax,bx) = plt.subplots(1,2,figsize=(11,5.8),gridspec_kw={"width_ratios":[1,1.8]})
+    navy, muted = "#15334E", "#425F74"
+    palette = ListedColormap(["#F2F6F9", "#D9EEE9", "#97D0C4", "#10776F", "#225876", navy])
+    fig,(ax,bx) = plt.subplots(1,2,figsize=(11,6.25),gridspec_kw={"width_ratios":[1,1.8]})
     fig.subplots_adjust(left=.30,right=.97,top=.76,bottom=.25,wspace=.18)
-    fig.suptitle("Shared evidence changes with the inclusion rule",weight="bold",fontsize=16,y=.965)
-    fig.text(.5,.865,"7 of 48 pairs have standalone human CTD records for both ingredients",ha="center",fontsize=11)
+    fig.suptitle("CTD gene and psychiatric annotations by ingredient pair",weight="bold",fontsize=17,y=.968,x=.033,ha="left",color=navy)
+    fig.text(.033,.877,"Both ingredients have human CTD records for 7 of 48 pairs. The other 41 lack coverage on at least one side.",color=muted,fontsize=12)
     for a,cols,labels,title in [(ax,["shared_genes","same_direction_clean"],["All","Concordant"],"Common genes"),
         (bx,["mental_broad","mental_shared","mental_nonshared_pmids"],["Broad","Restricted","Distinct PMIDs"],"Shared mental disorder IDs")]:
         z = df[cols].to_numpy()
-        a.imshow(z,cmap="YlGnBu",vmin=0,vmax=5,aspect="auto")
+        a.imshow(z,cmap=palette,vmin=0,vmax=5,aspect="auto")
         a.set(yticks=range(len(df)),yticklabels=names if a is ax else [],xticks=range(len(cols)),xticklabels=labels)
-        a.set_title(title,weight="bold",pad=10)
+        a.set_title(title,weight="bold",pad=10,color=navy,fontsize=13)
         a.spines[:].set_visible(False)
-        a.tick_params(length=0,pad=7)
+        a.tick_params(length=0,pad=7,colors=navy,labelsize=11)
         for (i,j),v in np.ndenumerate(z):
-            a.text(j,i,int(v),ha="center",va="center",color="white" if v>=3 else "#15314A",weight="bold",fontsize=11)
-    fig.text(.03,.105,"Concordant: same measured form and direction, excluding conflicts. Distinct PMIDs: each side retains a unique disease citation.",fontsize=9)
-    fig.text(.03,.05,"Missing CTD coverage excludes 41 pairs from this panel. Counts describe annotations, not human clinical effects.",fontsize=9)
+            a.text(j,i,int(v),ha="center",va="center",color="white" if v>=3 else navy,weight="bold",fontsize=12)
+    fig.text(.033,.106,"Concordant genes have matching form, measure and direction after conflicting records are excluded.",fontsize=11,color=muted)
+    fig.text(.033,.05,"Distinct PMIDs require a separate disease citation unique to each ingredient. Counts represent annotations.",fontsize=11,color=muted)
     fig.savefig(ROOT/"experiment/figures/network48.png",dpi=320,facecolor="white")
     plt.close(fig)
 

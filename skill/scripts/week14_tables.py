@@ -167,11 +167,55 @@ def tables() -> dict[str, list[list[str]]]:
 
 # These tables are data displays. The writing model supplies all captions and prose.
 SUPPORT_FILES = {
+    "candidate_decisions": ["experiment/tables/priority_interactions.csv",
+                            "experiment/tables/recheck_node_sensitivity.csv",
+                            "data/neuro_comparison/archive_review.csv", "data/pair_human_review.csv",
+                            "data/neuro_comparison/study_extract.csv", "experiment/tables/priority_bliss_screen.csv"],
     "assay_comparison": ["experiment/tables/priority_assay_sensitivity.csv",
                          "experiment/tables/priority_matched_assays.csv"],
     "clinical_context": ["data/pair_human_review.csv", "data/human/psych_studies.csv",
-                         "experiment/tables/audit5_visits.csv", "experiment/tables/audit5_clinical.csv"],
+                         "experiment/tables/audit5_visits.csv", "experiment/tables/audit5_clinical.csv",
+                         "experiment/tables/priority_pgx.csv"],
 }
+
+
+def candidate_decisions():
+    """Five purposively selected contrasts in full-screen rank order, never a top-five list."""
+    crosswalk, ranks, archive, people, studies, eligibility = map(_rows, SUPPORT_FILES["candidate_decisions"])
+    pbo = "Piperonyl butoxide"
+    alt = _one(ranks, a="Permethrin", b="Prallethrin", scenario="without_EPA_PubChem")
+    fish = _one(archive, pmid="23460558")
+    review = _one(archive, pmid="35296421")
+    cdc = _one(people, record="CDC MMWR 49(22) 2000")
+    nets = _one(people, record="PMC9893672 Table 4")
+    if (len({r["pmid"] for r in studies}) != 7 or
+        fish["evidence_role"] != "animal pair observation" or
+        review["evidence_role"] != "secondary evidence" or
+        "no pbo-only arm" not in nets["limit"].lower() or "94" not in cdc["observation"]):
+        raise ValueError("Check literature scope and study comparators")
+    evidence = {
+        (pbo, "Prallethrin"): "Molecular lead. Review [55]",
+        ("Permethrin", "Prallethrin"): f"{alt['combined_rank_fixed12']} without EPA and PubChem [26]",
+        ("Deltamethrin", pbo): "Bed nets. No PBO-only arm [16]",
+        ("Lambda-cyhalothrin", pbo): "Joint exposure in fish [53]",
+        (pbo, "Pyrethrins"): "Symptom surveillance [2]",
+    }
+    table = [["Pair", "Nodes", "Rank", "Seven-study match", "Decision evidence"]]
+    for (a,b),note in evidence.items():
+        row = _one(crosswalk, a=a, b=b)
+        full = _one(ranks, a=a, b=b, scenario="all")
+        if (row["nodes"] != full["combined_nodes"] or row["rank"] != full["combined_rank_available"]
+                or row["same_contrast_pmids"] or _one(eligibility, a=a, b=b)["eligible_triplets"] != "0"):
+            raise ValueError(f"Recheck evidence for {a} + {b}")
+        if (a,b) == (pbo,"Prallethrin") and row["pair_index"] not in review["source_pair_indices"].split("|"):
+            raise ValueError("Review identity")
+        if (a,b) == ("Lambda-cyhalothrin",pbo) and row["pair_index"] != fish["source_pair_indices"]:
+            raise ValueError("Fish comparison identity")
+        match = {"one ingredient":row["shared_names"].replace(pbo, "PBO")+" only",
+                 "split across studies":"Separate studies"}[row["overlap"]]
+        table.append([f"{a} + {b}".replace(pbo,"PBO"),row["nodes"],row["rank"],match,note])
+    table[1:] = sorted(table[1:], key=lambda row: int(row[2].split("/")[0]))
+    return table
 
 
 def comparison_tables():
@@ -190,7 +234,7 @@ def comparison_tables():
         comparison.append([label, *(row[k] for k in
                            ("matched_aids", "retained_aids", "genes", "mental", "nodes", "nodes_rank"))])
 
-    pairs, studies, visits, hospital = map(_rows, SUPPORT_FILES["clinical_context"])
+    pairs, studies, visits, hospital, pgx = map(_rows, SUPPORT_FILES["clinical_context"])
     cdc = _one(pairs, record="CDC MMWR 49(22) 2000")
     net = _one(pairs, record="PMC9893672 Table 4")
     rid = [r for r in visits if r["arm"] == "RID Shampoo"]
@@ -205,8 +249,14 @@ def comparison_tables():
         child["contrast"] != "검출 이상 대 LOD 미만" or child["ci_p"] != "95% CI 1.06-5.57; 1.03-2.19" or
         injury["estimate"] != "Adjusted OR 2.55" or "1.31-4.97" not in injury["uncertainty"]):
         raise ValueError("Clinical comparison, denominator or CI has changed")
+    searches = {r["node"]: r["result"] for r in pgx if r["relation"] == "chemical name lookup"}
+    if any(searches[k] != "no match" for k in ("piperonyl butoxide", "prallethrin", "pyrethrins")):
+        raise ValueError("Check candidate chemical identifiers before reporting ClinPGx coverage")
+    controls = ("permethrin", "warfarin")
+    if not all(searches[k].startswith("PA") for k in controls):
+        raise ValueError("Recheck the ClinPGx lookup controls")
     clinical = [
-        ["Study", "Exposure contrast", "Outcome", "Estimate or count"],
+        ["Source", "Comparison", "Outcome", "Result"],
         ["CDC [2]", "PBO + pyrethrins", "Neurologic signs or symptoms", "34/94 illness reports"],
         ["NHANES [11] ages 8–15", "Urinary 3-PBA, tenfold rise", "Hyperactivity / impulsivity", "Count ratio 1.50 (1.03–2.19)"],
         ["NHANES [11] ages 8–15", "3-PBA detected vs undetected", "ADHD diagnosis", "Adjusted OR 2.42 (1.06–5.57)"],
@@ -214,8 +264,10 @@ def comparison_tables():
         ["RID [17]", "Formula unverified", "Local paraesthesia", "0/35 at each of 6 visits"],
         ["Hospital [20]", "Ingestion for self-harm, type II vs I", "Admission, N=" + injury["n_total"],
          "Adjusted OR 2.55 (1.31–4.97)"],
+        ["ClinPGx [34]", "PBO, prallethrin, pyrethrins", "Chemical ID", "No exact match"],
+        ["Controls [34]", "Permethrin, warfarin", "Chemical ID", ", ".join(searches[k] for k in controls)],
     ]
-    return {"assay_comparison": comparison, "clinical_context": clinical}
+    return {"candidate_decisions": candidate_decisions(), "assay_comparison": comparison, "clinical_context": clinical}
 
 
 def report_tables():

@@ -72,7 +72,7 @@ S/analyze_data_links.py → S/network48.py main → plot. D/pair_human_review.cs
 - D/ctd_human_chemical_gene_interactions.csv에서 organism=Homo sapiens, interaction_directness=standalone만 남겨 input_cas, entrez_gene_id, gene_forms, interaction_action으로 교집합과 방향을 대조한다.
 - D/ctd_neuro_mental_gene_disease.csv의 gene_id, disease_id, slim_mappings, pubmed_ids로 정신질환만 남겨 양측 질환 교집합을 구한다. 양쪽 각각 상대편에 없는 PMID가 있어야 마지막 열에 센다. 폭넓은 기준은 T/audit_pair_diseases.csv의 broad_shared_count를 사용한다. 제한 기준은 strict_shared_ids와 대조한다.
 - T/network48.csv에서 ctd_covered=True인 7행만 cases 내림차순 안정 정렬한다. 공통 Entrez ID 수(shared_genes)와 동일 형태·지표에서 방향이 일치하고 충돌이 없는 수(same_direction_clean), mental_broad, mental_shared, mental_nonshared_pmids 순이다. 미측정 41행은 패널 밖에 둔다.
-- 11 × 5.8인치, 320 DPI, DejaVu Sans, 맨 위 제목 Shared evidence changes with the inclusion rule(16pt bold), 왼쪽에만 쌍 이름, 패널 제목 12pt bold, 셀 정수 11pt bold. YlGnBu 0–5 공통 척도, 3부터 흰색, 나머지 #15314A. 각 셀에 실제 수를 표시해 별도 범례는 생략한다. 두 하단 주석은 9pt. 결정 해석은 experiment/network48_review.md와 함께 읽는다.
+- 11 × 6.25인치, 320 DPI, DejaVu Sans, 맨 위 제목 17pt bold, 왼쪽에만 쌍 이름, 패널 제목 13pt bold, 셀 정수 12pt bold. 0~5를 #F2F6F9, #D9EEE9, #97D0C4, #10776F, #225876, #15334E로 구분하고 3부터 흰색, 나머지는 남색으로 직접 표기한다. 두 하단 주석은 11pt다. 결정 해석은 experiment/network48_review.md와 함께 읽는다.
 
 
 ## 12–13. mental_network 및 mental_overview

@@ -64,7 +64,7 @@ class VisualFlow(unittest.TestCase):
         root=compose.ROOT
         route=json.loads(compose.read(root/"skill/references/guidance.json"))["visual_plan"]
         page=compose.read(root/"skill/SKILL.md")
-        self.assertEqual(Counter(r["kind"] for r in route.values()),{"FIG":13,"TABLE":4})
+        self.assertEqual(Counter(r["kind"] for r in route.values()),{"FIG":13,"TABLE":5})
         self.assertFalse(set(route)&{"joins","pubchem_assay_human_context","h5_nhanes_validation","joint_markers"})
         doc=json.loads(sample())
         displays=[]

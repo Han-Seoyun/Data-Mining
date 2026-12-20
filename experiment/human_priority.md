@@ -60,3 +60,11 @@ The four count types are deliberately kept separate. Their units and inferential
 ## Provenance and limits
 
 The analysis uses project extracts retrieved on their recorded dates. It performs no new DB query. The saved exact-name queries matched permethrin and warfarin. The other three name queries returned no matching chemical. The rs35599367 record and the tacrolimus study concern variant identity and drug pharmacokinetics. Disease bridges join chemical–gene and gene–disease records through Entrez IDs. They are hypothesis-generating paths rather than observations of a pair causing a disorder.
+
+## Genetic variability and candidate-specific coverage
+
+The [genetic evidence map](figures/priority_human.png) uses [four traceable links](tables/priority_pgx_edges.csv). PGX01 is the single-protein PBO inhibition record for human CYP3A4. PGX04 locates the intronic variant rs35599367 in the gene encoding that enzyme. PGX02 connects the variant to the observed tacrolimus dose comparison in 185 renal transplant recipients. T-allele carriers required a 33% lower mean daily dose than CC recipients at the same predose concentration ([Elens et al.](https://pubmed.ncbi.nlm.nih.gov/21903774/)).
+
+PGX03 is a conditional inference. It depends on a material contribution of CYP3A4 to prallethrin clearance and incomplete compensation by other routes. The saved records contain no genotype-stratified pesticide outcome. The [exact chemical-name checks](tables/priority_pgx.csv) found IDs for permethrin and warfarin and no match for PBO, prallethrin or pyrethrins. A chemical ID establishes database coverage only. The [clinical comparison](tables/clinical_context.csv) presents these controls separately from clinical outcomes.
+
+The [five selected contrasts](tables/candidate_decisions.csv) retain the original molecular ranks. The external comparison and genetic network guide follow-up without changing the frozen score. The two blood expression findings for the reduced-source alternative concern a diagnosis comparison in which pesticide exposure was unmeasured. They warrant a separate psychiatric question.

@@ -48,5 +48,5 @@ class PageEvidence(unittest.TestCase):
         for mode in ('complete','patch'):
             packet=compose.packet(mode)
             for term in ('All nine evaluable pairs','Source [2] covers reported illnesses',
-                         'observed contrast','finish the decision together','standalone CTD'):
+                         'observed contrast','Separate the molecular judgment, the counterexample and the surveillance rationale','standalone CTD'):
                 self.assertTrue(term in packet,term)

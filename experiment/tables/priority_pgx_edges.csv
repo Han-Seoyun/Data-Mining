@@ -1,0 +1,5 @@
+﻿edge_id,source,target,line_style,evidence_class,species,condition,relation,source_file
+PGX01,PBO (CID 5794),CYP3A4 (P08684),solid,database-recorded human target,Homo sapiens,"ChEMBL activity 17706609; inhibition IC50 3,000 nM",inhibits in a single-protein assay,data/chembl_human_target_activities.csv
+PGX02,CYP3A4*22 (rs35599367),Tacrolimus dose requirement,solid,observed human drug pharmacogenetics,Homo sapiens,185 renal transplant recipients; T carriers vs CC,33% lower mean daily dose for the same predose level,data/priority_pgx/pmid21903774.json
+PGX03,CYP3A4 (P08684),Parent prallethrin exposure (CID 9839306),dashed,conditional analyst hypothesis,human hypothesis,requires material CYP3A4 clearance and incomplete compensation,could change internal exposure,experiment/tables/priority_network_edges.csv
+PGX04,CYP3A4*22 (rs35599367),CYP3A4 (P08684),solid,gene identity only,Homo sapiens,ClinPGx PA166157487; gene assignment in PMID 21903774,intronic variant in the gene encoding CYP3A4; no pesticide effect estimate,data/priority_pgx/rs35599367.json|data/priority_pgx/pmid21903774.json

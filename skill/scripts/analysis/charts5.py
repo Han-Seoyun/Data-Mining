@@ -1,5 +1,5 @@
 """Matplotlib fifth-cycle figures. All text and layouts are deterministic."""
-from audit5 import T,F,A,B,read
+from audit5 import D,T,F,A,B,read
 import matplotlib as mpl
 mpl.use('Agg')
 import matplotlib.pyplot as plt
@@ -24,7 +24,7 @@ def export(fig,key):
     fig.savefig(F/('audit5_'+key+'.png'),metadata={'Software':'Matplotlib'})
     plt.close(fig)
 def compare():
-    fig,ax=sheet('Product frequency and shared genes tell different stories',4.55)
+    fig,ax=sheet('Product frequency and gene overlap across five pairs',4.55)
     data=[r for r in read(T/'audit5_ranking.csv') if r['original']=='True' or (r['a']==A and r['b']=='Prallethrin')]
     data.sort(key=lambda r:(-int(r['cases']),r['original']!='True'))
     ax.text(1,94,'Product records',weight='bold',color=blue)
@@ -48,7 +48,7 @@ def compare():
     ax.text(1,3,'Four original candidates and the expanded-screen leader.  PBO = piperonyl butoxide.',color=gray,fontsize=10.5)
     export(fig,'comparison')
 def mental():
-    fig,ax=sheet('Psychiatric annotations depend on the genes included',5.25)
+    fig,ax=sheet('PBO + pyrethrins and psychiatric disease annotations',5.25)
     edges=read(T/'audit5_network.csv')
     d={r['start']:r['scope'] for r in edges if r['relation']=='disease annotation'}
     genes={r['end']:r['start'] for r in edges if r['relation']=='CTD standalone'}
@@ -78,7 +78,7 @@ def mental():
     ax.text(1,1.6,'Lines denote database links. Counts refer to annotated terms. PBO = piperonyl butoxide.',fontsize=10,color=gray)
     export(fig,'mental')
 def bridge():
-    fig,ax=sheet('Metabolism and neural events have different evidence',5.1)
+    fig,ax=sheet('PBO + pyrethrins in metabolism and neural assays',5.1)
     r=next(x for x in read(T/'audit5_stable.csv') if x['gene']=='CYP3A4')
     assert 'ChEMBL:5066653' in r['left'] and 'CTD' in r['right']
     assert any(p['accession']==r['uniprot'] and p['reactome_id']=='R-HSA-211945' for p in read(T/'joint_pathways.csv'))
@@ -100,8 +100,13 @@ def bridge():
     obs=[x for x in events if int(x['records'])]
     assert len(obs)==1 and obs[0]['event']=='1983' and obs[0]['species']=='Rattus norvegicus'
     ax.plot([37,37],[20,28],ls='--',color=blue)
-    ax.text(1,15,'PBO at event 1983    '+obs[0]['active']+' active / '+obs[0]['records']+' rat-system rows. No matched pyrethrins rows in this extract.',fontsize=10.3)
-    ax.text(1,4,'Arrows show the AOP sequence. The dashed line marks indirect evidence. PBO = piperonyl butoxide.',fontsize=9.65,color=gray)
+    raw = [r for r in read(D/'pubchem_aop442_neuro_assays.csv')
+           if r['chemical_name'] == A and r['aop442_event_id'] == '1983']
+    controls = [r for r in raw if r['activity_outcome']=='Active' and 'LDH' in r['assay_name']]
+    if len(raw)!=int(obs[0]['records']) or [r['aid'] for r in controls]!=['2284068']:
+        raise ValueError("Check PBO event 1983 and its active LDH control")
+    ax.text(1,14,f"PBO alone    {obs[0]['active']} of {len(raw)} rat readouts active, including one LDH cytotoxicity control.",fontsize=10.8,weight='bold')
+    ax.text(1,4,'Pyrethrins had no records here. Arrows show the curated sequence. The dashed link is indirect.',fontsize=10,color=gray)
     export(fig,'bridge')
 if __name__=='__main__':
     compare()

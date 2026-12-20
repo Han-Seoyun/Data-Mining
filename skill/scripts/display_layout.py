@@ -187,9 +187,14 @@ def add_table(doc, caption, rows, number, *, compact_layout=False):
             spare = max(0, widths[index] - needed)
             widths[index] -= spare
             widths[0] += spare
-    if list(rows[0]) == ["Study", "Exposure contrast", "Outcome", "Estimate or count"]:
+    if list(rows[0]) in (["Study", "Exposure contrast", "Outcome", "Estimate or count"],
+                         ["Source", "Comparison", "Outcome", "Result"]):
         # Leave room for the entire confidence interval and the longer outcome names.
         widths = [32, 44, 46, 49]
+    if list(rows[0]) == ["Pair", "Nodes", "Rank", "Seven-study match", "Decision evidence"]:
+        # Keep the decision fields readable at 11 pt. The two metrics remain
+        # compact while the comparison and evidence columns carry prose.
+        widths = [38, 18, 19, 39, 57]
     # Estimate height from the measured cell text, not just the row count.
     # Long prose tables can flow to the next page under their repeated header.
     height = sum(9 + 15 * max(
@@ -227,7 +232,7 @@ def add_table(doc, caption, rows, number, *, compact_layout=False):
                       keep_table)
             # Let Word break *before* a confidence interval, never at its range dash.
             # An explicit word-processing break keeps the original w:t spans intact.
-            if (not marked and row_index and rows[0][index]=="Estimate or count"
+            if (not marked and row_index and rows[0][index] in ("Estimate or count", "Result")
                     and re.search(r" \([−-]?\d+\.\d+–[−-]?\d+\.\d+\)$", str(value))):
                 pos=value.rindex("(")
                 p.runs[0].text=value[:pos]+"\n"+value[pos:]
@@ -250,16 +255,16 @@ def figure_width(path, maximum_width=171, maximum_height=112):
 
 def figure_height_limit(key, *, compact_layout=False):
     """Return a stable height cap without changing the figure aspect ratio."""
-    normal = {"priority_interactions":156, "priority_network":136, "priority_geo":140, "priority_assays":108,
-              "priority_sensitivity":76, "priority_human":139}
+    normal = {"priority_interactions":156, "priority_network":142, "priority_geo":140, "priority_assays":115,
+              "priority_sensitivity":76, "priority_human":163}
     compact = {
         "priority_interactions":152,
-        "priority_network":124,
+        "priority_network":132,
         "priority_geo":140,
         "priority_coverage":96,
-        "priority_assays":76,
+        "priority_assays":90,
         "priority_sensitivity":76,
-        "priority_human":139,
+        "priority_human":158,
     }
     return (compact if compact_layout else normal).get(key, 104 if compact_layout else 112)
 
@@ -267,7 +272,7 @@ def figure_height_limit(key, *, compact_layout=False):
 # Widths in mm, keyed to the source graphic. Dense interval panels retain full width.
 FIT_WIDTH = {
     "priority_coverage": 148, "network48": 142, "audit5_comparison": 128,
-    "priority_interactions": 166, "priority_ranks": 130, "priority_network": 139, "priority_assays": 130,
+    "priority_interactions": 170, "priority_ranks": 150, "priority_network": 150, "priority_assays": 150,
     "priority_sensitivity": 149, "audit5_bridge": 131, "audit5_mental": 135,
     "priority_geo": 170, "priority_human": 170, "priority_survey": 165,
 }

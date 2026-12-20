@@ -1,7 +1,9 @@
-Study,Exposure contrast,Outcome,Estimate or count
+Source,Comparison,Outcome,Result
 CDC [2],PBO + pyrethrins,Neurologic signs or symptoms,34/94 illness reports
 NHANES [11] ages 8–15,"Urinary 3-PBA, tenfold rise",Hyperactivity / impulsivity,Count ratio 1.50 (1.03–2.19)
 NHANES [11] ages 8–15,3-PBA detected vs undetected,ADHD diagnosis,Adjusted OR 2.42 (1.06–5.57)
 Bed nets [16],Deltamethrin −/+ PBO,Headache entries,3/503 vs 0/140
 RID [17],Formula unverified,Local paraesthesia,0/35 at each of 6 visits
 Hospital [20],"Ingestion for self-harm, type II vs I","Admission, N=379",Adjusted OR 2.55 (1.31–4.97)
+ClinPGx [34],"PBO, prallethrin, pyrethrins",Chemical ID,No exact match
+Controls [34],"Permethrin, warfarin",Chemical ID,"PA164743137, PA451906"

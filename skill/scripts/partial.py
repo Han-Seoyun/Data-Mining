@@ -78,10 +78,16 @@ def display_errors(sections):
                     r"\b(?:all\s+)?(?:nine|9)\s+(?:evaluable\s+)?(?:PBO|prallethrin)"
                     r"(?:\s*[/+]\s*(?:PBO|prallethrin))?[- ](?:related|containing|based)\s+pairs\b",caption,re.I):
                 messages.append("Describe the nine evaluable human-target assay pairs [28]. Three contain neither PBO nor prallethrin.")
+            if key=="audit5_bridge" and re.search(
+                    r"\brat(?:[- ]system|[- ]cell)? (?:event |assay )?(?:records|readouts|responses) "
+                    r"for (?:the two|both) (?:ingredients|chemicals|compounds)\b",caption,re.I):
+                if not re.search(r"\b(?:no|without|lack(?:s|ed)?|neither|missing)\b.{0,25}\brat\b",caption,re.I):
+                    messages.append("In the surveillance panel, only PBO has rat records. The four active calls include an LDH control [29].")
             if key=="priority_assays" and re.search(r"\bnodes?\b",caption,re.I):
                 messages.append("Keep AID filtering [28], rat single-agent calls [29], the Bliss illustration [43] and eligibility [44] in the caption. The separate assay_comparison table carries nodes.")
             if key=="priority_human" and re.search(r"\b(?:ClinPGx|tacrolimus|pharmacogen\w*|rs35599367)\b",caption,re.I):
-                messages.append("Caption only CTD, GEO, pair-context counts and NHANES slopes [27] [32] [33] [34]. Keep drug context in prose.")
+                if not {28,34,42} <= ids:
+                    messages.append("For panel D cite PBO inhibition [28], variant identity [34] and the human drug study [42].")
             if key=="net5_channel_pathway_sensitivity" and not {30,31}<=ids:
                 messages.append("Cite both STRING [30] and pathway [31] panels.")
             if key=="candidates" and re.search(r"(?:plus|and|additional|fifth).{0,40}(?:PBO|piperonyl butoxide)\s*\+\s*prallethrin",caption,re.I):
@@ -115,6 +121,12 @@ def diagnostics(plan,sections):
     def add(key,error):
         problems.setdefault(key,[]).append(error)
     for key,text in fields(plan,sections):
+        for sentence in re.split(r"(?<=[.!?])\s+",text):
+            if re.search(r"(?:original|historical|initial) (?:four|4) (?:candidates|pairs).{0,85}(?:only|exclusively) (?:to |for )?(?:this|the surveillance|PBO)",sentence,re.I):
+                add(key,"The historical four are distinct pairs [25]. Scope the seven-gene result to PBO + pyrethrins [27].")
+            if (compose.cited_numbers(sentence)=={27} and
+                re.search(r"\b(?:case reports?|case and trial|trial records?|RID arm|CDC illnesses)\b",sentence,re.I)):
+                add(key,"Use [34] for the inventory or [2] and [17] for the underlying reports and trial. Source [27] covers disease annotations.")
         for issue in interaction_rules.literature_advice(text):
             add(key,issue)
         for issue in gate.block_errors(text)+list(flags(text))+claim_checks.citation_context_advice(text):

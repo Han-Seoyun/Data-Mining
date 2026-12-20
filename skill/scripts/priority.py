@@ -38,13 +38,13 @@ FIGURES = {
     'priority_geo': ('priority_panels','Psychiatric case–control contrasts in brain and blood',
                      'Tested is candidate-pair coverage; BH families contain all genes in each contrast: 20,848 brain and 16,333 blood. No exposure data.',
                      'priority_human_geo h5_geo_set_results'),
-    'priority_human': ('human_priority','Human disease annotations and variation in symptom scores',
-                       'CTD terms, GEO diagnosis contrasts and NHANES modifiers have distinct units. GEO has no pesticide exposure measurement; every modifier interval crosses zero.',
-                       'priority_human priority_human_geo priority_pgx audit_pair_diseases h5_nhanes_modifiers nhanes_product_modifiers data/pair_human_review.csv data/priority_pgx/sources.csv'),
+    'priority_human': ('human_priority','Human evidence and potential sources of individual variation',
+                       'CTD terms, GEO diagnosis contrasts and NHANES modifiers have distinct units. GEO has no pesticide exposure measurement; every modifier interval crosses zero. PGX01–PGX04 map PBO, CYP3A4, its variant and drug evidence. The dashed prallethrin link is conditional. No pesticide genotype effect is measured.',
+                       'priority_human priority_human_geo priority_pgx priority_pgx_edges priority_network_edges data/chembl_human_target_activities.csv data/priority_pgx/pmid21903774.json data/priority_pgx/rs35599367.json data/priority_pgx/piperonyl_butoxide.json data/priority_pgx/prallethrin.json audit_pair_diseases h5_nhanes_modifiers nhanes_product_modifiers data/pair_human_review.csv data/priority_pgx/sources.csv'),
 }
 OUTPUTS = ['priority_survey'] + ['recheck_'+k for k in 'node_sensitivity hub_impact source_support coverage decision'.split()]
 OUTPUTS += ['nhanes_product_modifiers','priority_bliss_screen','priority_bliss_example','priority_interactions']
-OUTPUTS += ['priority_'+k for k in 'network_edges network_summary event_audit matched_assays assay_sensitivity pathways pathway_summary human human_geo pgx string string_mapping'.split()]
+OUTPUTS += ['priority_'+k for k in 'network_edges network_summary event_audit matched_assays assay_sensitivity pathways pathway_summary human human_geo pgx pgx_edges string string_mapping'.split()]
 
 
 def digest(path):
@@ -196,5 +196,6 @@ def facts():
         'NHANES [33] exploratory differences in the two-marker product coefficient, separate three-test BH family':[
             {k:r[k] for k in ('modifier','n','term','beta','taylor_ci_low_t15','taylor_ci_high_t15','taylor_fdr_bh_3_tests')}
             for r in rows('nhanes_product_modifiers')],
-        'PGx [34] and drug study [42]':rows('priority_pgx')
+        'PGx [34] and drug study [42]':rows('priority_pgx'),
+        'SOURCE experiment/tables/priority_pgx_edges.csv [28] [34] [42]':rows('priority_pgx_edges')
     }

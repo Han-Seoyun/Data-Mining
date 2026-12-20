@@ -4,7 +4,8 @@ from functools import lru_cache
 from compose import (ROOT, charts as compose_charts, records, tables, verify, read,
                      source_registry, validate_citations)
 from refine import collect
-from closing_sections import arrange, event_decision
+from closing_sections import arrange, event_decision, is_improvements
+from article_structure import SECTION_BY_DISPLAY, paragraphs
 
 
 @lru_cache(maxsize=None)
@@ -81,7 +82,8 @@ def connected_events(events):
         text=event[1]
         # Analysis-specific citations, excluding the generic DB inventory [24].
         ids=set(re.findall(r"\[(23|2[6-9]|3[0-4])\]",text))
-        related=previous is not None and bool(ids & previous)
+        related=previous is not None and bool(ids & previous) and bool(
+            re.match(r"(?:Its|Their|This (?:estimate|contrast|difference|association|pattern|finding))\b", text, re.I))
         # Keep a direct follow-up about the same assay with the observation.
         if previous and "28" in previous and re.match(r"The (?:row|assay) ",text) and not ids:
             related=True
@@ -93,34 +95,19 @@ def connected_events(events):
         previous=ids
     return result
 
-# Only use explicit boundaries between analyses, at complete sentences. These
-# are layout opportunities, never an instruction to split every P or limit length.
-TOPIC_BREAK = re.compile(
-    r"(?<=\.) (?=((?:The )?NHANES\b|ClinPGx\b|In the bed-net study\b|"
-    r"The RID record\b|In the South India\b|In the Korean\b|Prenatal PBO\b|"
-    r"The primary pathway analysis\b|Removing the highest-impact hub\b|"
-    r"For the same 12 fixed pairs\b|The seven-gene and legacy 12-gene analyses\b))")
-
-
 def topic_paragraphs(events):
-    """Preserve every word, claim address and citation. Do not split the decision."""
+    """Preserve the separate reflection and all words in the Solar manuscript."""
     closing = event_decision(events)
-    if closing is None:
-        return events
-    result=[]
+    result = []
+    section = ""
     for i,event in enumerate(events):
-        if event[0]!="P" or i>=closing or len(event[1])<900:
+        if event[0] == "H":
+            section = event[1]
+        if (event[0] != "P" or is_improvements(section) or
+                (closing is not None and i >= closing and not re.search(r"\bconclusions?\b",section,re.I))):
             result.append(event)
             continue
-        text=event[1]
-        start=0
-        for boundary in TOPIC_BREAK.finditer(text):
-            if text.startswith(boundary[1],start):
-                continue
-            if boundary.start()-start>=260 and len(text)-boundary.end()>=230:
-                result.append(("P",text[start:boundary.start()]))
-                start=boundary.end()
-        result.append(("P",text[start:]))
+        result.extend(("P", part) for part in paragraphs(event[1]))
     return result
 
 
@@ -133,6 +120,9 @@ def blocks(plan,sections,*,preview=False,response_model=None):
     figures=compose_charts()
     for spec,items in zip(plan['sections'],sections,strict=True):
         lines.append(('H',spec['heading']))
+        # A missing H between two registered subjects is a layout problem.
+        # Keep Solar's own headings, order, prose, captions and block addresses.
+        group = None
         for item in items:
             kind=item[0]
             if kind=='P':
@@ -153,6 +143,11 @@ def blocks(plan,sections,*,preview=False,response_model=None):
                 # Keep the first registered instance and all surrounding prose.
                 continue
             emitted.add((kind,key))
+            subject = SECTION_BY_DISPLAY.get(key)
+            if subject and group and subject != group:
+                lines.append(('H',subject))
+            if subject:
+                group = subject
             if kind=='TABLE':
                 lines.append(('TABLE',caption))
                 lines.extend(('ROW',*row) for row in data[key])

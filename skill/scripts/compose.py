@@ -7,9 +7,9 @@ AUTHOR_MODEL = solar.AUTHOR
 REQUIRED_CAPTIONS = {
     "db_questions": (24,28,29), "analysis_corrections": (24,26,27,28,30),
     "priority_ranks": (26,27), "priority_network": (26,27,28,29),
-    "priority_human": (27,32,33,34),
+    "priority_human": (27,28,32,33,34,42),
 }
-COMPARISON_CAPTIONS = {"assay_comparison": (28,), "clinical_context": (2,11,16,17,20)}
+COMPARISON_CAPTIONS = {"candidate_decisions": (26,50), "assay_comparison": (28,), "clinical_context": (2,11,16,17,20,34)}
 COMPANION_CAPTIONS = {
     "priority_interactions": (13,46,47,48,49,50,51,52),
     "priority_assays": (28,29,43,44), "priority_sensitivity": (30,31), "priority_geo": (32,),
@@ -121,7 +121,7 @@ def display_menu(route):
             continue
         sources=' '.join(f'[{n}]' for n in item['cite'])
         entries.append(f"{item['kind']} {key} {sources} — {item['focus']}")
-    return ['VISUAL PLAN. Read in order. These are choices for the argument, not section headings, page breaks or a quota. '
+    return ['VISUAL PLAN. Read in order. Use the RESULTS SECTIONS map for headings. Keep internal display keys out of headings. No forced page breaks or quota. '
             'Use each selected key once. Preserve the five required displays. In correction mode address flagged items only.\n'
             +'\n'.join(entries),
             'Available FIG keys: '+json.dumps(plots,ensure_ascii=False),
@@ -329,8 +329,12 @@ def packet(section,plan=None):
     texts.append("SOURCE experiment/tables/priority_network_edges.csv. Use the network edge register below. "
                  "Match each edge_id to its endpoint IDs, record, species or applicability, conditions and line style. "
                  "Do not confuse the E01–E10 edge numbers with D/E trace codes in the tables.")
-    texts.append("SUPPORTING EVIDENCE. The historical four candidates, seven genes, joint assay table, "
-                 "and original 12-gene lookup are surveillance analyses. Apply them only to PBO + pyrethrins. "
+    texts.append("SUPPORTING EVIDENCE. The historical four [25] are four distinct pairs. Only one was PBO + pyrethrins. "
+                 "Only that pair has the surveillance seven-gene analysis, 9 to 3 terms on NR3C1 deletion, "
+                 "historical joint assay table and original 12-gene lookup. Never attribute all four to it. "
+                 "The five selected comparisons in candidate_decisions are a different set. "
+                 "For counts of reviewed cases or trials use [34], the CDC reports [2] and RID arm [17] separately. "
+                 "Source [27] concerns disease annotation, never case ascertainment or trials. "
                  "The clinical papers, tissue comparisons and NHANES models have their own populations. "
                  "In [11], report the symptom count ratio of 1.50 per TENFOLD rise in urinary 3-PBA. "
                  "For ADHD diagnosis the separate OR 2.42 compares detected versus undetected 3-PBA [11]. "
@@ -353,7 +357,7 @@ def packet(section,plan=None):
     texts.append("DISPLAY INDEX. db_questions uses experiment/tables/db_questions.csv. "
                  "analysis_corrections uses experiment/tables/analysis_corrections.csv. "
                  "Use the supplied shortened db_questions and analysis_corrections rows. "
-                 "assay_comparison and clinical_context use the corresponding experiment/tables CSVs. "
+                 "candidate_decisions uses experiment/tables/candidate_decisions.csv. assay_comparison and clinical_context use their named experiment/tables CSVs. "
                  "The renderer appends a direct experiment/ file locator after the explanation and citations in each bottom caption. Additional inputs resolve in experiment/display_sources.csv. "
                  "Use exactly one of each required display. Do not append a file path or number to a caption. Never print FIG, TABLE or an internal key such as priority_ranks in caption text.")
     texts.extend(display_menu(route))
@@ -366,7 +370,7 @@ def packet(section,plan=None):
     elif section=='complete':
         texts.append('Write the complete English report now as JSON Lines with one self-contained array per line. Build the results around the ordered visual plan by default. Keep each chart and its interpretation together. Trim secondary material where it repeats an answer. Use exact available keys, no duplicate displays, and end each section with prose. Use concise English. Include the decision and counterevidence. Cite each result with its own supplied source number before the period. Use only JSON, no outline or commentary.')
     elif section=='plan':
-        texts.append('Decide the structure. Return a JSON object with title, short (running title), overview (array of opening paragraphs), sections (ordered array of objects with heading and focus), and references (use References as the heading). Source identifiers and labels are fixed by sections.json and must not be regenerated. Plan where to interpret selected visuals, avoid duplicate displays and finish with Conclusion followed by the separate section Experimental Challenges and Improvements. The number of earlier sections is your choice.')
+        texts.append('Decide the structure. Return a JSON object with title, short (running title), overview (array of opening paragraphs), sections (ordered array of objects with heading and focus), and references (use References as the heading). Source identifiers and labels are fixed by sections.json and must not be regenerated. Plan where to interpret selected visuals, avoid duplicate displays and finish with Conclusion followed by the separate section Experimental Challenges and Improvements. Apply the RESULTS SECTIONS map to the represented evidence groups. Keep additional headings when needed.')
     else:
         index=int(section.split('-')[1])-1
         texts+=['Approved research plan: '+json.dumps(plan,ensure_ascii=False),
@@ -384,13 +388,15 @@ def packet(section,plan=None):
             [spec['heading'] for spec in plan['sections']])):
         texts.append(FINAL)
     if section=="complete":
-        texts.append('Return JSON Lines directly as text. No tools. SHORT is a running title. Omit the bibliography and any source list. The renderer supplies cited records once. Keep citations in prose or captions. Use each OVERVIEW record and each ["P", text] for a connected paragraph of related sentences. Keep the comparison, counterevidence and consequence together. Break between ideas, never automatically after a period or citation. Put the interpretation directly after its figure or table, before changing topics.')
+        texts.append('Return JSON Lines directly as text. No tools. SHORT is a running title. Omit the bibliography and any source list. The renderer supplies cited records once. Keep citations in prose or captions. Use each OVERVIEW record and each ["P", text] for a connected paragraph of related sentences. Use a fresh P for a changed judgment, supporting analysis, counterexample or scope. Let the next paragraph explain how the comparison affects the decision. Break between ideas, never automatically after a period or citation. Put the interpretation directly after its figure or table, before changing topics.')
     from interaction_rules import GUIDE as interaction_guide
     texts.append(interaction_guide)
     from interaction_rules import comparison_packet
     texts.append(comparison_packet(ROOT,source_registry()))
     texts.append(read(here.parent/'references/science_contract.md'))
     texts.append(read(here.parent/'references/authoring/decision_flow.md'))
+    from article_structure import author_map, layout_example
+    texts.append(author_map())
     if section != "plan":
         from pair_context import prompt as event_prompt
         texts.append(event_prompt())
@@ -407,18 +413,14 @@ def packet(section,plan=None):
             'OUTPUT FORMAT — JSON Lines. Use one complete flat array per physical line. '
             'Write TITLE and SHORT once, then one OVERVIEW record per opening paragraph. '
             'Start each section with H. Repeat P, FIG and TABLE as needed in reading order. '
-            'The following lines show the syntax. Use the exact TITLE. Replace all placeholders with your own English text and registered keys.\n'
+            'Follow these H boundaries and display keys. Retain a single H per topic unless a distinct subtopic needs one. Add P records as required for evidence, counterexamples and scope. Omit unused optional keys and empty sections. Use the exact TITLE. Write original English in place of every placeholder.\n'
             + json.dumps(["TITLE", REPORT_TITLE], ensure_ascii=False) + '\n'
             '["SHORT","Running title"]\n'
             '["OVERVIEW","Opening paragraph."]\n'
-            '["H","Section heading"]\n'
-            '["P","Connected paragraph."]\n'
-            '["FIG","figure_key","Caption with citations."]\n'
-            '["P","Interpretation."]\n'
-            '["TABLE","table_key","Caption with citations."]\n'
-            '["P","Interpretation."]\n'
+            + '\n'.join(layout_example(route)) + '\n'
             '["H","Conclusion"]\n'
-            '["P","Evidence-based decisions and scope."]\n'
+            '["P","Decision with decisive evidence and citations."]\n'
+            '["P","Counterexample and scope with citations."]\n'
             '["H","Experimental Challenges and Improvements"]\n'
             '["P","Documented attempt, specific error, corrective action and verified outcome with citations."]\n'
             'Use double-quoted JSON strings. Escape embedded quotes. No Markdown, outer array, '

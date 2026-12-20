@@ -190,7 +190,7 @@
     },
     "34": {
       "id": "Registry and label checks",
-      "label": "ClinicalTrials.gov v2, DailyMed label history and ClinPGx. audit5_labels.csv and audit5_pgx.csv. priority_pgx.csv. Query dates, raw returns and controls in data/priority_pgx/sources.csv.",
+      "label": "ClinicalTrials.gov v2, DailyMed label history and ClinPGx. audit5_labels.csv and audit5_pgx.csv, pair_human_review.csv, priority_human.csv, priority_pgx.csv and priority_pgx_edges.csv. Query dates, raw returns and controls in data/priority_pgx/sources.csv.",
       "forbidden_patterns": []
     },
     "35": {

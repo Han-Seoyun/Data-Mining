@@ -433,6 +433,8 @@ def verify_render(job, lines):
     from compose import ROOT, sha, charts
     from manuscript import display_caption, display_key, display_source_path
     import hashlib
+    from reference_numbering import renumber_events
+    lines, _ = renumber_events(lines, strict=True)
     pending = job/'pending.docx'
     doc = Document(pending)
     import generation_record

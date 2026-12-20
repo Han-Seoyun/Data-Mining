@@ -17,6 +17,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -98,6 +99,119 @@ def pgx_lookup():
     return lookup
 
 
+def pgx_network_rows() -> list[dict[str, str]]:
+    """Build the traceable observed/inferred edges used in panel D."""
+    activities = read_csv(DATA / "chembl_human_target_activities.csv")
+    activity = [row for row in activities if row["activity_id"] == "17706609"]
+    pgx = read_csv(TABLES / "priority_pgx.csv")
+    tacrolimus = [row for row in pgx if row["node"] == "CYP3A4*22 (rs35599367)"]
+    lookups = {row["node"]: row for row in pgx if row["relation"] == "chemical name lookup"}
+    if (
+        len(activity) != 1
+        or activity[0]["chemical_name"] != "Piperonyl butoxide"
+        or activity[0]["gene_symbol"] != "CYP3A4"
+        or activity[0]["target_organism"] != "Homo sapiens"
+        or activity[0]["standard_type"] != "IC50"
+        or activity[0]["standard_value"] != "3000.0"
+        or activity[0]["standard_units"] != "nM"
+        or len(tacrolimus) != 1
+        or not any(r["node"] == "rs35599367" and r["result"] == "PA166157487" for r in pgx)
+        or "185 renal transplant recipients" not in tacrolimus[0]["result"]
+        or "33% lower mean daily dose" not in tacrolimus[0]["result"]
+        or {name: lookups[name]["result"] for name in ("piperonyl butoxide", "prallethrin")}
+        != {"piperonyl butoxide": "no match", "prallethrin": "no match"}
+    ):
+        raise ValueError("Recheck fixed CYP3A4 and ClinPGx evidence for the variability network")
+    rows = [
+        {
+            "edge_id": "PGX01", "source": "PBO (CID 5794)", "target": "CYP3A4 (P08684)",
+            "line_style": "solid", "evidence_class": "database-recorded human target",
+            "species": "Homo sapiens", "condition": "ChEMBL activity 17706609; inhibition IC50 3,000 nM",
+            "relation": "inhibits in a single-protein assay", "source_file": "data/chembl_human_target_activities.csv",
+        },
+        {
+            "edge_id": "PGX02", "source": "CYP3A4*22 (rs35599367)", "target": "Tacrolimus dose requirement",
+            "line_style": "solid", "evidence_class": "observed human drug pharmacogenetics",
+            "species": "Homo sapiens", "condition": "185 renal transplant recipients; T carriers vs CC",
+            "relation": "33% lower mean daily dose for the same predose level",
+            "source_file": "data/priority_pgx/pmid21903774.json",
+        },
+        {
+            "edge_id": "PGX03", "source": "CYP3A4 (P08684)", "target": "Parent prallethrin exposure (CID 9839306)",
+            "line_style": "dashed", "evidence_class": "conditional analyst hypothesis",
+            "species": "human hypothesis", "condition": "requires material CYP3A4 clearance and incomplete compensation",
+            "relation": "could change internal exposure", "source_file": "experiment/tables/priority_network_edges.csv",
+        },
+        {
+            "edge_id": "PGX04", "source": "CYP3A4*22 (rs35599367)", "target": "CYP3A4 (P08684)",
+            "line_style": "solid", "evidence_class": "gene identity only",
+            "species": "Homo sapiens", "condition": "ClinPGx PA166157487; gene assignment in PMID 21903774",
+            "relation": "intronic variant in the gene encoding CYP3A4; no pesticide effect estimate",
+            "source_file": "data/priority_pgx/rs35599367.json|data/priority_pgx/pmid21903774.json",
+        },
+    ]
+    write_csv(TABLES / "priority_pgx_edges.csv", rows)
+    return rows
+
+
+def draw_pgx_network(fig, rows: list[dict[str, str]], navy: str, teal: str, blue: str) -> None:
+    """Candidate-specific ClinPGx records plus a conditional bridge between the two ingredients."""
+    ochre, muted = "#A54B23", "#425F74"
+    by_id = {row["edge_id"]: row for row in rows}
+    ax = fig.add_axes([.035, .015, .93, .175])
+    ax.set(xlim=(0, 10), ylim=(0, 3.2))
+    ax.axis("off")
+
+    def node(x, y, w, h, text, face, edge=navy, size=9.5):
+        patch = FancyBboxPatch(
+            (x - w / 2, y - h / 2), w, h,
+            boxstyle="round,pad=0.025,rounding_size=0.07",
+            facecolor=face, edgecolor=edge, linewidth=1.1,
+        )
+        ax.add_patch(patch)
+        ax.text(x, y, text, ha="center", va="center", fontsize=size,
+                color=navy, weight="bold", linespacing=1.12)
+
+    def arrow(start, end, style, colour, label_text, y_offset=0.0):
+        arrow_patch = FancyArrowPatch(
+            start, end, arrowstyle="-|>", mutation_scale=11,
+            linewidth=1.55, color=colour,
+            linestyle="--" if style == "dashed" else "-",
+            connectionstyle="arc3,rad=0",
+        )
+        ax.add_patch(arrow_patch)
+        if not label_text:
+            return
+        mid_x = (start[0] + end[0]) / 2
+        mid_y = (start[1] + end[1]) / 2 + y_offset
+        ax.text(mid_x, mid_y, label_text, ha="center", va="center", fontsize=9.0,
+                color=colour, bbox=dict(fc="white", ec="none", pad=.8), linespacing=1.12)
+
+    node(.78, 2.16, 1.42, .78, "PBO\nCID 5794", "#FBEBDC", ochre)
+    node(3.49, 2.16, 1.72, .78, "CYP3A4\nP08684", "#D9EEE9", teal)
+    node(6.58, 2.16, 2.22, .78, "Prallethrin exposure\nCID 9839306", "#FBEBDC", ochre)
+    node(3.49, .72, 1.96, .78, "CYP3A4*22\nrs35599367", "#E8EFF5", blue)
+    node(6.46, .72, 2.66, .78, "Tacrolimus dose requirement\n33% lower in T carriers", "#E8EFF5", blue, 9.0)
+    arrow((1.51, 2.16), (2.61, 2.16), by_id["PGX01"]["line_style"], teal,
+          "Inhibition in vitro · IC50 3,000 nM", .70)
+    arrow((4.36, 2.16), (5.45, 2.16), by_id["PGX03"]["line_style"], ochre,
+          "Conditional human hypothesis", .70)
+    arrow((4.49, .72), (5.11, .72), by_id["PGX02"]["line_style"], blue, "")
+    # An undirected, solid membership link is not a measured effect on enzyme activity.
+    ax.plot([3.49,3.49], [1.14,1.75], color=blue, lw=1.45,
+            ls="-" if by_id["PGX04"]["line_style"]=="solid" else "--")
+    ax.text(3.36,1.44,"Variant of the gene",ha="right",va="center",fontsize=9.3,color=blue)
+    ax.text(6.1,1.44,"185 renal recipients · T vs CC",ha="center",va="center",fontsize=9.3,color=blue)
+    ax.text(.05,.76,"ChEMBL 17706609\nElens 2011 · PMID 21903774",va="center",fontsize=8.8,color=muted)
+    ax.text(7.96,2.82,"ClinPGx name search",ha="left",va="center",fontsize=9.5,weight="bold",color=navy)
+    ax.text(7.96,2.13,"PBO  no match\nPrallethrin  no match",ha="left",va="center",fontsize=9.2,color=muted,linespacing=1.28)
+    ax.text(7.96,.86,"Pesticide genotype\neffects remain\nunmeasured.",ha="left",va="center",fontsize=9.5,color=muted,linespacing=1.18)
+    ax.plot([.05,.50], [.05,.05], color=navy, lw=1.5)
+    ax.text(.60,.05,"recorded evidence",va="center",fontsize=9.0,color=muted)
+    ax.plot([2.32,2.77], [.05,.05], color=ochre,lw=1.5,ls="--")
+    ax.text(2.87,.05,"conditional inference",va="center",fontsize=9.0,color=muted)
+
+
 def main() -> None:
     nodes = {
         pair_key(row["a"], row["b"]): row
@@ -129,6 +243,7 @@ def main() -> None:
     ]
 
     clinpgx = pgx_lookup()
+    pgx_edges = pgx_network_rows()
 
     # Build an Entrez-to-symbol map from the fixed human CTD extract.
     entrez_to_symbol: dict[str, str] = {}
@@ -280,13 +395,13 @@ def main() -> None:
     product = read_csv(TABLES / "nhanes_product_modifiers.csv")
     navy,teal,blue = "#15334E","#147871","#37578A"
     plt.rcParams.update({"font.family":"DejaVu Sans","font.size":11,"text.color":navy})
-    fig=plt.figure(figsize=(10,8.1))
-    fig.suptitle("Human disease annotations and variation in symptom scores",
-                 fontsize=16,weight="bold",y=.978)
-    fig.text(.04,.908,"A    Human disease datasets by candidate pair",weight="bold",fontsize=13)
-    fig.text(.96,.908,"Diagnosis datasets; no pesticide exposure measurement",
+    fig=plt.figure(figsize=(10,9.6))
+    fig.suptitle("Human evidence and potential sources of individual variation",
+                 fontsize=16,weight="bold",y=.982)
+    fig.text(.04,.925,"A    Human disease datasets by candidate pair",weight="bold",fontsize=13)
+    fig.text(.96,.925,"Diagnosis datasets; no pesticide exposure measurement",
              ha="right",fontsize=10.5,color="#425F74")
-    ax=fig.add_axes([.035,.679,.93,.205])
+    ax=fig.add_axes([.035,.752,.93,.151])
     ax.axis("off")
     cells=[["Ingredients","CTD terms\nbroad → strict","GEO genes\ntested / shared",
             "Genes with\nBH q < 0.05","Named-pair\ncontext records"]]
@@ -306,14 +421,14 @@ def main() -> None:
             c.PAD=.04
         if not i:
             c.set_height(.25)
-    fig.text(.04,.646,"CD69 and NR4A2 pass BH in depression blood for permethrin + prallethrin.",
-             fontsize=10.5,color="#425F74")
-    fig.text(.04,.618,"Named-pair records describe study context. GEO contrasts measure diagnosis, not exposure.",
-             fontsize=10.5,color="#425F74")
+    fig.text(.04,.716,
+             "CD69 and NR4A2 pass BH in depression blood for permethrin + prallethrin; "
+             "GEO contrasts measure diagnosis, not exposure.",
+             fontsize=10.0,color="#425F74")
 
-    def plot_differences(rows, y, title):
-        fig.text(.04,y+.18,title,weight="bold",fontsize=12.5)
-        ax=fig.add_axes([.28,y,.52,.155])
+    def plot_differences(rows, y, title, show_x=True):
+        fig.text(.04,y+.17,title,weight="bold",fontsize=12.5)
+        ax=fig.add_axes([.28,y,.52,.135])
         ax.axvline(0,ls="--",color="#7A8C9C",zorder=0)
         for i,r in enumerate(rows):
             beta=float(r["beta"])
@@ -326,12 +441,14 @@ def main() -> None:
                yticklabels=["Female vs male","Age per 10 years","High school or less"])
         ax.spines[["left","top","right"]].set_visible(False)
         ax.tick_params(axis="y",length=0)
-    plot_differences(modifiers,.392,"B    PHQ-9 slope difference per doubling of urinary 3-PBA")
-    plot_differences(product,.13,"C    Difference in the PHQ-9 coefficient for the 3-PBA × TCPy product")
-    fig.text(.04,.059,"NHANES adults (n = 1,640)   |   95% intervals   |   BH across three Taylor tests per panel",fontsize=11)
-    fig.text(.04,.02,"●  Taylor",color=teal)
-    fig.text(.19,.02,"■  Balanced repeated replication",color=blue)
-    fig.text(.96,.02,"Centered log₂ markers",color="#425F74",ha="right")
+        if not show_x:
+            ax.tick_params(axis="x",labelbottom=False)
+    plot_differences(modifiers,.490,"B    PHQ-9 slope difference per doubling of urinary 3-PBA",False)
+    plot_differences(product,.290,"C    Difference in the PHQ-9 coefficient for the 3-PBA × TCPy product")
+    fig.text(.96,.638,"NHANES adults (n = 1,640)   •   95% intervals   •   BH across three Taylor tests per panel   •   ● Taylor   ■ BRR",
+             ha="right",fontsize=9.2,color="#425F74")
+    fig.text(.04,.202,"D    CYP3A4 variability around PBO + prallethrin",weight="bold",fontsize=12.5)
+    draw_pgx_network(fig, pgx_edges, navy, teal, blue)
     fig.savefig(FIGURES/"priority_human.png",dpi=300)
     plt.close(fig)
 

@@ -58,7 +58,7 @@ def assays():
             or screen[["effect_a","effect_b","joint_effect","expected","delta"]].notna().any().any()
             or len(illustrations)!=3 or not illustrations.scope.eq("teaching example only").all()):
         raise ValueError("Review the Bliss display if comparable measurements become available")
-    fig = frame("Single-agent assays and the Bliss reference",5.65,
+    fig = frame("Single-agent assays and the Bliss reference",6.1,
                 "Separate single-agent assay calls. No mixture treatment. Panel A shows counts, not effect sizes.")
     fig.text(.035,.788,"A    Human-target PubChem assays",size=14,weight="bold")
     fig.text(.965,.788,"Retained / matched AIDs",ha="right",color=MUTED)
@@ -85,21 +85,33 @@ def assays():
     fig.text(.035,.347,"C    Bliss independence",size=14,weight="bold")
     fig.text(.965,.347,"Teaching example only   •   Larger values mean greater effect",ha="right",color=MUTED,size=11.2)
     ea,eb,e = example.effect_a, example.effect_b, example.expected
-    fig.text(.035,.283,f"Expected = A + B − A × B = {ea:.2f} + {eb:.2f} − {ea:.2f} × {eb:.2f} = {e:.2f}",
+    fig.text(.035,.292,f"Bliss expected {e:.0%}   =   {ea:.2f} + {eb:.2f} − {ea:.2f} × {eb:.2f}",
              size=12.3,weight="bold",color=NAVY)
-    fig.text(.965,.283,"Δ = joint − expected (percentage points)",ha="right",size=10.6,color=MUTED)
-    c=fig.add_axes([.035,.118,.93,.15])
-    c.set(xlim=(0,3),ylim=(0,1))
-    c.axis("off")
-    for i,(row,ink,fc) in enumerate(zip(illustrations.itertuples(),["#225876",TEAL,OCHRE],
-                                       ["#E4EFF6",PALE,"#FBEBDC"])):
-        c.add_patch(Rectangle((i+.012,.06),.976,.88,facecolor=fc,edgecolor="none"))
+    fig.text(.965,.292,"Δ = joint − expected (percentage points)",ha="right",size=10.6,color=MUTED)
+    c=fig.add_axes([.13,.133,.61,.138])
+    c.set(xlim=(.34,.80),ylim=(2.55,-.55),yticks=range(3),
+          yticklabels=[r.illustrative_type.capitalize() for r in illustrations.itertuples()])
+    c.spines[["top","right","left"]].set_visible(False)
+    c.spines["bottom"].set_color("#A8BAC8")
+    c.tick_params(axis="y",length=0,labelsize=11.5,pad=8,colors=NAVY)
+    c.tick_params(axis="x",length=3,labelsize=10.5,colors=MUTED)
+    c.set_xticks([.4,.5,e,.7,.8],labels=["40%","50%",f"{e:.0%}","70%","80%"])
+    c.get_xticklabels()[2].set_color(TEAL)
+    c.get_xticklabels()[2].set_weight("bold")
+    c.grid(axis="x",color=LIGHT,lw=.8,zorder=0)
+    c.axvline(float(example.expected),color=TEAL,lw=2.2,ls="--",zorder=1)
+    for i,(row,ink) in enumerate(zip(illustrations.itertuples(),["#225876",TEAL,OCHRE])):
+        joint=float(row.joint_effect)
+        expected=float(row.expected)
+        c.plot([min(joint,expected),max(joint,expected)],[i,i],color=ink,lw=5,
+               solid_capstyle="round",zorder=2)
+        c.scatter([joint],[i],s=90,color=ink,edgecolor="white",lw=1.2,zorder=3)
         delta=float(row.delta)*100
         offset=f"{delta:+.0f} pp" if delta else "0 pp"
-        label(c,i+.5,.69,row.illustrative_type.capitalize(),ha="center",weight="bold",size=12.5,color=ink)
-        label(c,i+.5,.31,f"Joint {row.joint_effect:.0%}    Δ {offset}",ha="center",size=11.8)
-    fig.add_artist(Rectangle((.035,.013),.93,.084,transform=fig.transFigure,color=LIGHT,lw=0,zorder=0))
-    fig.text(.5,.055,f"Study data   |   {int(screen.eligible_triplets.sum())} of {len(screen)} pairs with comparable A, B and joint effects.   Type undetermined.",
+        c.text(.965, i, f"Joint {joint:.0%}     Δ {offset}", transform=mpl.transforms.blended_transform_factory(fig.transFigure, c.transData),ha="right",va="center",
+               size=10.6,color=ink,weight="bold",clip_on=False)
+    fig.add_artist(Rectangle((.035,.013),.93,.063,transform=fig.transFigure,color=LIGHT,lw=0,zorder=0))
+    fig.text(.5,.0445,f"Study data   |   {int(screen.eligible_triplets.sum())} of {len(screen)} pairs with comparable A, B and joint effects.   Type undetermined.",
              ha="center",va="center",size=11.6,weight="bold")
     save(fig,"assays")
 
@@ -113,10 +125,10 @@ def interactions():
         raise ValueError("Reassess study overlap and the figure interpretation")
     bayley=json.loads((EXP.parent/"data/neuro_comparison/bayley_table2.json").read_bytes())
     fig = frame("Neurotoxicity findings across seven studies", 9.15,
-                "Cohort associations and cell responses use different comparison models.")
+                "Observed associations and cell responses use study-specific comparison models.")
     fig.text(.035,.874,"A    Childhood development and co-exposure to lead and manganese",
              size=14,weight="bold")
-    fig.text(.035,.838,"Difference in lead slopes at high vs midrange manganese   •   Bayley scores by age at blood draw [51]",
+    fig.text(.035,.838,"Difference in lead slopes at high vs midrange manganese   •   Claus Henn et al. (2012)",
              size=10.9,color=MUTED)
     ax=fig.add_axes([.387,.671,.304,.15])
     ax.set(xlim=(-2.4,.87), ylim=(-.5,3.5), yticks=[], xticks=[-2,-1,0])
@@ -137,15 +149,15 @@ def interactions():
     fig.text(.035,.63,"Adjusted β in points per µg/dL lead (95% CI)   •   Lower scores are adverse. Samples overlap.",
              size=11,color=MUTED)
     fig.text(.035,.582,"B    What did each study compare?",size=14,weight="bold")
-    fig.text(.965,.582,"Reported findings within each model",ha="right",color=MUTED,size=11.5)
+    fig.text(.965,.582,"Reported observations within each model",ha="right",color=MUTED,size=11.5)
     entries=[
-        ("H1","Prenatal PBO","36-month development","Lower scores with PBO",NAVY),
-        ("H2","Pesticide biomarkers","ADHD symptoms","No interaction detected",NAVY),
-        ("H3","Arsenic + lead","Child cognition","Synergistic association",OCHRE),
-        ("H4","Manganese + mercury","Child development","Antagonistic association","#36528A"),
-        ("C1","Six pyrethroids","SH-SY5Y¹  •  oxidative stress","Fits dose addition",TEAL),
-        ("C3","Neonicotinoid pair","SK-N-SH  •  cell growth","Synergy and antagonism²",OCHRE),
-        ("C5","Cyanotoxin + insecticide","SH-SY5Y  •  cytotoxicity","Antagonism","#36528A"),
+        ("H1","Prenatal PBO\nHorton 2011","36-month development","Lower scores with PBO",NAVY),
+        ("H2","OP + pyrethroid biomarkers\nEadeh 2023","ADHD symptoms","No interaction detected",NAVY),
+        ("H3","Arsenic + lead\nFreire 2018","Child cognition","Synergistic association",OCHRE),
+        ("H4","Manganese + mercury\nFreire 2018","Child development","Antagonistic association","#36528A"),
+        ("C1","Six type II pyrethroids\nRomero 2015","SH-SY5Y¹  •  oxidative stress","Fits dose addition",TEAL),
+        ("C3","Imidacloprid + acetamiprid\nCheng 2020","SK-N-SH  •  cell growth","Synergy then antagonism²",OCHRE),
+        ("C5","Cylindrospermopsin + chlorpyrifos\nHinojosa 2020","SH-SY5Y  •  cytotoxicity","Antagonism","#36528A"),
     ]
     for i,(key,exposure,metric,finding,ink) in enumerate(entries):
         y=.541-.043*i
@@ -157,14 +169,14 @@ def interactions():
                      color="white",ha="center",va="center",weight="bold",size=11.8)
         if i%2==0:
             fig.add_artist(Rectangle((.15,y-.0215),.815,.042,transform=fig.transFigure,fc="#EEF3F7",ec="none"))
-        for x,t,col in ((.16,exposure,NAVY),(.45,metric,MUTED),(.957,finding,ink)):
-            fig.text(x,y,t+(f" [{int(frame_data.loc[key,'citation'])}]" if x==.16 else ""),
-                     ha="right" if x>.9 else "left",va="center",size=11.25,
+        for x,t,col in ((.16,exposure,NAVY),(.505,metric,MUTED),(.957,finding,ink)):
+            fig.text(x,y,t,
+                     ha="right" if x>.9 else "left",va="center",size=10.5,
                      color=col,weight="bold" if x>.9 else "normal")
     fig.text(.035,.231,"¹ One of three cell lines tested.   ² The same pair changed direction across the response range.",
              size=10.8,color=MUTED)
-    fig.text(.035,.194,"C    How many project pairs shared ingredient names?",weight="bold",size=14)
-    fig.text(.965,.194,"7 studies  •  48 pairs [50]",ha="right",color=MUTED,size=11.3)
+    fig.text(.035,.194,"C    Ingredient-name overlap only (not a shared response)",weight="bold",size=14)
+    fig.text(.965,.194,"7 studies  •  48 project pairs",ha="right",color=MUTED,size=11.3)
     strip=panel(fig,[.035,.118,.93,.052],48,1)
     offset=0
     for n,colour in zip(counts,["#BDCCD9",TEAL,OCHRE,NAVY]):
@@ -173,8 +185,10 @@ def interactions():
         offset+=n
     for x,idx,txt,col in [(.035,0,"neither",MUTED),(.24,1,"one",TEAL),(.395,2,"only across studies",OCHRE),(.699,3,"both in one contrast",NAVY)]:
         fig.text(x,.088,f"{counts.iloc[idx]}  {txt}",color=col,size=12.1,weight="bold")
-    fig.text(.035,.027,"Each tile represents one candidate pair. The seven studies supply no pair-specific Bliss estimate.",
-             color=NAVY,size=11.3)
+    fig.text(.035,.039,"Two names appear only across separate studies: deltamethrin + PBO and lambda-cyhalothrin + PBO.",
+             color=NAVY,size=10.4)
+    fig.text(.035,.013,"No project pair has both ingredients in one comparison or a pair-specific Bliss estimate.",
+             color=NAVY,size=10.4)
     save(fig,"interactions")
 
 def sensitivity():

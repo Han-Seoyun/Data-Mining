@@ -10,9 +10,11 @@ from unittest.mock import patch
 from docx import Document
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml.ns import qn
+from PIL import Image
 
 import compose
 import manuscript
+from display_layout import figure_height_limit, figure_width
 
 
 class Typeset11Test(unittest.TestCase):
@@ -112,6 +114,40 @@ class Typeset11Test(unittest.TestCase):
         self.assertEqual(caption.alignment, WD_ALIGN_PARAGRAPH.CENTER)
         self.assertIsNotNone(caption._p.pPr.find(qn("w:keepNext")))
         self.assertEqual(caption._p.getnext(), interpretation._p)
+
+    def test_candidate_decision_table_reserves_prose_width_and_marks_lead(self):
+        rows = [
+            ["Pair", "Nodes", "Rank", "Seven-study match", "Decision evidence"],
+            ["PBO + prallethrin", "65", "1/20", "PBO only", "Molecular follow-up"],
+            ["Permethrin + prallethrin", "52", "2/20", "Permethrin only", "Source-removal alternative"],
+        ]
+        lines = [
+            ["TABLE", "Candidate decisions (experiment/display_sources.csv · candidate_decisions)"],
+            *[["ROW", *row] for row in rows],
+            ["P", "The leading pair remains conditional [26]."],
+        ]
+        work, doc = self.render(lines, {"candidate_decisions": rows})
+        self.addCleanup(work.cleanup)
+        table = doc.tables[0]
+        widths = [column.width.mm for column in table.columns]
+        self.assertGreater(widths[4], widths[1] * 3)
+        for column in (1, 2):
+            lead = table.cell(1, column).paragraphs[0].runs[0]
+            self.assertEqual(str(lead.font.color.rgb), "B42318")
+            self.assertTrue(lead.font.bold)
+        self.assertEqual([[cell.text for cell in row.cells] for row in table.rows], rows)
+
+    def test_near_square_human_panel_can_use_nearly_full_text_width(self):
+        with tempfile.TemporaryDirectory(dir=os.environ.get("TEMP")) as tmp:
+            source = Path(tmp) / "human.png"
+            Image.new("RGB", (1000, 960), "white").save(source)
+            width = figure_width(
+                source,
+                maximum_width=170,
+                maximum_height=figure_height_limit("priority_human"),
+            )
+        self.assertGreaterEqual(width, 169)
+        self.assertLessEqual(width, 170)
 
 
 if __name__ == "__main__":
