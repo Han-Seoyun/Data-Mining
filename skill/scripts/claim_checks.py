@@ -122,12 +122,13 @@ def errors(text: str) -> list[str]:
 
         # "lacked mappings on both sides" was used for all 28 unevaluable pairs,
         # although only two lack both ingredient mappings and 26 lack one side.
+        coverage = re.sub(r"\b(?:one|either)(?: side| ingredient)? or both\b", "one", clean, flags=re.I)
         if (_has(clean, r"\b28\b") and not _has(clean, r"\b(?:two|2|26)\b.{0,24}\black(?:ed|ing)?\b|"
                                                     r"\b(?:two|2) (?:of|among) (?:the |these )?28\b|"
                                                     r"\bnot (?:all |every )?(?:the )?28\b") and
-                (_has(clean, r"\black(?:ed|ing)? mappings? on both sides\b") or
-                 _has(clean, r"\bboth (?:ingredients?|sides).{0,20}lack(?:ed|ing)? (?:a )?mapp") or
-                 _has(clean, r"\black(?:ed|ing)? (?:a )?mapp.{0,20}both (?:ingredients?|sides)"))):
+                (_has(coverage, r"\black(?:ed|ing)? mappings? on both sides\b") or
+                 _has(coverage, r"\bboth (?:ingredients?|sides).{0,20}lack(?:ed|ing)? (?:a )?mapp") or
+                 _has(coverage, r"\black(?:ed|ing)? (?:a )?mapp.{0,20}both (?:ingredients?|sides)"))):
             result.append(Critical(UNEVALUABLE_PAIRS))
 
         if (_has(clean, r"(?:dropping|removing|omitting|without).{0,32}(?:either|one).{0,24}(?:source|EPA|PubChem)")

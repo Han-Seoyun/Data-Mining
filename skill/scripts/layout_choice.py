@@ -16,7 +16,7 @@ def penalty(pagination):
         return (1, 0, 0, 0, 0)
     advice = pagination.get("layout_advice", [])
     breaks = sum(a["kind"] in {"linked_displays_split", "closing_decision_split",
-                               "interpretation_on_next_page", "table_continues"} for a in advice)
+                               "interpretation_on_next_page", "no_following_prose", "table_continues"} for a in advice)
     tail = any(a["kind"] == "sparse_reference_tail" for a in advice)
     gaps = sum(max(0, row["bottom_whitespace_mm"] - 45)
                for row in pagination.get("page_metrics", [])[:-1])

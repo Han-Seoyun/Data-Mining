@@ -48,13 +48,42 @@ def _overview_boundary(text, pos):
         return None
 
 
-def json_value(raw, *, recover=False, allow_overview=True):
+def _closed_root(text):
+    """Accept a single missing final } only after an otherwise complete manuscript."""
+    if not text.startswith("{") or not text.endswith(("]", '"References"')):
+        return None
+    try:
+        obj = json.loads(text + "}", object_pairs_hook=partial.unique_fields)
+    except ValueError:
+        return None
+    required = {"title", "short", "overview", "sections"}
+    if (not required <= obj.keys() <= required | {"references"}
+            or next(reversed(obj)) not in ("sections", "references")
+            or obj.get("references", "References") != "References"):
+        return None
+    sections = obj["sections"]
+    if not isinstance(sections, list) or not sections or not isinstance(sections[-1], dict):
+        return None
+    blocks = sections[-1].get("blocks")
+    if (not isinstance(blocks, list) or not blocks or not isinstance(blocks[-1], list)
+            or len(blocks[-1]) != 2 or blocks[-1][0] != "P" or not compose.english(blocks[-1][1])):
+        return None
+    return obj
+
+
+def json_value(raw, *, recover=False, allow_overview=True, repairs=None):
     text=raw.strip().lstrip("\ufeff")
     match=re.fullmatch(r"`{3}(?:json)?\s*(.*?)\s*`{3}",text,re.I|re.S)
     text=match[1] if match else text
     try:
         return json.loads(text,object_pairs_hook=partial.unique_fields)
     except json.JSONDecodeError as exc:
+        if recover and exc.pos == len(text):
+            repaired = _closed_root(text)
+            if repaired is not None:
+                if repairs is not None:
+                    repairs.append(dict(stage="structure", reason=str(exc), action="close missing root object"))
+                return repaired
         if recover and allow_overview:
             repaired=_overview_boundary(text,exc.pos)
             if repaired is not None:
@@ -74,8 +103,8 @@ def json_value(raw, *, recover=False, allow_overview=True):
         return json.loads(fixed,object_pairs_hook=partial.unique_fields)
 
 
-def decode(raw,*,recover=False):
-    doc=json_value(raw,recover=recover)
+def decode(raw,*,recover=False,repairs=None):
+    doc=json_value(raw,recover=recover,repairs=repairs)
     if not isinstance(doc,dict):
         raise ValueError("Expected a manuscript object")
     if not compose.english(doc.get("title")):
@@ -182,7 +211,10 @@ def repair_for(folder):
     try:
         plan,sections=decode(raw,recover=True)
     except (ValueError,TypeError,KeyError) as exc:
-        return base+"\nNo parseable manuscript. Return complete valid JSON, registered keys only. Format error: "+str(exc)[:180],None
+        detail = str(exc)[:180]
+        if isinstance(exc, json.JSONDecodeError) and exc.pos == len(exc.doc):
+            detail = "The previous response ended before the JSON object was complete. Close all arrays and the root object."
+        return base+"\nNo parseable manuscript. Return complete valid JSON, registered keys only. Format error: "+detail,None
     spec=partial.targets(plan,sections)
     if not spec:
         # A page overflow is the only presentation failure needing Solar editing.
@@ -257,11 +289,11 @@ def verified_audit(folder):
         return None
 
 
-def load(folder):
+def load(folder, *, repairs=None):
     prompt,prior=repair_for(folder)
     raw=compose.verified_raw(folder,"complete",prompt)
     if prior is None:
-        return decode(raw,recover=True)
+        return decode(raw,recover=True,repairs=repairs)
     patch=partial.decode_patch(raw,*prior)
     plan,sections=partial.merge(*prior,patch)
     merged=dict(plan,sections=[dict(heading=s["heading"],blocks=items)
@@ -373,7 +405,7 @@ def run_complete(job,mode,attempts,*,invoke=None,render_fn=render,inspect_fn=Non
             if not folder.exists():
                 invoke(folder,"complete",prompt_for(folder))
             stage="structure"
-            plan,sections=load(folder)
+            plan,sections=load(folder,repairs=recoveries)
             current_audit=json.loads(compose.read(folder/"audit.json"))
             previous_audit=verified_audit(job/f"complete-{n-1}") if n>1 else None
             if previous_audit and previous_audit["session"]==current_audit.get("session"):

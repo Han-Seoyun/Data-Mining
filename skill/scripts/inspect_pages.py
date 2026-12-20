@@ -206,6 +206,7 @@ with tempfile.TemporaryDirectory() as td:
      display=f"{label} {number}",key=key or "",page=display_page,
      start_page=page_at(obj.Start),interpretation_page=interpretation_page,
      interpretation_end_page=interpretation_end,has_following_text=has_prose,
+     interpretation_starts_here=has_prose and display_page==interpretation_page,
      interpretation_same_page=has_prose and display_page==interpretation_page==interpretation_end))
   w.ExportAsFixedFormat(str(pdf),17)
  finally:
@@ -249,15 +250,14 @@ with tempfile.TemporaryDirectory() as td:
    if i+1<len(f) and whitespace_mm>45:
     layout_advice.append(dict(page=i+1,kind='bottom_whitespace',
                               millimetres=round(whitespace_mm,1)))
-  reference_pages=[i+1 for i,page in enumerate(f)
-                   if re.search(r'(?:^|\n)References(?:\n|$)',page.get_text(),re.I)
-                   or re.search(r'(?:^|\n)\[\d+\]\s',page.get_text())]
-  if (len(f)>1 and reference_pages and reference_pages[-1]==len(f)
-          and reference_pages[0]<len(f)
+  # An in-text citation at a line break is not a bibliography heading.
+  reference_start=next((i+1 for i,page in enumerate(f)
+                        if re.search(r'^References\s*$',page.get_text(),re.I|re.M)),None)
+  if (reference_start is not None and reference_start<len(f)
           and page_metrics[-1]['bottom_whitespace_mm']>75):
    layout_advice.append(dict(page=len(f),kind='sparse_reference_tail',
                              millimetres=page_metrics[-1]['bottom_whitespace_mm'],
-                             reference_start_page=reference_pages[0]))
+                             reference_start_page=reference_start))
   displays={item['key']:item for item in visual_flow if item['key']}
   pair_flow=[]
   for fig,table in (('priority_assays','assay_comparison'),('priority_sensitivity','analysis_corrections')):
@@ -275,8 +275,10 @@ with tempfile.TemporaryDirectory() as td:
    if item['start_page']!=item['page']:
     layout_advice.append(dict(page=item['start_page'],kind='table_continues',display=item['display']))
    if not item['interpretation_same_page']:
-    layout_advice.append(dict(page=item['page'],kind='interpretation_on_next_page',
-                              display=item['display']))
+    kind=('no_following_prose' if not item['has_following_text'] else
+          'interpretation_continues' if item['interpretation_starts_here'] else
+          'interpretation_on_next_page')
+    layout_advice.append(dict(page=item['page'],kind=kind,display=item['display']))
   print(review)
   im.save(output_dir/'pages.png')
   (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=digest,

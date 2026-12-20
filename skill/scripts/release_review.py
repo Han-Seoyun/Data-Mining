@@ -68,10 +68,15 @@ def contradictions(text):
             # A rounded estimate is legitimate. Only compare a specifically
             # identified survey model, at the precision the author reported.
             if _has(clause,r"\b(?:NHANES|3-PBA|TCPy|product model|detected model)\b"):
-                estimate=re.search(r"(?:interaction (?:coefficient|estimate)|product term|β|beta)\s*(?:was|is|of|=)?\s*([+−-]?\d+\.\d+)",clause,re.I)
+                # A modifier beta (sex, age, education) and a main effect are
+                # distinct from the two-biomarker product coefficient.
+                estimate=re.search(
+                    r"(?:interaction (?:coefficient|estimate)|product (?:term|coefficient)|"
+                    r"(?:3-PBA\s*[×x*]\s*TCPy|TCPy\s*[×x*]\s*3-PBA)(?=\s+(?:β|beta)))"
+                    r"\s*(?:(?:was|is|of|=|β|beta)\s*){0,3}([+−-]?\d+\.\d+)",clause,re.I)
                 if estimate:
                     value=estimate[1].replace("−","-")
-                    expected=0.0592 if _has(clause,r"\b(?:detected|sensitivity|1,?448)\b") else 0.0273
+                    expected=0.05933793 if _has(clause,r"\b(?:detected|sensitivity|1,?448)\b") else 0.02726827
                     tolerance=0.5*10**(-len(value.partition(".")[2]))+0.00031
                     if abs(float(value)-expected)>tolerance:
                         messages.append(gate.CHECK_MESSAGES[3])

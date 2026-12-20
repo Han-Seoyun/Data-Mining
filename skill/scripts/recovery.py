@@ -93,6 +93,9 @@ def read_blocks(doc):
 
     if doc:
         yield ["TITLE", compose.REPORT_TITLE]
+    short = doc.get("short")
+    if valid(short) and len(short) <= 72 and "\n" not in short and not re.search(r"\[\d+\]", short):
+        yield ["SHORT", short]
     overview = doc.get("overview", [])
     for text in overview if isinstance(overview, list) else [overview]:
         if valid(text):
@@ -131,7 +134,7 @@ def render_recovery(job, blocks, notice):
     from manuscript import display_caption
     from docx import Document
     from docx.shared import Mm, Pt
-    from docx.image.image import Image
+    from display_layout import add_caption, add_picture, add_table, style, layout
 
     doc = Document()
     section = doc.sections[0]
@@ -143,8 +146,9 @@ def render_recovery(job, blocks, notice):
     normal.paragraph_format.space_before = Pt(3)
     normal.paragraph_format.space_after = Pt(6)
     import generation_record
-    generation_record.apply_page_furniture(section)
-    doc.add_paragraph().add_run(notice).bold=True
+    short = next((b[1] for b in blocks if b[0] == "SHORT"), None)
+    generation_record.apply_page_furniture(section, short)
+    style(doc.add_paragraph(), notice, bold=True, keep=True)
     charts = compose.charts()
     tables = compose.tables() if blocks else {}
     has_manuscript=bool(blocks)
@@ -152,10 +156,23 @@ def render_recovery(job, blocks, notice):
         # Only registered, digest-checked source images, never a generated conclusion.
         blocks = [["FIG", key, charts[key]["title"]] for key in
                   ("priority_ranks", "priority_network", "priority_human") if key in charts]
+    if has_manuscript:
+        source = None
+        if job:
+            import complete_run
+            source = next((folder for number in (3, 2, 1)
+                           if (folder:=job/f"complete-{number}").is_dir()
+                           and complete_run.verified_audit(folder)), None)
+        blocks = generation_record.include(blocks, generation_record.model_for(source))
     counts = {"FIG": 0, "TABLE": 0}
     cited = set()
     for block in blocks:
         kind, text = block[0], block[-1]
+        if kind == "SHORT":
+            continue
+        if kind == "RECORD":
+            generation_record.append_paragraph(doc, text)
+            continue
         if kind in counts:
             key = block[1]
             if kind == "FIG":
@@ -167,57 +184,31 @@ def render_recovery(job, blocks, notice):
                     data = path.read_bytes()
                     if sha256(data).hexdigest() != meta["sha256"]:
                         continue
-                    image = Image.from_blob(data)
-                    width = min(171, 112 * image.px_width / image.px_height)
-                    picture = doc.add_paragraph()
-                    picture.alignment = 1
-                    picture.paragraph_format.keep_with_next = True
-                    picture.add_run().add_picture(BytesIO(data), width=Mm(width))
+                    add_picture(doc, BytesIO(data), key, compact_layout=True)
                 except Exception:
                     continue  # A single unreadable image cannot discard the text.
+                counts[kind] += 1
+                add_caption(doc, "Figure", counts[kind], display_caption(text, key), compact_layout=True)
             else:
-                rows = tables[key]
-                table = doc.add_table(rows=0, cols=len(rows[0]))
-                table.style = "Table Grid"
-                for i, row in enumerate(rows):
-                    for cell, value in zip(table.add_row().cells, row):
-                        p = cell.paragraphs[0]
-                        p.add_run(str(value)).bold = i == 0
-                        p.paragraph_format.keep_with_next = i == len(rows) - 1
-            counts[kind] += 1
-            label = "Figure" if kind == "FIG" else "Table"
-            caption = doc.add_paragraph(style="Caption")
-            caption.alignment = 1
-            caption.paragraph_format.keep_together = True
-            visible, marker, path = display_caption(text, key).rpartition("  (Source: ")
-            caption.add_run(f"{label} {counts[kind]}. {visible if marker else path}").font.size = Pt(10)
-            if marker:
-                caption.add_run(marker + path).font.size = Pt(8)
+                counts[kind] += 1
+                add_table(doc, display_caption(text, key), tables[key], counts[kind], compact_layout=True)
+        elif kind in ("TITLE", "H"):
+            title = kind == "TITLE"
+            style(doc.add_paragraph(), text, layout["title_pt" if title else "heading_pt"],
+                  True, before=0 if title else 3, after=8, line=26 if title else 20,
+                  keep=True, paragraph_style="Title" if title else "Heading 1")
         else:
-            p = doc.add_paragraph()
-            run = p.add_run(text)
-            if kind in ("TITLE", "H"):
-                run.bold = True
-                run.font.size = Pt(22 if kind == "TITLE" else 16)
-                p.paragraph_format.keep_with_next = True
-            else:
-                p.paragraph_format.line_spacing = Pt(15)
+            p = style(doc.add_paragraph(), text)
+            if len(text) > 225:
+                p.paragraph_format.keep_together = False
         cited.update(compose.cited_numbers(text))
-    if has_manuscript:
-        source = None
-        if job:
-            import complete_run
-            source = next((folder for number in (3, 2, 1)
-                           if (folder:=job/f"complete-{number}").is_dir()
-                           and complete_run.verified_audit(folder)), None)
-        for value in generation_record.entries(generation_record.model_for(source)):
-            generation_record.append_paragraph(doc,value)
     sources = compose.source_registry()
     if cited & sources.keys():
-        doc.add_paragraph().add_run("References").bold = True
+        style(doc.add_paragraph(), "References", layout["reference_pt"], True, keep=True)
         for number in sorted(cited & sources.keys()):
             source = sources[number]
-            doc.add_paragraph(f"[{number}] {source['id']} · {compose.reference_label(number,source)}")
+            style(doc.add_paragraph(), f"[{number}] {source['id']} · {compose.reference_label(number,source)}",
+                  layout["reference_pt"], before=0, after=0)
     output = BytesIO()
     doc.save(output)
     return output.getvalue()

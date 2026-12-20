@@ -83,9 +83,12 @@ def install(source, folder):
     subprocess.run([str(source), "-B", "-m", "venv", str(folder)], check=True, timeout=180)
     target = folder / venv_python_name()
     clean = dict(os.environ, PIP_NO_CACHE_DIR="1")
+    clean.pop("UPSTAGE_API_KEY", None)
+    constraints = (["--only-binary=:all:", "-c", str(REQUIREMENTS.with_name("windows-py312.lock"))]
+                   if os.name == "nt" else [])
     subprocess.run([str(target), "-B", "-m", "pip", "install",
                     "--disable-pip-version-check", "--no-cache-dir",
-                    "-r", str(REQUIREMENTS)],
+                    "-r", str(REQUIREMENTS), *constraints],
                    check=True, timeout=900, env=clean)
 
 

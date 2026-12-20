@@ -73,7 +73,7 @@ def validate(values):
 def include(lines,response_model=None):
     """Attach the log after the correction table and its interpretation, once."""
     start = next((i for i,b in enumerate(lines) if b[0]=="TABLE" and
-                  "experiment/tables/analysis_corrections.csv" in b[1]),None)
+                  (b[1]=="analysis_corrections" or "experiment/tables/analysis_corrections.csv" in b[1])),None)
     if start is None:
         # A review copy may be missing a mandatory display.
         at = next((i for i,b in enumerate(lines) if b==("H","References")),len(lines))

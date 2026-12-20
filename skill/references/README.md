@@ -4,6 +4,8 @@
 
 ## GitHub 링크로 독립 재현하기
 
+새 Windows PC에서는 [Windows·OMX 사전 설정](windows.md)을 따른다. 실행에 필요한 패키지와 도구를 [설정 스크립트](../scripts/windows.ps1)에서 확인하고 설치할 수 있다.
+
 기본 작성자는 **Upstage Solar Mini 4.5 MAX**다. 모델 ID는 `solar-mini-4-5`, 추론은 `max`, 컨텍스트는 모델 최대 512K를 사용한다. 교수님이 허용한 모델 중 이 프로젝트에서 선택한 재현 설정이다. 글자 크기는 11pt, 참고문헌 포함 최대 20쪽으로 한정한다. 분량 목표는 없다.
 
 기본 환경인 Oh-My-Codex(OMX)와 Codex는 루트의 `AGENTS.md`를 통해 [SKILL.md](../SKILL.md)를 읽는다. OpenCode는 루트의 `opencode.json`으로 같은 스킬을 불러온다. 다른 에이전트와 이미 실행 중인 세션에서도 저장소를 내려받은 직후 이 스킬을 직접 읽는다. 자연어로 보고서 작성을 요청받았을 때만 [독립 실행기](../scripts/reproduce.py)의 생성 모드를 사용한다. 실행기 안에서 Upstage 인증을 사용하며, API 환경변수가 없는 경우 같은 모델과 MAX 설정을 지원하는 인증된 OpenCode 연결을 사용한다. 기존 대화 모델로 본문을 작성하거나 교정하지 않는다.
