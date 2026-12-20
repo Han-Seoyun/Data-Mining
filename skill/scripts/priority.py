@@ -12,8 +12,14 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT/'experiment'
 LOCK = EXP/'provenance/priority.json'
-SCRIPTS = ['recheck_nodes','priority_assays','priority_string','priority_network','priority_ranks','human_priority','priority_panels']
+SCRIPTS = ['recheck_nodes','priority_assays','priority_string','priority_network','priority_ranks','human_priority','priority_panels','visual_comparisons']
 FIGURES = {
+    'priority_coverage': ('visual_comparisons','Identifier matches and the scope of human assay evidence',
+                          'The first four joins have different denominators. The 547 single-substance SID × AID rows include repeated identifiers.',
+                          'pubchem_assay_context_counts join_audit data/pubchem_aop442_neuro_assays.csv'),
+    'priority_survey': ('visual_comparisons','Urinary biomarkers and adult PHQ-9 scores',
+                        'Full sample n=1,640 with Taylor and BRR intervals. Both detected n=1,448 with Taylor only. Bold marks the product term.',
+                        'priority_survey h5_nhanes_validation joint_markers'),
     'priority_ranks': ('priority_ranks','Candidate ranks depend on the screening sources',
                        '20 available pairs versus the same 12 in each scenario. Parentheses show rank.',
                        'recheck_node_sensitivity recheck_coverage recheck_hub_impact'),
@@ -33,7 +39,7 @@ FIGURES = {
                        'CTD terms, GEO diagnosis contrasts and NHANES modifiers have distinct units. GEO has no pesticide exposure measurement; every modifier interval crosses zero.',
                        'priority_human priority_human_geo priority_pgx audit_pair_diseases h5_nhanes_modifiers data/pair_human_review.csv data/priority_pgx/sources.csv'),
 }
-OUTPUTS = ['recheck_'+k for k in 'node_sensitivity hub_impact source_support coverage decision'.split()]
+OUTPUTS = ['priority_survey'] + ['recheck_'+k for k in 'node_sensitivity hub_impact source_support coverage decision'.split()]
 OUTPUTS += ['priority_'+k for k in 'network_edges network_summary event_audit matched_assays assay_sensitivity pathways pathway_summary human human_geo pgx string string_mapping'.split()]
 
 
@@ -52,7 +58,8 @@ def manifest():
         inputs.extend(p for p in sorted((ROOT/'data'/folder).glob('*')) if p.is_file() and not p.name.startswith('.'))
     inputs += [EXP/'tables'/(k+'.csv') for k in (
         'network48 expanded_edges expanded_paths audit5_ranking week14_nodes chemical_target_evidence_edges '
-        'audit_pair_diseases audit5_labels audit5_visits h5_nhanes_modifiers h5_geo_set_results').split()]
+        'audit_pair_diseases audit5_labels audit5_visits h5_nhanes_modifiers h5_geo_set_results '
+        'pubchem_assay_context_counts join_audit h5_nhanes_validation joint_markers').split()]
     inputs += [ROOT/'skill/scripts/analysis'/(k+'.py') for k in SCRIPTS+['net5_analyze','h5_analyze','collect_priority_pgx','collect_priority_string']]
     outputs = [EXP/'tables'/(k+'.csv') for k in OUTPUTS]+[EXP/'figures'/(k+'.png') for k in FIGURES]
     return {key:{p.relative_to(ROOT).as_posix():digest(p) for p in paths}

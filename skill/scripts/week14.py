@@ -57,8 +57,8 @@ def display_rows(charts,tables):
         paths=[table_path(p) for p in FIGS.get(key,'').split()] or list(meta['tables'])
         if key in FIGURES:
             script='skill/scripts/analysis/'+FIGURES[key][0]+'.py'
-        elif key=='week14_network':
-            script='skill/scripts/analysis/week14_network.py'
+        elif key in ('week14_network','network48'):
+            script='skill/scripts/analysis/'+key+'.py'
         elif key.startswith(('audit5_','net5_','h5_')):
             script='skill/scripts/analysis/'+('charts5' if key.startswith('audit') else
                     'net5_analyze' if key.startswith('net') else 'h5_analyze')+'.py'

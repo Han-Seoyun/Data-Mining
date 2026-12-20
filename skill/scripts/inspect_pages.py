@@ -224,6 +224,7 @@ with tempfile.TemporaryDirectory() as td:
    raise ValueError(f'Report exceeds the 20-page maximum: {len(f)} pages')
   im=Image.new('RGB',(4*244,346*((len(f)+3)//4)),'#d2d7db')
   review=[]
+  page_metrics=[]
   layout_advice=[]
   for i,page in enumerate(f):
    pix=page.get_pixmap(matrix=pymupdf.Matrix(.4,.4))
@@ -237,10 +238,26 @@ with tempfile.TemporaryDirectory() as td:
    content_bottom=max([b[3] for b in blocks] or [0])
    usable_bottom=page.rect.height-(18.7*72/25.4)
    whitespace_mm=max(0,(usable_bottom-content_bottom)*25.4/72)
+   usable_top=18.7*72/25.4
+   usable_height=max(1,usable_bottom-usable_top)
+   density=max(0,min(1,(content_bottom-usable_top)/usable_height))
    review.append([i+1,len(page.get_image_info()),len(page.get_text()),texts[1:3],round(content_bottom)])
+   page_metrics.append(dict(page=i+1,content_bottom=round(content_bottom,1),
+                            bottom_whitespace_mm=round(whitespace_mm,1),
+                            vertical_density=round(density,3),
+                            images=len(page.get_image_info())))
    if i+1<len(f) and whitespace_mm>45:
     layout_advice.append(dict(page=i+1,kind='bottom_whitespace',
                               millimetres=round(whitespace_mm,1)))
+  reference_pages=[i+1 for i,page in enumerate(f)
+                   if re.search(r'(?:^|\n)References(?:\n|$)',page.get_text(),re.I)
+                   or re.search(r'(?:^|\n)\[\d+\]\s',page.get_text())]
+  if (len(f)>1 and reference_pages and reference_pages[-1]==len(f)
+          and reference_pages[0]<len(f)
+          and page_metrics[-1]['bottom_whitespace_mm']>75):
+   layout_advice.append(dict(page=len(f),kind='sparse_reference_tail',
+                             millimetres=page_metrics[-1]['bottom_whitespace_mm'],
+                             reference_start_page=reference_pages[0]))
   displays={item['key']:item for item in visual_flow if item['key']}
   pair_flow=[]
   for fig,table in (('priority_assays','assay_comparison'),('priority_sensitivity','analysis_corrections')):
@@ -264,7 +281,8 @@ with tempfile.TemporaryDirectory() as td:
   im.save(output_dir/'pages.png')
   (output_dir/'pagination.json').write_text(json.dumps(dict(sha256=digest,
       word_version=word_version,word_build=word_build,pages=review,
-      visual_flow=visual_flow,linked_displays=pair_flow,decision_pages=decision_pages,layout_advice=layout_advice),indent=2),encoding='utf8')
+      page_metrics=page_metrics,visual_flow=visual_flow,linked_displays=pair_flow,
+      decision_pages=decision_pages,layout_advice=layout_advice),indent=2),encoding='utf8')
   status_path.write_text(json.dumps(dict(
    sha256=digest,structural_checks='passed',word_layout='passed',
    word_version=word_version,word_build=word_build,page_count=len(review),

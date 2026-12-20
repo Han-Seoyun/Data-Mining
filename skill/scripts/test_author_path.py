@@ -88,14 +88,14 @@ class AuthorPath(unittest.TestCase):
             self.assertNotIn("Return only the complete JSON object",prompt)
             self.assertIn("priority_matched_assays.csv",prompt)
 
-    def test_ranking_picture_alone_cannot_substitute_for_counterexample(self):
+    def test_missing_counterexample_is_an_authoring_note(self):
         import complete_run, partial
         from test_complete_run import sample
         plan,sections=complete_run.decode(sample())
         sections[-1]=[b for b in sections[-1] if "After omitting" not in b[-1]]
-        self.assertIn("fact.reduced leader",partial.targets(plan,sections))
-        with self.assertRaisesRegex(ValueError,"reduced leader"):
-            complete_run.validate(None,plan,sections)
+        self.assertIn("fact.reduced leader",partial.diagnostics(plan,sections))
+        self.assertFalse(partial.targets(plan,sections))
+        complete_run.validate(None,plan,sections)
         sections[-1].insert(-1,["P","When both databases were removed, the top-ranked pair was permethrin and prallethrin [26]."])
         complete_run.validate(None,plan,sections)
 

@@ -30,8 +30,10 @@ class Contract(unittest.TestCase):
         plan,sections=flow.decode(raw,recover=True)
         self.assertIn("literature_evidence",str(plan["omitted"]))
         self.assertNotIn("Unsafe",str(sections))
-        with self.assertRaises(ValueError):
-            flow.validate(None,plan,sections)
+        import partial
+        self.assertIn("omit.0",partial.diagnostics(plan,sections))
+        self.assertFalse(partial.targets(plan,sections))
+        flow.validate(None,plan,sections)
 
     def test_api(self):
         import solar
@@ -107,7 +109,8 @@ class Contract(unittest.TestCase):
         blocks[idx]=["TABLE","literature_evidence","Unregistered display."]
         plan,sections=flow.decode(json.dumps(body),recover=True)
         spec=partial.targets(plan,sections)
-        reply={"omit":["omit.0"],"insert":{"add.priority_ranks":{
+        self.assertEqual(set(spec),{"add.priority_ranks"})
+        reply={"insert":{"add.priority_ranks":{
             "before":"s0.b0","caption":"Candidate ranks [26].","text":"Interpretation [26]."}}}
         new=partial.merge(plan,sections,spec,reply)
         self.assertEqual(new[1][0][2:],sections[0])

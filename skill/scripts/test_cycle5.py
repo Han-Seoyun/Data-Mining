@@ -5,8 +5,16 @@ from editorial_audit import flags
 class Cycle5(unittest.TestCase):
     def test_author_inputs(self):
         prompt=packet('plan')
-        for key in ('audit5_mental','h5_geo_contrasts','net5_channel_pathway_sensitivity','0.341','NR3C1','1,321','1.50 per TENFOLD','Cha2014'):
+        for key in ('audit5_mental','h5_geo_contrasts.csv','priority_geo','priority_sensitivity','0.341','NR3C1','1,321','1.50 per TENFOLD','Cha2014'):
             self.assertIn(key,prompt)
+        # Preserve the surveillance analyses and avoid a second version of each comparison.
+        menu=json.loads(prompt.split('Available FIG keys: ',1)[1].splitlines()[0])
+        for archived,current in [('net5_channel_pathway_sensitivity','priority_sensitivity'),
+                                 ('h5_geo_contrasts','priority_geo'),
+                                 ('h5_nhanes_validation','priority_survey')]:
+            self.assertIn(archived,charts())
+            self.assertNotIn(archived,menu)
+            self.assertIn(current,menu)
         for key in ('Kim2013','Iyadurai2021','[candidate_comparison]'):
             self.assertNotIn(key,prompt)
     def test_wrong_claims(self):

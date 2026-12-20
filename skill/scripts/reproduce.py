@@ -41,10 +41,10 @@ def deliver_review(job, destination):
         return None
     import complete_run
     import compose
-    import evidence_gate
+    import release_review
     import partial
     candidates = []
-    for n in (1, 2):
+    for n in (1, 2, 3):
         name=f"review-only-{n}.docx"
         source=job/name
         if name not in state.get("drafts",[]) or not source.is_file():
@@ -53,7 +53,9 @@ def deliver_review(job, destination):
             folder=job/f"complete-{n}"
             plan, sections = complete_run.load(folder)
             digest=compose.sha(source)
-            if digest!=state.get("draft_hashes",{}).get(name) or digest!=json.loads(compose.read(folder/"render.json"))["sha256"]:
+            meta=json.loads(compose.read(folder/"render.json"))
+            if (digest!=state.get("draft_hashes",{}).get(name) or
+                    digest not in (meta["sha256"],meta.get("standard_sha256"))):
                 continue
             if any(p["attempt"]==n and p["stage"]=="integrity" for p in state.get("problems",[])):
                 continue
@@ -65,11 +67,7 @@ def deliver_review(job, destination):
         missing = set(partial.REQUIRED)
         if sections:
             missing.difference_update(b[1] for items in sections for b in items if b[0] != "P")
-            try:
-                evidence_gate.validate_decision(sections[-1])
-                decision_ok = "reduced leader" not in evidence_gate.missing_anchors(plan, sections)
-            except ValueError:
-                pass
+            decision_ok = not release_review.decision_targets(plan,sections)
         score = (inspected, decision_ok, -len(missing), n)
         candidates.append((score, source, digest))
     if not candidates:

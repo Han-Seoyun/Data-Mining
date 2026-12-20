@@ -2,6 +2,7 @@
 import argparse, importlib.metadata, importlib.util, json, os, platform, shutil, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import re
 from compose import AUTHOR_MODEL, ROOT, here, charts, packet, verify, ensure_authored, read, records, sha
 
 
@@ -92,36 +93,33 @@ def content_review(job,plan):
                 if key in seen:issues.append(dict(block=position,duplicate_display=block[1],first_section=seen[key]))
                 else:seen[key]=name
         report[name]=issues
-    from evidence_gate import missing_anchors
-    missing=missing_anchors(plan,sections)
-    if missing:
-        # Consolidate omissions in one targeted revision, before the closing paragraph.
-        report[name].append(dict(factual_flags=["missing_evidence"],required_before_close=missing))
+    from release_review import targets
+    required=targets(plan,sections,sectioned=True)
+    for addr, feedback in required.items():
+        position=re.fullmatch(r"s(\d+)\.b\d+",addr)
+        target=f"section-{int(position[1])+1}" if position else name
+        report[target].append(dict(core_corrections={addr:feedback}))
     return report
 
 def recover_content(job,plan,max_passes=1,max_attempts=2):
-    """Use bounded Solar revisions for factual, terminology, repeated-limit, or duplicate issues."""
+    """Optional section workflow: do not spend calls on detailed audit notes."""
     from refine import revise
     review=content_review(job,plan)
     for _ in range(max_passes):
-        targets={name:issues for name,issues in review.items()
-                 if any(i.get('factual_flags') or i.get('duplicate_display') for i in issues)}
-        if not targets:break
+        targets={name: [i["core_corrections"] for i in issues if i.get("core_corrections")]
+                 for name,issues in review.items()}
+        if not any(targets.values()):
+            break
         for name,issues in targets.items():
-            feedback=('Revise this section to resolve only the following machine-detected issues. '
-                      'Preserve evidence, citations, denominators, flexible length, and substantive counterevidence. '
-                      'Replace ambiguous terminology with defined concrete terms; consolidate repeated limitation sentences; '
-                      'remove a duplicate display while retaining its necessary interpretation. Issues: '
+            if not issues:
+                continue
+            feedback=("Resolve only these core issues and preserve other text, citations and displays. "
                       +json.dumps(issues,ensure_ascii=False))
             revise(job,name,plan,feedback,max_attempts=max_attempts)
         review=content_review(job,plan)
-    (job/'content-review.json').write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding='utf8')
-    blockers=[]
-    for name,issues in review.items():
-        for issue in issues:
-            if issue.get('factual_flags') or issue.get('duplicate_display'):
-                blockers.append([name,issue])
-    if blockers:raise ValueError('Unresolved factual or duplicate-display issues: '+json.dumps(blockers,ensure_ascii=False))
+    (job/"content-review.json").write_text(json.dumps(review,ensure_ascii=False,indent=2),encoding="utf8")
+    if any(issue.get("core_corrections") for issues in review.values() for issue in issues):
+        raise ValueError("Unresolved factual or display issue in core review")
     return review
 
 def check_frozen_sources():
@@ -146,9 +144,10 @@ def check_author_inputs():
         display_types.append(("TABLE " if key in table_keys else "FIG ")+key+" ")
     import solar
     import generation_record
+    from compose import REPORT_TITLE
     generation_record.entries()
     shared=(author_instructions(),caption_contract(),solar.MODEL,FINAL,*display_types,
-            "agent and model record",
+            "agent and model record", REPORT_TITLE, "disease_unique_entrez", "one_side_missing",
             "one compact paragraph in the closing section", "experiment/tables/priority_network_edges.csv",
             "edge_id", "source_identifier", "target_identifier", "line_style", "species", "condition",
             "reasoning_effort="+solar.EFFORT,"512K","Locked checks from CSV:")
@@ -184,7 +183,7 @@ def main():
     if args.mode!='check' and (job/'report.docx').exists():
         raise FileExistsError('Keep the previous output. Use a fresh job.')
 
-    recorded=any((job/f'complete-{n}').exists() for n in (1,2))
+    recorded=any((job/f'complete-{n}').exists() for n in (1,2,3))
     environment=preflight('replay' if recorded and args.mode=='write' else args.mode)
     environment['mode']=args.mode
     environment['max_attempts']=args.max_attempts
@@ -260,25 +259,11 @@ def main():
     inspect_and_publish(job,historical=not (job/'plan').is_dir())
 
 def inspect_and_publish(job,historical=False):
-    from editorial_audit import audit
-    pending=job/'pending.docx'
-    result=audit(pending)
-    (job/'editorial-review.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
-    if result['release_blockers']:raise ValueError('Editorial release blockers: '+json.dumps(result['release_blockers'],ensure_ascii=False))
-    print('Read editorial-review.json before release. Style warnings:',len(result['style_locations']))
-    status=preflight('replay')
-    if not status['word_registered'] or not status['calibri']:
-        raise RuntimeError('Word and Calibri required for release. Preserve the review draft.')
-    inspected=subprocess.run([sys.executable,'-B','-X','utf8',str(here/'inspect_pages.py'),pending.name],
-                             cwd=job,capture_output=True,text=True,encoding='utf8',timeout=120)
-    if inspected.returncode:
-        status=job/'page-inspection.json'
-        detail=inspected.stderr[-1000:]
-        if status.is_file():
-            page_state=json.loads(read(status))
-            if page_state.get('sha256')==sha(pending) and page_state.get('word_layout')=='unavailable':
-                detail=read(status)
-        raise RuntimeError('Word page inspection failed: '+detail[-1200:])
+    from layout_choice import inspect_with_fallback
+    if historical or not job.name.startswith("complete-"):
+        _inspect_pages(job)
+    else:
+        inspect_with_fallback(job, _inspect_pages, check_clearance)
     if historical:
         print('Historical replay only. No release permitted.')
         return
@@ -301,5 +286,29 @@ def publish(job):
     check_clearance(job,pending)
     if (job/'report.docx').exists():raise FileExistsError('Previous output exists')
     pending.rename(job/'report.docx')
+
+
+
+def _inspect_pages(job):
+    from editorial_audit import audit
+    pending=job/'pending.docx'
+    result=audit(pending)
+    (job/'editorial-review.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
+    if result['release_blockers']:raise ValueError('Editorial release blockers: '+json.dumps(result['release_blockers'],ensure_ascii=False))
+    print('Read editorial-review.json before release. Style warnings:',len(result['style_locations']))
+    status=preflight('replay')
+    if not status['word_registered'] or not status['calibri']:
+        raise RuntimeError('Word and Calibri required for release. Preserve the review draft.')
+    inspected=subprocess.run([sys.executable,'-B','-X','utf8',str(here/'inspect_pages.py'),pending.name],
+                             cwd=job,capture_output=True,text=True,encoding='utf8',timeout=120)
+    if inspected.returncode:
+        status=job/'page-inspection.json'
+        detail=inspected.stderr[-1000:]
+        if status.is_file():
+            page_state=json.loads(read(status))
+            if page_state.get('sha256')==sha(pending) and page_state.get('word_layout')=='unavailable':
+                detail=read(status)
+        raise RuntimeError('Word page inspection failed: '+detail[-1200:])
+
 
 if __name__=='__main__':main()

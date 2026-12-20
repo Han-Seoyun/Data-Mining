@@ -1,0 +1,12 @@
+{
+  "24": "J01–J04 in join_audit.csv and pubchem_assay_context_counts.csv. DB conditions in source_register.csv. Trace codes in experiment/display_sources.csv.",
+  "26": "CTD, ChEMBL, EPA and PubChem. expanded_pairs.csv, audit5_stable.csv, recheck_node_sensitivity.csv and recheck_decision.csv.",
+  "27": "Chemical–gene paths and hub removal. expanded_paths.csv, audit5_influence.csv and recheck_hub_impact.csv.",
+  "28": "PubChem and EPA assay matches in priority_matched_assays.csv. ChEMBL 5066653 and 17706609 in chembl_human_target_activities.csv.",
+  "29": "Event sequence and rat-cell readouts. aop442_key_event_chain.csv, audit5_events.csv and priority_event_audit.csv.",
+  "30": "Human functional and physical edges. priority_string.csv and priority_string_mapping.csv.",
+  "31": "KEGG 2021 and Reactome 2022. priority_pathway_summary.csv and net5_pathway_ora.csv. Membership in joint_pathways.csv.",
+  "32": "GSE53987 and GSE251778. h5_geo_contrasts.csv, priority_human_geo.csv and h5_geo_set_results.csv.",
+  "33": "Survey interactions and modifiers. priority_survey.csv from joint_markers.csv and h5_nhanes_validation.csv. Modifiers in h5_nhanes_modifiers.csv.",
+  "34": "ClinicalTrials.gov, DailyMed and ClinPGx. audit5_labels.csv and data/priority_pgx/sources.csv."
+}

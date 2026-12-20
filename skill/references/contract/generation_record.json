@@ -6,5 +6,6 @@
     "GJC · GPT models assigned by agent role and skill",
     "Codex · GPT Astra 6, GPT Sol 6.1, GPT Luna 6, GPT 6.3 Astra, GPT 6.2 Astra, GPT 6.1 Terra"
   ],
+  "prompt_translation": "Read the skill in this repository and write the report. Do not add results whose evidence cannot be traced.",
   "user_prompt": "이 저장소의 스킬을 읽고 보고서를 작성하라. 근거를 추적할 수 없는 결과는 추가하지 마라."
 }

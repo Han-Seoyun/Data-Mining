@@ -50,6 +50,13 @@ def unit_checks(root: Path = ROOT):
     _require(actual == (1313, 400, 7880) == tuple(int(j04[k]) for k in
              ("left_unique_ids", "matched_left_ids", "joined_rows")), "J04 gene ID vs row count")
 
+    pairs = exp("expanded_pairs")
+    absent = Counter(sum(int(r[col]) == 0 for col in ("genes_a", "genes_b")) for r in pairs)
+    measured_zero = sum(int(r["genes_a"]) > 0 and int(r["genes_b"]) > 0 and
+                        int(r["shared_genes"]) == 0 for r in pairs)
+    _require(len(right)==3510 and absent=={0:20, 1:26, 2:2} and measured_zero==2,
+             "CTD disease-side unique IDs and pair-level missingness")
+    lead_scores = {}
     fixed = [r for r in exp("recheck_node_sensitivity") if r["fixed12"] == "1"]
     ties = []
     for cond in ("all", "without_PubChem", "without_EPA", "without_EPA_PubChem"):
@@ -59,6 +66,7 @@ def unit_checks(root: Path = ROOT):
         scores = [int(r["combined_nodes"]) for r in cohort]
         rank = 1 + sum(x > score for x in scores)
         _require(len(cohort) == 12 and lead["combined_rank_fixed12"] == f"{rank}/12", "fixed ranks")
+        lead_scores[cond] = {"nodes":score,"rank":rank}
         ties.append(scores.count(score))
     _require(ties == [1, 1, 1, 8], "number of pairs at the lead pair's rank")
 
@@ -83,7 +91,11 @@ def unit_checks(root: Path = ROOT):
     for name, gene in expanded.items():
         _require({r["chemical"] for r in paths if r["disease"] == name and r["symbol"] == gene}
                  == {"Piperonyl butoxide", "Pyrethrins"}, "shared gene in expanded set")
-    return {"J04 [24]":dict(input_unique_entrez=len(left), matched_unique_entrez=len(shared), joined_rows=joined),
+    return {"J04 [24]":dict(input_unique_entrez=len(left), disease_unique_entrez=len(right),
+                              matched_unique_entrez=len(shared), joined_rows=joined),
+            "PBO + prallethrin, fixed 12 pairs [26]":lead_scores,
+            "mapping [26]":dict(observed=len(pairs), evaluable=absent[0], one_side_missing=absent[1],
+                               both_sides_missing=absent[2], evaluable_zero_overlap=measured_zero),
             "ties [26]":ties, "BH families [32]":families, "direct assay [28]":direct,
             "expanded PBO + pyrethrins [27]":expanded}
 

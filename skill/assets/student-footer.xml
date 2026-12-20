@@ -1,0 +1,15 @@
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p>
+    <w:pPr>
+      <w:pBdr><w:top w:val="single" w:sz="6" w:space="4" w:color="78ACAC"/></w:pBdr>
+      <w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs>
+      <w:autoSpaceDE w:val="0"/><w:autoSpaceDN w:val="0"/>
+      <w:spacing w:before="0" w:after="0" w:line="240" w:lineRule="exact"/>
+      <w:jc w:val="left"/>
+    </w:pPr>
+    <w:r><w:tab/></w:r>
+    <w:fldSimple w:instr="PAGE">
+      <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:color w:val="415264"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t>1</w:t></w:r>
+    </w:fldSimple>
+  </w:p>
+</w:ftr>

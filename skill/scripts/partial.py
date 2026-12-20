@@ -71,6 +71,10 @@ def display_errors(sections):
                     r"\b(?:two|2) (?:evaluable|eligible|assay[- ]restricted) (?:lead and comparator )?pairs\b",
                     caption,re.I) and not re.search(r"\b(?:9|nine)\b",caption,re.I):
                 messages.append("The assay table ranks all nine evaluable pairs [28]. Only the plot compares two pairs.")
+            if key=="assay_comparison" and re.search(
+                    r"\b(?:all\s+)?(?:nine|9)\s+(?:evaluable\s+)?(?:PBO|prallethrin)"
+                    r"(?:\s*[/+]\s*(?:PBO|prallethrin))?[- ](?:related|containing|based)\s+pairs\b",caption,re.I):
+                messages.append("Describe the nine evaluable human-target assay pairs [28]. Three contain neither PBO nor prallethrin.")
             if key=="priority_assays" and re.search(r"\bnodes?\b",caption,re.I):
                 messages.append("Caption only human-target AID filtering and rat neuronal responses [28] [29]. The separate assay_comparison table carries nodes.")
             if key=="priority_human" and re.search(r"\b(?:ClinPGx|tacrolimus|pharmacogen\w*|rs35599367)\b",caption,re.I):
@@ -95,6 +99,13 @@ def fields(plan,sections):
             yield f"s{i}.b{j}",item[-1]
 
 def targets(plan,sections):
+    """Only core issues can consume the single production patch."""
+    from release_review import targets as core_targets
+    return core_targets(plan,sections)
+
+
+def diagnostics(plan,sections):
+    """The detailed course checklist is for audit only, not a patch specification."""
     problems=display_errors(sections)
     def add(key,error):
         problems.setdefault(key,[]).append(error)
@@ -151,7 +162,7 @@ def prompt(plan,sections,spec):
     context=dict(fields(plan,sections))
     locations={}
     for key in spec:
-        if key in context:
+        if key in context and any(issue.startswith("Use [") for issue in spec[key]):
             missing=[]
             gate.issues(context[key],citation_locations=missing)
             if missing:

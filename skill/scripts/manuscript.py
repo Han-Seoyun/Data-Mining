@@ -92,8 +92,39 @@ def connected_events(events):
         previous=ids
     return result
 
-def blocks(plan,sections,*,preview=False):
-    lines=[('TITLE',plan['title']),('SHORT',plan['short'])]
+# Only use explicit boundaries between analyses, at complete sentences. These
+# are layout opportunities, never an instruction to split every P or limit length.
+TOPIC_BREAK = re.compile(
+    r"(?<=\.) (?=((?:The )?NHANES\b|ClinPGx\b|In the bed-net study\b|"
+    r"The RID record\b|In the South India\b|In the Korean\b|Prenatal PBO\b|"
+    r"The primary pathway analysis\b|Removing the highest-impact hub\b|"
+    r"For the same 12 fixed pairs\b|The seven-gene and legacy 12-gene analyses\b))")
+
+
+def topic_paragraphs(events):
+    """Preserve every word, claim address and citation. Do not split the decision."""
+    closing = max((i for i,e in enumerate(events) if e[0]=="H" and e[1]!="References"),
+                  default=-1)
+    result=[]
+    for i,event in enumerate(events):
+        if event[0]!="P" or i>=closing or len(event[1])<900:
+            result.append(event)
+            continue
+        text=event[1]
+        start=0
+        for boundary in TOPIC_BREAK.finditer(text):
+            if text.startswith(boundary[1],start):
+                continue
+            if boundary.start()-start>=260 and len(text)-boundary.end()>=230:
+                result.append(("P",text[start:boundary.start()]))
+                start=boundary.end()
+        result.append(("P",text[start:]))
+    return result
+
+
+def blocks(plan,sections,*,preview=False,response_model=None):
+    from compose import REPORT_TITLE, reference_label
+    lines=[('TITLE',REPORT_TITLE),('SHORT',plan['short'])]
     lines.extend(('P',text) for text in plan['overview'])
     emitted=set()
     data=tables()
@@ -139,9 +170,9 @@ def blocks(plan,sections,*,preview=False):
     for number in sorted(used):
         if preview and number not in sources:continue
         source=sources[number]
-        lines.append(('REF',f"[{number}]  {source['id']}   ·   {source['label']}"))
+        lines.append(('REF',f"[{number}]  {source['id']}   ·   {reference_label(number,source)}"))
     import generation_record
-    return generation_record.include(connected_events(lines))
+    return generation_record.include(topic_paragraphs(connected_events(lines)),response_model)
 
 def assemble(job):
     if not (job/'plan').is_dir():
@@ -156,8 +187,9 @@ def assemble(job):
         sections.append(content)
     sessions=[entry['session'] for group in logs.values() for entry in group]
     if len(sessions)!=len(set(sessions)):raise ValueError('Reused Solar session')
-    from evidence_gate import review_manuscript
-    review_manuscript(job,plan,sections)
-    output=blocks(plan,sections)
+    from release_review import review
+    review(job,plan,sections,sectioned=True)
+    import generation_record
+    output=blocks(plan,sections,preview=True,response_model=generation_record.model_for(job/"plan"))
     (job/'provenance.json').write_text(json.dumps(logs,indent=2),encoding='utf8')
     return output

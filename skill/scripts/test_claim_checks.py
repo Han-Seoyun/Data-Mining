@@ -30,6 +30,26 @@ class ClaimChecksTests(unittest.TestCase):
         self.assertPasses(
             "Of 1,313 distinct Entrez Gene IDs on the CTD chemical-gene side, "
             "400 matched the disease-gene extract and produced 7,880 joined rows [24].")
+        self.assertBlocked(
+            "The chemical-gene side contained 1,313 distinct Entrez IDs and the disease-gene "
+            "side contained 400, producing 7,880 many-to-many rows [24].", "3,510")
+        self.assertPasses(
+            "The chemical-gene extract contained 1,313 distinct Entrez IDs, the disease-gene "
+            "extract contained 3,510, 400 IDs intersected and the join produced 7,880 rows [24].")
+
+    def test_explicit_omission_swaps_and_qualified_counts(self):
+        for example in (
+            "Without PubChem, PBO + prallethrin retained 65 nodes [26].",
+            "Omitting EPA left 50 nodes for PBO + prallethrin [26].",
+            "PBO + prallethrin had 65 nodes without PubChem [26]."):
+            self.assertBlocked(example,"65, 50, 65 and 0")
+        for example in (
+            "The disease–gene extract contained 400 of 3,510 IDs in common [24].",
+            "Only 2 of the 28 unevaluable pairs lacked mappings on both sides [26].",
+            "PBO + prallethrin retained first place with 50 nodes without PubChem and 65 without EPA [26].",
+            "Without PubChem, PBO + prallethrin fell from 65 to 50 nodes [26].",
+            "Without EPA, PBO + prallethrin retained 65 nodes [26]."):
+            self.assertPasses(example)
 
     def test_source_removal_does_not_invent_a_tie(self):
         self.assertBlocked(
@@ -38,11 +58,32 @@ class ClaimChecksTests(unittest.TestCase):
         self.assertPasses(
             "Dropping either source alone leaves PBO + prallethrin at sole rank 1 [26].")
 
-    def test_geo_bh_family_is_the_contrast_wide_gene_count(self):
+    def test_source_removal_keeps_rank_not_every_node_count(self):
         self.assertBlocked(
-            "GSE53987 uses 20,848 genes per contrast and GSE251778 uses 16,333 genes, "
-            "and these coverage denominators are not the contrast-wide BH families [32].",
-            "BH families")
+            "That correction preserved the lead's 65 nodes under all sources and single-source "
+            "exclusions [26].", "65, 50, 65 and 0")
+        self.assertBlocked(
+            "The lead retained 65 nodes for all sources and both single source exclusions [26].",
+            "65, 50, 65 and 0")
+        self.assertPasses(
+            "The lead retained rank 1 under all sources and either single-source exclusion [26].")
+        self.assertPasses(
+            "The lead had 65, 50, 65 and 0 nodes with all sources, without PubChem, without EPA "
+            "and without both; its ranks were 1, 1, 1 and tied 5 [26].")
+
+    def test_unevaluable_pairs_keep_one_side_and_both_side_missingness(self):
+        self.assertBlocked(
+            "Two of the 20 evaluable pairs had a measured overlap of zero, whereas the 28 lacked "
+            "mappings on both sides and were not scored as zero [26].", "26 lack a mapping")
+        self.assertPasses(
+            "Among 48 pairs, 20 were evaluable, including two measured zero-overlap pairs; of "
+            "the 28 unevaluable pairs, 26 lacked one ingredient mapping and two lacked both [26].")
+
+    def test_geo_bh_family_is_the_contrast_wide_gene_count(self):
+        self.assertPasses(
+            "In brain and blood case-control contrasts, candidate-pair coverage is not the BH "
+            "family: GSE53987 uses a 20,848-gene family per contrast and GSE251778 uses 16,333 "
+            "genes [32].")
         self.assertPasses(
             "The contrast-wide BH families contain 20,848 tested genes for GSE53987 "
             "and 16,333 retained genes for GSE251778 [32].")

@@ -13,13 +13,20 @@
 
 [차트·표 연결 목록](../../../experiment/display_sources.csv)의 키가 파일의 확장자를 제외한 이름과 같다. 순위·네트워크·사람 요약은 Python Matplotlib, DejaVu Sans 기본 11pt, 흰 배경, 300 DPI PNG로 고정한다. 그림 맨 위에 굵은 suptitle을 둔다. 제목과 문서의 하단 캡션은 별도다.
 
-마지막에 [priority_panels.py](../../scripts/analysis/priority_panels.py)가 아래 세 그림을 출력한다. Matplotlib Agg, 흰 배경, DejaVu Sans 기본 12pt, 상단 제목 17pt, PNG 300 DPI, 너비 10인치다. 남색 #15334E, 청록 #10776F, 주황 #A54B23을 사용한다. 원자료에서 다시 계산한 표를 입력으로 사용한다. 그림은 독립 임시 경로에서 재생성해 등록된 PNG 해시와 대조한다.
+[priority_panels.py](../../scripts/analysis/priority_panels.py)가 아래 세 그림을 출력한다. Matplotlib Agg, 흰 배경, DejaVu Sans 기본 12pt, 상단 제목 17pt, PNG 300 DPI, 너비 10인치다. 남색 #15334E, 청록 #10776F, 주황 #A54B23을 사용한다. 원자료에서 다시 계산한 표를 입력으로 사용한다. 그림은 독립 임시 경로에서 재생성해 등록된 PNG 해시와 대조한다.
 
 | 그림과 생성 함수 | 입력 파일과 열 | 변환·순서·단위 |
 |---|---|---|
 | [priority_assays](../../../experiment/figures/priority_assays.png) · assays · 높이 4.7인치 | [시험 선별](../../../experiment/tables/priority_assay_sensitivity.csv)의 a, b, matched_aids, retained_aids와 [사건 대조](../../../experiment/tables/priority_event_audit.csv)의 aid, event_id, species, mixture, excluded, status | 위는 분자 후보와 동시 제외 선두 순으로 일치 AID 위에 선별 후 수를 겹친 공통 척도다. 막대 길이는 반응 크기가 아니다. 아래는 KE 1983 랫드 세포의 단독물질 AID를 양쪽 활성·불일치·양쪽 비활성 순으로 나눈다. 세포독성 대조 2건은 제외한다. 한 칸은 시험 하나이며 활성 표지는 변화 방향을 주지 않는다. |
 | [priority_sensitivity](../../../experiment/figures/priority_sensitivity.png) · sensitivity · 높이 5.08인치 | [STRING](../../../experiment/tables/priority_string.csv)의 screen, network, channel_filter, edges, mapped, query_genes와 [경로](../../../experiment/tables/priority_pathway_summary.csv)의 background, screen, pathway_id, selected, n, q | 왼쪽은 full의 기능 연결 네 기준과 별도 물리 연결을 표시한다. 오른쪽은 pair, project 순서에 각각 full, strict 순이다. Selected / BG는 각 경로 검정의 선택 유전자 수와 배경 크기다. KEGG hsa00980과 Reactome R-HSA-211981의 BH q를 표시한다. 굵은 46 / 133 행이 주분석이고 연녹색 셀은 q < 0.05다. |
 | [priority_geo](../../../experiment/figures/priority_geo.png) · geo · 높이 7.7인치 | [사람 질환 대조](../../../experiment/tables/priority_human_geo.csv)의 study_id, contrast, chemical_a, chemical_b, gene_symbol, log2fc, p_value, contrast_wide_fdr_bh와 [검정 범위 비교](../../../experiment/tables/h5_geo_set_results.csv)의 gene_set, set_fdr_bh | 후보·대조별 유전자 중복과 결측을 점검한다. 전전두피질·선조체·해마는 각각 양극성장애·주요우울장애·조현병 순이며 마지막 행은 혈액 주요우울장애다. 각 후보 아래의 `p<.05`, `q<.05`, `tested` 열은 171mm 본문 폭에서도 구분되도록 축약해 표시한다. tested는 대조에서 관측된 후보쌍 유전자 수다. BH q는 후보 내부가 아니라 각 대조의 전체 검정군으로 계산하며 분모는 뇌 20,848, 혈액 16,333 유전자다. 아래 비교표는 혈액 반례의 CD69·NR4A2 log2 FC와 대조 전체 BH q를 표시한다. REV3L은 12유전자 집합 BH q와 20,848유전자 대조 전체 BH q를 한 행에 나란히 둬 검정 범위 차이를 보여 준다. |
+
+### 기존 자료를 통합한 그림
+
+[visual_comparisons.py](../../scripts/analysis/visual_comparisons.py)는 분석을 새로 적합하지 않고 저장된 행을 선택해 두 그림을 만든다. Matplotlib Agg, 흰색 배경, DejaVu Sans, 300 DPI, 위쪽 왼쪽 정렬 16pt 제목, 남색 `#153451`, 청록 `#08756E`, 파랑 `#246496`, 주황 `#A74818`을 사용한다. 그림 안의 문구는 영어다. 기존 그림은 보존하고 중복되는 개별 그림과 통합 그림을 한 원고에 함께 넣지 않는다.
+
+- [priority_coverage](../../../experiment/figures/priority_coverage.png) · `coverage()` · 9.6 × 6.05인치. [join_audit.csv](../../../experiment/tables/join_audit.csv)의 J01~J04를 순서대로 배치한다. 막대 길이는 matched_left_ids / left_unique_ids, 오른쪽 열은 joined_rows다. 아래 패널은 [pubchem_assay_context_counts.csv](../../../experiment/tables/pubchem_assay_context_counts.csv)에서 human_relevance_class와 activity_outcome별 record_count를 사용한다. 사람 표적·시험계, 사람 시험계만, 비인간, 미상 순이다. 열은 활성, 비활성, 불확실, 미지정 순이다. 조합별 기록이 없는 칸에는 행 수 0을 표시한다. 합계는 반복 ID를 유지한 J03의 547행이다. 화합물이나 고유 AID의 수로 해석하지 않는다.
+- [priority_survey](../../../experiment/figures/priority_survey.png) · `survey_rows() → survey()` · 9.6 × 5.75인치. [h5_nhanes_validation.csv](../../../experiment/tables/h5_nhanes_validation.csv)의 method별 beta와 ci_low_t15, ci_high_t15 및 [joint_markers.csv](../../../experiment/tables/joint_markers.csv)의 model=Detected 행에서 beta, low, high를 불러온다. [통합 9행](../../../experiment/tables/priority_survey.csv)은 3-PBA, TCPy, 곱항 순이며 각 항마다 전체 1,640명 Taylor(원), BRR(사각형), 양쪽 검출 1,448명 Taylor(마름모) 순이다. 가로축은 회귀계수, 수직선은 0이다. 점과 구간은 반올림 전 값을 사용한다. 추정치는 소수 넷째 자리, 95% 구간은 셋째 자리까지 표시한다. 굵은 값은 곱항을 가리킨다. 성별·연령·교육 효과수정은 priority_human에서만 다룬다.
 
 ### 핵심 도표
 

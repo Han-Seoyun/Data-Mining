@@ -8,6 +8,7 @@ from docx import Document
 import complete_run as flow
 import compose
 import pipeline
+import recovery
 from test_retry_feedback import response
 from test_evidence_gate import PLAN,CLOSE,gate,course_blocks
 
@@ -104,3 +105,58 @@ class CompleteRunTests(unittest.TestCase):
             flow.run_complete(job,"write",2,invoke=invoke,inspect_fn=inspected)
             self.assertFalse((job/"review-only-1.docx").exists())
             self.assertTrue((job/"report.docx").exists())
+
+    def test_malformed_json_keeps_one_targeted_patch_for_valid_second_draft(self):
+        with TemporaryDirectory() as tmp:
+            job=Path(tmp)
+            (job/"charts").mkdir()
+            for key in ("priority_network","priority_ranks","priority_human"):
+                (job/f"charts/{key}.png").write_bytes(
+                    (compose.ROOT/f"experiment/figures/{key}.png").read_bytes())
+            last=len(json.loads(sample())["sections"][0]["blocks"])-1
+            invoke=mock_provider(
+                "{broken",
+                sample("Invalid decision [23]."),
+                json.dumps({"replace":{f"s0.b{last}":CLOSE}}),
+            )
+            flow.run_complete(job,"write",2,invoke=invoke,inspect_fn=inspected)
+            self.assertEqual(invoke.call_count,3)
+            self.assertFalse((job/"review-only-1.docx").exists())
+            self.assertTrue((job/"review-only-2.docx").exists())
+            self.assertTrue((job/"report.docx").exists())
+            state=json.loads((job/"completion.json").read_text(encoding="utf8"))
+            self.assertEqual((state["status"],state["attempt"]),("passed",3))
+            self.assertEqual([p["stage"] for p in state["problems"]],["structure","evidence"])
+            self.assertIsNotNone(flow.verified_audit(job/"complete-3"))
+            self.assertEqual(flow.preview_events(job/"complete-3")[0],("TITLE",compose.REPORT_TITLE))
+            recovered=recovery.recovered_blocks(job)
+            self.assertEqual(recovered[0],["TITLE",compose.REPORT_TITLE])
+            self.assertTrue(any(block==["P",CLOSE] for block in recovered))
+            first_digest=compose.sha(job/"report.docx")
+            (job/"report.docx").rename(job/"previous.docx")
+            flow.run_complete(job,"replay",2,invoke=invoke,inspect_fn=inspected)
+            self.assertEqual(invoke.call_count,3)
+            self.assertEqual(first_digest,compose.sha(job/"report.docx"))
+
+    def test_non_json_structure_error_does_not_expand_author_budget(self):
+        with TemporaryDirectory() as tmp:
+            job=Path(tmp)
+            (job/"charts").mkdir()
+            for key in ("priority_network","priority_ranks","priority_human"):
+                (job/f"charts/{key}.png").write_bytes(
+                    (compose.ROOT/f"experiment/figures/{key}.png").read_bytes())
+            incomplete=json.dumps(dict(title="Test report",short="Test",overview=["Overview."]))
+            invoke=mock_provider(incomplete,sample("Invalid decision [23]."))
+            with self.assertRaises(RuntimeError):
+                flow.run_complete(job,"write",2,invoke=invoke,inspect_fn=inspected)
+            self.assertEqual(invoke.call_count,2)
+            state=json.loads((job/"completion.json").read_text(encoding="utf8"))
+            self.assertEqual([p["stage"] for p in state["problems"]],["structure","evidence"])
+
+    def test_title_is_fixed_without_rejecting_missing_model_title(self):
+        original=json.loads(sample())
+        original_short=original["short"]
+        original.pop("title")
+        plan,_=flow.decode(json.dumps(original))
+        self.assertEqual(plan["title"],compose.REPORT_TITLE)
+        self.assertEqual(plan["short"],original_short)

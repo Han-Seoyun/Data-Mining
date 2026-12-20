@@ -1,5 +1,7 @@
 """Offline regression coverage for display selection, claim units and paragraph flow."""
 from pathlib import Path
+import json
+from collections import Counter
 import tempfile
 import unittest
 
@@ -54,6 +56,60 @@ class VisualFlow(unittest.TestCase):
             self.assertTrue((compose.ROOT / row["generator"]).is_file())
             self.assertEqual(partial.display_errors([[["FIG",key,"Comparison "+" ".join(f"[{i}]" for i in ids)+"."]]]),{})
         self.assertTrue(partial.display_errors([[["FIG","priority_sensitivity","Both panels [30]."]]]))
+
+    def test_curated_menu_matches_the_skill_and_survives_decoding(self):
+        import complete_run
+        import release_review
+        from test_complete_run import sample
+        root=compose.ROOT
+        route=json.loads(compose.read(root/"skill/references/guidance.json"))["visual_plan"]
+        page=compose.read(root/"skill/SKILL.md")
+        self.assertEqual(Counter(r["kind"] for r in route.values()),{"FIG":12,"TABLE":4})
+        self.assertFalse(set(route)&{"joins","pubchem_assay_human_context","h5_nhanes_validation","joint_markers"})
+        doc=json.loads(sample())
+        displays=[]
+        for key,item in route.items():
+            kind=item["kind"]
+            line,=[x for x in page.splitlines() if x.startswith("| "+kind+" ["+key+"](")]
+            self.assertEqual(compose.cited_numbers(line),set(item["cite"]))
+            refs=" ".join(f"[{i}]" for i in item["cite"])
+            displays.append([kind,key,"Comparison "+refs+"."])
+            if kind=="FIG":
+                chart=compose.charts()[key]
+                self.assertEqual(compose.sha(root/chart["source"]),chart["sha256"])
+        for mode in ("complete","patch"):
+            packet=compose.packet(mode)
+            for kind,label in (("FIG","Available FIG keys: "),("TABLE","Available TABLE keys and values: ")):
+                menu=json.loads(packet.split(label,1)[1].splitlines()[0])
+                self.assertEqual(list(menu),[k for k,v in route.items() if v["kind"]==kind])
+            self.assertIn("experiment/tables/priority_survey.csv",packet)
+            self.assertIn("experiment/tables/audit5_events.csv",packet)
+            self.assertIn("experiment/tables/network48.csv",packet)
+        blocks=doc["sections"][0]["blocks"]
+        prose=[b for b in blocks if b[0]=="P"]
+        doc["sections"][0]["blocks"]=displays+prose
+        plan,sections=complete_run.decode(json.dumps(doc))
+        events=manuscript.blocks(plan,sections,preview=True)
+        self.assertEqual([manuscript.display_key(b[-1],b[0]) for b in events
+                          if b[0] in ("FIG","TABLE")],list(route))
+        core=[b for b in displays if b[1] in partial.REQUIRED]
+        self.assertEqual(len(core),5)
+        self.assertFalse(any(k.startswith("add.") for k in release_review.targets(plan,[core+prose])))
+
+    def test_merged_charts_retain_samples_and_units(self):
+        raw=compose.records("data/pubchem_aop442_neuro_assays.csv")
+        counts=Counter((r["human_relevance_class"],r["activity_outcome"]) for r in raw)
+        totals=compose.records("experiment/tables/pubchem_assay_context_counts.csv")
+        self.assertEqual(counts,{(r["human_relevance_class"],r["activity_outcome"]):int(r["record_count"]) for r in totals})
+        self.assertEqual(sum(counts.values()),547)
+        self.assertLess(len({(r["sid"],r["aid"]) for r in raw}),547)
+        rows=compose.records("experiment/tables/priority_survey.csv")
+        self.assertEqual(len(rows),9)
+        self.assertEqual(Counter(r["n"] for r in rows),{"1640":6,"1448":3})
+        product=[r for r in rows if r["term"]=="3-PBA x TCPy"]
+        self.assertEqual([round(float(r["beta"]),4) for r in product],[.0273,.0273,.0593])
+        self.assertTrue(all(float(r["low"])<0<float(r["high"]) for r in product))
+        self.assertTrue(all(r["n"]=="1640" or r["method"]=="Taylor linearization" for r in rows))
 
     def test_author_numbers_match_every_matrix_cell(self):
         panel=next(v for k,v in priority.facts().items() if k.startswith("priority_geo "))

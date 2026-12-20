@@ -8,12 +8,26 @@ from __future__ import annotations
 import re
 
 
+class Critical(str):
+    """A specific contradiction suitable for one bounded correction request."""
+
+
 # Kept public so the bounded partial-correction harness can allow exactly these
 # machine-authored findings without allowing arbitrary local prose.
 INVENTORY_CITATION = "Source [2] covers reported illnesses. Use [23] alone for inventory counts and BH tests. Cite the CDC observation separately with [2]."
 CHILD_CONTEXT = "Keep the child ADHD study [11] separate from the adult PHQ-9 survey [33]."
+SOURCE_SENSITIVITY = (
+    "Keep node counts separate from rank stability: PBO + prallethrin has 65, 50, 65 and 0 nodes "
+    "with all sources, without PubChem, without EPA and without both; its fixed-cohort ranks are "
+    "1, 1, 1 and tied 5 [26].")
+CTD_JOIN_COUNTS = (
+    "For J04, the chemical-gene extract has 1,313 distinct Entrez IDs, the disease-gene extract has "
+    "3,510, their intersection has 400 and the many-to-many join has 7,880 rows [24].")
+UNEVALUABLE_PAIRS = (
+    "Among 48 observed pairs, 20 are evaluable (including two measured zero-overlap pairs); of the "
+    "28 unevaluable pairs, 26 lack a mapping for one ingredient and two lack mappings for both [26].")
 MESSAGES = frozenset({
-    INVENTORY_CITATION, CHILD_CONTEXT,
+    INVENTORY_CITATION, CHILD_CONTEXT, SOURCE_SENSITIVITY, CTD_JOIN_COUNTS, UNEVALUABLE_PAIRS,
     "J04 uses distinct Entrez Gene IDs: 400 of 1,313 chemical-gene-side IDs match the disease-gene extract; the join produces 7,880 rows [24].",
     "Name the J04 unit as distinct Entrez Gene IDs and distinguish 400 matched IDs from 7,880 joined rows [24].",
     "Use [24] for the J04 Entrez-ID join counts.",
@@ -43,11 +57,27 @@ def _has(text: str, pattern: str) -> bool:
     return bool(re.search(pattern, text, re.I))
 
 
+def _swapped_omission(text: str) -> bool:
+    """Only inspect a single, explicit condition and named pair, never pooled contrasts."""
+    if not _has(text, r"\b(?:PBO|piperonyl butoxide)\s*(?:\+|and|with|-)\s*prallethrin\b"):
+        return False
+    if _has(text, r"\b(?:not|never|neither|both|rather than|instead of|from|versus|vs|all sources?)\b"):
+        return False
+    sources = re.findall(r"\b(?:PubChem|EPA)\b", text, re.I)
+    if len(sources)!=1 or len(re.findall(r"\b(?:50|65)\b", text))!=1:
+        return False
+    db=sources[0]
+    wrong="65" if db.lower()=="pubchem" else "50"
+    omission=rf"(?:without|omitting|after removing|excluding|dropping)\s+{db}\b"
+    return (_has(text, rf"\b{omission}\b.{{0,60}}\b(?:left|leaves|retained|had|scored|has|yielded) (?:it (?:at|with) )?{wrong} (?:total )?nodes\b")
+            or _has(text, rf"\b{wrong} (?:total )?nodes {omission}"))
+
+
 def errors(text: str) -> list[str]:
     """Return actionable scientific corrections for semantically wrong claims."""
     result: list[str] = []
     for sentence in _sentences(text.replace("−", "-")):
-        clean = re.sub(r"\[(\d+)\]", "", sentence)
+        clean = re.sub(r"\[(\d+)\]", "", sentence).replace("–", "-").replace("‑", "-")
         refs = {int(number) for number in re.findall(r"\[(\d+)\]", sentence)}
 
         if (2 in refs and _has(clean, r"\b(?:8\s*(?:/|of)\s*111|0\.0001984|0\.125)\b")
@@ -68,6 +98,38 @@ def errors(text: str) -> list[str]:
             if 24 not in refs:
                 result.append("Use [24] for the J04 Entrez-ID join counts.")
 
+        # The 400 IDs are the intersection, not the disease-gene-side universe.
+        # Keep this deliberately narrower than a general co-occurrence check so a
+        # correct statement such as "400 matched the disease-gene extract" passes.
+        if (_has(clean, r"(?:\b400(?: distinct| unique)?(?: Entrez(?: Gene)?)?(?: IDs?)? (?:on|in) the disease[- ]gene side\b|"
+                        r"\bdisease[- ]gene (?:side|extract) (?:had|contained|comprised|included|yielded|holds?) (?:only )?400\b)")
+                and not _has(clean,r"\b400 (?:of|among|from|out of)\b|\b400\b.{0,40}\b(?:match|overlap|shared|intersect|in common)|"
+                                   r"\b(?:matched|shared|overlap|intersection|not)\b.{0,15}\b400\b")):
+            result.append(Critical(CTD_JOIN_COUNTS))
+
+        if _swapped_omission(clean):
+            result.append(Critical(SOURCE_SENSITIVITY))
+
+        # A report-12 summary preserved the lead's rank but incorrectly preserved
+        # its 65-node count across both single-source exclusions. PubChem removal
+        # reduces that count to 50; EPA removal leaves it at 65.
+        if (_has(clean, r"\b65\s+nodes?\b")
+                and _has(clean, r"\b(?:preserv\w*|retain\w*|remain\w*|unchanged)\b")
+                and _has(clean, r"\b(?:all sources?.{0,45}single[- ]source exclusions?|"
+                                r"single[- ]source exclusions?.{0,45}all sources?)\b")):
+            if not _has(clean, r"\b50\b|\b(?:retain\w*|preserv\w*) (?:its |the )?(?:top |first[- ]place )?rank\b"):
+                result.append(Critical(SOURCE_SENSITIVITY))
+
+        # "lacked mappings on both sides" was used for all 28 unevaluable pairs,
+        # although only two lack both ingredient mappings and 26 lack one side.
+        if (_has(clean, r"\b28\b") and not _has(clean, r"\b(?:two|2|26)\b.{0,24}\black(?:ed|ing)?\b|"
+                                                    r"\b(?:two|2) (?:of|among) (?:the |these )?28\b|"
+                                                    r"\bnot (?:all |every )?(?:the )?28\b") and
+                (_has(clean, r"\black(?:ed|ing)? mappings? on both sides\b") or
+                 _has(clean, r"\bboth (?:ingredients?|sides).{0,20}lack(?:ed|ing)? (?:a )?mapp") or
+                 _has(clean, r"\black(?:ed|ing)? (?:a )?mapp.{0,20}both (?:ingredients?|sides)"))):
+            result.append(Critical(UNEVALUABLE_PAIRS))
+
         if (_has(clean, r"(?:dropping|removing|omitting|without).{0,32}(?:either|one).{0,24}(?:source|EPA|PubChem)")
                 and _has(clean, r"(?:tie|tied|joint|shared).{0,15}(?:rank|first|1)|rank 1.{0,15}(?:tie|tied|joint|shared)")):
             result.append(
@@ -79,8 +141,13 @@ def errors(text: str) -> list[str]:
             _has(clean, r"\bGSE251778\b[^,;]{0,36}\b20,?848\b") and not _has(clean, r"\b16,?333\b") or
             _has(clean, r"GSE53987.{0,32}16,?333.{0,32}GSE251778.{0,32}20,?848|"
                         r"GSE251778.{0,32}20,?848.{0,32}GSE53987.{0,32}16,?333"))
-        if family and (reversed_family or _has(clean,
-                r"(?:not|aren.t).{0,30}(?:BH|FDR|correction) (?:famil|denominator|universe)")):
+        # Do not reject the correct contrast "candidate coverage is not the BH
+        # family". Only a reversed study mapping or a direct denial that a known
+        # contrast-wide count is the BH family is an error.
+        denied_family = _has(clean,
+            r"\b(?:20,?848|16,?333)\s+(?:tested |retained )?(?:genes?|counts?)\b"
+            r".{0,16}\b(?:is|are|was|were)\s+not\b.{0,20}\b(?:BH|FDR)\b.{0,12}\b(?:famil|denominator|universe)")
+        if family and (reversed_family or denied_family):
             result.append(
                 "The contrast-wide BH families are 20,848 tested genes for GSE53987 and 16,333 retained genes for GSE251778; candidate coverage uses 45/46 or 7/7 [32].")
         if family and _has(clean, r"GSE(?:53987|251778)|\b(?:BH|FDR|GEO)\b|contrast-wide") and 32 not in refs:

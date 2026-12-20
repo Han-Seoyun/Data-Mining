@@ -2,6 +2,7 @@
 from datetime import datetime
 from hashlib import sha256
 from io import BytesIO
+from pathlib import Path
 import json
 import re
 from xml.sax.saxutils import escape
@@ -40,7 +41,7 @@ def recovered_blocks(job):
     import compose
 
     best = []
-    for number in (1, 2):
+    for number in (1, 2, 3):
         folder = job / f"complete-{number}"
         if not (folder / "audit.json").is_file():
             continue
@@ -55,7 +56,8 @@ def recovered_blocks(job):
                 raw = compose.verified_raw(folder, "complete", prompt, allow_truncated=True)
                 doc = manuscript_prefix(raw)
             blocks = list(read_blocks(doc))
-            if blocks and recovery_score(blocks) > recovery_score(best):
+            # A later verified patch supersedes an equally complete earlier draft.
+            if blocks and recovery_score(blocks) >= recovery_score(best):
                 best = blocks
         except (ValueError, RuntimeError, TypeError, KeyError, OSError, IndexError):
             continue
@@ -89,8 +91,8 @@ def read_blocks(doc):
     def valid(text):
         return compose.english(text) and not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff]", text)
 
-    if valid(doc.get("title")):
-        yield ["TITLE", doc["title"]]
+    if doc:
+        yield ["TITLE", compose.REPORT_TITLE]
     overview = doc.get("overview", [])
     for text in overview if isinstance(overview, list) else [overview]:
         if valid(text):
@@ -140,7 +142,9 @@ def render_recovery(job, blocks, notice):
     normal.font.name, normal.font.size = "Calibri", Pt(11)
     normal.paragraph_format.space_before = Pt(3)
     normal.paragraph_format.space_after = Pt(6)
-    section.header.paragraphs[0].add_run(notice).bold = True
+    import generation_record
+    generation_record.apply_page_furniture(section)
+    doc.add_paragraph().add_run(notice).bold=True
     charts = compose.charts()
     tables = compose.tables() if blocks else {}
     has_manuscript=bool(blocks)
@@ -148,7 +152,6 @@ def render_recovery(job, blocks, notice):
         # Only registered, digest-checked source images, never a generated conclusion.
         blocks = [["FIG", key, charts[key]["title"]] for key in
                   ("priority_ranks", "priority_network", "priority_human") if key in charts]
-        doc.add_paragraph(notice)
     counts = {"FIG": 0, "TABLE": 0}
     cited = set()
     for block in blocks:
@@ -201,15 +204,20 @@ def render_recovery(job, blocks, notice):
                 p.paragraph_format.line_spacing = Pt(15)
         cited.update(compose.cited_numbers(text))
     if has_manuscript:
-        import generation_record
-        for value in generation_record.entries():
+        source = None
+        if job:
+            import complete_run
+            source = next((folder for number in (3, 2, 1)
+                           if (folder:=job/f"complete-{number}").is_dir()
+                           and complete_run.verified_audit(folder)), None)
+        for value in generation_record.entries(generation_record.model_for(source)):
             generation_record.append_paragraph(doc,value)
     sources = compose.source_registry()
     if cited & sources.keys():
         doc.add_paragraph().add_run("References").bold = True
         for number in sorted(cited & sources.keys()):
             source = sources[number]
-            doc.add_paragraph(f"[{number}] {source['id']} · {source['label']}")
+            doc.add_paragraph(f"[{number}] {source['id']} · {compose.reference_label(number,source)}")
     output = BytesIO()
     doc.save(output)
     return output.getvalue()
@@ -220,17 +228,39 @@ def plain_document(lines):
     output = BytesIO()
     body = "".join(f'<w:p><w:r><w:rPr><w:sz w:val="22"/></w:rPr><w:t>{escape(text)}</w:t></w:r></w:p>'
                    for text in lines)
+    # Keep the minimum package writable if even the layout assets are missing.
+    ref=override=rels=""
+    assets=Path(__file__).resolve().parents[1]/"assets"
     with ZipFile(output, "w", ZIP_DEFLATED) as package:
+        for kind in ("header","footer"):
+            try:
+                payload=(assets/f"student-{kind}.xml").read_bytes()
+            except OSError:
+                continue
+            rid="rId"+kind.title()
+            package.writestr(f"word/{kind}1.xml",payload)
+            ref+=f'<w:{kind}Reference w:type="default" r:id="{rid}"/>'
+            override+=(f'<Override PartName="/word/{kind}1.xml" ContentType="application/vnd.openxmlformats-'
+                       f'officedocument.wordprocessingml.{kind}+xml"/>')
+            rels+=(f'<Relationship Id="{rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/'
+                   f'relationships/{kind}" Target="{kind}1.xml"/>')
+        if rels:
+            package.writestr("word/_rels/document.xml.rels",
+                f'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{rels}</Relationships>')
         package.writestr("[Content_Types].xml",
             '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
             '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            f'{override}'
             '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>')
         package.writestr("_rels/.rels",
             '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
             '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>')
         package.writestr("word/document.xml",
-            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
-            f'<w:body>{body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/></w:sectPr></w:body></w:document>')
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+            'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
+            f'<w:body>{body}<w:sectPr>{ref}<w:pgSz w:w="11906" w:h="16838"/>'
+            '<w:pgMar w:top="1060" w:right="1106" w:bottom="1060" w:left="1106" w:header="510" w:footer="510" w:gutter="0"/>'
+            '</w:sectPr></w:body></w:document>')
     return output.getvalue()
 
 

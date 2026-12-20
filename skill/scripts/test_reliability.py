@@ -100,7 +100,7 @@ class ReliabilityTests(unittest.TestCase):
 
     def test_recovery_revises_blockers_and_rechecks(self):
         plan=dict(sections=[dict(heading='A',focus='B')])
-        issue={'block':0,'duplicate_display':'chart','first_section':'section-0'}
+        issue={'core_corrections':{'add.priority_network':['Missing network figure']}}
         with TemporaryDirectory() as tmp, \
              patch.object(pipeline,'content_review',side_effect=[{'section-1':[issue]},{'section-1':[]}]), \
              patch('refine.revise') as revise:
@@ -110,8 +110,8 @@ class ReliabilityTests(unittest.TestCase):
 
     def test_unresolved_factual_issue_blocks_release_but_style_remains_reviewable(self):
         plan=dict(sections=[dict(heading='A',focus='B')])
-        factual={'block':0,'factual_flags':['wrong_unit']}
-        style={'block':0,'ambiguous_terms':['signal'],'multiple_negative_sentences':True}
+        factual={'core_corrections':{'s0.b0':['Full-screen score reversed']}}
+        style={'block':0,'ambiguous_terms':['signal'],'multiple_negative_sentences':True,'duplicate_display':'chart'}
         with TemporaryDirectory() as tmp, patch.object(pipeline,'content_review',return_value={'section-1':[factual]}):
             with self.assertRaisesRegex(ValueError,'Unresolved factual'):
                 pipeline.recover_content(Path(tmp),plan,max_passes=0)

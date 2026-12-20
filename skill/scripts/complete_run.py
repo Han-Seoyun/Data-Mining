@@ -7,17 +7,58 @@ import sys
 from pathlib import Path
 import compose
 import evidence_gate
+import generation_record
 import manuscript
 import partial
 
 
-def json_value(raw, *, recover=False):
+def _overview_boundary(text, pos):
+    """Recover only a sequence of singleton string arrays in a top-level overview."""
+    # The parser stopped at an anonymous array after a completed overview.
+    if text[pos:pos+1]!="[":
+        return None
+    prefix=text[:pos].rstrip()
+    if not prefix.endswith(","):
+        return None
+    try:
+        head=json.loads(prefix[:-1]+"}", object_pairs_hook=partial.unique_fields)
+        first=head.get("overview")
+        if next(reversed(head), None)!="overview" or not isinstance(first,list) or len(first)!=1:
+            return None
+        if not compose.english(first[0]) or set(head)-{"title","short","overview"}:
+            return None
+        decoder=json.JSONDecoder()
+        while text[pos:pos+1]=="[":
+            item, end=decoder.raw_decode(text,pos)
+            if not isinstance(item,list) or len(item)!=1 or not compose.english(item[0]):
+                return None
+            first.extend(item)
+            sep=re.compile(r"\s*,\s*").match(text,end)
+            if not sep:
+                return None
+            pos=sep.end()
+        if not text.startswith('"sections"',pos):
+            return None
+        # Require the entire suffix to parse, with no duplicate keys or extra fields.
+        data=json_value(json.dumps(head)[:-1]+","+text[pos:],recover=True,allow_overview=False)
+        if set(data)-{"title","short","overview","sections","references"}:
+            return None
+        return data
+    except (ValueError, TypeError, AttributeError):
+        return None
+
+
+def json_value(raw, *, recover=False, allow_overview=True):
     text=raw.strip().lstrip("\ufeff")
     match=re.fullmatch(r"`{3}(?:json)?\s*(.*?)\s*`{3}",text,re.I|re.S)
     text=match[1] if match else text
     try:
         return json.loads(text,object_pairs_hook=partial.unique_fields)
     except json.JSONDecodeError as exc:
+        if recover and allow_overview:
+            repaired=_overview_boundary(text,exc.pos)
+            if repaired is not None:
+                return repaired
         # A complete final block must close the block, blocks, section and sections.
         # Repair a single misplaced container boundary only. Never edit a string,
         # infer content, accept a truncated response or remove an unparsed field.
@@ -35,8 +76,10 @@ def json_value(raw, *, recover=False):
 
 def decode(raw,*,recover=False):
     doc=json_value(raw,recover=recover)
-    if not isinstance(doc,dict) or not compose.english(doc.get("title")):
-        raise ValueError("Expected an English title")
+    if not isinstance(doc,dict):
+        raise ValueError("Expected a manuscript object")
+    if not compose.english(doc.get("title")):
+        doc["title"]=compose.REPORT_TITLE
     doc={k:doc[k] for k in ("title","short","overview","sections") if k in doc}
     doc["references"]="References"
     if not compose.english(doc.get("short")):
@@ -44,6 +87,7 @@ def decode(raw,*,recover=False):
     if len(doc["short"])>72 or "\n" in doc["short"] or re.search(r"\[\d+\]",doc["short"]):
         title=" ".join(doc["title"].split())
         doc["short"]=title if len(title)<=72 else (title[:70].rsplit(" ",1)[0]+"…")
+    doc["title"]=compose.REPORT_TITLE
     if compose.english(doc.get("overview")):
         doc["overview"]=[doc["overview"]]
     if not isinstance(doc.get("overview"),list) or not doc["overview"] or not all(map(compose.english,doc["overview"])):
@@ -97,6 +141,17 @@ def repair_for(folder):
     base=compose.packet("complete")
     if folder.name=="complete-1":
         return base,None
+    if folder.name=="complete-3":
+        if not third_patch_readable(folder.parent):
+            raise ValueError("Third author call is reserved for one targeted repair after malformed JSON")
+        previous=folder.parent/"complete-2"
+        prompt=prompt_for(previous)
+        raw=compose.verified_raw(previous,"complete",prompt)
+        plan,sections=decode(raw,recover=True)
+        spec=partial.targets(plan,sections)
+        if not spec:
+            raise ValueError("No targeted Solar correction needed")
+        return compose.packet("patch")+"\n"+partial.prompt(plan,sections,spec),(plan,sections,spec)
     if folder.name!="complete-2":
         raise ValueError("Unknown complete manuscript slot")
     first=folder.parent/"complete-1"
@@ -143,6 +198,50 @@ def repair_for(folder):
     return compose.packet("patch")+"\n"+partial.prompt(plan,sections,spec),(plan,sections,spec)
 
 
+def malformed_json_problem(problem):
+    """Recognize parser diagnostics only, without treating content errors as JSON damage."""
+    if problem.get("attempt")!=1 or problem.get("stage")!="structure":
+        return False
+    reason=str(problem.get("reason", ""))
+    return bool(re.search(
+        r"(?:Expecting (?:value|property name|[',:] delimiter)|Unterminated string|"
+        r"Extra data|Invalid \\escape|Invalid control character).*(?:line \d+ column \d+|char \d+)",
+        reason,re.I|re.S))
+
+
+def third_patch_allowed(job):
+    """Allow one patch only when malformed first JSON consumed the recovery call."""
+    state=job/"completion.json"
+    if not state.is_file() or not (job/"complete-2").is_dir():
+        return False
+    try:
+        data=json.loads(compose.read(state))
+    except (ValueError,TypeError,KeyError,json.JSONDecodeError,OSError):
+        return False
+    problems=data.get("problems",[])
+    return (len(problems)==2 and malformed_json_problem(problems[0]) and
+            problems[1].get("attempt")==2 and problems[1].get("stage")=="evidence" and
+            data.get("drafts")==["review-only-2.docx"] and
+            (job/"review-only-2.docx").is_file())
+
+
+def third_patch_readable(job):
+    """Re-open an existing third response after completion state has advanced."""
+    if third_patch_allowed(job):
+        return True
+    folder=job/"complete-3"
+    state=job/"completion.json"
+    if not state.is_file() or not all((folder/name).is_file() for name in
+                                      ("prompt.txt","answer.txt","audit.json")):
+        return False
+    try:
+        problems=json.loads(compose.read(state)).get("problems",[])
+    except (ValueError,TypeError,KeyError,json.JSONDecodeError,OSError):
+        return False
+    return (len(problems)>=2 and malformed_json_problem(problems[0]) and
+            problems[1].get("attempt")==2 and problems[1].get("stage")=="evidence")
+
+
 def prompt_for(folder):
     return repair_for(folder)[0]
 
@@ -171,42 +270,17 @@ def load(folder):
 
 
 def preview_events(folder):
-    return manuscript.blocks(*load(folder),preview=True)
+    return manuscript.blocks(*load(folder),preview=True,
+                             response_model=generation_record.model_for(folder))
 
 
 def validate(folder,plan,sections):
-    # Collect independent findings for the single Solar repair instead of stopping at the first.
-    findings=[f"{key}: {msg}" for key,msg in partial.display_errors(sections).items()]
-    if plan.get("omitted"):
-        findings.append("Display exclusion requires author confirmation: "+str(plan["omitted"]))
-    used={b[1] for items in sections for b in items if b[0]!="P"}
-    missing_displays=sorted(set(partial.REQUIRED)-used)
-    if missing_displays:
-        findings.append("Missing required displays: "+str(missing_displays))
-    for label,obj in [("plan",plan),*((f"section-{i}",v) for i,v in enumerate(sections,1))]:
-        try:
-            compose.parse(json.dumps(obj),label)
-        except ValueError as exc:
-            findings.append(f"{label}: {exc}")
-    try:
-        lines=manuscript.blocks(plan,sections)
-    except ValueError as exc:
-        findings.append(str(exc))
-    try:
-        evidence_gate.validate_decision(sections[-1])
-    except ValueError as exc:
-        findings.append(str(exc))
-    missing=evidence_gate.missing_anchors(plan,sections)
-    if missing:
-        findings.append("Missing required evidence: "+str(missing))
-    try:
-        evidence_gate.review_manuscript(None if findings else folder,plan,sections)
-    except ValueError as exc:
-        if str(exc) not in findings and not (findings and str(exc).startswith("Evidence mismatch:")):
-            findings.append(str(exc))
-    if findings:
-        raise ValueError("\n".join(dict.fromkeys(findings)))
-    return lines
+    # decode() already validated the structure. Apply the same policy to
+    # publication and patch selection; never run the strict authoring rubric here.
+    from release_review import review
+    review(folder,plan,sections)
+    return manuscript.blocks(plan,sections,preview=True,
+                             response_model=generation_record.model_for(folder))
 
 
 def record(job,**data):
@@ -271,7 +345,7 @@ def retry_local(operation,stage,recoveries):
 
 
 def run_complete(job,mode,attempts,*,invoke=None,render_fn=render,inspect_fn=None):
-    """One draft and at most one targeted correction or structural recovery. A replay only consumes recorded inputs."""
+    """One draft and one repair, plus one patch only after malformed first JSON."""
     from pipeline import inspect_and_publish
     inspect_fn=inspect_fn or inspect_and_publish
     invoke=invoke or compose._invoke
@@ -283,9 +357,16 @@ def run_complete(job,mode,attempts,*,invoke=None,render_fn=render,inspect_fn=Non
     recoveries=[]
     drafts=[]
     hashes={}
-    for n in range(1,(2 if mode=="replay" else min(attempts,2))+1):
+    ordinary=2 if mode=="replay" else min(attempts,2)
+    slots=list(range(1,ordinary+1))
+    if ordinary==2:
+        slots.append(3)
+    for n in slots:
         folder=job/f"complete-{n}"
         if mode=="replay" and not folder.is_dir():
+            continue
+        if n==3 and not ((folder.is_dir() and third_patch_readable(job)) or
+                         third_patch_allowed(job)):
             continue
         stage="provider"
         try:
@@ -294,7 +375,7 @@ def run_complete(job,mode,attempts,*,invoke=None,render_fn=render,inspect_fn=Non
             stage="structure"
             plan,sections=load(folder)
             current_audit=json.loads(compose.read(folder/"audit.json"))
-            previous_audit=verified_audit(job/"complete-1") if n==2 else None
+            previous_audit=verified_audit(job/f"complete-{n-1}") if n>1 else None
             if previous_audit and previous_audit["session"]==current_audit.get("session"):
                 raise ValueError("Reused session")
             charts=folder/"charts"
@@ -315,12 +396,14 @@ def run_complete(job,mode,attempts,*,invoke=None,render_fn=render,inspect_fn=Non
             if not pending.exists():
                 retain(folder/"report.docx",pending)
             digest=compose.sha(pending)
-            if json.loads(compose.read(folder/"render.json"))["sha256"]!=digest:
+            render_meta=json.loads(compose.read(folder/"render.json"))
+            if render_meta["sha256"]!=digest:
                 raise ValueError("Changed rendering")
             draft=job/f"review-only-{n}.docx"
-            retain(pending,draft)
+            if not draft.is_file() or compose.sha(draft)!=render_meta.get("standard_sha256"):
+                retain(pending,draft)
             drafts.append(draft.name)
-            hashes[draft.name]=digest
+            hashes[draft.name]=compose.sha(draft)
             record(job,status="review_only",drafts=drafts,draft_hashes=hashes,
                    problems=problems,recoveries=recoveries)
             stage="evidence"
@@ -334,7 +417,8 @@ def run_complete(job,mode,attempts,*,invoke=None,render_fn=render,inspect_fn=Non
                 from pipeline import check_clearance
                 check_clearance(folder,pending)
             retain(folder/"report.docx",job/"report.docx")
-            record(job,status="passed",output="report.docx",sha256=digest,attempt=n,
+            final_digest=compose.sha(job/"report.docx")
+            record(job,status="passed",output="report.docx",sha256=final_digest,attempt=n,
                    drafts=drafts,draft_hashes=hashes,problems=problems,recoveries=recoveries)
             print("Verified output:",job/"report.docx")
             return

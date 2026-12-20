@@ -54,6 +54,8 @@ class RecoveryDelivery(TestCase):
         path, doc = self.generate_failure()
         self.assertTrue(path.name.endswith("_Partial.docx"))
         paragraphs = [p.text for p in doc.paragraphs]
+        self.assertIn(compose.REPORT_TITLE, paragraphs)
+        self.assertNotIn("Results", paragraphs)
         self.assertIn("Complete finding [26].", paragraphs)
         self.assertNotIn("Unfinished", str(paragraphs))
         self.assertEqual(len(doc.inline_shapes), 1)

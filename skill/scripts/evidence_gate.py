@@ -44,38 +44,38 @@ SOURCES = [
 RULES = [
     (r"\b(?:solid (?:navy |teal )?(?:lines?|links?|edges?) (?:denote|show|mark|indicate|represent)s? (?:the )?(?:inferred|hypothesized|proposed)|"
      r"dashe[ds] (?:orange )?(?:lines?|links?|edges?) (?:denote|show|mark|indicate|represent)s? (?:the )?(?:observed|measured|curated|database.recorded))\b",
-     "Solid navy records and solid teal computed overlaps differ from dashed orange hypotheses [26] [27] [28] [29]."),
+     claim_checks.Critical("Solid navy records and solid teal computed overlaps differ from dashed orange hypotheses [26] [27] [28] [29].")),
     (r"\b(?:shared nodes?|common.nodes?|node (?:total|count|score)|(?:common|shared).node (?:score|count)) "
      r"(?:directly )?(?:prove|confirm|establish|quantif(?:y|ie)|measure|predict|demonstrate)(?:s|es)? (?:a |the )?(?:human |clinical |mixture )?(?:synergy|toxicity|risk|synergistic effects?)\b",
-     "The node total ranks overlap for follow-up [26]. Human joint effects remain unresolved."),
+     claim_checks.Critical("The node total ranks overlap for follow-up [26]. Human joint effects remain unresolved.")),
     (r"\bpermethrin\s*(?:\+|and|with)\s*prallethrin\s+(?:leads?|led|ranks? first|ranked first)"
      r".{0,40}(?:after|when|without|excluding|removing).{0,25}\b(?:EPA|PubChem) (?:alone|only)\b",
-     "The change of leader requires removing both EPA and PubChem together [26]."),
+     claim_checks.Critical("The change of leader requires removing both EPA and PubChem together [26].")),
     (r"\b(?:17 neural (?:readouts|assays)|19 (?:paired|shared) (?:assay IDs|AIDs))\b.{0,50}\b(?:in human cells|in humans|human neuronal cultures)\b",
-     "The matched KE 1983 assay readouts come from rat cells [29]."),
+     claim_checks.Critical("The matched KE 1983 assay readouts come from rat cells [29].")),
     (r"^(?!.*(?:prallethrin|permethrin|3\s*(?:/|of)\s*111))(?=.*\binventory\b).*\bq\s*=\s*(?!0\.125\b)0\.\d+",
      "Specify the pair for inventory BH values. The surveillance q is 0.125 [23]."),
     (r"\b(?:120 physical edges|26 functional edges|120 experimental edges)\b.{0,45}(?:STRING|prallethrin)|(?:STRING|prallethrin).{0,65}\b(?:120 physical edges|26 functional edges|120 experimental edges)\b",
-     "STRING for the molecular lead has 120 functional edges and 26 physical edges [30]."),
+     claim_checks.Critical("STRING for the molecular lead has 120 functional edges and 26 physical edges [30].")),
     (r"(?:PBO\s*(?:\+|and|with|–|-)\s*prallethrin|3\s*(?:of|/)\s*111).{0,30}(?:inventory|listings|products|co-occurrence).{0,30}\bq\s*=\s*0\.125\b",
-     "The PBO + prallethrin inventory q is 1.0. The q of 0.125 belongs to PBO + pyrethrins [23]."),
+     claim_checks.Critical("The PBO + prallethrin inventory q is 1.0. The q of 0.125 belongs to PBO + pyrethrins [23].")),
     (r"\bPBO\s*(?:\+|and|with|–|-)\s*prallethrin\b.{0,45}(?:\b8\s*(?:/|of)\s*111|\b7 shared genes\b)",
-     "PBO + prallethrin has 3/111 listings and 46 full-screen shared genes [23] [26]."),
+     claim_checks.Critical("PBO + prallethrin has 3/111 listings and 46 full-screen shared genes [23] [26].")),
     (r"\bPBO\s*(?:\+|and|with|–|-)\s*pyrethrins\b.{0,50}(?:65 nodes|46 shared genes|led the full network|3\s*(?:/|of)\s*111)",
-     "PBO + pyrethrins has 8/111 listings and 16 nodes [23] [26]."),
+     claim_checks.Critical("PBO + pyrethrins has 8/111 listings and 16 nodes [23] [26].")),
     (r"(?:full (?:screen|network)|all sources).{0,35}permethrin\s*(?:\+|and|with)\s*prallethrin\s+(?:first|1st|ranked first|leads|led)\b",
      "Full leader PBO + prallethrin. Permethrin + prallethrin leads after omitting EPA and PubChem [26]."),
     (r"(?:AID\s*2283374.{0,28}(?:mapped to|targeted|for|measured)\s*CYP3A4|(?:rs35599367|CYP3A4\*22).{0,35}(?:reduced|increased|predicted) (?:pesticide|prallethrin|PBO))",
-     "Check target context: AID 2283374 is SLC6A3 [28]. CYP3A4*22 here concerns tacrolimus [42]."),
+     claim_checks.Critical("Check target context: AID 2283374 is SLC6A3 [28]. CYP3A4*22 here concerns tacrolimus [42].")),
     (r"(?:causes?|establishes|proves|confirms|demonstrates) (?:a )?human synerg(?:y|ism)",
-     "Human mixture synergy remains unresolved."),
+     claim_checks.Critical("Human mixture synergy remains unresolved.")),
 
-    (r"\b1,?640\b.{0,55}\bboth\b.{0,40}\bdetected\b(?!\s*(?:subset|model|group))",
-     "Both markers detected N=1,448. The full model N=1,640 includes nondetects [33]."),
-    (r"\b(?:product model|primary (?:model|analysis|sample))\b(?:(?!\b(?:subset|sensitivity|versus|whereas|compared|detected model)\b)[^;]){0,120}\b1,?448\b",
-     "NHANES Product model N=1,640. Detected sensitivity subset N=1,448 [33]."),
+    (r"\b1,?640\b(?:(?!\b1,?448\b).){0,55}\bboth\b.{0,40}\bdetected\b(?!\s*(?:subset|model|group))",
+     claim_checks.Critical("Both markers detected N=1,448. The full model N=1,640 includes nondetects [33].")),
+    (r"\b(?:product model|primary (?:model|analysis|sample))\b(?:(?!\b(?:subset|sensitivity|versus|whereas|compared|detected model|1,?640)\b)[^;]){0,120}\b1,?448\b(?!\s+(?:with|who had|in the)\s+(?:both|detected)\b)",
+     claim_checks.Critical("NHANES Product model N=1,640. Detected sensitivity subset N=1,448 [33].")),
     (r"\b(?:molecular[- ]overlap|expanded (?:shared[- ]gene|gene)|full (?:screen|network)) (?:leader|winner)\b(?!(?:.*\b(?:original four|reduced|excluding|without EPA)\b)).{0,70}\bpermethrin\s*(?:\+|and|with)\s*prallethrin\b",
-     "Full expanded screen: PBO + prallethrin leads with 46 genes and 65 nodes. Permethrin + prallethrin ranks second with 35 genes and 52 nodes [26]."),
+     claim_checks.Critical("Full expanded screen: PBO + prallethrin leads with 46 genes and 65 nodes. Permethrin + prallethrin ranks second with 35 genes and 52 nodes [26].")),
     (r"\bpermethrin\s*(?:\+|and|with)\s*prallethrin\b.{0,35}(?:leads|ranks first|ranked first|rank 1)\b.{0,40}\b(?:full|expanded)\b",
      "Full screen leader PBO + prallethrin. Reduced screen leader permethrin + prallethrin [26]."),
 
@@ -90,7 +90,7 @@ RULES = [
     (r"(?:synergy|synergism) (?:in humans )?(?:is|was) (?:likely|demonstrated|evident|certain)|(?:predicts?|determines?) individual (?:risk|susceptibility)|(?:rules? out|excludes?) (?:a |an )?(?:human )?(?:interaction|synergism|synergy)",
      "Do not infer individual risk, clinical synergy or evidence of absence."),
     (r"(?:q\s*=\s*0\.341.{0,35}(?:within|among) (?:the )?(?:original )?12\b|q\s*=\s*0\.00367.{0,35}(?:across|among) (?:all )?20,?848)",
-     "Keep REV3L q=0.341 for 20,848 genes and q=0.00367 for the original 12 [32]."),
+     claim_checks.Critical("Keep REV3L q=0.341 for 20,848 genes and q=0.00367 for the original 12 [32].")),
     (r"(?:surviv\w*|pass\w*|significan\w*).{0,90}(?:hypergeometric|0\.125\b)|0\.125\b.{0,65}(?:surviv|remain\w* significant)",
      "Inventory p=0.0001984, BH q=0.125 exceeds 0.05 across 630 pairs [23]."),
     (r"(?:bed[- ]?net|deltamethrin).{0,140}(?:without PBO in either|neither arm.{0,20}PBO|PBO (?:was |is )?(?:absent|excluded))|(?:neither|no) (?:study )?arm (?:included|contained) PBO",
@@ -100,11 +100,11 @@ RULES = [
     (r"temporal cortex|only REV3L (?:was|could be) (?:tested|measured|assayed)",
      "GSE53987: associative striatum, prefrontal cortex and hippocampus. All seven tested [32]."),
     (r"(?:12|twelve)\s*(?:to|→|->)\s*(?:9|nine).{0,60}NR3C1|NR3C1.{0,60}(?:12|twelve)\s*(?:to|→|->)\s*(?:9|nine)",
-     "NR3C1 omission: nine to three terms via a common gene [27]."),
+     claim_checks.Critical("NR3C1 omission: nine to three terms via a common gene [27].")),
     (r"(?:reaching significance|significant after correction|significantly expressed).{0,90}0\.341\b|0\.341\b.{0,50}(?:passed|met the threshold)",
      "REV3L q=0.341 across 20,848 genes, q=0.00367 within original 12 [32]."),
     (r"(?:proves?|proven|establish(?:es|ed)|confirm(?:s|ed)|demonstrate(?:s|d)) (?:a |the )?(?:human |clinical |causal )?(?:synerg(?:y|ism|istic effect)|psychiatric causation)|(?:synergy|synergism) (?:in humans )?(?:is|was) (?:confirmed|established|proven)|(?:causes?|induces?) (?:autism|schizophrenia|depression)",
-     "Human synergy and psychiatric causation remain untested. Use surveillance priority."),
+     claim_checks.Critical("Human synergy and psychiatric causation remain untested. Use surveillance priority.")),
 ]
 FINAL = """FINAL_DECISION_REQUIRED_V1
 Include one compact paragraph in the closing section on the attempted comparison, error, correction and verified consequence. For example, connect the changing eligibility problem to the fixed set of 12 pairs and the effect on ranking [26]. This belongs in the final section even when the corrections table appears earlier. Give each decision in its own short declarative sentence. Explicitly name PBO + prallethrin as the full common-node leader for molecular follow-up [26]. Give the separate PBO + pyrethrins symptom surveillance priority [23] [2] or [23] [10]. Explain why human synergy remains unresolved. A single equivalent uncertainty statement about human joint effects anywhere in this section is sufficient. Do not append another summary. Do not combine the two pairs in a single sentence. Name permethrin + prallethrin as the leader after excluding both EPA and PubChem together [26].
@@ -112,7 +112,7 @@ Include one compact paragraph in the closing section on the attempted comparison
 Before returning JSON, perform a sentence-level citation preflight. Every quantitative result, database result and study observation must carry its own bracketed source before that sentence's final punctuation. A citation in the next sentence, at the end of a later clause, in a table caption or in an adjacent paragraph does not support an earlier sentence. Check every caption by the same rule. Keep these mandatory evidence statements somewhere outside the conclusion: NR3C1 omission reduces common-gene mental terms from 9 to 3 [27]; GSE53987 uses a 20,848-gene BH family [32]; NHANES Product uses N=1,640 and Detected uses N=1,448 [33]."""
 GUIDE = """AUTHORING_AND_CITATION_PREFLIGHT_V2
 Prefer short paragraphs where the sentences build a single argument together. Preserve enough detail to explain why the counterexample matters.
-Write concise declarative sentences in connected paragraphs. Give each paragraph a scientific question and develop it through related sentences in the same P block. A source change can require a new sentence without a new paragraph. Use the required figures priority_ranks, priority_network and priority_human and the required tables db_questions and analysis_corrections exactly once. Include priority_assays near the single-agent comparisons, priority_sensitivity near STRING and pathway results, and priority_geo near the brain and blood contrasts by default. Place priority_human near NHANES modifiers. Include assay_comparison [28] and clinical_context [2] [11] [16] [17] [20] with the corresponding evidence. Let figures carry the detailed values. Explain the decisive contrast immediately after each caption and avoid repeating rows or limitations.
+Write concise declarative sentences in connected paragraphs. Give each paragraph a scientific question and develop it through related sentences in the same P block. A source change can require a new sentence without a new paragraph. Use the required figures priority_ranks, priority_network and priority_human and the required tables db_questions and analysis_corrections exactly once. Follow the ordered VISUAL PLAN for the other comparisons. Select by scientific contribution. The number of secondary figures or tables never triggers correction. Let figures carry the detailed values. Explain the decisive contrast immediately after each caption and avoid repeating rows or limitations.
 
 Machine validation applies to prose and captions. Place bracketed citations before the final punctuation in the same sentence as each protected result. Never borrow a citation from the next sentence, a later sentence, an adjacent table, or another claim in the paragraph. Split sentences that combine different studies or sources. Use [20] for South India, [16] for bed nets, [17] for RID visits, [2] for 34/94, [10] for 31/407, [23] for inventory, [27] for NR3C1 omission, [28] for assay filtering, PBO potency and AID 2283374, [29] for AOP and neural readouts, [30] for STRING, [31] for every KEGG or Reactome result, [32] for every GEO result and denominator, [33] for every survey sample size and estimate, [34] for ClinPGx results and [42] for tacrolimus. Cite [24] for the database-question and correction-process displays, but add the scientific source in the same sentence when that process description repeats a protected scientific value.
 
@@ -206,7 +206,7 @@ def issues(text, *, citation_locations=None):
 
 
 def block_errors(text):
-    """Return release-blocking claim errors for one prose or caption block."""
+    """Collect detailed findings. Only Critical items can trigger automatic repair."""
     return list(dict.fromkeys([*issues(text), *science08.block_errors(text)]))
 
 
@@ -454,7 +454,7 @@ def verify_render(job, lines):
     for index,line in enumerate(lines):
         kind = line[0]
         if kind == 'SHORT':
-            if doc.sections[0].header.paragraphs[0].text != line[1]:
+            if doc.sections[0].header.paragraphs[0].text.partition("\t")[0] != line[1]:
                 raise ValueError("Running title changed")
         elif kind == 'TABLE':
             table += 1

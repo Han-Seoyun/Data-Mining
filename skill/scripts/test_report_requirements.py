@@ -60,11 +60,13 @@ class RequiredMeaning(unittest.TestCase):
     def test_only_missing_closing_paragraph_is_inserted(self):
         plan,items=complete_run.decode(sample())
         items[0]=[b for b in items[0] if b[-1]!=REPAIR]
-        spec=partial.targets(plan,items)
+        self.assertFalse(partial.targets(plan,items))
+        spec=partial.diagnostics(plan,items)
         self.assertEqual(set(spec),{"fact.closing correction"})
         before=f"s0.b{len(items[0])-1}"
         patch={"insert":{"fact.closing correction":{"before":before,"text":REPAIR}}}
         new_plan,new_items=partial.merge(plan,items,spec,patch)
         self.assertEqual(new_items[0][-1],items[0][-1])
+        self.assertFalse(partial.diagnostics(new_plan,new_items))
         self.assertFalse(partial.targets(new_plan,new_items))
         complete_run.validate(None,new_plan,new_items)

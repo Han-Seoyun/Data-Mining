@@ -165,7 +165,7 @@ def audit(path):
         paragraphs=len(body),words_by_heading_index=dict(words),headings=headings,caption_words=captions,
         negative_markers=counts(NEG),forms=counts(FORMS),terms_to_clarify=counts(VAGUE),
         possible_negative_endings=ends,multiple_negative_sentences=repeated,review_locations=issues,
-        style_locations=style,paragraph_and_display_advice=flow,release_blockers=issues,
+        style_locations=style,paragraph_and_display_advice=flow,advisory_findings=issues,release_blockers=[],
         note='Zero-based paragraph indices. Markers are review prompts, not errors or automatic deletion rules.')
 
 if __name__=='__main__':
