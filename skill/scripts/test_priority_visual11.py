@@ -33,8 +33,10 @@ class PriorityVisual11(unittest.TestCase):
 
     def test_assay_panel_names_the_units_and_separate_exposure_designs(self):
         text = self.source("priority_panels.py")
-        self.assertIn("AID counts; bar length is not response magnitude", text)
-        self.assertIn("Separate single-agent assay calls; no mixture treatment", text)
+        self.assertIn("Teaching example only", text)
+        self.assertIn("Type undetermined", text)
+        self.assertIn("Panel A shows counts, not effect sizes.", text)
+        self.assertIn("Separate single-agent assay calls. No mixture treatment.", text)
 
     def test_geo_panel_distinguishes_candidate_coverage_from_bh_family(self):
         text = self.source("priority_panels.py")

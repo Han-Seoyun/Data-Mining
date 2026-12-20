@@ -9,6 +9,7 @@ import sys
 from docx.oxml.ns import qn
 from manuscript import display_key, display_source_path
 import generation_record
+from closing_sections import decision_index
 
 
 def paragraph_text(paragraph):
@@ -168,19 +169,21 @@ with tempfile.TemporaryDirectory() as td:
   visual_flow=[]
   def page_at(pos):
    return int(w.Range(pos,pos).Information(3))
-  # The final heading and the paragraph before References delimit the decision.
-  # Use the rendered document, as a short closing paragraph can move by itself.
+  # Stop at the next heading so a separate reflection never inflates the decision span.
   decision_pages=[]
   paragraphs=source.paragraphs
   refs=next((i for i,p in enumerate(paragraphs) if p.text.strip().lower()=="references"),None)
   if refs is not None:
-   last=next((p for p in reversed(paragraphs[:refs]) if p.style.name.startswith("Heading")),None)
-   if last:
+   headings=[p for p in paragraphs[:refs] if p.style.name.startswith("Heading")]
+   decision=decision_index([p.text for p in headings])
+   if decision is not None:
+    last=headings[decision]
     try:
      marker=w.Content.Duplicate
      if marker.Find.Execute(FindText=last.text[:150],Forward=True,Wrap=0,MatchWildcards=False,Format=False):
       final=w.Range(marker.End,w.Content.End)
-      boundary=metadata[0].text[:70] if metadata else "References"
+      boundary=(headings[decision+1].text[:70] if decision+1<len(headings)
+                else metadata[0].text[:70] if metadata else "References")
       if final.Find.Execute(FindText=boundary,Forward=True,Wrap=0,MatchCase=True,MatchWildcards=False,Format=False):
        decision_pages=[page_at(marker.Start),page_at(max(marker.Start,final.Start-2))]
     except pywintypes.com_error:

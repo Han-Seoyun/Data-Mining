@@ -147,8 +147,11 @@ def check_author_inputs():
     from compose import REPORT_TITLE
     generation_record.entries()
     shared=(author_instructions(),caption_contract(),solar.MODEL,FINAL,*display_types,
+            "FIG priority_interactions ", "experiment/tables/priority_interactions.csv",
+            "data/neuro_comparison/study_extract.csv", "data/neuro_comparison/bayley_table2.json",
+            "INTERACTION AND SOURCE CHECK", "experiment/tables/priority_bliss_screen.csv",
             "agent and model record", REPORT_TITLE, "disease_unique_entrez", "one_side_missing",
-            "one compact paragraph in the closing section", "experiment/tables/priority_network_edges.csv",
+            "Experimental Challenges and Improvements", "experiment/tables/priority_network_edges.csv",
             "edge_id", "source_identifier", "target_identifier", "line_style", "species", "condition",
             "reasoning_effort="+solar.EFFORT,"512K","Locked checks from CSV:")
     sizes={}

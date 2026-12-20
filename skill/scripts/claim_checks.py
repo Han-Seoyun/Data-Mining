@@ -47,6 +47,15 @@ MESSAGES = frozenset({
 })
 
 
+CITATION_CONTEXT = {
+    "aop events": (29, "Cite the AOP 442 event count or event sequence with [29]. Keep [24] only when describing the saved-extract question or row inventory."),
+    "fixed cohort": (26, "Cite the same-12-pair fixed cohort and source-exclusion comparison with [26]."),
+    "matched aids": (28, "Cite the 57-to-48 matched-AID filtering result with [28]."),
+    "string mapping": (30, "Cite the exact STRING mapping result of 44 human proteins with [30]."),
+    "nr3c1 omission": (27, "Cite the NR3C1 omission result, 9 to 3 common-gene mental terms, with [27]."),
+}
+
+
 def _sentences(text: str) -> list[str]:
     protected = re.sub(r"\bet al\.", "et al§", text, flags=re.I)
     return [part.strip().replace("§", ".") for part in
@@ -71,6 +80,39 @@ def _swapped_omission(text: str) -> bool:
     omission=rf"(?:without|omitting|after removing|excluding|dropping)\s+{db}\b"
     return (_has(text, rf"\b{omission}\b.{{0,60}}\b(?:left|leaves|retained|had|scored|has|yielded) (?:it (?:at|with) )?{wrong} (?:total )?nodes\b")
             or _has(text, rf"\b{wrong} (?:total )?nodes {omission}"))
+
+
+def citation_context_advice(text: str) -> list[str]:
+    """Flag missing source numbers for high-risk, result-specific statements.
+
+    These findings are deliberately advisory.  They direct a bounded Solar
+    correction but never suppress a DOCX when the prose is otherwise usable.
+    A caption or adjacent paragraph cannot supply a citation for the current
+    sentence.
+    """
+    result: list[str] = []
+    for sentence in _sentences(text.replace("−", "-")):
+        clean = sentence.replace("–", "-").replace("‑", "-")
+        refs = {int(number) for number in re.findall(r"\[(\d+)\]", sentence)}
+        checks = (
+            ("aop events", _has(clean, r"\b(?:7|seven)\s+(?:curated\s+)?events?\b.{0,55}\bAOP(?:-Wiki)?\s*442\b|"
+                                      r"\bAOP(?:-Wiki)?\s*442\b.{0,55}\b(?:7|seven)\s+(?:curated\s+)?events?\b")),
+            ("fixed cohort", _has(clean, r"\b(?:same|fixed|common)\s+(?:set\s+of\s+)?12\s+(?:evaluable\s+)?pairs?\b|"
+                                        r"\b12\s+(?:evaluable\s+)?pairs?\b.{0,35}\b(?:all four|source[- ]exclusion|screen|scenario)")),
+            ("matched aids", _has(clean, r"\b57\b.{0,55}\bAIDs?\b.{0,32}\b48\b|"
+                                        r"\b57\b.{0,45}\b48\b.{0,25}\bAIDs?\b|"
+                                       r"\b57\s*(?:to|->|→)\s*48\s+AIDs?\b|"
+                                       r"\bAIDs?\b.{0,25}\b57\b.{0,45}\b48\b")),
+            ("string mapping", _has(clean, r"\b44(?:/46)?\s+(?:exact(?:ly)?\s+matched\s+)?human\s+proteins?\b|"
+                                         r"\bSTRING\b.{0,55}\b44/46\b")),
+            ("nr3c1 omission", _has(clean, r"\bNR3C1\b.{0,75}\b(?:9|nine)\b.{0,35}\b(?:3|three)\b|"
+                                         r"\b(?:9|nine)\b.{0,35}\b(?:3|three)\b.{0,75}\bNR3C1\b")),
+        )
+        for name, applies in checks:
+            source, message = CITATION_CONTEXT[name]
+            if applies and source not in refs:
+                result.append(message)
+    return list(dict.fromkeys(result))
 
 
 def errors(text: str) -> list[str]:

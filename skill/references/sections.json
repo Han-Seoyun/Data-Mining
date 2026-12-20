@@ -232,6 +232,71 @@
       "id": "PMID 21903774",
       "label": "Elens L et al. 2011. A new functional CYP3A4 intron 6 polymorphism significantly affects tacrolimus pharmacokinetics in kidney transplant recipients. Clin Chem. doi:10.1373/clinchem.2011.165613",
       "forbidden_patterns": []
+    },
+    "43": {
+      "id": "PMID 31849651",
+      "label": "Lederer S et al. 2019. Additive Dose Response Models: Defining Synergy. Front Pharmacol. Eq. 8. doi:10.3389/fphar.2019.01384",
+      "forbidden_patterns": []
+    },
+    "44": {
+      "id": "Bliss eligibility audit",
+      "label": "Archived 48-pair screen and PubMed update. priority_bliss_screen.csv and interaction_literature_review.csv. Week 14, slide 11 illustration in priority_bliss_example.csv.",
+      "forbidden_patterns": []
+    },
+    "45": {
+      "id": "PMID 42694149",
+      "label": "Jeong HJ et al. 2026. Hydramethylnon induces synergistic toxicity of pyrethroid mixtures in human lung epithelial cells. Toxicol Res. doi:10.1007/s43188-026-00354-y",
+      "forbidden_patterns": []
+    },
+    "46": {
+      "id": "PMID 36621468",
+      "label": "Eadeh HM et al. 2023. Evaluating how occupational exposure to organophosphates and pyrethroids impacts ADHD severity in Egyptian male adolescents. Neurotoxicology. doi:10.1016/j.neuro.2023.01.001",
+      "forbidden_patterns": []
+    },
+    "47": {
+      "id": "PMID 29190557",
+      "label": "Freire C et al. 2018. Prenatal co-exposure to neurotoxic metals and neurodevelopment in preschool children: The Environment and Childhood (INMA) Project. Sci Total Environ. doi:10.1016/j.scitotenv.2017.11.273",
+      "forbidden_patterns": []
+    },
+    "48": {
+      "id": "PMID 25688004",
+      "label": "Romero A et al. 2015. Evidence for dose-additive effects of a type II pyrethroid mixture. In vitro assessment. Environ Res. doi:10.1016/j.envres.2015.02.008",
+      "forbidden_patterns": []
+    },
+    "49": {
+      "id": "PMID 32738377",
+      "label": "Cheng L et al. 2020. Assessing the combined toxicity effects of three neonicotinoid pesticide mixtures on human neuroblastoma SK-N-SH and lepidopteran Sf-9 cells. Food Chem Toxicol. doi:10.1016/j.fct.2020.111632",
+      "forbidden_patterns": []
+    },
+    "50": {
+      "id": "Neurotoxicity comparison audit",
+      "label": "Seven-study crosswalk to 48 pairs. priority_interactions.csv, study_extract.csv and archive_review.csv. PubMed screening log in data/neuro_comparison/requests.json.",
+      "forbidden_patterns": []
+    },
+    "51": {
+      "id": "PMID 21885384",
+      "label": "Claus Henn B et al. 2012. Associations of early childhood manganese and lead coexposure with neurodevelopment. Environ Health Perspect. doi:10.1289/ehp.1003300",
+      "forbidden_patterns": []
+    },
+    "52": {
+      "id": "PMID 31982683",
+      "label": "Hinojosa MG et al. 2020. In vitro assessment of the combination of cylindrospermopsin and the organophosphate chlorpyrifos on the human neuroblastoma SH-SY5Y cell line. Ecotoxicol Environ Saf. doi:10.1016/j.ecoenv.2020.110222",
+      "forbidden_patterns": []
+    },
+    "53": {
+      "id": "PMID 23460558",
+      "label": "Piner P and Üner N. 2014. Neurotoxic effects of lambda-cyhalothrin modulated by piperonyl butoxide in the brain of Oreochromis niloticus. Environ Toxicol. doi:10.1002/tox.21858",
+      "forbidden_patterns": []
+    },
+    "54": {
+      "id": "PMID 2547381",
+      "label": "Ishikawa Y et al. 1989. Modification by pyrethroids and DDT of phosphorylation activities of rat brain sodium channel. Biochem Pharmacol. doi:10.1016/0006-2952(89)90088-9",
+      "forbidden_patterns": []
+    },
+    "55": {
+      "id": "PMID 35296421",
+      "label": "Singh S et al. 2022. Advances and future prospects of pyrethroids: Toxicity and microbial degradation. Sci Total Environ. doi:10.1016/j.scitotenv.2022.154561",
+      "forbidden_patterns": []
     }
   }
 }

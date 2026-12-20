@@ -13,6 +13,7 @@ from display_layout import accent, add_caption, add_picture, add_table, ink, lay
 from compose import charts, sha, tables
 from manuscript import assemble, display_caption, display_key
 import generation_record
+from closing_sections import event_decision, is_improvements
 
 
 job = Path(sys.argv[1]).resolve()
@@ -139,8 +140,9 @@ def flush_table():
 
 
 # A short closing decision reads as one unit. Leave longer sections free to flow.
-heading_positions=[i for i,e in enumerate(lines) if e[0]=="H" and e[1].strip().lower()!="references"]
-last_heading=heading_positions[-1] if heading_positions else len(lines)
+last_heading=event_decision(lines)
+if last_heading is None:
+    last_heading=len(lines)
 end=next((i for i in range(last_heading+1,len(lines)) if lines[i][0] in ("H","RECORD")),len(lines))
 closing=lines[last_heading+1:end]
 short_close=bool(closing) and all(b[0]=="P" for b in closing) and sum(len(b[1]) for b in closing)<1050
@@ -168,7 +170,9 @@ for position,parts in enumerate(lines):
                  keep=lead or (decision_line and position+1 < end))
         # Long body paragraphs may flow with widow/orphan protection. Keep
         # the start of the interpretation attached to the preceding caption.
-        if len(text)>225 and not decision_line:
+        reflection = (position > 0 and lines[position-1][0] == "H"
+                      and is_improvements(lines[position-1][1]) and len(text)<1050)
+        if len(text)>225 and not decision_line and not reflection:
             p.paragraph_format.keep_together = False
     elif kind == "H":
         section_count += 1

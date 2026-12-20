@@ -1,0 +1,49 @@
+pair_index,a,b,targeted_query,pubmed_ids,archive_screened,archive_hits,archive_retrieved_after_pagination,extra_records_assessed,registry_common_trials,matched_neural_aids,aid_ids,registry_ids,context_records,eligible_triplets,effect_a,effect_b,joint_effect,expected,delta,direction,reason
+1,Permethrin,Prallethrin,alternative,10966511|11137321|15018801|15538961|18790476|21410986|29872983|35296421|35457694|37921904,27,27,27,0,0,32,2284008|2284009|2284013|2284014|2284015|2284016|2284017|2284018|2284019|2284020|2284021|2284022|2284024|2284026|2284027|2284031|2284032|2284040|2284042|2284043|2284044|2284045|2284046|2284047|2284048|2284049|2284051|2284052|2284053|2284054|2284091|2284093,,,0,,,,,,not estimable,Only separate activity calls at shared neural AIDs.
+2,Pyrethrins,페퍼민트오일,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+3,Prallethrin,Sorbitan monooleate,,,1,1,1,0,0,15,2284008|2284009|2284013|2284014|2284015|2284016|2284017|2284018|2284019|2284020|2284021|2284022|2284024|2284026|2284027,,,0,,,,,,not estimable,Only separate activity calls at shared neural AIDs.
+4,Piperonyl butoxide,Pyrethrins,surveillance,16180930|23768029|28266704|35371269|41719004|8126750,100,159,159,10,1,0,,NCT07191457|NCT01803581|NCT03617926,CDC MMWR 49(22) 2000|NCT03617926,0,,,,,,not estimable,No exposed population denominator or single-agent comparator; other ingredients possible Local outcome only; historical formulation uncertain
+5,Prallethrin,d-Phenothrin,,,39,39,39,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+6,Cyphenothrin,Imiprothrin,,,21,21,21,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+7,Piperonyl butoxide,Prallethrin,lead,21410986|35296421|37921904,12,12,12,0,0,17,2284031|2284032|2284040|2284042|2284043|2284044|2284045|2284046|2284047|2284048|2284049|2284051|2284052|2284053|2284054|2284091|2284093,,,0,,,,,,not estimable,Only separate activity calls at shared neural AIDs.
+8,Deltamethrin,Piperonyl butoxide,,,100,329,329,27,2,17,2284031|2284032|2284040|2284042|2284043|2284044|2284045|2284046|2284047|2284048|2284049|2284051|2284052|2284053|2284054|2284091|2284093,NCT04157894|NCT04566510,PMC9893672 Table 4,0,,,,,,not estimable,Event totals are not participant denominators; no PBO-only arm
+9,Imiprothrin,Zeta-Cypermethrin,,,18,18,18,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+10,Lambda-cyhalothrin,Piperonyl butoxide,,,68,68,68,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+11,Polyethylene glycol monostearate,Prallethrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+12,(Z)-9-octadecenoic acid,Transfluthrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+13,"(Z)-α-9-Octadecenyl-ω-hydroxypoly(oxy-1,2-ethanediyl)",Zeta-Cypermethrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+14,"Alcohols, C12-14, ethoxylated",Zeta-Cypermethrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+15,"Benzenesulfonic acid, mono-C7-17-alkyl derivs., calcium salts",Metofluthrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+16,Bifenthrin,Ethoxylated castor oil,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+17,Bifenthrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+18,Bifenthrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+19,Bis(2-ethylhexyl) maleate,d-Phenothrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+20,Calcium dodecylbenzenesulfonate,Lambda-cyhalothrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+21,Calcium dodecylbenzenesulfonate,Zeta-Cypermethrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+22,Calcium dodecylbenzenesulfonate,d-Phenothrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+23,Deltamethrin,Ethoxylated castor oil,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+24,Deltamethrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+25,Deltamethrin,Polyoxyethylene octylphenylether,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+26,Deltamethrin,"Polyoxyethylene(1,1,3,3-tetramethylbutyl) phenyl ether",,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+27,Deltamethrin,Sodium dodecyl sulfate,,,15,15,15,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+28,Deltamethrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+29,Ethoxylated castor oil,Lambda-cyhalothrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+30,Ethoxylated castor oil,Permethrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+31,Ethoxylated castor oil,Zeta-Cypermethrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+32,Ethoxylated castor oil,d-Phenothrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+33,Ethoxylated propoxylated alcohols (C=8-18),Metofluthrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+34,Ethylene oxide/Propylene oxide copolymer (Polyalkylene oxide block copolymer),Permethrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+35,Lambda-cyhalothrin,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+36,Lambda-cyhalothrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+37,Permethrin,Polyoxyethylene Sorbitan Trioleate,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+38,Permethrin,Polyoxyethylene sorbitan monooleate,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+39,Piperonyl butoxide,Sorbitan monooleate,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+40,Polyethylene glycol monostearate,d-Phenothrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+41,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",Zeta-Cypermethrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+42,"Polyethylene glycol(1,1,3,3-tetramethylbutyl)phenyl phosphate",d-Phenothrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+43,Polyethylene glycolmono (tristyrylphenyl) ether,d-Phenothrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+44,Polyoxyethylene sorbitan monooleate,Zeta-Cypermethrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+45,Pyrethrins,Sorbitan monooleate,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+46,Pyrethrins,"α-Hydro-ω-hydroxypoly(oxy-1,2-ethanediyl)",,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+47,Sorbitan monooleate,d-Phenothrin,,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.
+48,d-Phenothrin,"α-Dodecyl-ω-hydroxy-poly(oxy-1,2-ethanediyl)",,,0,0,0,0,0,0,,,,0,,,,,,not estimable,No shared neural AID in this single-substance extract.

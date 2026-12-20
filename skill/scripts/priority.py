@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT/'experiment'
 LOCK = EXP/'provenance/priority.json'
-SCRIPTS = ['recheck_nodes','priority_assays','priority_string','priority_network','priority_ranks','nhanes_product_modifiers','human_priority','priority_panels','visual_comparisons']
+SCRIPTS = ['recheck_nodes','priority_assays','priority_string','priority_network','bliss_screen','neuro_comparison','priority_ranks','nhanes_product_modifiers','human_priority','priority_panels','visual_comparisons']
 FIGURES = {
     'priority_coverage': ('visual_comparisons','Identifier matches and the scope of human assay evidence',
                           'The first four joins have different denominators. The 547 single-substance SID × AID rows include repeated identifiers.',
@@ -25,10 +25,13 @@ FIGURES = {
                        'recheck_node_sensitivity recheck_coverage recheck_hub_impact'),
     'priority_network': ('priority_network','PBO–prallethrin evidence map and curated AOP sequence',
                          'Solid lines are observed, curated or computed evidence; dashed lines are inferred hypotheses. Edge IDs E01–E10 resolve to identifiers, species and conditions in priority_network_edges.csv. The AOP IDs are a curated event sequence. ChEMBL activities 5066653 and 17706609 measure different endpoints.',
-                         'priority_network_edges priority_network_summary priority_event_audit data/pubchem_aop442_neuro_assays.csv priority_matched_assays expanded_edges expanded_paths chemical_target_evidence_edges data/aop442_key_event_chain.csv data/chembl_human_target_activities.csv data/pubextra_active_targets.csv'),
-    'priority_assays': ('priority_panels','Shared assay IDs and rat neuronal responses',
-                        'AID counts and the rat-cell activity classes use separate denominators. All records are single-agent; no mixture treatment was measured.',
-                        'priority_assay_sensitivity priority_event_audit'),
+                         'priority_network_edges priority_network_summary priority_event_audit data/pubchem_aop442_neuro_assays.csv priority_matched_assays expanded_edges expanded_paths chemical_target_evidence_edges data/aop442_key_event_chain.csv data/chembl_human_target_activities.csv data/pubextra_active_targets.csv data/interaction/P08684.json data/interaction/activity_17706609.json data/interaction/activity_5066653.json'),
+    'priority_assays': ('priority_panels','Single-agent assays and the Bliss reference',
+                        'AID counts and the rat-cell activity classes use separate denominators. A and B show separate single-agent tests. C illustrates Bliss with hypothetical inputs only [43]. No comparable triplet in the archived 48-pair screen [44].',
+                        'priority_assay_sensitivity priority_event_audit priority_bliss_screen priority_bliss_example interaction_literature_review data/interaction/requests.json data/papers48_review.csv data/trials48_pair_screen.csv data/pair_human_review.csv'),
+    'priority_interactions': ('priority_panels','Neurotoxicity findings across seven studies',
+                              'Different nulls. Human associations, cell-line mixture responses and pair identity are separate comparisons. No Bliss labels transfer.',
+                              'priority_interactions priority_bliss_screen recheck_node_sensitivity data/neuro_comparison/study_extract.csv data/neuro_comparison/bayley_table2.json data/neuro_comparison/archive_review.csv data/neuro_comparison/bibliography.json data/neuro_comparison/requests.json'),
     'priority_sensitivity': ('priority_panels','How evidence filters and gene pools change the results',
                              'Separate STRING functional and physical queries. Bold 46/133 is primary; project-background rows are sensitivity analyses.',
                              'priority_string priority_pathway_summary'),
@@ -40,7 +43,7 @@ FIGURES = {
                        'priority_human priority_human_geo priority_pgx audit_pair_diseases h5_nhanes_modifiers nhanes_product_modifiers data/pair_human_review.csv data/priority_pgx/sources.csv'),
 }
 OUTPUTS = ['priority_survey'] + ['recheck_'+k for k in 'node_sensitivity hub_impact source_support coverage decision'.split()]
-OUTPUTS += ['nhanes_product_modifiers']
+OUTPUTS += ['nhanes_product_modifiers','priority_bliss_screen','priority_bliss_example','priority_interactions']
 OUTPUTS += ['priority_'+k for k in 'network_edges network_summary event_audit matched_assays assay_sensitivity pathways pathway_summary human human_geo pgx string string_mapping'.split()]
 
 
@@ -52,14 +55,16 @@ def manifest():
     inputs = [ROOT/'data'/f for f in (
         'expanded_uniprot ctd_neuro_mental_gene_disease chemical_inventory pubextra_active_targets '
         'chembl_human_target_activities pubchem_aop442_neuro_assays aop442_key_event_chain pair_human_review papers48_review '
-        'trials48_pair_screen ctd_human_chemical_gene_interactions human_neurotox_gene_priority pubextra_edges'
+        'trials48_pair_screen trials48_shared_studies ctd_human_chemical_gene_interactions human_neurotox_gene_priority pubextra_edges'
     ).replace('  ',' ').split()]
     inputs = [p.with_suffix('.csv') for p in inputs]
     inputs += [ROOT/'data/human/nhanes_2013_adults.csv', ROOT/'data/human/joint/tcpyr.csv']
-    for folder in ['priority_pgx','priority_string','priority_string/resolved','h5','net5']:
+    inputs += [ROOT/'skill/scripts/collection/collect_interaction.py', EXP/'tables/interaction_literature_review.csv']
+    inputs += [ROOT/'skill/scripts/collection/collect_neuro_comparison.py', ROOT/'data/papers48_screen.csv']
+    for folder in ['neuro_comparison','interaction','priority_pgx','priority_string','priority_string/resolved','h5','net5']:
         inputs.extend(p for p in sorted((ROOT/'data'/folder).glob('*')) if p.is_file() and not p.name.startswith('.'))
     inputs += [EXP/'tables'/(k+'.csv') for k in (
-        'network48 expanded_edges expanded_paths audit5_ranking week14_nodes chemical_target_evidence_edges '
+        'network48 expanded_edges expanded_paths audit5_ranking audit5_literature audit5_screen week14_nodes chemical_target_evidence_edges '
         'audit_pair_diseases audit5_labels audit5_visits h5_nhanes_modifiers h5_geo_set_results '
         'pubchem_assay_context_counts join_audit h5_nhanes_validation joint_markers').split()]
     inputs += [ROOT/'skill/scripts/analysis'/(k+'.py') for k in SCRIPTS+['net5_analyze','h5_analyze','collect_priority_pgx','collect_priority_string']]
@@ -131,6 +136,14 @@ def facts():
     if (len(events)!=19 or len(kept)!=17 or tuple(counts.values())!=(2,10,5,0)
         or any(r['species']!='Rattus norvegicus' or r['event_id']!='1983' for r in events)):
         raise ValueError('Check rat MEA comparison and non-neural controls')
+    cohort = rows('priority_bliss_screen')
+    examples = rows('priority_bliss_example')
+    if (len(cohort)!=48 or len({(r['a'],r['b']) for r in cohort})!=48
+            or any(r['direction']!='not estimable' or r['eligible_triplets']!='0'
+                   or any(r[k] for k in ('effect_a','effect_b','joint_effect','expected','delta')) for r in cohort)
+            or [float(r['delta']) for r in examples]!=[-.18,0,.17]
+            or any(r['scope']!='teaching example only' or float(r['expected'])!=.58 for r in examples)):
+        raise ValueError("Recheck method example and actual matched-response eligibility")
     network_edges = rows('priority_network_edges')
     expected_ids = {f'E{i:02d}' for i in range(1,11)}
     styles = {'database-recorded': ('solid','observed-or-curated record'),
@@ -171,6 +184,9 @@ def facts():
                              for r in rows('priority_assay_sensitivity') if r['nodes_rank'] in ('1/9','2/9')],
         'lead assay [28]':'57 same human-target PubChem AIDs, 48 AIDs after filters, 31 genes + 14 terms = 45 nodes, rank 1/9. Separate single-agent records.',
         'lead example [28] [27]':'AID 2283374, CIDs 5794 and 9839306, SLC6A3 Entrez 6531. Separate CTD disease edge to schizophrenia D012559, PMID 16762269.',
+        'Bliss eligibility [44]':dict(scope='48 pairs in the archived extracts only. No complete same-endpoint single/single/joint fractional response set. No type assigned.',
+            targeted=[{k:r[k] for k in ('a','b','targeted_query','reason','eligible_triplets')} for r in cohort if r['targeted_query']],
+            illustration_only_method_43=examples),
         'network edge register [26] [27] [28] [29]':network_edges,
         'lead AOP [29]':dict(scope='PBO + prallethrin only, priority_assays. KE 1983 keyword matches in rat cells only. Separate assay calls, direction unknown. 19 paired AIDs before removing 2 cytotoxicity readouts.',retained=counts),
         'lead STRING [30]':[{k:r[k] for k in ('network','channel_filter','mapped','edges')} for r in string],

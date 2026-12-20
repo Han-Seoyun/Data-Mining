@@ -52,7 +52,7 @@ class ReliabilityTests(unittest.TestCase):
     def test_unknown_citation_is_rejected_and_registry_is_contiguous(self):
         registry=compose.source_registry()
         self.assertEqual(sorted(registry),list(range(1,max(registry)+1)))
-        self.assertEqual(max(registry),42)
+        self.assertEqual(max(registry),55)
         with self.assertRaisesRegex(ValueError,'Unknown source citation'):
             compose.parse('[["P","Unsupported [99]."]]','section-1')
 

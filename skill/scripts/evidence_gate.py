@@ -3,6 +3,7 @@ import re
 import json
 from pathlib import Path
 import science08
+from closing_sections import plan_decision, is_improvements
 import claim_checks
 
 # Each protected assertion needs its own source, including in the overview and captions.
@@ -107,7 +108,7 @@ RULES = [
      claim_checks.Critical("Human synergy and psychiatric causation remain untested. Use surveillance priority.")),
 ]
 FINAL = """FINAL_DECISION_REQUIRED_V1
-Include one compact paragraph in the closing section on the attempted comparison, error, correction and verified consequence. For example, connect the changing eligibility problem to the fixed set of 12 pairs and the effect on ranking [26]. This belongs in the final section even when the corrections table appears earlier. Give each decision in its own short declarative sentence. Explicitly name PBO + prallethrin as the full common-node leader for molecular follow-up [26]. Give the separate PBO + pyrethrins symptom surveillance priority [23] [2] or [23] [10]. Explain why human synergy remains unresolved. A single equivalent uncertainty statement about human joint effects anywhere in this section is sufficient. Do not append another summary. Do not combine the two pairs in a single sentence. Name permethrin + prallethrin as the leader after excluding both EPA and PubChem together [26].
+Use Conclusion for the scientific decisions. Reserve the attempt, error, correction and verified consequence for the separate section Experimental Challenges and Improvements immediately following Conclusion. Give each decision in its own short declarative sentence. Explicitly name PBO + prallethrin as the full common-node leader for molecular follow-up [26]. Give the separate PBO + pyrethrins symptom surveillance priority [23] [2] or [23] [10]. Explain why human synergy remains unresolved. A single equivalent uncertainty statement about human joint effects anywhere in this section is sufficient. Do not append another summary. Do not combine the two pairs in a single sentence. Name permethrin + prallethrin as the leader after excluding both EPA and PubChem together [26].
 
 Before returning JSON, perform a sentence-level citation preflight. Every quantitative result, database result and study observation must carry its own bracketed source before that sentence's final punctuation. A citation in the next sentence, at the end of a later clause, in a table caption or in an adjacent paragraph does not support an earlier sentence. Check every caption by the same rule. Keep these mandatory evidence statements somewhere outside the conclusion: NR3C1 omission reduces common-gene mental terms from 9 to 3 [27]; GSE53987 uses a 20,848-gene BH family [32]; NHANES Product uses N=1,640 and Detected uses N=1,448 [33]."""
 GUIDE = """AUTHORING_AND_CITATION_PREFLIGHT_V2
@@ -116,7 +117,7 @@ Write concise declarative sentences in connected paragraphs. Give each paragraph
 
 Machine validation applies to prose and captions. Place bracketed citations before the final punctuation in the same sentence as each protected result. Never borrow a citation from the next sentence, a later sentence, an adjacent table, or another claim in the paragraph. Split sentences that combine different studies or sources. Use [20] for South India, [16] for bed nets, [17] for RID visits, [2] for 34/94, [10] for 31/407, [23] for inventory, [27] for NR3C1 omission, [28] for assay filtering, PBO potency and AID 2283374, [29] for AOP and neural readouts, [30] for STRING, [31] for every KEGG or Reactome result, [32] for every GEO result and denominator, [33] for every survey sample size and estimate, [34] for ClinPGx results and [42] for tacrolimus. Cite [24] for the database-question and correction-process displays, but add the scientific source in the same sentence when that process description repeats a protected scientific value.
 
-Use exact rounded values below. When reporting inventory significance give p=0.0001984 and BH q=0.125 in the same sentence. Place both counts and [27] in the sentence describing how NR3C1 omission reduces common-gene mental terms from 9 to 3. Keep molecular selection [26] separate from surveillance [23] [2]. Summarize the two choices in the overview and reserve the final synthesis for the closing section."""
+Use exact rounded values below. When reporting inventory significance give p=0.0001984 and BH q=0.125 in the same sentence. Place both counts and [27] in the sentence describing how NR3C1 omission reduces common-gene mental terms from 9 to 3. Keep molecular selection [26] separate from surveillance [23] [2]. Summarize the two choices in the overview and reserve the final synthesis for Conclusion."""
 
 CHECK_MESSAGES = ['Report p=0.0001984 and BH q=0.125 together [23].',
     'Give both counts for omission of NR3C1: 9 to 3 terms [27].',
@@ -291,7 +292,8 @@ def review_manuscript(job, plan, sections):
     for t in texts:
         if re.search(r"\bthree databases\b",t,re.I) and all(re.search(r"\b"+db+r"\b",t,re.I) for db in ("CTD","ChEMBL","EPA","PubChem")):
             raise ValueError("Check the source count: CTD, ChEMBL, EPA and PubChem are four sources.")
-    validate_decision(sections[-1])
+    idx = plan_decision(plan, sections)
+    validate_decision(sections[idx] if idx is not None else [])
     missing=missing_anchors(plan,sections)
     if missing:
         raise ValueError("Missing required evidence: "+str(missing))
@@ -378,27 +380,31 @@ def missing_anchors(plan,sections):
                 displays.add(block[1])
     sentences = [s for t in texts for s in re.split(r"(?<=[.!?])\s+",t)]
     missing = {}
+    idx = plan_decision(plan, sections)
+    decision = sections[idx] if idx is not None else []
+    reflection = next((items for spec, items in zip(plan.get("sections", []), sections)
+                       if is_improvements(spec.get("heading", ""))), decision)
     if "priority_ranks" in displays:
         prose = [*plan["overview"], *(b[1] for items in sections for b in items if b[0]=="P")]
         if not node_rule(prose):
             missing["node rule"] = ("Next to the ranking interpretation, explain the follow-up rule [26]. "
                 "Sum distinct shared Entrez genes and distinct psychiatric MeSH IDs reached through those genes. "
                 "Rank larger totals first, allow ties and distinguish missing data from zero. The score measures overlap.")
-        if not any(closing_correction(b[1]) for b in sections[-1] if b[0]=="P"):
-            missing["closing correction"] = ("Insert one compact paragraph in the closing section before its decision. "
+        if not any(closing_correction(b[1]) for b in reflection if b[0]=="P"):
+            missing["closing correction"] = ("Supply a single paragraph under Experimental Challenges and Improvements after Conclusion. "
                 "Give the attempted comparison, error, correction and verified consequence. Explain changing eligibility, "
                 "holding the same 12 pairs fixed and what this resolves about the ranking [26]. Cite each result. "
                 "Keep the existing decisions and avoid repeating the counterexample.")
     for name,(pattern,source,alternatives,description) in ANCHORS.items():
         if name=="reduced leader" and "priority_ranks" in displays:
             # The plot shows ranks, but the scientific decision needs an explicit counterexample.
-            closing=[s for block in sections[-1] if block[0]=="P" for s in science08.sentences(block[1])]
+            closing=[s for block in decision if block[0]=="P" for s in science08.sentences(block[1])]
             if not any("[26]" in s and re.search(pattern,s,re.I) and
                        (("epa" in s.lower() and "pubchem" in s.lower()) or
                         re.search(r"\b(?:both|two|dual|joint|simultaneous|double)\b", s, re.I)) and
                        not re.search(r"\b(?:never|not|no longer)\s+(?:the |a )?(?:lead|led|rank|top|first|highest)",s,re.I)
                        for s in closing):
-                missing[name]="In the closing section, before its final paragraph: "+description
+                missing[name]="In Conclusion: "+description
             continue
         if alternatives & displays:
             continue

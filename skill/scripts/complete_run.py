@@ -234,7 +234,7 @@ def repair_for(folder):
                 ". Return a fresh complete JSON Lines manuscript. Start with the TITLE record. "
                 "Close each line independently with one square bracket. Escape quotes within strings. "
                 "Use registered keys only. No enclosing document or separators between lines. "
-                "Stop immediately after the final P record."), None
+                "Stop immediately after the final P record under Experimental Challenges and Improvements following Conclusion."), None
     spec=partial.targets(plan,sections)
     if not spec:
         # A page overflow is the only presentation failure needing Solar editing.

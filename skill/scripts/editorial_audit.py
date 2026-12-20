@@ -3,6 +3,7 @@ from pathlib import Path
 from collections import Counter
 from docx import Document
 import generation_record
+from closing_sections import decision_index
 import hashlib, json, re, sys
 
 NEG = re.compile(r'\b(?:cannot|not|no|never|neither|nor|without|lack(?:s|ed|ing)?|absent|unable)\b',re.I)
@@ -125,7 +126,9 @@ def audit(path):
     interpretation=any(re.search(
         r"(?:includ|cross|span|cover)\w*\s+(?:zero|0\b)|uncertain (?:direction|sign)|(?:direction|sign) (?:remains|is) uncertain",
         t,re.I) for t in product)
-    closing = [i for i, sec, _ in body if sec == body[-1][1]]
+    decision = decision_index(list(headings.values()))
+    decision_id = list(headings)[decision] if decision is not None else None
+    closing = [i for i, sec, _ in body if sec == decision_id]
     repeated_close = {}
     long_sentences, stacked_questions = [], []
     for i, sec, paragraph in body:

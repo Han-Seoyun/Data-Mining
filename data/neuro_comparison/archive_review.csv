@@ -1,0 +1,13 @@
+pmid,source_pair_indices,system,endpoint,evidence_role,decision
+2547381,27,rat brain,sodium channel phosphorylation,method reagent,Sodium dodecyl sulfate belongs to gel electrophoresis. It is not a co-exposure.
+8126750,4,human case,neurological sequelae and brain imaging,multiple ingredients,Case with other co-exposures and no isolated binary comparison.
+12755381,4,human blood cells,immune signalling,wrong endpoint,Immune readouts and other partners. No joint neural endpoint.
+16180929,8,clinical review,pyrethroid poisoning,secondary evidence,General toxicology discussion. No primary matched three-arm contrast.
+21419823,10,rat brain homogenate,oxidative stress and acetylcholinesterase,multiple ingredients,Another active ingredient in the formulation prevents isolation of the pair.
+23460558,10,Oreochromis niloticus brain,oxidative stress and acetylcholinesterase,animal pair observation,The named pair was studied in fish. The abstract does not establish a human response or a formal Bliss departure.
+23768029,4,human case,seizures and coma,wrong ingredients,The product contained other pyrethroids. The word pyrethrin in background text is not the exposure.
+28266704,4,clinical trial,head lice clearance and local tolerability,wrong comparator,Other formulations were compared. No matched neural response for each constituent.
+28385489,8,rat PC-12,neurite outgrowth,single substances,Multiple chemicals were screened individually. Nerve growth factor is not a second insecticide.
+35296421,4|7,review,toxicity and degradation,secondary evidence,The statement about PBO and prallethrin is secondary. No primary matched human arms in this abstract.
+35371269,4,clinical review,head lice management,secondary evidence,Insecticidal mechanism discussion. No direct comparison of human neural responses.
+40795420,6|9,network and docking,respiratory toxicity,wrong endpoint,Computational targets and a different cypermethrin form do not supply joint human neural responses.

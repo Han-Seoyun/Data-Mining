@@ -1,0 +1,20 @@
+pmid,queries,review_scope,decision,reason,url
+10966511,alternative,title and abstract,ineligible,In vitro estrogen receptor activity. Endpoint mismatch.,https://pubmed.ncbi.nlm.nih.gov/10966511/
+11137321,alternative,title and abstract,ineligible,Progesterone receptor assay. Endpoint mismatch.,https://pubmed.ncbi.nlm.nih.gov/11137321/
+15018801,alternative,title and abstract,ineligible,Analytical method for pyrethroid residues. No joint clinical response.,https://pubmed.ncbi.nlm.nih.gov/15018801/
+15538961,alternative,title and abstract,ineligible,Residue analysis in biological matrices. No joint clinical response.,https://pubmed.ncbi.nlm.nih.gov/15538961/
+16180930,surveillance,title and abstract,ineligible,Poisoning overview. No isolated single and joint endpoint estimates.,https://pubmed.ncbi.nlm.nih.gov/16180930/
+18790476,alternative,title and abstract,ineligible,Environmental dust measurements. No matched human response.,https://pubmed.ncbi.nlm.nih.gov/18790476/
+21410986,lead|alternative,title and abstract,ineligible,House dust residue survey. Occurrence does not measure neural effects.,https://pubmed.ncbi.nlm.nih.gov/21410986/
+23768029,surveillance,title and abstract,ineligible,Case with PBO and two other pyrethroids. Different ingredients and no comparator.,https://pubmed.ncbi.nlm.nih.gov/23768029/
+25741385,methods,title and abstract,methods only,Independent action reference and response-based interpretation. Method only.,https://pubmed.ncbi.nlm.nih.gov/25741385/
+28266704,surveillance,title and abstract,ineligible,Head lice trial comparing formulations. No PBO-only and pyrethrins-only arms for a common neural outcome.,https://pubmed.ncbi.nlm.nih.gov/28266704/
+29872983,alternative,title and abstract,ineligible,Indoor and outdoor dust measurements. No matched neural endpoint.,https://pubmed.ncbi.nlm.nih.gov/29872983/
+31849651,methods,title and abstract,methods only,Bliss expectation on the increasing fractional-effect scale. Method only.,https://pubmed.ncbi.nlm.nih.gov/31849651/
+35296421,lead|alternative,title and abstract,ineligible,Review of degradation and toxicity. No comparable three-arm response in the abstract.,https://pubmed.ncbi.nlm.nih.gov/35296421/
+35371269,surveillance,title and abstract,ineligible,Clinical management review of head lice. No matched response set.,https://pubmed.ncbi.nlm.nih.gov/35371269/
+35457694,alternative,title and abstract,ineligible,Mixed landfill exposures. No isolated pair-specific neural effect.,https://pubmed.ncbi.nlm.nih.gov/35457694/
+37921904,lead|alternative,title and abstract,ineligible,Equine product with several active ingredients. Species and endpoint mismatch.,https://pubmed.ncbi.nlm.nih.gov/37921904/
+41719004,surveillance,title and abstract,ineligible,Clinical endocrine case and transcriptional activity. No matched neurological response.,https://pubmed.ncbi.nlm.nih.gov/41719004/
+42694149,clearance,title and abstract,ineligible,Bronchial cells and a different co-ingredient (hydramethylnon). No evidence for the PBO pair or human prallethrin clearance.,https://pubmed.ncbi.nlm.nih.gov/42694149/
+8126750,surveillance,title and abstract,ineligible,Neurological case with multiple ingredients. No isolated pair or single-agent arms.,https://pubmed.ncbi.nlm.nih.gov/8126750/

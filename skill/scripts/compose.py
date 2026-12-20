@@ -5,13 +5,14 @@ import csv, hashlib, json, os, re, shutil, subprocess, tempfile, threading
 import solar
 AUTHOR_MODEL = solar.AUTHOR
 REQUIRED_CAPTIONS = {
-    "db_questions": (24,), "analysis_corrections": (24,28),
+    "db_questions": (24,28,29), "analysis_corrections": (24,26,27,28,30),
     "priority_ranks": (26,27), "priority_network": (26,27,28,29),
     "priority_human": (27,32,33,34),
 }
 COMPARISON_CAPTIONS = {"assay_comparison": (28,), "clinical_context": (2,11,16,17,20)}
 COMPANION_CAPTIONS = {
-    "priority_assays": (28,29), "priority_sensitivity": (30,31), "priority_geo": (32,),
+    "priority_interactions": (13,46,47,48,49,50,51,52),
+    "priority_assays": (28,29,43,44), "priority_sensitivity": (30,31), "priority_geo": (32,),
 }
 here = Path(__file__).resolve().parent
 ROOT = here.parents[1]
@@ -53,7 +54,7 @@ def source_registry():
         for number,extra in ((24,'EPA assay mappings. J01–J04 including the CTD Entrez join J04 in experiment/tables/join_audit.csv. DB conditions in data/source_register.csv. D and E codes in experiment/display_sources.csv.'),
                              (26,'recheck_coverage.csv, week14_nodes.csv and week14_edges.csv. Distinct Entrez and same-gene MeSH nodes, rank with ties.'),
                              (27,'week14_edges.csv and expanded_paths.csv.'),
-                             (28,'data/chembl_human_target_activities.csv, single-protein activity 17706609.'),
+                             (28,'data/chembl_human_target_activities.csv, ChEMBL 37 activities 17706609 and 5066653, UniProt P08684 (2026_04).'),
                              (29,'priority_event_audit.csv and aop442_key_event_chain.csv.'),
                              (30,'priority_string.csv and priority_string_mapping.csv.'),(31,'Reactome membership in joint_pathways.csv.'),
                              (32,'h5_geo_set_summary.csv and h5_geo_set_results.csv.'),(33,'joint_markers.csv and priority_survey.csv.')):
@@ -365,7 +366,7 @@ def packet(section,plan=None):
     elif section=='complete':
         texts.append('Write the complete English report now as JSON Lines with one self-contained array per line. Build the results around the ordered visual plan by default. Keep each chart and its interpretation together. Trim secondary material where it repeats an answer. Use exact available keys, no duplicate displays, and end each section with prose. Use concise English. Include the decision and counterevidence. Cite each result with its own supplied source number before the period. Use only JSON, no outline or commentary.')
     elif section=='plan':
-        texts.append('Decide the structure. Return a JSON object with title, short (running title), overview (array of opening paragraphs), sections (ordered array of objects with heading and focus), and references (use References as the heading). Source identifiers and labels are fixed by sections.json and must not be regenerated. Plan where to interpret selected visuals, avoid duplicate displays and reserve the closing argument for the conclusion. The array lengths are your choice.')
+        texts.append('Decide the structure. Return a JSON object with title, short (running title), overview (array of opening paragraphs), sections (ordered array of objects with heading and focus), and references (use References as the heading). Source identifiers and labels are fixed by sections.json and must not be regenerated. Plan where to interpret selected visuals, avoid duplicate displays and finish with Conclusion followed by the separate section Experimental Challenges and Improvements. The number of earlier sections is your choice.')
     else:
         index=int(section.split('-')[1])-1
         texts+=['Approved research plan: '+json.dumps(plan,ensure_ascii=False),
@@ -377,11 +378,17 @@ def packet(section,plan=None):
     from grounding import build_facts, unit_checks
     from evidence_gate import GUIDE, FINAL, ANCHORS
     texts.extend([GUIDE, 'Locked checks from CSV: '+json.dumps({**build_facts(), **unit_checks()},ensure_ascii=False)])
-    texts.append("Integrate the checks into the relevant arguments. Cite each claim in its own sentence within a connected paragraph. These checks are neither paragraph breaks nor standalone lines. Avoid a list of repeated checks in the conclusion. Integrate the required correction and the two-source reversal there once: "+json.dumps(list(dict.fromkeys(entry[3] for entry in ANCHORS.values()))))
-    if section in ('complete','patch') or (section!='plan' and index==len(plan['sections'])-1):
+    texts.append("Integrate the checks into the relevant arguments. Cite each claim in its own sentence within a connected paragraph. These checks are neither paragraph breaks nor standalone lines. Avoid a list of repeated checks in the conclusion. Explain the two-source reversal in Conclusion. Give the correction separately in Experimental Challenges and Improvements. Evidence checks: "+json.dumps(list(dict.fromkeys(entry[3] for entry in ANCHORS.values()))))
+    from closing_sections import decision_index
+    if section in ('complete','patch') or (section!='plan' and index==decision_index(
+            [spec['heading'] for spec in plan['sections']])):
         texts.append(FINAL)
     if section=="complete":
         texts.append('Return JSON Lines directly as text. No tools. SHORT is a running title. Omit the bibliography and any source list. The renderer supplies cited records once. Keep citations in prose or captions. Use each OVERVIEW record and each ["P", text] for a connected paragraph of related sentences. Keep the comparison, counterevidence and consequence together. Break between ideas, never automatically after a period or citation. Put the interpretation directly after its figure or table, before changing topics.')
+    from interaction_rules import GUIDE as interaction_guide
+    texts.append(interaction_guide)
+    from interaction_rules import comparison_packet
+    texts.append(comparison_packet(ROOT,source_registry()))
     texts.append(read(here.parent/'references/science_contract.md'))
     texts.append(read(here.parent/'references/authoring/decision_flow.md'))
     if section != "plan":
@@ -391,8 +398,8 @@ def packet(section,plan=None):
         texts.append("For the finished document, check each required display against its FIG or TABLE type, "
                      "exact key and caption citations. Match every numeric claim to its pair, population, "
                      "denominator and source. Keep the full-screen result, the reduced-source result and the "
-                     "surveillance decision distinct. Put their synthesis in prose in the closing section. "
-                     "Retain the single closing paragraph on the attempted analysis, error, correction and result. Return no checklist. "
+                     "surveillance decision distinct. Put their synthesis under Conclusion. "
+                     "Follow Conclusion with a separate heading Experimental Challenges and Improvements and one compact paragraph on the attempted analysis, error, correction and result. Return no checklist. "
                      "In a patch, change only the authorized locations.")
     # Finish with the requested output shape, after all reference material.
     if section=="complete":
@@ -410,9 +417,13 @@ def packet(section,plan=None):
             '["P","Interpretation."]\n'
             '["TABLE","table_key","Caption with citations."]\n'
             '["P","Interpretation."]\n'
+            '["H","Conclusion"]\n'
+            '["P","Evidence-based decisions and scope."]\n'
+            '["H","Experimental Challenges and Improvements"]\n'
+            '["P","Documented attempt, specific error, corrective action and verified outcome with citations."]\n'
             'Use double-quoted JSON strings. Escape embedded quotes. No Markdown, outer array, '
             'object, comma between lines, field labels outside arrays or process commentary. '
-            'End the conclusion with a complete P record. Stop at its single closing square bracket.')
+            'Keep the last two H records exactly as shown. Finish the P record under Experimental Challenges and Improvements. Stop at its single closing square bracket.')
     return '\n\n'.join(texts)
 
 def english(value):

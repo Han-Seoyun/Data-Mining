@@ -54,7 +54,7 @@ class PairScope(unittest.TestCase):
             self.assertIn("0.378",packet)
             self.assertIn("other routes do not compensate",packet)
             self.assertLess(packet.index("FIG priority_coverage [24] —"),
-                            packet.index("TABLE db_questions [24] —"))
+                            packet.index("TABLE db_questions [24] [28] [29] —"))
 
     def test_adjacent_interpretation_never_inherits_another_pair(self):
         caption=["FIG","audit5_bridge","PBO + pyrethrins [29]."]

@@ -250,9 +250,10 @@ def figure_width(path, maximum_width=171, maximum_height=112):
 
 def figure_height_limit(key, *, compact_layout=False):
     """Return a stable height cap without changing the figure aspect ratio."""
-    normal = {"priority_network":136, "priority_geo":140, "priority_assays":108,
+    normal = {"priority_interactions":156, "priority_network":136, "priority_geo":140, "priority_assays":108,
               "priority_sensitivity":76, "priority_human":139}
     compact = {
+        "priority_interactions":152,
         "priority_network":124,
         "priority_geo":140,
         "priority_coverage":96,
@@ -266,7 +267,7 @@ def figure_height_limit(key, *, compact_layout=False):
 # Widths in mm, keyed to the source graphic. Dense interval panels retain full width.
 FIT_WIDTH = {
     "priority_coverage": 148, "network48": 142, "audit5_comparison": 128,
-    "priority_ranks": 130, "priority_network": 139, "priority_assays": 130,
+    "priority_interactions": 166, "priority_ranks": 130, "priority_network": 139, "priority_assays": 130,
     "priority_sensitivity": 149, "audit5_bridge": 131, "audit5_mental": 135,
     "priority_geo": 170, "priority_human": 170, "priority_survey": 165,
 }

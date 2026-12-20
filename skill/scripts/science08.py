@@ -165,7 +165,7 @@ def block_errors(text: str) -> list[str]:
 
 def advice(text: str) -> list[str]:
     """Return non-blocking clarity advice, kept out of the release gate."""
-    result: list[str] = []
+    result: list[str] = claim_checks.citation_context_advice(text)
     sentences = _sentences(text)
     negatives = sum(bool(re.search(r"\b(?:not|cannot|does not|did not|do not)\b", s, re.I)) for s in sentences)
     if negatives >= 3:

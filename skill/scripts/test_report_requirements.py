@@ -4,6 +4,9 @@ import compose
 import complete_run
 import evidence_gate as gate
 import partial
+import closing_sections as closing
+import manuscript
+import release_review
 from test_complete_run import sample, RULE, REPAIR
 from test_evidence_gate import CLOSE, PLAN
 
@@ -52,7 +55,7 @@ class RequiredMeaning(unittest.TestCase):
     def test_initial_and_patch_packets_deliver_rubric(self):
         for mode in ("complete","patch"):
             text=compose.packet(mode)
-            for part in ("one compact paragraph in the closing section","edge_id","source_identifier",
+            for part in ("Experimental Challenges and Improvements","edge_id","source_identifier",
                          "target_identifier","species","condition","line_style","observed","deduplicate",
                          "experiment/tables/priority_network_edges.csv"):
                 self.assertIn(part,text)
@@ -66,7 +69,55 @@ class RequiredMeaning(unittest.TestCase):
         before=f"s0.b{len(items[0])-1}"
         patch={"insert":{"fact.closing correction":{"before":before,"text":REPAIR}}}
         new_plan,new_items=partial.merge(plan,items,spec,patch)
-        self.assertEqual(new_items[0][-1],items[0][-1])
+        self.assertEqual(new_items[0],items[0])
+        self.assertEqual(new_plan["sections"][-1]["heading"],closing.IMPROVEMENTS)
+        self.assertEqual(new_items[-1],[["P",REPAIR]])
         self.assertFalse(partial.diagnostics(new_plan,new_items))
         self.assertFalse(partial.targets(new_plan,new_items))
         complete_run.validate(None,new_plan,new_items)
+
+    def test_conclusion_and_improvements_are_separate(self):
+        plan, items = complete_run.decode(sample())
+        plan["sections"][0]["heading"] = "Conclusion"
+        items[0] = [b for b in items[0] if b[-1] != REPAIR]
+        plan["sections"].append(dict(heading=closing.IMPROVEMENTS, focus="Source eligibility"))
+        items.append([["P", REPAIR]])
+        self.assertFalse(partial.targets(plan, items))
+        self.assertFalse(partial.diagnostics(plan, items))
+        events = manuscript.blocks(plan, items, preview=True)
+        self.assertEqual(events[closing.event_decision(events)], ("H", "Conclusion"))
+        pos = events.index(("H", closing.IMPROVEMENTS))
+        self.assertEqual(events[pos+1], ("P", REPAIR))
+        self.assertEqual(events[pos+2][0], "RECORD")
+        self.assertEqual(events[pos+3], ("H", "References"))
+        self.assertEqual(events.count(("H", closing.IMPROVEMENTS)), 1)
+        # An excellent reflection cannot conceal a missing decision.
+        invalid = [[["P", "The candidates were compared [26]."]], [["P", CLOSE]]]
+        issues = release_review.decision_targets(plan, invalid)
+        self.assertEqual(set(issues), {"s0.b0"})
+        self.assertEqual(closing.plan_decision({"sections":[{"heading":"Summary"},
+                         {"heading":closing.IMPROVEMENTS}]},invalid),0)
+
+    def test_intact_legacy_paragraph_moves_without_rewriting(self):
+        lead = ("H", "Conclusion")
+        decision, correction = ("P", CLOSE), ("P", REPAIR)
+        expected = [lead, decision, ("H", closing.IMPROVEMENTS), correction]
+        for events in ([lead, correction, decision], [lead, decision, correction], expected):
+            self.assertEqual(closing.arrange(events), expected)
+        for events in ([lead, decision], [lead, ("P", REPAIR+" "+CLOSE)],
+                       [lead, correction, correction, decision]):
+            self.assertEqual(closing.arrange(events), events)
+
+    def test_packet_finishes_after_improvements(self):
+        text = compose.packet("complete")
+        end = text.split("OUTPUT FORMAT")[-1]
+        self.assertLess(end.index('["H","Conclusion"]'),
+                        end.index('["H","Experimental Challenges and Improvements"]'))
+        self.assertNotIn("End the conclusion with a complete P record", text)
+        self.assertNotIn("one compact paragraph in the closing section", text)
+        self.assertNotIn("Start the closing section", text)
+        self.assertNotIn("In the last section, weigh", text)
+        self.assertNotIn("stop after the final P record of the conclusion", text)
+        plan = {"sections":[{"heading":"Conclusion"},{"heading":closing.IMPROVEMENTS}]}
+        self.assertIn("FINAL_DECISION_REQUIRED_V1", compose.packet("section-1",plan))
+        self.assertNotIn("FINAL_DECISION_REQUIRED_V1", compose.packet("section-2",plan))

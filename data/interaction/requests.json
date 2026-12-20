@@ -1,0 +1,79 @@
+[
+  {
+    "name": "lead",
+    "accessed_utc": "2026-12-20T09:24:57+00:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=prallethrin%5Btiab%5D+AND+%28%22piperonyl+butoxide%22%5Btiab%5D+OR+%22PBO%22%5Btiab%5D%29+AND+%28humans%5Bmh%5D+OR+human%2A%5Btiab%5D+OR+patient%2A%5Btiab%5D+OR+epidemiolog%2A%5Btiab%5D+OR+child%2A%5Btiab%5D%29&retmode=json&retmax=100",
+    "release": "",
+    "sha256": "bb4eb21b16f5961d8700b71278a8347cdb2e5df7cde1cfa0d83c8af2e7d53a50"
+  },
+  {
+    "name": "alternative",
+    "accessed_utc": "2026-12-20T09:24:58+00:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=prallethrin%5Btiab%5D+AND+permethrin%5Btiab%5D+AND+%28humans%5Bmh%5D+OR+human%2A%5Btiab%5D+OR+patient%2A%5Btiab%5D+OR+epidemiolog%2A%5Btiab%5D+OR+child%2A%5Btiab%5D%29&retmode=json&retmax=100",
+    "release": "",
+    "sha256": "40bc73028b774aa9767225abc792934fa5c96b10decb5497625ad622cfc6e8db"
+  },
+  {
+    "name": "surveillance",
+    "accessed_utc": "2026-12-20T09:24:59+00:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%28%22pyrethrins%22%5Btiab%5D+OR+%22pyrethrin%22%5Btiab%5D%29+AND+%28%22piperonyl+butoxide%22%5Btiab%5D+OR+%22PBO%22%5Btiab%5D%29+AND+%28humans%5Bmh%5D+OR+human%2A%5Btiab%5D+OR+patient%2A%5Btiab%5D+OR+epidemiolog%2A%5Btiab%5D+OR+child%2A%5Btiab%5D%29+AND+%28neurolog%2A%5Btiab%5D+OR+neurotoxic%2A%5Btiab%5D+OR+cognition%5Btiab%5D+OR+illness%2A%5Btiab%5D+OR+symptom%2A%5Btiab%5D+OR+poisoning%5Btiab%5D%29&retmode=json&retmax=100",
+    "release": "",
+    "sha256": "60a725cd76842e5cc367684a3f30d577d9928db41c56800935a8f796d2a6c183"
+  },
+  {
+    "name": "clearance",
+    "accessed_utc": "2026-12-20T09:25:00+00:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=prallethrin%5Btiab%5D+AND+%28CYP3A4%5Btiab%5D+OR+%22human+liver%22%5Btiab%5D+OR+%22human+metabolism%22%5Btiab%5D%29&retmode=json&retmax=100",
+    "release": "",
+    "sha256": "a5ca32f9fc727dd0b8cb648fecc950fee8d6425b63a1cb2c7ad1dbe4678a1a97"
+  },
+  {
+    "name": "methods",
+    "accessed_utc": "2026-12-20T09:25:01+00:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=31849651%5Buid%5D+OR+25741385%5Buid%5D&retmode=json&retmax=100",
+    "release": "",
+    "sha256": "ded1a4a9e94d1bc9280c73cbd1ea1397458091353093b31736439c16f5cebec8"
+  },
+  {
+    "name": "bibliography",
+    "accessed_utc": "2026-12-20T09:25:02+00:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=10966511%2C11137321%2C15018801%2C15538961%2C16180930%2C18790476%2C21410986%2C23768029%2C25741385%2C28266704%2C29872983%2C31849651%2C35296421%2C35371269%2C35457694%2C37921904%2C41719004%2C42694149%2C8126750&retmode=json",
+    "release": "",
+    "sha256": "f64fb11e90847ee479cc1ea98240fa026a59f478b891b825dbe6702d4a1ed6c1"
+  },
+  {
+    "name": "abstract review, not redistributed",
+    "accessed_utc": "2026-12-20T09:25:04+00:00",
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=10966511%2C11137321%2C15018801%2C15538961%2C16180930%2C18790476%2C21410986%2C23768029%2C25741385%2C28266704%2C29872983%2C31849651%2C35296421%2C35371269%2C35457694%2C37921904%2C41719004%2C42694149%2C8126750&retmode=xml",
+    "release": "PubMed XML",
+    "sha256": "48037abfceef5e0df3caf036780d01b069196104990cbf293943bcc08d81b878"
+  },
+  {
+    "name": "P08684",
+    "accessed_utc": "2026-12-20T09:25:06+00:00",
+    "url": "https://rest.uniprot.org/uniprotkb/P08684.json",
+    "release": "2026_04",
+    "sha256": "b32ad80d8931f1512e77427712293fa94547bdd0ddc507c329670c942b3995c0"
+  },
+  {
+    "name": "chembl_status",
+    "accessed_utc": "2026-12-20T09:25:10+00:00",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+    "release": "",
+    "sha256": "29dc1fb09487a8d2962253a4d0d92c4ded0aa0d831effab42445d0c3483d4740"
+  },
+  {
+    "name": "activity_17706609",
+    "accessed_utc": "2026-12-20T09:25:12+00:00",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/activity/17706609.json",
+    "release": "",
+    "sha256": "712802cfc3f341369efc4ccacc219f788d76658abfb172adb8a426674c5cde9e"
+  },
+  {
+    "name": "activity_5066653",
+    "accessed_utc": "2026-12-20T09:25:14+00:00",
+    "url": "https://www.ebi.ac.uk/chembl/api/data/activity/5066653.json",
+    "release": "",
+    "sha256": "286a5b99ffcc52603a8e3cc6647cad6e0e6b8a0371c85eefcbb99170129b01a1"
+  }
+]

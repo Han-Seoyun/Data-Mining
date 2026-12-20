@@ -4,6 +4,7 @@ from functools import lru_cache
 from compose import (ROOT, charts as compose_charts, records, tables, verify, read,
                      source_registry, validate_citations)
 from refine import collect
+from closing_sections import arrange, event_decision
 
 
 @lru_cache(maxsize=None)
@@ -103,8 +104,9 @@ TOPIC_BREAK = re.compile(
 
 def topic_paragraphs(events):
     """Preserve every word, claim address and citation. Do not split the decision."""
-    closing = max((i for i,e in enumerate(events) if e[0]=="H" and e[1]!="References"),
-                  default=-1)
+    closing = event_decision(events)
+    if closing is None:
+        return events
     result=[]
     for i,event in enumerate(events):
         if event[0]!="P" or i>=closing or len(event[1])<900:
@@ -156,6 +158,7 @@ def blocks(plan,sections,*,preview=False,response_model=None):
                 lines.extend(('ROW',*row) for row in data[key])
             else:
                 lines.append(('FIG',key,caption))
+    lines=arrange(lines)
     sources=source_registry()
     def cited_text(line):
         return ' '.join(line[1:]) if line[0]=='ROW' else line[-1]

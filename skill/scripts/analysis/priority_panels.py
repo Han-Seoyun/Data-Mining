@@ -1,4 +1,5 @@
 """Companion figures for existing screens. Counts use separate experimental units."""
+import json
 from pathlib import Path
 
 import matplotlib as mpl
@@ -49,35 +50,132 @@ def assays():
     order = ["both active","discordant","both inactive"]
     if not set(keep.status)<=set(order):
         raise ValueError("Unrepresented event classification")
-    fig = frame("Shared assay IDs and rat neuronal responses",4.7,
-                "Separate single-agent assay calls; no mixture treatment. The panels use different assays and denominators.")
-    fig.text(.035,.785,"A    Human-target PubChem assays",size=14,weight="bold")
-    fig.text(.965,.785,"AID counts; bar length is not response magnitude",ha="right",color=MUTED)
-    a = panel(fig,[.035,.542,.93,.212],100,2)
+    screen = read("bliss_screen")
+    illustrations = read("bliss_example").sort_values("joint_effect")
+    example = illustrations.iloc[0]
+    lead, = screen[screen.targeted_query.eq("lead")].itertuples()
+    if (lead.matched_neural_aids!=len(keep) or screen.eligible_triplets.sum()!=0
+            or screen[["effect_a","effect_b","joint_effect","expected","delta"]].notna().any().any()
+            or len(illustrations)!=3 or not illustrations.scope.eq("teaching example only").all()):
+        raise ValueError("Review the Bliss display if comparable measurements become available")
+    fig = frame("Single-agent assays and the Bliss reference",5.65,
+                "Separate single-agent assay calls. No mixture treatment. Panel A shows counts, not effect sizes.")
+    fig.text(.035,.788,"A    Human-target PubChem assays",size=14,weight="bold")
+    fig.text(.965,.788,"Retained / matched AIDs",ha="right",color=MUTED)
+    a = panel(fig,[.035,.618,.93,.155],100,2)
     scale = max(pairs.loc[p,"matched_aids"] for p in PAIRS[:2])
     for i,pair in enumerate(PAIRS[:2]):
         row=pairs.loc[pair]
         label(a,0,i,LABELS[i])
         for k,col in [("matched_aids",LIGHT),("retained_aids",TEAL)]:
-            a.barh(i,53*row[k]/scale,left=31,height=.59,color=col)
+            a.barh(i,53*row[k]/scale,left=31,height=.57,color=col)
         label(a,100,i,f"{int(row.retained_aids)} / {int(row.matched_aids)}",ha="right",weight="bold")
-    fig.text(.035,.46,"B    Rat neuronal assays for PBO + prallethrin",size=14,weight="bold")
-    fig.text(.965,.46,f"{len(keep)} of {len(events)} retained",ha="right",color=MUTED)
-    b=panel(fig,[.035,.21,.93,.206],len(keep),1)
+    fig.text(.035,.559,"B    Rat neuronal assays for PBO + prallethrin",size=14,weight="bold")
+    fig.text(.965,.559,f"{len(keep)} of {len(events)} retained",ha="right",color=MUTED)
+    b=panel(fig,[.035,.436,.93,.114],len(keep),1)
     x=0
     for status,name,col in zip(order,["Both active","Discordant","Both inactive"],[TEAL,OCHRE,NAVY]):
         n=int(keep.status.eq(status).sum())
         for j in range(n):
-            b.barh(0,.945,left=x+j+.0275,height=.48,color=col)
-        label(b,x+n/2,0,f"{n}",color="white",size=14,ha="center",weight="bold",
+            b.barh(0,.945,left=x+j+.0275,height=.62,color=col)
+        label(b,x+n/2,0,f"{n}",color="white",size=13,ha="center",weight="bold",
               bbox=dict(fc=col,ec="none",pad=1.8))
-        label(b,x+n/2,.47,name,ha="center",fontsize=11)
+        label(b,x+n/2,.62,name,ha="center",fontsize=11)
         x+=n
-    fig.text(.035,.053,
-             f"Each tile is one rat-cell AID. Excluded {len(events)-len(keep)} cytotoxicity controls. "
-             "Activity labels have no response direction.",
-             size=11,color=MUTED)
+    fig.text(.035,.347,"C    Bliss independence",size=14,weight="bold")
+    fig.text(.965,.347,"Teaching example only   •   Larger values mean greater effect",ha="right",color=MUTED,size=11.2)
+    ea,eb,e = example.effect_a, example.effect_b, example.expected
+    fig.text(.035,.283,f"Expected = A + B − A × B = {ea:.2f} + {eb:.2f} − {ea:.2f} × {eb:.2f} = {e:.2f}",
+             size=12.3,weight="bold",color=NAVY)
+    fig.text(.965,.283,"Δ = joint − expected (percentage points)",ha="right",size=10.6,color=MUTED)
+    c=fig.add_axes([.035,.118,.93,.15])
+    c.set(xlim=(0,3),ylim=(0,1))
+    c.axis("off")
+    for i,(row,ink,fc) in enumerate(zip(illustrations.itertuples(),["#225876",TEAL,OCHRE],
+                                       ["#E4EFF6",PALE,"#FBEBDC"])):
+        c.add_patch(Rectangle((i+.012,.06),.976,.88,facecolor=fc,edgecolor="none"))
+        delta=float(row.delta)*100
+        offset=f"{delta:+.0f} pp" if delta else "0 pp"
+        label(c,i+.5,.69,row.illustrative_type.capitalize(),ha="center",weight="bold",size=12.5,color=ink)
+        label(c,i+.5,.31,f"Joint {row.joint_effect:.0%}    Δ {offset}",ha="center",size=11.8)
+    fig.add_artist(Rectangle((.035,.013),.93,.084,transform=fig.transFigure,color=LIGHT,lw=0,zorder=0))
+    fig.text(.5,.055,f"Study data   |   {int(screen.eligible_triplets.sum())} of {len(screen)} pairs with comparable A, B and joint effects.   Type undetermined.",
+             ha="center",va="center",size=11.6,weight="bold")
     save(fig,"assays")
+
+def interactions():
+    frame_data = pd.read_csv(EXP.parent / "data/neuro_comparison/study_extract.csv").set_index("contrast")
+    matrix = read("interactions")
+    states = ["neither ingredient", "one ingredient", "split across studies", "same contrast"]
+    counts = matrix.overlap.value_counts().reindex(states, fill_value=0)
+    if (counts.sum() != 48 or counts.iloc[-1] or frame_data.pmid.nunique() != 7
+            or matrix.eligible_triplets.sum() or matrix.binary_experiment_pmids.notna().any()):
+        raise ValueError("Reassess study overlap and the figure interpretation")
+    bayley=json.loads((EXP.parent/"data/neuro_comparison/bayley_table2.json").read_bytes())
+    fig = frame("Neurotoxicity findings across seven studies", 9.15,
+                "Cohort associations and cell responses use different comparison models.")
+    fig.text(.035,.874,"A    Childhood development and co-exposure to lead and manganese",
+             size=14,weight="bold")
+    fig.text(.035,.838,"Difference in lead slopes at high vs midrange manganese   •   Bayley scores by age at blood draw [51]",
+             size=10.9,color=MUTED)
+    ax=fig.add_axes([.387,.671,.304,.15])
+    ax.set(xlim=(-2.4,.87), ylim=(-.5,3.5), yticks=[], xticks=[-2,-1,0])
+    ax.spines[:].set_visible(False)
+    ax.tick_params(length=0,labelsize=11,colors=MUTED,pad=0)
+    ax.axvline(0,color=MUTED,lw=1)
+    for idx,r in enumerate(bayley["adjusted_high_Mn_by_lead"]):
+        ypos=.671+.15*(3.5-idx)/4
+        short=r["month"]==12
+        colour=TEAL if short else "#45618A"
+        fig.text(.035,ypos,"Mental" if r["endpoint"]=="MDI" else "Psychomotor",va="center",size=11.9)
+        fig.text(.205,ypos,f"{r['month']} mo  (n={r['n']})",va="center",size=11.3,color=colour)
+        beta,lo,hi=r["beta"],r["ci_low"],r["ci_high"]
+        ax.errorbar(beta,3-idx,xerr=[[beta-lo],[hi-beta]],fmt="o" if short else "s",
+                    ms=7,color=colour,capsize=3,lw=2.4)
+        text=f"{beta:.2f}  ({lo:.2f}, {hi:.2f})".replace("-","−")
+        fig.text(.965,ypos,text,va="center",ha="right",weight="bold",size=11.9,color=colour)
+    fig.text(.035,.63,"Adjusted β in points per µg/dL lead (95% CI)   •   Lower scores are adverse. Samples overlap.",
+             size=11,color=MUTED)
+    fig.text(.035,.582,"B    What did each study compare?",size=14,weight="bold")
+    fig.text(.965,.582,"Reported findings within each model",ha="right",color=MUTED,size=11.5)
+    entries=[
+        ("H1","Prenatal PBO","36-month development","Lower scores with PBO",NAVY),
+        ("H2","Pesticide biomarkers","ADHD symptoms","No interaction detected",NAVY),
+        ("H3","Arsenic + lead","Child cognition","Synergistic association",OCHRE),
+        ("H4","Manganese + mercury","Child development","Antagonistic association","#36528A"),
+        ("C1","Six pyrethroids","SH-SY5Y¹  •  oxidative stress","Fits dose addition",TEAL),
+        ("C3","Neonicotinoid pair","SK-N-SH  •  cell growth","Synergy and antagonism²",OCHRE),
+        ("C5","Cyanotoxin + insecticide","SH-SY5Y  •  cytotoxicity","Antagonism","#36528A"),
+    ]
+    for i,(key,exposure,metric,finding,ink) in enumerate(entries):
+        y=.541-.043*i
+        if i in (0,4):
+            n=4 if i==0 else 3
+            fig.add_artist(Rectangle((.035,y-(n-.5)*.043),.115,n*.043-.003,transform=fig.transFigure,
+                                     fc=NAVY if i==0 else TEAL,ec="none"))
+            fig.text(.0925,y-(n-1)*.0215,"Human\ncohorts" if i==0 else "Human\ncell lines",
+                     color="white",ha="center",va="center",weight="bold",size=11.8)
+        if i%2==0:
+            fig.add_artist(Rectangle((.15,y-.0215),.815,.042,transform=fig.transFigure,fc="#EEF3F7",ec="none"))
+        for x,t,col in ((.16,exposure,NAVY),(.45,metric,MUTED),(.957,finding,ink)):
+            fig.text(x,y,t+(f" [{int(frame_data.loc[key,'citation'])}]" if x==.16 else ""),
+                     ha="right" if x>.9 else "left",va="center",size=11.25,
+                     color=col,weight="bold" if x>.9 else "normal")
+    fig.text(.035,.231,"¹ One of three cell lines tested.   ² The same pair changed direction across the response range.",
+             size=10.8,color=MUTED)
+    fig.text(.035,.194,"C    How many project pairs shared ingredient names?",weight="bold",size=14)
+    fig.text(.965,.194,"7 studies  •  48 pairs [50]",ha="right",color=MUTED,size=11.3)
+    strip=panel(fig,[.035,.118,.93,.052],48,1)
+    offset=0
+    for n,colour in zip(counts,["#BDCCD9",TEAL,OCHRE,NAVY]):
+        for i in range(n):
+            strip.barh(0,.9,left=offset+i+.05,height=.8,color=colour)
+        offset+=n
+    for x,idx,txt,col in [(.035,0,"neither",MUTED),(.24,1,"one",TEAL),(.395,2,"only across studies",OCHRE),(.699,3,"both in one contrast",NAVY)]:
+        fig.text(x,.088,f"{counts.iloc[idx]}  {txt}",color=col,size=12.1,weight="bold")
+    fig.text(.035,.027,"Each tile represents one candidate pair. The seven studies supply no pair-specific Bliss estimate.",
+             color=NAVY,size=11.3)
+    save(fig,"interactions")
 
 def sensitivity():
     net=read("string").query("screen == 'full'").set_index(["network","channel_filter"])
@@ -220,5 +318,6 @@ def geo():
 if __name__=="__main__":
     with mpl.rc_context(STYLE):
         assays()
+        interactions()
         sensitivity()
         geo()

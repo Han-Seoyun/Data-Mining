@@ -150,8 +150,8 @@ def build() -> tuple[list[dict[str, object]], list[dict[str, object]]]:
         edge("E10", "CYP3A4\nEntrez 1576", "Prallethrin exposure\nchange", "analyst-inferred", "dashed",
              "metabolic interaction hypothesis", "Integrated interpretation", "hypothesis based on ChEMBL 17706609; unmeasured mixture endpoint",
              "Entrez 1576", "CID 9839306 internal exposure", "Homo sapiens hypothesis",
-             "matched mixture pharmacokinetics absent", "data/chembl_human_target_activities.csv", "",
-             "Requires a matched metabolism or toxicokinetic experiment."),
+             "Unmeasured. Requires CYP3A4 contribution to prallethrin clearance with no full compensation by other routes.", "data/chembl_human_target_activities.csv", "",
+             "PBO inhibition is documented in vitro. A change in internal prallethrin exposure and any neural consequence remain hypothetical."),
     ]
     summary = [
         {"scenario": "all screen sources", "evaluable_pairs": 20, "shared_genes": 46,
@@ -171,15 +171,15 @@ def draw(edges, summary):
     fig.subplots_adjust(left=.01,right=.99,bottom=.429,top=.873)
     fig.suptitle("PBO–prallethrin evidence map and curated AOP sequence",
                  x=.5,y=.974,fontsize=16,color=navy,weight="bold")
-    fig.text(.5,.897,"Separate single-agent assay records  •  Computed overlap  •  Proposed mechanisms",
+    fig.text(.5,.897,"If CYP3A4 contributes to clearance, inhibition could alter internal prallethrin exposure.",
              ha="center",color=navy,fontsize=11)
     ax.set(xlim=(0,1),ylim=(0,1))
     ax.axis("off")
     nodes = {
         "PBO\nCID 5794": (.105,.74,"#FFE3B7","PBO\nCID 5794"),
         "Prallethrin\nCID 9839306": (.105,.26,"#FFE3B7","Prallethrin\nCID 9839306"),
-        "CYP3A4\nEntrez 1576": (.47,.89,"#CBEAE6","CYP3A4  •  P08684\nHuman metabolism"),
-        "Prallethrin exposure\nchange": (.84,.89,"#FFF1E6","Hypothesis\nAltered internal exposure"),
+        "CYP3A4\nEntrez 1576": (.47,.89,"#CBEAE6","CYP3A4  •  P08684\nInhibition by PBO"),
+        "Prallethrin exposure\nchange": (.84,.89,"#FFF1E6","Possible change in\nprallethrin exposure"),
         "SLC6A3\nEntrez 6531": (.47,.63,"#CBEAE6","SLC6A3  •  Entrez 6531\nDopamine transporter"),
         "Schizophrenia\nMeSH D012559": (.84,.63,"#E7DFFA","Schizophrenia\nMeSH D012559"),
         "Common screen genes\n46 Entrez IDs": (.47,.37,"#E0ECEE","46 shared genes\nAll screening sources"),
@@ -224,7 +224,7 @@ def draw(edges, summary):
         ["E07", "6531 → MeSH D012559", "Human genes", "CTD association, PMID 16762269"],
         ["E08", "CID 9839306 → MIE 1353", "Human relevance", "Class inference for AOP 442"],
         ["E09", "MIE 1353 → AO 402", "Human scope varies", "Curated AOP 442 developmental sequence"],
-        ["E10", "CYP3A4 → CID 9839306", "Human hypothesis", "Change in internal exposure unmeasured"],
+        ["E10", "CYP3A4 → CID 9839306", "Human hypothesis", "Prallethrin clearance change unmeasured"],
     ]
     if {r[0] for r in rows} != {r["edge_id"] for r in edges}:
         raise ValueError("Every network link needs a visible evidence row")

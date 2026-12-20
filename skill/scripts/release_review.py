@@ -4,6 +4,8 @@ import re
 from pathlib import Path
 
 import claim_checks
+import interaction_rules
+from closing_sections import plan_decision
 import compose
 import evidence_gate as gate
 import science08
@@ -19,10 +21,9 @@ def decision_targets(plan, sections):
              for j, b in enumerate(items) if b[0] == "P"]
     if not prose:
         return {"fact.decision": ["Provide the two follow-up priorities and the scope of the evidence."]}
-    decisions = [i for i, spec in enumerate(plan["sections"])
-                 if _has(spec["heading"],r"\b(?:conclusions?|decisions?|recommendations?)\b")
-                 and any(si == i for si, _, _ in prose)]
-    closing = decisions[-1] if decisions else prose[-1][0]
+    closing = plan_decision(plan, sections)
+    if not any(i == closing for i, _, _ in prose):
+        return {"fact.decision": ["Supply the scientific decision under Conclusion before the improvements section."]}
     paragraphs = [(f"s{i}.b{j}", text) for i,j,text in prose if i == closing]
     text = " ".join(t for _,t in paragraphs)
     issues = {}
@@ -53,6 +54,7 @@ def contradictions(text):
     """Conservative findings only. Never promote a missing citation or wording hint."""
     messages=[]
     for line in science08.sentences(text):
+        messages.extend(interaction_rules.contradictions(line))
         normalized=re.sub(r"\bpiperonyl[- ]butoxide\b","PBO",line,flags=re.I)
         normalized=re.sub(r"\bplus\b","+",normalized,flags=re.I)
         # Never associate a number with a different pair across a direct contrast.

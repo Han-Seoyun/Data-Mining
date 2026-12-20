@@ -26,8 +26,8 @@ class Cycle5(unittest.TestCase):
         validate_citations('The hospital cohort [21]. Hepatocyte data [5].')
     def test_identifiers(self):
         catalog=source_registry()
-        self.assertEqual(len(catalog),42)
-        self.assertEqual(len({x['id'] for x in catalog.values()}),42)
+        self.assertEqual(len(catalog),55)
+        self.assertEqual(len({x['id'] for x in catalog.values()}),55)
         for i,name in [(4,'Wolansky'),(5,'Price'),(13,'Horton'),(21,'Cha'),(22,'Jacob')]:
             self.assertIn(name,catalog[i]['label'])
         for key,v in charts().items():
